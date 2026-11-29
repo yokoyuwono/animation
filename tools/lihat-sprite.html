@@ -1,15 +1,18 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Lihat sprite</title><style>body{margin:0;background:#2a2838}</style></head><body><canvas id="c"></canvas>
 <script>
-// Pratinjau semua tekstur dengan awalan tertentu: tools/lihat-sprite.html?awalan=ta2_&skala=3
+// Pratinjau tekstur dengan awalan tertentu: tools/lihat-sprite.html?awalan=andi&skala=4  (awalan kosong = semua)
 const TEX = {};
 const fakeScene = { textures: { exists: k => k in TEX, remove: k => delete TEX[k],
   createCanvas(k, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = { canvas: c, getContext: () => c.getContext('2d'), refresh() {} }; TEX[k] = t; return t; } },
   anims: { exists: () => true, create() {} } };
+const SPRITES = ['sprites', 'sprites-city', 'sprites-war', 'sprites-money', 'sprites-politik', 'sprites-map', 'sprites-aturan', 'sprites-ta', 'sprites-faces'];
+SPRITES.forEach(f => document.write(`<script src="../src/${f}.js"><\/script>`));
 </script>
-<script src="../src/sprites.js"></script><script src="../src/sprites-map.js"></script><script src="../src/sprites-ta.js"></script>
 <script>
-const q = new URLSearchParams(location.search), pre = q.get('awalan') || 'ta2_', S = +(q.get('skala') || 3);
-buildTA2Textures(fakeScene);
+const q = new URLSearchParams(location.search), pre = q.get('awalan') ?? 'ta2_', S = +(q.get('skala') || 3);
+['buildTextures', 'buildCityTextures', 'buildWarTextures', 'buildMoneyTextures', 'buildPolitikTextures', 'buildMapTextures', 'buildRumahTextures',
+ 'buildSpbuTextures', 'buildRupiahExtraTextures', 'buildAturanTextures', 'buildTA2Textures', 'buildFaceTextures']
+  .forEach(f => { try { if (typeof window[f] === 'function') window[f](fakeScene); } catch (e) { console.warn(f, e.message); } });
 const keys = Object.keys(TEX).filter(k => k.startsWith(pre) && !/_(1|2|run)$/.test(k));
 const cv = document.getElementById('c'), ctx = cv.getContext('2d'); const W = 2400;
 let x = 10, y = 10, rowH = 0; const pos = [];

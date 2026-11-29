@@ -96,6 +96,8 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
 - **Thumbnail utama dibuat lewat Google Nano Banana** (pemilik di aplikasi Gemini, atau otomatis via ElevenLabs `creative_generate_image` model `gemini-nano-banana-2.1`, ±200 kredit/gambar, `generations_count: 1`, hanya bila diminta) dengan prompt di `tools/thumbnail-prompts.md` (hasilnya disukai).
   Untuk video baru: tulis prompt per video di file itu; simpan hasil kiriman pemilik sebagai `renders/thumbnail_<topik>_nanobanana.png` (1280×720).
   `genz-milenial` (Andaikan, draf 6: lengkap + 12 short + thumbnail + paket; wajah `face_rafi_*`/`face_bayu_*`).
+- **Kualitas piksel:** skill `.claude/skills/pixel-art/` (aturan sprite, scale 1 tanpa mixel, teks kelipatan 8 px, cek render).
+  Alat: `node tools/pixel-check.js stories/<nama>.js`, `node tools/pixel-frame.js <hash> <ms> <out.png> x:y:w:h 4`, `tools/lihat-sprite.html?awalan=<x>`.
 - Fitur mesin baru: `only: 'long'|'short'` (dual-VO: jembatan untuk kompilasi, pembuka/CTA khusus short per bab),
   `{ score, corner: true }` (papan skor mini di pojok), `{ quote, sub }` (kartu kutipan untuk screenshot),
   awan < 10 dtk dari awan sebelumnya otomatis jadi transisi 'zoom' (cek: `node tools/clouds.js stories/<nama>.js`).
