@@ -1,11 +1,11 @@
-# Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945) — skema visual (draf 1)
+# Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945) — skema visual (draf 2 naskah; tabel di bawah masih draf 1, diperbarui saat animasi)
 
 **Format:** seri "Andaikan", gaya peta + simulasi. Kilas maju singkat, lalu 13 bab dan penutup. Tiap bab bisa jadi short (dual-VO `only: 'long'|'short'`).
 Naskah ada di `proklamasi-1945.naskah.md`, fakta di `proklamasi-1945.riset.md`. Nama cerita: `proklamasi-1945`.
 
-**Durasi (perkiraan mesin `holdTime` = 60 ms/huruf + 320 ms):** 180 kalimat long ≈ **10,7 menit narasi**, ditambah transisi/jeda ≈ **±11,5 menit** (> 10 menit ✅).
+**Durasi (perkiraan mesin `holdTime` = 60 ms/huruf + 320 ms):** Draf 2: 205 kalimat long ≈ **12,3 menit narasi**, ditambah transisi/jeda ≈ **±13 menit** (> 10 menit ✅). Bab dimulai pada menit: B1 0:20 · B4 3:10 (puncak sedih) · B5 4:05 (tembakan) · B7 5:50 (Blitar) · B12 9:50 (proklamasi) · penutup 11:35.
 14 short (masing-masing ±45–60 dtk). Ada 24 kalimat > 64 huruf. Saat animasi, kalimat ini dipecah jadi 2 langkah teks (durasi tetap) agar teks layar tidak terlalu cepat; cek dengan `tools/readcheck.js` dan `tools/pace.js`.
-**Suara (nanti, setelah animasi disetujui):** ±10.500 huruf ≈ ±10.500 kredit. Jauh di atas sisa kredit, jadi VO menunggu kredit 16 Des 2026 atau dibuat bertahap per bab.
+**Suara (nanti, setelah animasi disetujui):** ±12.000 huruf ≈ ±12.000 kredit. Jauh di atas sisa kredit, jadi VO menunggu kredit 16 Des 2026 atau dibuat bertahap per bab.
 
 **Peta pusat (`sky: 'map'`, satu peta yang sama untuk semua bab, berubah per tahun):** Menteng–Cikini 1942. Isinya:
 warung kopi keluarga Karta (pusat, titik awal tiap bab), rel kereta & stasiun, kanal, jalan besar dengan trem, rumah Pegangsaan Timur 56,

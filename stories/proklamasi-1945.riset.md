@@ -57,6 +57,7 @@ Catatan: situs setneg.go.id & id.wikipedia.org tidak bisa dibuka dari sesi cloud
 - ✅ 9 Agt Soekarno, Hatta, Radjiman ke Dalat; bertemu Terauchi (12 Agt); kembali 14 Agt. ⚠️ tanggal pembentukan/peresmian PPKI 7/8/9 Agt. [detikEdu; RRI]
 - ✅ Bom atom Hiroshima 6 Agt & Nagasaki 9 Agt 1945.
 - ✅ Radio disegel/disensor; radio gelap berisiko besar. [Tirto]
+- Draf 2 (adegan baru): ✅ serangan udara & pertempuran di Jawa awal Maret 1942 (cek lokasi bom di/dekat Batavia–Tanjung Priok ❓) · ❓ wajib membungkuk (keirei) di pos jaga & tamparan sebagai hukuman (banyak memoar; cari sumber) · ❓ latihan bahaya udara/pemadaman lampu oleh Keibodan · ✅ PETA Blitar 14 Feb 1945: 78 orang diadili, Supriyadi hilang [Kompas; Wikipedia] · ❓ penggeledahan pembawa pamflet (ilustratif, fiktif).
 - ❓ Baju karung goni, bambu runcing dalam latihan Seinendan, seikerei → belum terverifikasi, dipakai hati-hati.
 
 ## B. Alur (direvisi sesuai arahan pemilik: 1942 → 1945, > 10 menit)
