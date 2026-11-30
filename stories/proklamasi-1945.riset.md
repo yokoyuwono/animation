@@ -42,21 +42,22 @@ Catatan: situs setneg.go.id & id.wikipedia.org tidak bisa dibuka dari sesi cloud
 
 **Konteks hidup sehari-hari 1945 (latar, kekerasan tersirat):** pendudukan Jepang, beras dijatah, kain langka (orang berbaju karung goni), romusha, Kenpeitai ditakuti, uang "rupiah Jepang". ❓ cek angka sebelum dipakai.
 
-## B. Usulan alur (8 bab, ±10–12 menit long; tiap bab bisa jadi short)
+**Masa pendudukan 1942–1945 (tambahan, untuk versi panjang)**
+- ✅ Belanda meninggalkan Batavia ±4 Mar; Jepang masuk Batavia 5 Mar 1942; penyerahan di Kalijati 8 Mar 1942 (Ter Poorten–Imamura). ⚠️ sebagian sumber 9 Mar. [detikEdu; Wikipedia Japanese occupation]
+- ✅ Batavia resmi jadi "Djakarta Tokubetsu Shi" 8 Des 1942 (Osamu Seirei No. 16). [Metro TV; Tirto]
+- ✅ Awalnya Jepang mengaku "saudara tua", sebagian rakyat menyambut. ✅ Merah Putih & Indonesia Raya sempat diizinkan, lalu dilarang; Hinomaru wajib di kantor & sekolah. [NU Online; Wikisource brosur Indonesia Raya; jurnal Lontar UNJ]
+- ✅/❓ Waktu Jawa disamakan dengan waktu Tokyo (GMT+9) sejak 1942. [VIVA] — cek sumber kedua.
+- ✅ Wajib serah padi; harga dipatok rendah, petani menerima ±45% harga resmi; protes petani Indramayu 1944; kelaparan, ada yang makan bonggol pisang (Surakarta). [Kementan "Beras di Bawah Komando Perang"; jurnal Neliti; jurnal UNNES]
+- ✅ Romusha: kerja paksa untuk proyek militer (jalan, jembatan, dll.), banyak meninggal karena lapar; kepala desa wajib memenuhi kuota. [Gramedia; Kementan]
+- ✅ Tonarigumi → cikal bakal RT/RW. [Kementan]
+- ✅ Gerakan 3A (1942, ⚠️ tanggal 29 Mar/29 Apr) → Putera (Mar 1943) → Jawa Hokokai (8 Jan 1944). ✅ PETA dibentuk 3 Okt 1943, kelak jadi dasar TNI. Seinendan & Keibodan. [Tirto; Wikipedia PETA]
+- ✅ Janji Koiso 7 Sep 1944: merdeka "kelak"; Merah Putih & Indonesia Raya diizinkan lagi; Fatmawati menerima kain merah & putih ±Okt 1944. [VOI; Lontar UNJ]
+- ✅ Pemberontakan PETA Blitar 14 Feb 1945 dipimpin Supriyadi; dipadamkan; Supriyadi hilang. [Kompas; Wikipedia]
+- ✅ BPUPKI diumumkan 1 Mar 1945, diresmikan 29 Apr; 67 anggota, ketua dr. Radjiman; sidang I 29 Mei–1 Jun (1 Jun pidato Pancasila); dibubarkan 7 Agt → PPKI. [Tirto; Antara; detikEdu]
+- ✅ 9 Agt Soekarno, Hatta, Radjiman ke Dalat; bertemu Terauchi (12 Agt); kembali 14 Agt. ⚠️ tanggal pembentukan/peresmian PPKI 7/8/9 Agt. [detikEdu; RRI]
+- ✅ Bom atom Hiroshima 6 Agt & Nagasaki 9 Agt 1945.
+- ✅ Radio disegel/disensor; radio gelap berisiko besar. [Tirto]
+- ❓ Baju karung goni, bambu runcing dalam latihan Seinendan, seikerei → belum terverifikasi, dipakai hati-hati.
 
-Tokoh: **ANDI** (tokoh tetap channel, dari 2026) terlempar ke Jakarta. Fiktif lokal: **Sari** (penjual di warung kopi dekat Menteng) & adiknya **Ujang** (loper koran).
-Tokoh nyata = siluet/pixel sederhana, tanpa dialog karangan; hanya kutipan teks proklamasi (dari arsip).
-Peta pusat: Jakarta 1945 (Menteng: Pegangsaan Timur 56, rumah Maeda, gedung Domei/radio, stasiun, jalur ke Rengasdengklok di tepi peta).
-HUD: **hitung mundur "17-8 · 10.00"** (jam/tanggal) + meteran **KABAR TERSEBAR** (bab 7). Angka = ilustrasi.
-
-1. **Terlempar (14 Agt)** — HP mati, uang 2026 tak laku, semua orang berbaju lusuh, papan huruf Jepang. Dia ketahuan "aneh", nyaris diperiksa patroli (tersirat). Sari menyembunyikannya di warung. *Punchline:* "Tiga hari lagi Indonesia merdeka. Tapi di sini, belum ada yang tahu."
-2. **Rahasia yang dia tahu (14–15 Agt)** — radio disegel; Jepang sudah kalah tapi kota diam. Andi tahu dari buku pelajaran, tapi bicara = bahaya. Ilmu kecil: bikin saringan air & oralit untuk Ujang yang diare. *Punchline:* "Tahu masa depan itu berat… kalau tak boleh diceritakan."
-3. **Malam desakan & Rengasdengklok (15–16 Agt)** — dari warung, Andi melihat pemuda rapat & truk berangkat dini hari (peta: garis ke Karawang, rumah Djiauw Kie Siong). Tua vs muda beda cara, satu tujuan. *Punchline:* "Bukan penculikan untuk menyakiti — tapi untuk mempercepat."
-4. **Mesin ketik pinjaman (16–17 Agt malam)** — di luar rumah Maeda, pemuda menunggu; Andi bantu Sari mengantar air/teh. Kartu fakta: ruang makan, konsep tulisan tangan, coretan Sayuti Melik, mesin ketik Jerman pinjaman. *Punchline:* "Teks paling penting negeri ini diketik dengan mesin pinjaman."
-5. **Pagi yang hampir batal (17 Agt pagi)** — Bung Karno demam, menunggu Bung Hatta; bendera jahitan tangan Fatmawati; mikrofon pinjaman. Andi P3K untuk pemuda yang pingsan kepanasan. *Punchline:* "Detik-detik terbesar kita: demam, mikrofon pinjaman, dan bendera jahitan tangan."
-6. **Pukul 10.00, Pegangsaan Timur 56** — teks dibacakan (kutipan asli tampil di layar), bendera dikibarkan Latief & Suhud, Indonesia Raya. Andi menangis di antara hadirin. *Punchline:* "Dua kalimat. Di halaman rumah. Tanpa panggung."
-7. **Kabar yang dilarang (17–18 Agt)** — Jepang melarang; morse Domei, wartawan memanjat tembok, siaran malam radio, koran 18 Agt Bandung & Surabaya, coretan di gerbong; Frans Mendur mengubur negatif foto. Andi & Ujang menyalin pamflet tulisan tangan (meteran KABAR TERSEBAR naik). *Punchline:* "Merdeka tidak datang lewat notifikasi. Dia diantar dari tangan ke tangan."
-8. **Pulang (ending)** — kilat → Andi bangun di 2026, 17 Agustus pagi, upacara kampung; anak-anak lomba balap karung. Di rumah nenek ada foto tua: Sari muda memegang pamflet — ternyata buyut Andi (fiktif). Pukul 10.00 sirene, Andi hormat. *Penutup:* "Andaikan kamu di sana… kamu mau bantu apa?" (ajak komentar).
-
-## C. Pertanyaan untuk pemilik
-- Setuju 8 bab ini & ending "Sari = buyut Andi"? Nama tokoh/HUD mau diganti?
+## B. Alur (direvisi sesuai arahan pemilik: 1942 → 1945, > 10 menit)
+Lihat `proklamasi-1945.naskah.md` (draf 1: pembuka + 13 bab + penutup, 180 kalimat long ≈ ±11,5 menit) dan `proklamasi-1945.plan.md` (skema visual).
