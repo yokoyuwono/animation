@@ -354,7 +354,7 @@ const STORY = {
           ...(s === 'B' ? [{ id: 'Byam', sprite: 'yam', x: R(100), y: 88, scale: 1.6, depth: 9 }] : [
             ...[0, 1, 2, 3].map(i => ({ id: 'Akr' + i, sprite: 'kerang', x: 96 + i * 8, y: 88, scale: 1.4, depth: 9, hidden: true })),
             { id: 'Aany', sprite: 'anyaman', x: 120, y: 86, scale: 1.4, depth: 9, hidden: true }, { id: 'Agt', sprite: 'gunting', x: 150, y: 70, scale: 1.4, depth: 12, hidden: true }])],
-          (dx, s) => s === 'A' ? [kayla(80), warga('a1', 'boy', 140, { face: 'left' }), warga('a2', 'girl', 160, { face: 'left' })] : [bayu(80, { tag: 'BAYU · NELAYAN' }), sinta(140, { face: 'left', tag: 'SINTA · PETANI' })], [
+          (dx, s) => s === 'A' ? [kayla(80), warga('a1', 'boy', 140, { face: 'left' }), warga('a2', 'girl', 160, { face: 'left' })] : [bayu(80, { tag: 'BAYU · NELAYAN' }), sinta(130, { face: 'left', tag: 'SINTA · PETANI' })], [
           { together: [{ focus: 'right' }, C('y-52', [{ at: 'barter', kw: '*BARTER*' }, { at: 'macet', label: 'BARTER MACET', x: R(110), y: 50, bg: RED, size: 12, dur: 0 }, { at: 'tidak butuh', emote: 'sintaB', icon: 'question', dur: 1100 }, { at: 'ubi', kw: 'IKAN ≠ *BUTUH UBI*' }])] },
           { together: [{ focus: 'left' }, C('y-53', [...[0, 1, 2, 3].map(i => ({ at: 0.3 + i * 0.08, pop: 'Akr' + i })), { at: 'kerang', kw: 'PASAR *KERANG*' }])] },
           C('y-54', [{ at: 'anyaman', pop: 'Aany' }, { at: 'potong rambut', pop: 'Agt' }, { at: 'potong rambut', emote: 'a2', icon: 'heart', dur: 900 }, { at: 'rambut', kw: 'ANYAMAN · *POTONG RAMBUT*' }]),
