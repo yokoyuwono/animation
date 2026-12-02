@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Galeri sprite · Pixel Movie</title>
+  <style>
+    body { margin: 0; background: #1a1c2c; color: #f4f4f4; font: 13px monospace; }
+    h2 { margin: 0; padding: 18px 20px 6px; font: bold 22px monospace; color: #ffcd75; }
+    .grid { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px 20px; }
+    .cell { width: 132px; background: #29366f; border-radius: 6px; padding: 6px; box-sizing: border-box; text-align: center; }
+    .cell canvas { image-rendering: pixelated; display: block; margin: 0 auto 4px; background: #3b5dc9; }
+    .cell span { display: block; font-size: 11px; color: #c2c3c7; word-break: break-all; }
+    #stage { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <!-- Galeri semua sprite buatan kode, dikelompokkan per berkas pembuatnya.
+       Buka: tools/galeri-sprite.html  (atau #<grup> untuk satu grup saja, mis. #tokoh) -->
+  <div id="stage"></div>
+  <div id="out"></div>
+  <script src="../lib/phaser.min.js"></script>
+  <script src="../src/sprites.js"></script>
+  <script src="../src/sprites-city.js"></script>
+  <script src="../src/sprites-war.js"></script>
+  <script src="../src/sprites-money.js"></script>
+  <script src="../src/sprites-politik.js"></script>
+  <script src="../src/sprites-map.js"></script>
+  <script src="../src/sprites-aturan.js"></script>
+  <script src="../src/sprites-ta.js"></script>
+  <script src="../src/sprites-faces.js"></script>
+  <script>
+    const ONLY = decodeURIComponent(location.hash.slice(1));
+    const STEPS = [
+      ['dasar', 'buildTextures'], ['kota', 'buildCityTextures'], ['perang', 'buildWarTextures'], ['uang', 'buildMoneyTextures'],
+      ['politik', 'buildPolitikTextures'], ['peta', 'buildMapTextures'], ['rumah', 'buildRumahTextures'], ['spbu', 'buildSpbuTextures'],
+      ['rupiah', 'buildRupiahExtraTextures'], ['aturan', 'buildAturanTextures'], ['ta', 'buildTA2Textures'],
+      ['wajah', 'buildFaceTextures'], ['setengah-badan', 'buildBustTextures'],
+    ];
+    class G extends Phaser.Scene {
+      constructor() { super('g'); }
+      create() {
+        const seen = new Set(this.textures.getTextureKeys());
+        const groups = [];
+        for (const [name, fn] of STEPS) {
+          if (typeof window[fn] !== 'function') continue;
+          try { window[fn](this); } catch (e) { console.error(fn, e); }
+          const keys = this.textures.getTextureKeys().filter(k => !seen.has(k));
+          keys.forEach(k => seen.add(k));
+          if (name === 'dasar') {   // pisahkan tokoh (frame _0 saja) dari benda
+            const chars = Object.keys(CHARACTERS);
+            groups.push(['tokoh', chars.map(c => `${c}_0`).filter(k => keys.includes(k))]);
+            groups.push(['dasar', keys.filter(k => !chars.some(c => /^.+_[0-2]$/.test(k) && k.startsWith(c + '_')))]);
+          } else groups.push([name, keys]);
+        }
+        const out = document.getElementById('out');
+        for (const [name, keys] of groups) {
+          if (!keys.length || (ONLY && ONLY !== name)) continue;
+          const h = document.createElement('h2'); h.textContent = `${name} (${keys.length})`; out.appendChild(h);
+          const grid = document.createElement('div'); grid.className = 'grid'; out.appendChild(grid);
+          for (const k of keys) {
+            const src = this.textures.get(k).getSourceImage();
+            const w = src.width, hh = src.height; if (!w || !hh) continue;
+            const s = Math.max(1, Math.min(6, Math.floor(Math.min(116 / w, 96 / hh)))) || 1;
+            const c = document.createElement('canvas');
+            const cw = Math.min(116, w * s), ch = Math.min(96, hh * s), fit = Math.min(cw / w, ch / hh);
+            c.width = Math.round(w * fit); c.height = Math.round(hh * fit);
+            const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.drawImage(src, 0, 0, c.width, c.height);
+            const cell = document.createElement('div'); cell.className = 'cell';
+            const lab = document.createElement('span'); lab.textContent = k.replace(/_0$/, '');
+            cell.append(c, lab); grid.appendChild(cell);
+          }
+        }
+        window.READY = true;
+      }
+    }
+    new Phaser.Game({ type: Phaser.CANVAS, parent: 'stage', width: 16, height: 16, pixelArt: true, scene: G });
+  </script>
+</body>
+</html>
