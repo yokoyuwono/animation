@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tokoh HD · perbandingan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet" />
+  <style>html, body { margin: 0; background: #111; } canvas { display: block; }</style>
+</head>
+<body>
+  <!-- #banding : lama (kiri) vs HD (kanan) pada ukuran tayang yang sama
+       #zoom    : HD diperbesar (detail)          #jalan : 3 frame jalan -->
+  <div id="stage"></div>
+  <script src="../lib/phaser.min.js"></script>
+  <script src="../src/sprites.js"></script>
+  <script src="../src/sprites-city.js"></script>
+  <script src="../src/sprites-war.js"></script>
+  <script src="../src/sprites-money.js"></script>
+  <script src="../src/sprites-politik.js"></script>
+  <script src="../src/sprites-map.js"></script>
+  <script src="../src/sprites-faces.js"></script>
+  <script src="../src/sprites-hd.js"></script>
+  <script>
+    const MODE = location.hash.slice(1) || 'banding';
+    const FONT = '"Pixelify Sans", monospace';
+    const names = Object.keys(CHARACTERS).filter(n => n !== 'cat');
+    const H = MODE === 'banding' ? 60 + Math.ceil(names.length / 8) * 118 : MODE === 'zoom' ? 60 + Math.ceil(names.length / 9) * 270 : 720;
+    class S extends Phaser.Scene {
+      constructor() { super('s'); }
+      create() {
+        buildTextures(this); buildTokohHDTextures(this);
+        const t = (x, y, s, size = 18, col = '#f4f4f4') => this.add.text(x, y, s, { fontFamily: FONT, fontSize: size + 'px', color: col }).setOrigin(0.5, 0);
+        if (MODE === 'banding') {
+          t(640, 14, 'Tokoh kecil: LAMA (kiri) vs HD (kanan) — ukuran tayang sama seperti di video', 24, '#ffcd75');
+          names.forEach((n, i) => {
+            const x = 20 + (i % 8) * 155, y = 60 + Math.floor(i / 8) * 118;
+            this.add.rectangle(x, y, 148, 110, 0x29366f).setOrigin(0);
+            this.add.image(x + 42, y + 86, `${n}_0`).setOrigin(0.5, 1).setScale(5);
+            this.add.image(x + 108, y + 86, `${n}_hd_0`).setOrigin(0.5, 1).setScale(2);
+            t(x + 74, y + 88, n, 15, '#c2c3c7');
+          });
+        } else if (MODE === 'zoom') {
+          t(640, 14, 'Tokoh HD diperbesar', 26, '#ffcd75');
+          names.forEach((n, i) => {
+            const x = 20 + (i % 9) * 138, y = 60 + Math.floor(i / 9) * 270;
+            this.add.rectangle(x, y, 132, 262, 0x29366f).setOrigin(0);
+            this.add.image(x + 66, y + 236, `${n}_hd_0`).setOrigin(0.5, 1).setScale(4.4);
+            t(x + 66, y + 238, n, 16, '#c2c3c7');
+          });
+        } else {
+          t(640, 14, 'Frame jalan HD (diam · jalan A · jalan B) + animasi', 24, '#ffcd75');
+          ['andi', 'harun', 'sri', 'udin', 'rafi', 'nenek'].forEach((n, i) => {
+            const x = 30 + (i % 3) * 410, y = 70 + Math.floor(i / 3) * 320;
+            this.add.rectangle(x, y, 400, 300, 0x29366f).setOrigin(0);
+            [0, 1, 2].forEach(f => this.add.image(x + 62 + f * 100, y + 260, `${n}_hd_${f}`).setOrigin(0.5, 1).setScale(3.2));
+            this.add.sprite(x + 350, y + 260, `${n}_hd_0`).setOrigin(0.5, 1).setScale(3).play(`${n}_hd_walk`);
+            t(x + 200, y + 266, n, 18, '#c2c3c7');
+          });
+        }
+        window.READY = true;
+      }
+    }
+    document.fonts.load('20px "Pixelify Sans"').finally(() => new Phaser.Game({
+      type: Phaser.CANVAS, parent: 'stage', width: 1280, height: H, pixelArt: true, backgroundColor: '#1a1c2c', scene: S,
+    }));
+  </script>
+</body>
+</html>
