@@ -1257,6 +1257,13 @@ class Movie extends Phaser.Scene {
 
     // label di atas kepala (saldo / nama)
     Object.values(this.actors).forEach(a => { if (a.tagText && a.tagText.active) a.tagText.setPosition(a.spr.x, a.spr.y - a.spr.height * Math.abs(a.spr.scaleX) - 2 * S).setVisible(a.spr.visible); });
+    if (this.hdMap) {                                                         // video baru: label nama yang bertumpuk dinaikkan bergantian
+      const tags = Object.values(this.actors).map(a => a.tagText).filter(t => t && t.active && t.visible && t.alpha > 0).sort((p, q) => p.x - q.x);
+      for (let i = 1; i < tags.length; i++) for (let j = 0; j < i; j++) {
+        const a = tags[j].getBounds(), b = tags[i].getBounds();
+        if (a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1) tags[i].y = a.top - 1 + (tags[i].y - b.bottom);
+      }
+    }
 
     // jalur kapal
     for (const rt of Object.values(this.routes)) {
