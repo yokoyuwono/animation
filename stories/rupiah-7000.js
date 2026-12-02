@@ -501,8 +501,8 @@ const STORY = {
               { at: 'dolar', label: 'DIBAYAR DOLAR ✓', x: R(168), y: 80, bg: HIJAU, size: 13, dur: 0 }])] },
             // --- Rp7.000 ---
             { together: [{ focus: 'left' }, C('r-70', [{ at: 'murah', label: 'BARANG MURAH', x: 96, y: 28, bg: HIJAU, size: 15, dur: 0 },
-              { at: 'lowongan', label: 'LOWONGAN ✗', x: 162, y: 20, bg: MERAH2, size: 15, dur: 0 }, { at: 'menyempit', kw: 'LOWONGAN *MENYEMPIT*' }])] },
-            C('r-71', [{ at: 'kehilangan', label: 'DINA MASIH MENCARI KERJA', x: 44, y: 24, bg: '#5d606b', size: 13, dur: 0 }, { at: 'pulih', kw: 'BELUM *PULIH*' }]),
+              { at: 'lowongan', label: 'LOWONGAN ✗', x: 138, y: 20, bg: MERAH2, size: 15, dur: 0 }, { at: 'menyempit', kw: 'LOWONGAN *MENYEMPIT*' }])] },
+            C('r-71', [{ at: 'kehilangan', label: 'DINA MASIH MENCARI KERJA', x: 78, y: 44, bg: '#5d606b', size: 13, dur: 0 }, { at: 'pulih', kw: 'BELUM *PULIH*' }]),
             { together: [{ focus: 'both' }, C('r-72', [{ at: 'luka', kw: 'DUA INDONESIA, *DUA LUKA*', keepKw: true }], { punch: true })] },
           ],
         },
