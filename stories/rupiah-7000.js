@@ -177,9 +177,9 @@ function spbu(dx, s) {
     { id: s + 'angkot', sprite: 'angkot', x: -24 + dx, y: 103, depth: 10 },
   ];
 }
-const harga = (dx, rows) => rows.map(([nama, nilai, bg], i) => ({ label: `${nama} ${nilai}`, x: 146 + dx, y: 61 + i * 10, bg: bg || NAVY, size: 11, dur: 0 }));
+const harga = (dx, rows) => rows.map(([nama, nilai, bg], i) => ({ label: `${nama} ${nilai}`, x: 141 + dx, y: 61 + i * 10, bg: bg || NAVY, size: 11, dur: 0 }));
 const hargaKini = dx => harga(dx, [['PERTALITE', 'Rp10.000'], ['PERTAMAX', 'Rp15.950']]);
-const camSpbu = { x: 110, y: 74, zoom: VERT ? 1.2 : 1.2 };
+const camSpbu = { x: 116, y: 74, zoom: VERT ? 1.2 : 1.2 };
 
 
 // ---------- helper bab 3–9 ----------
