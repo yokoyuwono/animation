@@ -1719,6 +1719,11 @@ class Movie extends Phaser.Scene {
       fontFamily: FONT, fontSize: `${st.size || 14}px`, color: st.color || '#ffffff',
       backgroundColor: st.bg || '#b13e53', padding: { x: 7, y: 6 }, resolution: Math.max(1, z),
     }).setOrigin(0.5).setDepth(95).setScale(0));
+    if (this.hdMap) {                                                         // video baru: label digeser masuk ke area yang terlihat kamera
+      const wv = this.ctl[this.split && st.x >= W ? 1 : 0].cam.worldView, hw = t.width / z / 2 + 2 * S / z, hh = t.height / z / 2 + 2 * S / z;
+      if (wv.width > hw * 2) t.x = Phaser.Math.Clamp(t.x, wv.x + hw, wv.right - hw);
+      if (wv.height > hh * 2) t.y = Phaser.Math.Clamp(t.y, wv.y + hh, wv.bottom - hh);
+    }
     this.labels.push(t);
     await this.tween({ targets: t, scale: 1 / z, duration: 300, ease: 'Back.out' });
     await this.wait(st.dur ?? 300);
