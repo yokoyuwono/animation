@@ -358,7 +358,7 @@ const STORY = {
           { sprite: 'house', x: 168 + dx, scale: 0.9 }, { sprite: 'toko_hp', x: 84 + dx, y: 100, depth: 3 },
           { sprite: 'etalase', x: 84 + dx, y: 101, depth: 7 },
           { id: s + 'hp', sprite: 'phone', x: 84 + dx, y: 82, scale: 1.3, depth: 9, hidden: true },
-          { id: s + 'retak', sprite: 'phone_broken', x: 136 + dx, y: 82, scale: 0.8, depth: 9, hidden: true },
+          { id: s + 'retak', sprite: 'phone_broken', x: 141 + dx, y: 84, scale: 0.8, depth: 9, hidden: true },
           { id: s + 'tutup', sprite: 'pintu_tutup', x: 84 + dx, y: 100, scale: 1.25, depth: 10, hidden: true },
         ], (dx, k) => [
           { id: 'yoga' + k, sprite: 'yoga', x: 60 + dx, y: 101, tag: 'MAS YOGA', tagColor: '#3b5dc9' },
