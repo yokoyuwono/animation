@@ -232,7 +232,7 @@ const STORY = {
             C('r-04', [{ at: 0, clearLabels: true }, { at: 0, camera: { x: 96, y: 78, zoom: VERT ? 1.3 : 2 }, dur: 800 }, { at: 'tempe', pop: 'Atempe' },
               { at: 'tempe', kw: 'TEMPE *NAIK*' }, { at: 'naik', emote: 'sriA', icon: 'exclaim', dur: 900 },
               { at: 'cicilan', kw: 'CICILAN *BELUM LUNAS*' }, { at: 'cicilan', emote: 'harunA', icon: 'question', dur: 1000 }]),
-            { receipt: 'BULAN INI · KELUARGA PAK HARUN (ilustrasi)', stagger: 260,
+            { receipt: 'BULAN INI · KELUARGA PAK HARUN', stagger: 260,
               lines: [['Gaji Dina (UMR)', 'Rp3.500.000'], ['Kontrakan', '-Rp1.000.000'], ['Cicilan motor', '-Rp800.000'], ['Dapur sebulan', '-Rp1.500.000'], ['Sekolah Bima', '-Rp400.000']],
               total: ['SISA', '-Rp200.000'], note: 'ilustrasi · bukan data' },
             // Bima: "Andai dolar Rp7.000 lagi..."
@@ -297,7 +297,7 @@ const STORY = {
               { at: 'angkot', move: 'Bangkot', to: R(26), speed: 34 }, { at: 'ongkos', kw: 'ONGKOS ANGKOT & KIRIM *NAIK*' },
               { at: 'ongkos', label: 'ONGKOS ↑', x: R(26), y: 74, bg: '#e43b44', size: 9, dur: 0 }]),
             C('r-15', [{ at: 'uang bensin', emote: 'harunB', icon: 'sweat', dur: 1300 }, { at: 'makan siang', kw: 'MAKAN SIANG *DIPOTONG*' }]),
-            { receipt: 'UANG HARIAN PAK HARUN · Rp30.000/USD (ilustrasi)', stagger: 280,
+            { receipt: 'UANG HARIAN PAK HARUN (Rp30.000/USD)', stagger: 280,
               lines: [['Uang harian', 'Rp40.000'], ['Bensin 2 L', '-Rp28.000'], ['Sisa', 'Rp12.000'], ['Nasi bungkus', 'Rp15.000']],
               total: ['MAKAN SIANG', 'TIDAK CUKUP'], note: 'ilustrasi · simulasi' },
             // --- Rp7.000 ---
