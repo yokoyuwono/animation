@@ -429,10 +429,10 @@ const STORY = {
           { sprite: 'karung_kopi', x: 116 + dx, y: 101, scale: 1.2, depth: 6 }, { sprite: 'karung_kopi', x: 126 + dx, y: 101, scale: 1.2, depth: 6 },
           { id: s + 'es', sprite: 'es_kopi', x: 96 + dx, y: 66, scale: 2.4, depth: 20, hidden: true },
         ], (dx, k) => [
-          { id: 'harun' + k, sprite: 'harun', x: 66 + dx, y: 101, tag: 'PAK HARUN', tagColor: '#5d606b' },
-          { id: 'juragan' + k, sprite: 'juragan', x: 144 + dx, y: 101, face: 'left', tag: 'JURAGAN', tagColor: '#8b5a2b' },
+          { id: 'harun' + k, sprite: 'harun', x: 70 + dx, y: 101, tag: 'PAK HARUN', tagColor: '#5d606b' },
+          { id: 'juragan' + k, sprite: 'juragan', x: 137 + dx, y: 101, face: 'left', tag: 'JURAGAN', tagColor: '#8b5a2b' },
         ], [
-          C('r-50', [...at('luar negeri', lab('AB', 'EKSPOR · DIBAYAR DOLAR', 121, 82, '#5d606b')), { at: 'dolar', kw: 'KOPI = *DOLAR*' }]),
+          C('r-50', [...at('luar negeri', lab('AB', 'EKSPOR · DIBAYAR DOLAR', 121, 70, '#5d606b')), { at: 'dolar', kw: 'KOPI = *DOLAR*' }]),
           C('r-51', [{ at: 'segelas', pop: 'Aes' }, { at: 'segelas', pop: 'Bes' }, ...at('dua puluh', lab('AB', 'ES KOPI SUSU AREN Rp22.000', 96, 46)), { at: 'dua puluh', kw: 'ES KOPI *Rp22.000*' }]),
           // --- Rp30.000 ---
           { together: [{ focus: 'right' }, C('r-52', [{ at: 'panen', jump: 'juraganB', times: 2, height: 5 }, { at: 'panen', emote: 'juraganB', icon: 'heart', dur: 1000 },
@@ -443,7 +443,7 @@ const STORY = {
           C('r-55', [{ at: 'memetik', emote: 'harunB', icon: 'sweat', dur: 1500 }, { at: 'tak sanggup', kw: 'TAK SANGGUP *SEGELAS*' }]),
           // --- Rp7.000 ---
           { together: [{ focus: 'left' }, C('r-56', [{ at: 'murah', clearLabels: true }, ...at('murah', lab('A', 'ES KOPI ±Rp17.000', 96, 46, HIJAU)), { at: 'tujuh belas', kw: 'ES KOPI *±Rp17.000*' }])] },
-          C('r-57', [...at('anjlok', lab('A', 'HARGA BIJI KOPI ↓', 121, 82, MERAH2)), { at: 'anjlok', emote: 'juraganA', icon: 'sweat', dur: 1100 },
+          C('r-57', [...at('anjlok', lab('A', 'HARGA BIJI KOPI ↓', 121, 70, MERAH2)), { at: 'anjlok', emote: 'juraganA', icon: 'sweat', dur: 1100 },
             { at: 'dipotong', tag: 'harunA', text: 'UPAH DIPOTONG', color: MERAH2 }, { at: 'dipotong', kw: 'UPAH *DIPOTONG*' }]),
           C('r-58', [{ at: 'kerja', exit: 'juraganA', to: 'right' }, { at: 'kerja', emote: 'harunA', icon: 'question', dur: 1300 }, { at: 'kerja', kw: 'BENSIN MURAH, *KERJA HILANG*', keepKw: true }], { punch: true }),
           { together: [{ focus: 'both' }, { wait: 800 }] },
