@@ -361,7 +361,7 @@ const STORY = {
           { id: s + 'retak', sprite: 'phone_broken', x: 141 + dx, y: 84, scale: 0.8, depth: 9, hidden: true },
           { id: s + 'tutup', sprite: 'pintu_tutup', x: 84 + dx, y: 100, scale: 1.25, depth: 10, hidden: true },
         ], (dx, k) => [
-          { id: 'yoga' + k, sprite: 'yoga', x: 60 + dx, y: 101, tag: 'MAS YOGA', tagColor: '#3b5dc9' },
+          { id: 'yoga' + k, sprite: 'yoga', x: 65 + dx, y: 101, tag: 'MAS YOGA', tagColor: '#3b5dc9' },
           { id: 'bima' + k, sprite: 'bimo', x: 128 + dx, y: 101, face: 'left', tag: 'BIMA', tagColor: '#7a3b8f' },
           { id: 'teman' + k, sprite: 'boy', x: 148 + dx, y: 101, face: 'left' },
         ], [
