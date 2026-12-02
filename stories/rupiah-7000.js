@@ -121,7 +121,7 @@ function ruang(dx, s, kondisi = 'kini') {
     { id: s + 'tv', sprite: 'tv_tabung', x: 152 + dx, y: 90, depth: 3 },
     { id: s + 'cahaya', sprite: 'cahaya_lampu', x: 96 + dx, y: 98, scale: 1.2, depth: 30 },
     { id: s + 'lampu', sprite: 'lampu_gantung', x: 96 + dx, y: 46, depth: 31 },
-    ...[60, 134].map(x => ({ sprite: 'kursi', x: x + dx, y: 96, depth: 4 })),
+    ...[63, 131].map(x => ({ sprite: 'kursi', x: x + dx, y: 96, depth: 4 })),
     { sprite: 'meja_makan', x: 96 + dx, y: 106, depth: 12 },
     { sprite: 'bakul_nasi', x: 122 + dx, y: 92, depth: 13 },
     { id: s + 'tempe', sprite: kondisi === 'mahal' ? 'piring_tipis' : 'piring_tempe', x: 90 + dx, y: 91, depth: 13, hidden: kondisi === 'kini' },
@@ -136,10 +136,10 @@ function ruang(dx, s, kondisi = 'kini') {
   ];
 }
 const keluarga = (dx, k) => [
-  { id: 'harun' + k, sprite: 'harun', x: 60 + dx, y: 92, tag: 'PAK HARUN', tagColor: '#5d606b' },
-  { id: 'sri' + k, sprite: 'sri', x: 80 + dx, y: 92, tag: 'BU SRI', tagColor: '#257179' },
+  { id: 'harun' + k, sprite: 'harun', x: 63 + dx, y: 92, tag: 'PAK HARUN', tagColor: '#5d606b' },
+  { id: 'sri' + k, sprite: 'sri', x: 82 + dx, y: 92, tag: 'BU SRI', tagColor: '#257179' },
   { id: 'dina' + k, sprite: 'dina', x: 112 + dx, y: 92, face: 'left', tag: 'DINA', tagColor: NAVY },
-  { id: 'bima' + k, sprite: 'bimo', x: 134 + dx, y: 92, face: 'left', tag: 'BIMA', tagColor: '#7a3b8f' },
+  { id: 'bima' + k, sprite: 'bimo', x: 131 + dx, y: 92, face: 'left', tag: 'BIMA', tagColor: '#7a3b8f' },
 ];
 const tutup = { x: 97, y: 76, zoom: VERT ? 1.2 : 1.05 };
 
