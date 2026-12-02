@@ -14,7 +14,7 @@ function hdPainter(W, H) {
   const P = {
     W, H, g,
     px(x, y, c) {
-      x = Math.round(x); y = Math.round(y); if (!c || y < 0 || y >= H || x < 0 || x >= W) return;
+      x = Math.round(x); y = Math.round(y); if (!(c && y >= 0 && y < H && x >= 0 && x < W)) return;   // juga menolak NaN
       const m = typeof c === 'string' && c.startsWith('rgba(') && g[y][x] && g[y][x][0] === '#' ? c.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/) : null;
       if (m) { const t = +m[4]; g[y][x] = hdMix(g[y][x], '#' + [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, '0')).join(''), t); return; }   // rgba dicampur ke warna di bawahnya
       g[y][x] = c;
