@@ -461,7 +461,7 @@ const STORY = {
           { sprite: 'cahaya_lampu', x: 96 + dx, y: 98, scale: 1.2, depth: 30 }, { sprite: 'lampu_gantung', x: 96 + dx, y: 46, depth: 31 },
           { sprite: 'table', x: 100 + dx, y: 102, depth: 8 },
           { id: s + 'celengan', sprite: 'celengan', x: 100 + dx, y: 92, scale: 1.3, depth: 9 },
-          { id: s + 'surat', sprite: 'surat', x: 140 + dx, y: 84, scale: 0.8, depth: 12, hidden: true },
+          { id: s + 'surat', sprite: 'surat', x: 143 + dx, y: 97, scale: 0.7, depth: 12, hidden: true },
         ], (dx, k) => [
           { id: 'sri' + k, sprite: 'sri', x: 80 + dx, y: 101, tag: 'BU SRI', tagColor: '#257179' },
           { id: 'dina' + k, sprite: 'dina', x: 150 + dx, y: 101, face: 'left', tag: 'DINA', tagColor: NAVY, hidden: true },

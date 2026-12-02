@@ -172,11 +172,19 @@ function buildDekatHDTextures(scene) {
     P.rect(W - 18, 6, 2, H - 12, '#5d606b'); P.rect(W - 10, 6, 2, H - 12, '#5d606b'); P.rect(6, 8, 22, 6, '#f4f4f4'); P.rect(8, 10, 18, 2, '#29366f');
   });
   make('es_kopi', 10, 16, (P, W, H) => {
-    P.rect(16, 0, 2, 12, '#e43b44'); P.rect(16, 0, 2, 2, '#ff7a7a');
-    P.ell(12, 9, 11, 2, '#e4e8ec'); P.rect(1, 8, 23, 2, '#c2c3c7');
-    for (let y = 11; y < 39; y++) { const ins = Math.round((y - 11) * 0.08); P.rect(3 + ins, y, 19 - ins * 2, 1, y < 21 ? '#6b4423' : y < 31 ? hdMix('#a8784a', '#e8c8a0', (y - 21) / 10) : '#f4e4c1'); }
-    for (const [x, y] of [[5, 11], [10, 12], [15, 11], [8, 15], [13, 15]]) { P.rect(x, y, 4, 3, 'rgba(216,244,255,0.75)'); P.px(x, y, '#ffffff'); }   // es batu menumpuk di atas
-    P.rect(4, 11, 1, 26, 'rgba(255,255,255,0.45)'); P.rect(2, 11, 1, 28, '#c2c3c7'); P.rect(22, 11, 1, 28, '#a8a8ae'); P.rect(3, 38, 19, 1, '#a8a8ae');
+    const top = 10, bot = 38, xl = y => 2 + Math.round((y - top) * 0.07), xr = y => 22 - Math.round((y - top) * 0.07);
+    for (let y = top; y <= bot; y++) P.rect(xl(y), y, xr(y) - xl(y) + 1, 1, '#dfe9ee');                                              // gelas plastik
+    for (let y = top + 2; y < bot; y++) {                                                                                           // kopi -> susu -> gula aren
+      const c = y < 20 ? '#6b4423' : y < 30 ? hdMix('#a8784a', '#e8c8a0', (y - 20) / 10) : '#f4e4c1';
+      P.rect(xl(y) + 1, y, xr(y) - xl(y) - 1, 1, c);
+    }
+    for (const [x, y] of [[5, 13], [11, 12], [16, 14], [8, 17], [14, 18]]) {                                                   // es batu
+      P.rect(x, y, 5, 4, '#cfeaf5'); P.rect(x, y, 5, 1, '#ffffff'); P.rect(x, y, 1, 4, '#ffffff'); P.rect(x + 4, y + 1, 1, 3, '#9fc8d8'); P.rect(x + 1, y + 3, 4, 1, '#9fc8d8');
+    }
+    P.rect(xl(12) + 1, 12, 1, 25, '#f4fbff');                                                                                        // kilau kaca
+    P.rect(xr(12), top, 1, bot - top, '#b8c4ca');
+    P.rect(1, 8, 23, 3, '#e4e8ec'); P.rect(1, 8, 23, 1, '#ffffff'); P.ell(12, 7, 9, 2, '#eef2f4');                                 // tutup
+    P.rect(15, 0, 3, 12, '#e43b44'); P.rect(15, 0, 1, 12, '#ff7a7a');                                                    // sedotan
   });
   make('karung_kopi', 14, 14, (P, W, H) => {
     P.ell(17, 22, 12, 12, '#c9a46a'); P.rect(6, 12, 22, 21, '#c9a46a'); P.rect(10, 3, 14, 9, '#a8784a'); P.rect(9, 10, 16, 2, '#7a5a3c');

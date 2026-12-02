@@ -13,7 +13,12 @@ function hdPainter(W, H) {
   const sh = Array.from({ length: H }, () => Array(W).fill(0));          // bayangan (alfa)
   const P = {
     W, H, g,
-    px(x, y, c) { x = Math.round(x); y = Math.round(y); if (c && y >= 0 && y < H && x >= 0 && x < W) g[y][x] = c; },
+    px(x, y, c) {
+      x = Math.round(x); y = Math.round(y); if (!c || y < 0 || y >= H || x < 0 || x >= W) return;
+      const m = typeof c === 'string' && c.startsWith('rgba(') && g[y][x] && g[y][x][0] === '#' ? c.match(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/) : null;
+      if (m) { const t = +m[4]; g[y][x] = hdMix(g[y][x], '#' + [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, '0')).join(''), t); return; }   // rgba dicampur ke warna di bawahnya
+      g[y][x] = c;
+    },
     rect(x, y, w, h, c) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) P.px(x + i, y + j, c); },
     ell(cx, cy, rx, ry, c) { for (let y = -ry - 1; y <= ry + 1; y++) for (let x = -rx - 1; x <= rx + 1; x++) if ((x * x) / (rx * rx + 0.4) + (y * y) / (ry * ry + 0.4) <= 1) P.px(cx + x, cy + y, c); },
     line(x0, y0, x1, y1, c, t = 1) { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i <= n; i++) P.rect(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), t, t, c); },
