@@ -400,7 +400,7 @@ const STORY = {
           { id: 'rekan2' + k, sprite: 'girl', x: 110 + dx, y: 97 },
         ], [
           C('r-39', [{ at: 'satu kaus', pop: 'Akaus' }, { at: 'satu kaus', pop: 'Bkaus' }, ...at('sepuluh', lab('AB', '1 KAUS = $10', 96, 50)), { at: 'sepuluh', kw: '1 KAUS = *$10*' }]),
-          C('r-40', [...at('seratus', lab('AB', 'HARI INI: $10 = Rp182.500', 96, 84, '#5d606b')), { at: 'seratus', kw: '$10 = *Rp182.500*' }]),
+          C('r-40', [...at('seratus', lab('AB', 'HARI INI: $10 = Rp182.500', 96, 62, '#5d606b')), { at: 'seratus', kw: '$10 = *Rp182.500*' }]),
           // --- Rp7.000 ---
           { together: [{ focus: 'left' }, C('r-41', [{ at: 'cuma', clearLabels: true }, ...at('cuma', [...lab('A', '$10 = Rp70.000', 96, 50, MERAH2), ...lab('B', '1 KAUS = $10', 96, 50)]),
             { at: 'tujuh puluh', kw: '$10 = *Rp70.000*' }, { at: 'tujuh puluh', emote: 'dinaA', icon: 'question', dur: 1000 }])] },
