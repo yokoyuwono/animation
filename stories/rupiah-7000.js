@@ -201,6 +201,7 @@ const MERAH2 = '#e43b44';
 
 const STORY = {
   title: 'Andaikan Rupiah Menjadi Rp7.000 Lagi',
+  hd: true,                       // tokoh & bangunan versi detail (src/sprites-hd*.js)
   audioDir: 'audio/rupiah-7000',
   sfx: true,
   captionStyle: 'keyword',

@@ -55,6 +55,7 @@ class Movie extends Phaser.Scene {
     if (typeof buildAturanTextures === 'function') buildAturanTextures(this);
     if (typeof buildTA2Textures === 'function') buildTA2Textures(this);
     if (typeof buildFaceTextures === 'function') buildFaceTextures(this);
+    if (STORY.hd) this.applyHD();
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
     this.GW = this.scale.width;
@@ -90,6 +91,43 @@ class Movie extends Phaser.Scene {
 
     this.sound.stopAll();
     this.loadImages().then(() => this.loadVoiceOver()).then(() => this.playStory(this.run));
+  }
+
+  // ---------- sprite HD (STORY.hd = true) ----------
+  // Tokoh & bangunan versi detail (src/sprites-hd*.js) menggantikan sprite lama DENGAN KUNCI YANG SAMA.
+  // Bingkai teksturnya dilaporkan berukuran lama (HD × 0,4), jadi skala, posisi, label & animasi tidak berubah;
+  // hanya pikselnya yang 2,5× lebih rapat. Video lama (tanpa STORY.hd) tetap memakai sprite lama.
+  applyHD() {
+    if (this.renderer.type !== Phaser.WEBGL) return;                       // trik bingkai hanya untuk WebGL
+    if (typeof buildTokohHDTextures === 'function') buildTokohHDTextures(this);
+    if (typeof buildPetaHDTextures === 'function') buildPetaHDTextures(this);
+    const done = this.game.hdSwapped = this.game.hdSwapped || new Set();
+    this.hdMap = this.hdMap || {};
+    const pairs = [];
+    Object.keys(CHARACTERS).forEach(n => [0, 1, 2].forEach(i => pairs.push([`${n}_${i}`, `${n}_hd_${i}`])));
+    this.textures.getTextureKeys().filter(k => k.endsWith('_hd')).forEach(k => pairs.push([k.slice(0, -3), k]));
+    const walkers = new Set();
+    for (const [lo, hd] of pairs) {
+      if (!this.textures.exists(lo) || !this.textures.exists(hd)) continue;
+      this.hdMap[lo] = hd;
+      if (done.has(lo)) continue;
+      if (!this.textures.exists(`${lo}__lo`)) {                            // salinan sprite lama (untuk frame cangkul dll.)
+        const old = this.textures.get(lo).getSourceImage(), cp = document.createElement('canvas');
+        cp.width = old.width; cp.height = old.height; cp.getContext('2d').drawImage(old, 0, 0);
+        this.textures.addCanvas(`${lo}__lo`, cp);
+      }
+      const cv = this.textures.get(hd).getSourceImage();
+      this.textures.remove(lo);
+      const f = this.textures.addCanvas(lo, cv).get();
+      f.setSize(cv.width * HD_SCALE, cv.height * HD_SCALE, 0, 0);
+      f.u0 = 0; f.v0 = 0; f.u1 = 1; f.v1 = 1;                             // seluruh gambar HD digambar ke bingkai berukuran lama
+      done.add(lo);
+      const m = lo.match(/^(.*)_[0-2]$/); if (m && CHARACTERS[m[1]]) walkers.add(m[1]);
+    }
+    walkers.forEach(n => {
+      if (this.anims.exists(`${n}_walk`)) this.anims.remove(`${n}_walk`);
+      this.anims.create({ key: `${n}_walk`, frames: [1, 0, 2, 0].map(i => ({ key: `${n}_${i}` })), frameRate: 8, repeat: -1 });
+    });
   }
 
   // ---------- gambar PNG luar (mis. hasil Nano Banana) ----------
@@ -951,7 +989,8 @@ class Movie extends Phaser.Scene {
     parts.push(this.uobj(this.add.rectangle(bx, by, bw, bh, 0xf4e4c1, 0.97).setOrigin(0).setDepth(170).setStrokeStyle(5, 0x8b5a2b)));
     const fx = bx + bw - ps - 12, fy = by + 12;
     parts.push(this.uobj(this.add.rectangle(fx, fy, ps, ps, 0x5fcde4).setOrigin(0).setDepth(171).setStrokeStyle(4, INK)));
-    const key = st.face || `${a.sprite}_0`;
+    let key = st.face || `${a.sprite}_0`;
+    if (this.hdMap && this.hdMap[key]) key = this.hdMap[key];                // potret dialog: pakai tekstur HD aslinya
     const src = this.textures.get(key).getSourceImage();
     const face = this.uobj(this.add.image(fx + ps / 2, fy + 6, key).setOrigin(0.5, 0).setDepth(172));
     face.setScale((ps - 16) / src.width).setCrop(0, 0, src.width, Math.min(src.height, src.width * 0.95));

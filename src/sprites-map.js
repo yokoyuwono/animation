@@ -406,7 +406,7 @@ function makeToolFrames(scene, sprite, kind = 'hoe') {
   if (kind === 'cangkul') return makeMapHoe(scene, sprite);
   const key0 = `${sprite}_hoe_0`;
   if (scene.textures.exists(key0) || !scene.textures.exists(`${sprite}_0`)) return;
-  const src = scene.textures.get(`${sprite}_0`).getSourceImage();
+  const src = scene.textures.get(scene.textures.exists(`${sprite}_0__lo`) ? `${sprite}_0__lo` : `${sprite}_0`).getSourceImage();
   const w = src.width + 8, h = src.height + 2, ox = 4, oy = 2;
   const frames = [
     // 0: cangkul diangkat
@@ -426,7 +426,7 @@ function makeToolFrames(scene, sprite, kind = 'hoe') {
 // versi peta (kecil): cangkul cokelat tanpa mata logam mengilap, agar tidak tampak seperti ember di kepala
 function makeMapHoe(scene, sprite) {
   if (scene.textures.exists(`${sprite}_cangkul_0`) || !scene.textures.exists(`${sprite}_0`)) return;
-  const src = scene.textures.get(`${sprite}_0`).getSourceImage();
+  const src = scene.textures.get(scene.textures.exists(`${sprite}_0__lo`) ? `${sprite}_0__lo` : `${sprite}_0`).getSourceImage();   // mode HD: pakai sprite lama
   const w = src.width + 8, h = src.height + 2, ox = 4, oy = 2;
   const frames = [
     (px) => { for (let i = 0; i < 6; i++) px(ox + 10 + i, oy + 9 - Math.round(i * 0.6), '#8b5a2b'); px(ox + 16, oy + 4, '#3a2a1a', 2, 2); },            // diangkat ke samping
