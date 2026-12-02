@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Peta HD · perbandingan</title>
+  <style>
+    body { margin: 0; background: #1a1c2c; color: #f4f4f4; font: 13px monospace; width: 1280px; }
+    h2 { margin: 0; padding: 16px 20px 4px; font: bold 22px monospace; color: #ffcd75; }
+    .grid { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 20px 20px; align-items: flex-end; }
+    .cell { background: #29366f; border-radius: 6px; padding: 8px; text-align: center; }
+    .pair { display: flex; gap: 10px; align-items: flex-end; justify-content: center; }
+    canvas { image-rendering: pixelated; display: block; }
+    span { display: block; font-size: 12px; color: #c2c3c7; margin-top: 4px; }
+    #stage { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <!-- Bangunan peta: LAMA (kiri) vs HD (kanan) pada ukuran tayang yang sama (lama ×Z, HD ×Z·0,4). -->
+  <div id="stage"></div>
+  <h2>Bangunan & benda peta: LAMA (kiri) vs HD (kanan) — ukuran sama</h2>
+  <div class="grid" id="out"></div>
+  <script src="../lib/phaser.min.js"></script>
+  <script src="../src/sprites.js"></script>
+  <script src="../src/sprites-city.js"></script>
+  <script src="../src/sprites-war.js"></script>
+  <script src="../src/sprites-money.js"></script>
+  <script src="../src/sprites-politik.js"></script>
+  <script src="../src/sprites-map.js"></script>
+  <script src="../src/sprites-faces.js"></script>
+  <script src="../src/sprites-hd.js"></script>
+  <script src="../src/sprites-hd-peta.js"></script>
+  <script>
+    class G extends Phaser.Scene {
+      constructor() { super('g'); }
+      create() {
+        buildTextures(this); buildCityTextures(this); buildMapTextures(this); buildSpbuTextures(this); buildPetaHDTextures(this);
+        const keys = this.textures.getTextureKeys().filter(k => k.endsWith('_hd')).map(k => k.slice(0, -3)).filter(k => this.textures.exists(k));
+        const out = document.getElementById('out');
+        const draw = (key, z) => {
+          const src = this.textures.get(key).getSourceImage(), c = document.createElement('canvas');
+          c.width = Math.round(src.width * z); c.height = Math.round(src.height * z);
+          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.drawImage(src, 0, 0, c.width, c.height); return c;
+        };
+        for (const k of keys) {
+          const src = this.textures.get(k).getSourceImage();
+          const z = Math.max(2, Math.min(6, Math.floor(130 / Math.max(src.width, src.height * 0.8))));
+          const cell = document.createElement('div'); cell.className = 'cell';
+          const pair = document.createElement('div'); pair.className = 'pair';
+          pair.append(...(location.hash === '#zoom' ? [draw(k + '_hd', Math.max(2, Math.floor(z * 0.8)))] : [draw(k, z), draw(k + '_hd', z * 0.4)]));
+          const lab = document.createElement('span'); lab.textContent = k;
+          cell.append(pair, lab); out.appendChild(cell);
+        }
+        window.READY = true;
+      }
+    }
+    new Phaser.Game({ type: Phaser.CANVAS, parent: 'stage', width: 16, height: 16, pixelArt: true, scene: G });
+  </script>
+</body>
+</html>
