@@ -95,8 +95,11 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
   `renders/andi_ref_*.png`. Konsep lain (Pak Kalau, Nara) tidak dipakai. Kalimat khas: "Andaikan… ayo kita lihat!"
 - **Mode HD (sprite detail):** `STORY.hd = true` → tokoh (`src/sprites-hd.js`, grid 29x40) & bangunan/alam peta (`src/sprites-hd-peta.js`)
   menggantikan sprite lama dengan kunci & ukuran sama (bingkai dilaporkan ×0,4), latar peta diberi tekstur halus (`hdTexture`), cangkul HD.
-  Video lama TIDAK memakai HD (biarkan). Pratinjau cerita lama dalam HD: tambahkan `?hd=1` di URL. Sprite lain (kota, uang, politik, perang,
-  ruang dalam) masih versi lama — dikerjakan bertahap. Lembar banding: `renders/tokoh-hd_*.png`, `renders/peta-hd_*.png`.
+  Video lama TIDAK memakai HD (biarkan). Pratinjau cerita lama dalam HD: tambahkan `?hd=1` di URL.
+  Buatan tangan: tokoh, bangunan & alam peta, adegan dekat (`src/sprites-hd-dekat.js`: ruang makan, SPBU, angkot, pabrik, kopi, umrah, toko HP).
+  Sisanya (kota, uang, politik, perang, benda kecil) otomatis lewat `src/sprites-hd-auto.js` (×5: sudut dibulatkan, cahaya/bayang tepi).
+  Latar ruang (`sky.room`) & peta juga HD. Sprite baru berikutnya: buat versi `_hd` buatan tangan (×2,5) bila sering tampil besar.
+  Lembar banding: `renders/tokoh-hd_*.png`, `renders/peta-hd_*.png`, `renders/dekat-hd_*.png`, `renders/auto-hd_*.png`.
 - **Thumbnail utama dibuat lewat Google Nano Banana** (pemilik di aplikasi Gemini, atau otomatis via ElevenLabs `creative_generate_image` model `gemini-nano-banana-2.1`, ±200 kredit/gambar, `generations_count: 1`, hanya bila diminta) dengan prompt di `tools/thumbnail-prompts.md` (hasilnya disukai).
   Untuk video baru: tulis prompt per video di file itu; simpan hasil kiriman pemilik sebagai `renders/thumbnail_<topik>_nanobanana.png` (1280×720).
   `genz-milenial` (Andaikan, draf 6: lengkap + 12 short + thumbnail + paket; wajah `face_rafi_*`/`face_bayu_*`).

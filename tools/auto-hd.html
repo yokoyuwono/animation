@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>HD otomatis · perbandingan</title>
+  <style>
+    body { margin: 0; background: #1a1c2c; color: #f4f4f4; font: 13px monospace; width: 1280px; }
+    h2 { margin: 0; padding: 16px 20px 4px; font: bold 20px monospace; color: #ffcd75; }
+    .grid { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px 16px; align-items: flex-end; }
+    .cell { background: #29366f; border-radius: 6px; padding: 6px; text-align: center; }
+    .pair { display: flex; gap: 6px; align-items: flex-end; justify-content: center; }
+    canvas { image-rendering: pixelated; display: block; }
+    span { display: block; font-size: 11px; color: #c2c3c7; margin-top: 3px; }
+    #stage { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <!-- HD otomatis (src/sprites-hd-auto.js): LAMA (kiri) vs HD (kanan), ukuran tayang sama. #<grup> untuk satu grup. -->
+  <div id="stage"></div><div id="out"></div>
+  <script src="../lib/phaser.min.js"></script>
+  <script src="../src/sprites.js"></script>
+  <script src="../src/sprites-city.js"></script>
+  <script src="../src/sprites-war.js"></script>
+  <script src="../src/sprites-money.js"></script>
+  <script src="../src/sprites-politik.js"></script>
+  <script src="../src/sprites-map.js"></script>
+  <script src="../src/sprites-faces.js"></script>
+  <script src="../src/sprites-hd.js"></script>
+  <script src="../src/sprites-hd-peta.js"></script>
+  <script src="../src/sprites-hd-auto.js"></script>
+  <script>
+    const ONLY = decodeURIComponent(location.hash.slice(1));
+    const STEPS = [['dasar', 'buildTextures'], ['kota', 'buildCityTextures'], ['perang', 'buildWarTextures'], ['uang', 'buildMoneyTextures'],
+      ['politik', 'buildPolitikTextures'], ['peta', 'buildMapTextures'], ['rumah', 'buildRumahTextures'], ['spbu', 'buildSpbuTextures'], ['rupiah', 'buildRupiahExtraTextures']];
+    class G extends Phaser.Scene {
+      constructor() { super('g'); }
+      create() {
+        const seen = new Set(this.textures.getTextureKeys()), groups = [];
+        for (const [name, fn] of STEPS) { if (typeof window[fn] !== 'function') continue; window[fn](this); const ks = this.textures.getTextureKeys().filter(k => !seen.has(k)); ks.forEach(k => seen.add(k)); groups.push([name, ks]); }
+        buildTokohHDTextures(this); buildPetaHDTextures(this);
+        const chars = new Set(Object.keys(CHARACTERS).flatMap(n => [0, 1, 2].map(i => `${n}_${i}`)));
+        const out = document.getElementById('out');
+        for (const [name, keys] of groups) {
+          const todo = keys.filter(k => !chars.has(k) && !this.textures.exists(k + '_hd') && !/_hd(_\d)?$/.test(k));
+          if (!todo.length || (ONLY && ONLY !== name)) continue;
+          const h = document.createElement('h2'); h.textContent = `${name} (${todo.length})`; out.appendChild(h);
+          const grid = document.createElement('div'); grid.className = 'grid'; out.appendChild(grid);
+          for (const k of todo) {
+            const src = this.textures.get(k).getSourceImage(); if (!src.width) continue;
+            const z = Math.max(1, Math.min(5, Math.floor(110 / Math.max(src.width, src.height))));
+            const a = document.createElement('canvas'); a.width = src.width * z; a.height = src.height * z;
+            let c = a.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(src, 0, 0, a.width, a.height);
+            const hd = autoHDCanvas(src), b = document.createElement('canvas'); b.width = a.width; b.height = a.height;
+            c = b.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(hd, 0, 0, b.width, b.height);
+            const cell = document.createElement('div'); cell.className = 'cell'; const pair = document.createElement('div'); pair.className = 'pair';
+            pair.append(a, b); const lab = document.createElement('span'); lab.textContent = k; cell.append(pair, lab); grid.appendChild(cell);
+          }
+        }
+        window.READY = true;
+      }
+    }
+    new Phaser.Game({ type: Phaser.CANVAS, parent: 'stage', width: 16, height: 16, pixelArt: true, scene: G });
+  </script>
+</body>
+</html>

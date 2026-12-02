@@ -101,6 +101,7 @@ class Movie extends Phaser.Scene {
     if (this.renderer.type !== Phaser.WEBGL) return;                       // trik bingkai hanya untuk WebGL
     if (typeof buildTokohHDTextures === 'function') buildTokohHDTextures(this);
     if (typeof buildPetaHDTextures === 'function') buildPetaHDTextures(this);
+    if (typeof buildDekatHDTextures === 'function') buildDekatHDTextures(this);
     const done = this.game.hdSwapped = this.game.hdSwapped || new Set();
     this.hdMap = this.hdMap || {};
     const pairs = [];
@@ -127,6 +128,25 @@ class Movie extends Phaser.Scene {
     walkers.forEach(n => {
       if (this.anims.exists(`${n}_walk`)) this.anims.remove(`${n}_walk`);
       this.anims.create({ key: `${n}_walk`, frames: [1, 0, 2, 0].map(i => ({ key: `${n}_${i}` })), frameRate: 8, repeat: -1 });
+    });
+    // sisanya (belum ada versi buatan tangan): HD otomatis 5x (src/sprites-hd-auto.js) — kecuali wajah/potret besar
+    if (typeof autoHDCanvas !== 'function') return;
+    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_/.test(k) || done.has(k) || this.hdMap[k];
+    const swapped = new Set();
+    for (const k of this.textures.getTextureKeys()) {
+      if (skip(k)) continue;
+      const src = this.textures.get(k).getSourceImage();
+      if (!src || !src.width || src.width > 200 || src.height > 200 || this.textures.get(k).frameTotal > 2) continue;
+      const cv = autoHDCanvas(src), w = src.width, h = src.height;
+      this.textures.remove(k);
+      const f = this.textures.addCanvas(k, cv).get();
+      f.setSize(w, h, 0, 0); f.u0 = 0; f.v0 = 0; f.u1 = 1; f.v1 = 1;
+      done.add(k); swapped.add(k);
+    }
+    this.anims.anims.getArray().forEach(a => {                                 // animasi yang memakai tekstur tertukar: buat ulang
+      if (!a.frames.some(fr => swapped.has(fr.textureKey))) return;
+      const cfg = { key: a.key, frames: a.frames.map(fr => ({ key: fr.textureKey })), frameRate: a.frameRate, repeat: a.repeat };
+      this.anims.remove(a.key); this.anims.create(cfg);
     });
   }
 
@@ -427,7 +447,7 @@ class Movie extends Phaser.Scene {
     });
 
     // langit
-    const hdBg = !!(this.hdMap && sc.map);                                   // mode HD: latar peta digambar 5x + tekstur halus
+    const hdBg = !!(this.hdMap && (sc.map || sky.room));                     // mode HD: latar peta/ruang digambar 5x + tekstur halus
     const tex = this.textures.createCanvas('bg', SW * (hdBg ? S : 1), H * (hdBg ? S : 1));
     const ctx = tex.getContext();
     if (hdBg) { ctx.imageSmoothingEnabled = false; ctx.setTransform(S, 0, 0, S, 0, 0); }
@@ -459,7 +479,7 @@ class Movie extends Phaser.Scene {
         ctx.fillRect(x, y, 3, 1);
       }
     }
-    if (hdBg) { ctx.setTransform(1, 0, 0, 1, 0, 0); this.hdTexture(ctx, SW * S, H * S); }
+    if (hdBg) { ctx.setTransform(1, 0, 0, 1, 0, 0); if (sc.map) this.hdTexture(ctx, SW * S, H * S); else this.hdRoom(ctx, SW * S); }
     tex.refresh();
     if (hdBg) { const f = tex.get(); f.setSize(SW, H, 0, 0); f.u0 = 0; f.v0 = 0; f.u1 = 1; f.v1 = 1; }
     this.wobj(this.add.image(0, 0, 'bg').setOrigin(0).setScale(S).setDepth(0));
@@ -683,6 +703,19 @@ class Movie extends Phaser.Scene {
         const up = kind(at(x * U, (y - 1) * U));
         if (up && up !== k && k !== 'grass' && rnd() < 0.7) dot(x, y, shade(p, 0.9));
       }
+    }
+  }
+
+  // ruang dalam HD: motif kertas dinding, serat kayu lis bawah, tegel bertepi terang/gelap (koordinat layar 5x)
+  hdRoom(ctx, cw) {
+    const r = mapRand(5), f = (c, x, y, w = 1, h = 1) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+    for (let y = 8; y < 70 * S; y += 40) for (let x = (y / 40 % 2) * 15 + 6; x < cw; x += 30) { f('rgba(90,60,30,0.16)', x, y, 2, 2); f('rgba(90,60,30,0.1)', x - 2, y + 2, 6, 1); f('rgba(255,240,200,0.12)', x, y - 2, 2, 1); }   // motif dinding
+    for (let y = 70 * S + 2; y < GROUND * S - 2; y += 2) { let x = 0; while (x < cw) { const len = 6 + Math.floor(r() * 30); if (r() < 0.35) f('rgba(40,20,10,0.22)', x, y, len, 1); x += len + 4; } }   // serat kayu
+    f('rgba(255,230,190,0.25)', 0, 70 * S + 1, cw, 1);
+    for (let y = GROUND * S; y < H * S; y += 6 * S) for (let x = 0; x < cw; x += 6 * S) {                         // tegel
+      f('rgba(255,255,255,0.12)', x + 1, y + 1, 6 * S - 2, 1); f('rgba(255,255,255,0.08)', x + 1, y + 1, 1, 6 * S - 2);
+      f('rgba(0,0,0,0.14)', x + 1, y + 6 * S - 2, 6 * S - 2, 1); f('rgba(0,0,0,0.1)', x + 6 * S - 2, y + 1, 1, 6 * S - 2);
+      for (let k = 0; k < 4; k++) f('rgba(0,0,0,0.08)', x + 3 + Math.floor(r() * (6 * S - 6)), y + 3 + Math.floor(r() * (6 * S - 6)), 1, 1);
     }
   }
 
