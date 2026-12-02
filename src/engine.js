@@ -1213,7 +1213,11 @@ class Movie extends Phaser.Scene {
       // 'fit width' (peta/bumi): seluruh lebar terlihat, sisa atas-bawah diisi warna latar
       const base = this.fitWidth ? vp.w / (rw * S) : Math.max(vp.h / (H * S), vp.w / (rw * S));
       const breathe = 1 + 0.018 * Math.sin(time / 2200 + c.phase);       // kamera selalu "bernapas"
-      const z = this.V ? 1 + (c.z - 1) * 0.55 : c.z;   // 9:16 sudah lebih dekat, zoom naskah diperhalus
+      let z = this.V ? 1 + (c.z - 1) * 0.55 : c.z;   // 9:16 sudah lebih dekat, zoom naskah diperhalus
+      if (this.hdMap && this.split && !this.V) {        // video baru: saat layar terbelah dua, zoom maks 1 agar tepi tidak terpotong (halus saat fokus berpindah)
+        const f = Phaser.Math.Clamp((vp.w - this.GW / 2) / (this.GW / 2), 0, 1), zs = Math.min(z, 1);
+        z = zs + (z - zs) * f;
+      }
       cam.setZoom(base * z * breathe);
       cam.centerOn((c.x + Math.sin(time / 3000 + c.phase) * 0.8) * S, c.y * S);
     });
