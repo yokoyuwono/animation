@@ -414,6 +414,11 @@ function makeToolFrames(scene, sprite, kind = 'hoe') {
     // 1: cangkul menghantam tanah (badan sedikit membungkuk)
     (px) => { for (let i = 0; i < 7; i++) px(ox + 9 + i, oy + 8 + Math.round(i * 0.7), '#8b5a2b'); px(ox + 15, oy + 11, '#1a1c2c', 3, 4); px(ox + 16, oy + 12, '#c2c3c7', 1, 2); },
   ];
+  if (scene.textures.exists(`${sprite}_0__lo`) && scene.textures.exists(`${sprite}_hd_0`) && typeof hdToolFrame === 'function') {
+    hdToolFrame(scene, `${sprite}_hoe_0`, sprite, w, h, ox, oy, [ox + 9, oy + 8.5, ox + 12.5, oy + 1], [ox + 11.5, oy - 1.5, 4.5, 3], false);
+    hdToolFrame(scene, `${sprite}_hoe_1`, sprite, w, h, ox + 1, oy, [ox + 9, oy + 8.5, ox + 15.5, oy + 12.5], [ox + 15, oy + 11, 3, 4.5], true);
+    return;
+  }
   frames.forEach((draw, i) => {
     const tex = scene.textures.createCanvas(`${sprite}_hoe_${i}`, w, h);
     const ctx = tex.getContext();
@@ -424,6 +429,19 @@ function makeToolFrames(scene, sprite, kind = 'hoe') {
 }
 
 // versi peta (kecil): cangkul cokelat tanpa mata logam mengilap, agar tidak tampak seperti ember di kepala
+// mode HD: tokoh HD + gagang (garis halus) + mata cangkul; bingkai dilaporkan berukuran lama (w x h)
+function hdToolFrame(scene, key, sprite, w, h, dx, dy, [x0, y0, x1, y1], [bx, by, bw, bh], down) {
+  const k = 1 / HD_SCALE, hsrc = scene.textures.get(`${sprite}_hd_0`).getSourceImage();
+  const tex = scene.textures.createCanvas(key, Math.round(w * k), Math.round(h * k)), ctx = tex.getContext();
+  ctx.drawImage(hsrc, Math.round(dx * k), Math.round(dy * k));
+  const P = (x, y, c, ww = 1, hh = 1) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), ww, hh); };
+  for (let t = 0; t <= 1; t += 0.03) { const x = (x0 + (x1 - x0) * t) * k, y = (y0 + (y1 - y0) * t) * k; P(x, y, '#5d3a1a', 2, 2); P(x, y, '#a0703c'); }
+  const X = Math.round(bx * k), Y = Math.round(by * k), BW = Math.round(bw * k), BH = Math.round(bh * k);
+  P(X - 1, Y - 1, '#1a1c2c', BW + 2, BH + 2); P(X, Y, '#4a4f5c', BW, BH); P(X, down ? Y + BH - 1 : Y, '#c2c3c7', BW, 1); P(X, Y, '#6d7686', 1, BH);
+  tex.refresh();
+  const f = tex.get(); f.setSize(w, h, 0, 0); f.u0 = 0; f.v0 = 0; f.u1 = 1; f.v1 = 1;
+}
+
 function makeMapHoe(scene, sprite) {
   if (scene.textures.exists(`${sprite}_cangkul_0`) || !scene.textures.exists(`${sprite}_0`)) return;
   const src = scene.textures.get(scene.textures.exists(`${sprite}_0__lo`) ? `${sprite}_0__lo` : `${sprite}_0`).getSourceImage();   // mode HD: pakai sprite lama
@@ -432,7 +450,12 @@ function makeMapHoe(scene, sprite) {
     (px) => { for (let i = 0; i < 6; i++) px(ox + 10 + i, oy + 9 - Math.round(i * 0.6), '#8b5a2b'); px(ox + 16, oy + 4, '#3a2a1a', 2, 2); },            // diangkat ke samping
     (px) => { for (let i = 0; i < 6; i++) px(ox + 10 + i, oy + 9 + Math.round(i * 0.6), '#8b5a2b'); px(ox + 16, oy + 13, '#3a2a1a', 2, 2); },           // menghantam tanah
   ];
+  const hd = scene.textures.exists(`${sprite}_0__lo`) && scene.textures.exists(`${sprite}_hd_0`) && typeof HD_SCALE !== 'undefined';
   frames.forEach((draw, i) => {
+    if (hd) {                                   // mode HD: tokoh HD + gagang & mata cangkul digambar halus
+      hdToolFrame(scene, `${sprite}_cangkul_${i}`, sprite, w, h, ox + (i ? 1 : 0), oy + (i ? 1 : 0), [ox + 10, oy + 9.5, ox + 16, oy + (i ? 12.5 : 6)], [ox + 15.5, i ? oy + 12 : oy + 4, 2.2, 2.2], !!i);
+      return;
+    }
     const tex = scene.textures.createCanvas(`${sprite}_cangkul_${i}`, w, h);
     const ctx = tex.getContext();
     ctx.drawImage(src, ox + (i ? 1 : 0), oy + (i ? 1 : 0));

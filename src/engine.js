@@ -55,7 +55,7 @@ class Movie extends Phaser.Scene {
     if (typeof buildAturanTextures === 'function') buildAturanTextures(this);
     if (typeof buildTA2Textures === 'function') buildTA2Textures(this);
     if (typeof buildFaceTextures === 'function') buildFaceTextures(this);
-    if (STORY.hd) this.applyHD();
+    if (STORY.hd || /[?&]hd=1/.test(location.search)) this.applyHD();     // ?hd=1: pratinjau HD untuk cerita lama
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
     this.GW = this.scale.width;
@@ -427,8 +427,10 @@ class Movie extends Phaser.Scene {
     });
 
     // langit
-    const tex = this.textures.createCanvas('bg', SW, H);
+    const hdBg = !!(this.hdMap && sc.map);                                   // mode HD: latar peta digambar 5x + tekstur halus
+    const tex = this.textures.createCanvas('bg', SW * (hdBg ? S : 1), H * (hdBg ? S : 1));
     const ctx = tex.getContext();
+    if (hdBg) { ctx.imageSmoothingEnabled = false; ctx.setTransform(S, 0, 0, S, 0, 0); }
     const skyH = sky.noGround ? H : GROUND;
     const bandH = Math.ceil(skyH / sky.bands.length);
     sky.bands.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, i * bandH, SW, bandH); });
@@ -457,7 +459,9 @@ class Movie extends Phaser.Scene {
         ctx.fillRect(x, y, 3, 1);
       }
     }
+    if (hdBg) { ctx.setTransform(1, 0, 0, 1, 0, 0); this.hdTexture(ctx, SW * S, H * S); }
     tex.refresh();
+    if (hdBg) { const f = tex.get(); f.setSize(SW, H, 0, 0); f.u0 = 0; f.v0 = 0; f.u1 = 1; f.v1 = 1; }
     this.wobj(this.add.image(0, 0, 'bg').setOrigin(0).setScale(S).setDepth(0));
     [sc.bgImage, this.split && sc.bgImageB].forEach((k, i) => {   // latar gambar penuh (PNG luar)
       if (!k || !this.textures.exists(k)) return;
@@ -654,6 +658,34 @@ class Movie extends Phaser.Scene {
   }
 
   // ---------- PETA tampak atas ----------
+  // tekstur halus di latar peta HD (satuan 2 px layar = 1 piksel HD): rumput, bunga, kerikil jalan, kilau air, pasir
+  hdTexture(ctx, cw, ch) {
+    const img = ctx.getImageData(0, 0, cw, ch).data, rnd = mapRand(99), U = 2;
+    const at = (x, y) => { const i = (Math.min(ch - 1, Math.max(0, y)) * cw + Math.min(cw - 1, Math.max(0, x))) * 4; return [img[i], img[i + 1], img[i + 2]]; };
+    const kind = ([r, g, b]) => g > r + 25 && g > b + 10 ? 'grass' : b > r + 40 && b > g ? 'water' : r > 170 && g > 140 && r > b + 35 ? 'sand' : r > g && g > b && r < 175 && r > 70 ? 'dirt' : null;
+    const dot = (x, y, c, w = 1, h = 1) => { ctx.fillStyle = c; ctx.fillRect(x * U, y * U, w * U, h * U); };
+    const shade = ([r, g, b], k) => `rgb(${Math.round(r * k)},${Math.round(g * k)},${Math.round(b * k)})`;
+    for (let y = 0; y < ch / U; y++) for (let x = 0; x < cw / U; x++) {
+      const p = at(x * U, y * U), k = kind(p), r = rnd();
+      if (k === 'grass') {
+        if (r < 0.05) { dot(x, y, shade(p, 0.82)); dot(x - 1, y - 1, shade(p, 0.88)); dot(x + 1, y - 1, shade(p, 0.88)); }      // rumpun rumput
+        else if (r < 0.085) dot(x, y, shade(p, 1.14));
+        else if (r < 0.0885) { dot(x, y, ['#f4f4f4', '#ffcd75', '#ff9ac1'][Math.floor(rnd() * 3)]); dot(x, y + 1, shade(p, 0.75)); }   // bunga kecil
+      } else if (k === 'water') {
+        if (r < 0.02) { dot(x, y, 'rgba(255,255,255,0.55)', 3, 1); dot(x + 1, y - 1, 'rgba(255,255,255,0.3)'); }
+        else if (r < 0.05) dot(x, y, shade(p, 0.85), 2, 1);
+      } else if (k === 'sand') {
+        if (r < 0.05) dot(x, y, shade(p, 0.86)); else if (r < 0.08) dot(x, y, shade(p, 1.08)); else if (r < 0.085) { dot(x, y, '#9a9488'); dot(x, y - 1, '#c8c2b4'); }   // kerikil
+      } else if (k === 'dirt') {
+        if (r < 0.06) dot(x, y, shade(p, 0.82)); else if (r < 0.09) dot(x, y, shade(p, 1.12));
+      }
+      if (k && k !== 'water') {                                                // tepi lembut antar-permukaan: bayang tipis di bawah tepi atas
+        const up = kind(at(x * U, (y - 1) * U));
+        if (up && up !== k && k !== 'grass' && rnd() < 0.7) dot(x, y, shade(p, 0.9));
+      }
+    }
+  }
+
   drawMap(ctx, m, ox, w) {
     const rnd = mapRand(17 + ox);
     // pulau: { island: [cx, cy, rx, ry], bumps: [[x, y, rx, ry], ...] } -> laut di sekeliling, pantai pasir, daratan rumput

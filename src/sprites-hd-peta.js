@@ -345,4 +345,152 @@ function buildPetaHDTextures(scene) {
     P.rect(30, 37, 15, 17, '#5d3a1a'); P.rect(32, 39, 11, 5, '#ffcd75'); P.rect(32, 39, 11, 1, '#fff3b0');
     P.outline(); P.toTexture(scene, 'lumbung_hd');
   }
+  buildAlamHDTextures(scene);
 }
+
+// ============================================================
+//  ALAM PETA HD: gunung, sawah, ladang, padi, air, batu, bambu, karang, ikan, api, awan, jalan
+// ============================================================
+function buildAlamHDTextures(scene) {
+  const make = (key, w, h, draw, outline = true) => { const P = hdPainter(HDK(w), HDK(h)); draw(P, P.W, P.H); if (outline) P.outline(); P.toTexture(scene, `${key}_hd`); };
+
+  // ---------- gunung api (on: lava & asap, off: lereng menghijau) ----------
+  ['on', 'off'].forEach(st => make(`gunung_top_${st}`, 76, 50, (P, W, H) => {
+    const on = st === 'on', r = mapRand(on ? 7 : 8), cx = 95;
+    const lit = on ? '#a88060' : '#94947e', mid = on ? '#8a6446' : '#7a7a68', dark = on ? '#644632' : '#5d5d50', deep = on ? '#4a3224' : '#47473c';
+    P.shadowEll(cx + 6, H - 8, 92, 9, 0.3);
+    for (let y = 10; y <= 112; y++) {                                        // kerucut
+      const half = Math.round(10 + (y - 10) * 0.82);
+      for (let x = cx - half; x <= cx + half; x++) {
+        const t = (x - (cx - half)) / (half * 2 + 1);
+        P.px(x, y, t < 0.35 ? lit : t < 0.55 ? mid : t < 0.8 ? dark : deep);
+      }
+    }
+    for (let k = -6; k <= 6; k++) { if (!k) continue; for (let y = 16; y < 100; y++) if ((y + k * 5) % 3) { const x = Math.round(cx + k * 3.5 + k * (y - 16) * 0.55); const v = P.get(x, y); if (v) P.px(x, y, hdDark(v, 0.22)); if (k < 0 && v) P.px(x + 1, y, hdLite(v, 0.12)); } }   // alur lereng
+    for (let i = 0; i < 420; i++) { const x = Math.floor(r() * W), y = 14 + Math.floor(r() * 90), v = P.get(x, y); if (v) P.px(x, y, r() < 0.5 ? hdDark(v, 0.12) : hdLite(v, 0.1)); }   // tekstur batu
+    if (!on) for (let i = 0; i < 160; i++) { const x = 50 + Math.floor(r() * 90), y = 35 + Math.floor(r() * 55); if (P.get(x, y)) { P.rect(x, y, 2 + Math.floor(r() * 3), 1, r() < 0.5 ? '#5f9a5a' : '#4f8a4a'); } }
+    for (let x = 0; x < W; x++) {                                             // hutan di kaki gunung
+      const top = 84 + Math.round(Math.abs(x - cx) * 0.14) + Math.round(Math.sin(x * 0.7) * 3 + r() * 3);
+      for (let y = top; y <= 118; y++) { const half = Math.round(10 + (y - 10) * 0.82); if (Math.abs(x - cx) <= half + (y > 104 ? 8 : 0)) P.px(x, y, hdMix('#2f8a55', '#17503a', Math.min(1, Math.max(0, (x - 20) / (W - 30))))); }
+    }
+    for (let i = 0; i < 140; i++) {                                           // tajuk pohon: terang di kiri atas, gelap di kanan
+      const x = Math.floor(r() * W), y = 86 + Math.floor(r() * 30), v = P.get(x, y);
+      if (!v || y < 84) continue; const t = Math.min(1, Math.max(0, (x - 20) / (W - 30)));
+      if (P.get(x, y - 3) === null) continue;
+      P.ell(x, y, 3, 2, hdMix('#38a35a', '#1f6b45', t)); P.px(x - 1, y - 2, hdMix('#7ae08a', '#2f8a55', t)); P.px(x - 2, y - 1, hdMix('#5ccf7a', '#257a4a', t)); P.px(x + 2, y + 1, hdMix('#257a4a', '#123d2c', t));
+    }
+    P.ell(cx, 13, 17, 5, '#2b1d16'); P.ell(cx, 13, 15, 3, on ? '#7a2a1a' : '#4a5160');                                     // kawah
+    if (on) {
+      P.ell(cx, 13, 11, 2, '#e43b44'); P.rect(cx - 6, 12, 12, 2, '#ffcd75'); P.rect(cx - 3, 12, 6, 1, '#fff3b0');
+      for (let y = 18; y < 62; y++) { const x = Math.round(cx - 8 - (y - 18) * 0.35 + Math.sin(y * 0.4) * 2); P.rect(x, y, 4, 1, y % 4 ? '#e43b44' : '#ef7d57'); P.px(x + 1, y, '#ffcd75'); }   // lava
+      [[cx - 4, 4, 6, 3], [cx + 4, 0, 7, 3], [cx - 10, -1, 5, 2]].forEach(([x, y, rx, ry]) => P.ell(x, y + 3, rx, ry, '#8a8f99'));   // asap
+    }
+  }, true));
+
+  // ---------- petak sawah & ladang (tampak atas) ----------
+  const plot = (key, base, draw) => make(key, 26, 16, (P, W, H) => {
+    P.rect(0, 0, W, H, '#7a5634'); P.rect(0, 0, W, 2, '#9a7650'); P.rect(0, H - 2, W, 2, '#5d3a1a');                       // pematang
+    for (let x = 0; x < W; x += 3) P.px(x, 0, '#5ccf7a');
+    P.rect(3, 3, W - 6, H - 6, base); P.rect(3, 3, W - 6, 1, hdDark(base, 0.25)); P.rect(3, 3, 1, H - 6, hdDark(base, 0.2));
+    draw(P, W, H);
+  }, false);
+  plot('sawah_top_air', '#3b7fd0', (P, W, H) => { const r = mapRand(4); for (let i = 0; i < 26; i++) { const x = 5 + Math.floor(r() * (W - 12)), y = 5 + Math.floor(r() * (H - 10)); P.rect(x, y, 3 + Math.floor(r() * 4), 1, i % 3 ? '#5a98e0' : '#bfe4ff'); } for (let y = 7; y < H - 4; y += 7) for (let x = 6; x < W - 5; x += 4) P.px(x, y, '#2f6fbf'); });
+  plot('sawah_top_subur', '#2f6fbf', (P, W, H) => { for (let y = 6; y < H - 4; y += 4) for (let x = 5 + (y % 8 ? 2 : 0); x < W - 4; x += 4) { P.px(x, y, '#38b764'); P.px(x - 1, y - 1, '#5ccf7a'); P.px(x + 1, y - 1, '#5ccf7a'); P.px(x, y - 1, '#7ae08a'); P.px(x, y + 1, '#257a4a'); } P.rect(5, 4, 6, 1, '#9fd4ff'); });
+  plot('sawah_top_kurus', '#b89a52', (P, W, H) => { const r = mapRand(3); for (let y = 6; y < H - 4; y += 4) for (let x = 5; x < W - 4; x += 5) if (r() < 0.7) { P.px(x, y, '#a8b84a'); P.px(x, y - 1, '#c9c94a'); P.px(x + 1, y, '#8a9a3a'); } for (let i = 0; i < 40; i++) P.px(4 + Math.floor(r() * (W - 8)), 4 + Math.floor(r() * (H - 8)), '#a08a42'); });
+  plot('sawah_top_kering', '#a87a46', (P, W, H) => {
+    const r = mapRand(11);
+    for (let i = 0; i < 60; i++) P.px(4 + Math.floor(r() * (W - 8)), 4 + Math.floor(r() * (H - 8)), '#b8885a');
+    for (let i = 0; i < 16; i++) { let x = 4 + Math.floor(r() * (W - 8)), y = 4 + Math.floor(r() * (H - 8)); for (let k = 0; k < 12; k++) { P.px(x, y, '#5d3a1a'); P.px(x + 1, y, '#c99a6a'); x += r() < 0.6 ? 1 : 0; y += r() < 0.5 ? 1 : -1; if (y < 4 || y > H - 5 || x > W - 5) break; } }   // retakan
+  });
+  const ladang = (key, base, crop) => plot(key, base, (P, W, H) => { const r = mapRand(key.length); for (let i = 0; i < 50; i++) P.px(4 + Math.floor(r() * (W - 8)), 4 + Math.floor(r() * (H - 8)), hdDark(base, 0.12)); for (let y = 7; y < H - 3; y += 7) for (let x = 6; x < W - 5; x += 7) crop(P, x, y); });
+  ladang('ladang_jagung', '#8b6a46', (P, x, y) => { P.rect(x, y - 3, 1, 5, '#38b764'); P.px(x - 1, y - 2, '#5ccf7a'); P.px(x - 2, y - 1, '#5ccf7a'); P.px(x + 1, y - 3, '#5ccf7a'); P.px(x + 2, y - 4, '#5ccf7a'); P.rect(x + 1, y - 1, 2, 2, '#ffcd75'); P.px(x + 1, y - 2, '#c9a85a'); });
+  ladang('ladang_singkong', '#8b6a46', (P, x, y) => { for (let k = 0; k < 5; k++) { const t = -Math.PI / 2 + (k - 2) * 0.9; P.line(x, y, x + Math.cos(t) * 3, y + Math.sin(t) * 3, k % 2 ? '#2f8a55' : '#38b764'); P.px(x + Math.cos(t) * 3, y + Math.sin(t) * 3, '#5ccf7a'); } P.px(x, y, '#8b5a2b'); P.px(x, y + 1, '#5d3a1a'); });
+  ladang('lahan_rumah', '#c9c3a8', (P, x, y) => { P.rect(x - 1, y - 1, 3, 2, '#a8a8a8'); P.px(x - 1, y - 1, '#d8d8d8'); P.px(x + 1, y, '#8a8f99'); });
+
+  // ---------- padi & petak (tampak samping) ----------
+  make('padi_kering', 18, 10, (P, W, H) => {
+    P.rect(0, H - 5, W, 3, '#a0703c'); P.rect(0, H - 2, W, 2, '#5d3a1a'); for (let x = 0; x < W; x += 5) P.rect(x + 2, H - 4, 2, 1, '#7a5634');
+    for (let x = 2; x < W; x += 6) { P.line(x, H - 5, x - 1, H - 14 + (x % 4), '#a8864a'); P.line(x + 1, H - 5, x + 3, H - 12, '#8b6a3a'); P.px(x - 1, H - 14 + (x % 4), '#d9b860'); P.px(x - 2, H - 13 + (x % 4), '#d9b860'); }
+  }, false);
+  make('padi_muda', 18, 10, (P, W, H) => {
+    P.rect(0, H - 5, W, 3, '#41a6f6'); P.rect(0, H - 5, W, 1, '#9fd4ff'); P.rect(0, H - 2, W, 2, '#5d3a1a');
+    for (let x = 2; x < W; x += 6) { P.line(x, H - 5, x - 2, H - 15, '#38b764'); P.line(x + 1, H - 5, x + 1, H - 16, '#5ccf7a'); P.line(x + 2, H - 5, x + 4, H - 14, '#2f8a55'); P.px(x + 1, H - 17, '#7ae08a'); }
+  }, false);
+  make('petak_air', 48, 6, (P, W, H) => { P.rect(0, 0, W, H, '#7a5634'); P.rect(0, 0, W, 2, '#9a7650'); P.rect(2, 3, W - 4, H - 5, '#3b7fd0'); for (let x = 4; x < W - 6; x += 11) P.rect(x, 5, 5, 1, '#bfe4ff'); for (let x = 9; x < W - 6; x += 13) P.rect(x, 9, 4, 1, '#2f6fbf'); }, false);
+  make('petak_retak', 48, 6, (P, W, H) => { P.rect(0, 0, W, H, '#7a5634'); P.rect(0, 0, W, 2, '#9a7650'); P.rect(2, 3, W - 4, H - 5, '#a87a46'); const r = mapRand(5); for (let x = 4; x < W - 4; x += 5) { let y = 4 + Math.floor(r() * 6); for (let k = 0; k < 4; k++) { P.px(x + k, y, '#5d3a1a'); y += r() < 0.5 ? 1 : -1; y = Math.max(3, Math.min(H - 3, y)); } } }, false);
+
+  // ---------- bambu, batu, karang, ikan, pasir ----------
+  make('bambu_top', 14, 14, (P, W, H) => {
+    P.shadowEll(18, H - 5, 13, 3, 0.25); const r = mapRand(31);
+    for (let i = 0; i < 16; i++) { const x = 5 + Math.floor(r() * 24), y = 5 + Math.floor(r() * 22); P.ell(x, y, 3, 2, '#8a9a3a'); P.ell(x - 1, y - 1, 2, 1, '#a8b84a'); P.px(x - 2, y - 1, '#d4e07a'); }
+    for (let k = 0; k < 7; k++) { const t = k / 7 * Math.PI * 2; P.line(17, 17, 17 + Math.cos(t) * 13, 17 + Math.sin(t) * 11, '#5ccf7a'); }
+    P.ell(17, 17, 4, 4, '#c9c94a'); P.ell(16, 16, 2, 2, '#e4e07a'); P.px(18, 18, '#8a8a3a');
+  });
+  make('batu_top', 16, 11, (P, W, H) => {
+    P.shadow(4, H - 4, W - 6, 3, 0.3);
+    [[12, 15, 10, 8, '#7a7f89'], [28, 13, 10, 8, '#94949a'], [20, 20, 8, 5, '#a8a8ae']].forEach(([x, y, rx, ry, c]) => { P.ell(x, y, rx, ry, c); P.ell(x - 2, y - 2, rx - 3, ry - 3, hdLite(c, 0.18)); P.ell(x + 3, y + 3, rx - 5, Math.max(1, ry - 5), hdDark(c, 0.2)); P.rect(x - 4, y - ry + 2, 3, 1, hdLite(c, 0.45)); });
+    P.px(10, 12, '#5ccf7a'); P.px(11, 12, '#38b764'); P.px(31, 18, '#5ccf7a');
+  });
+  make('karang_top', 16, 10, (P, W, H) => {
+    const c = ['#ff77a8', '#ef7d57', '#ffcd75', '#b13e53', '#c9a0dc'], r = mapRand(41);
+    for (let i = 0; i < 16; i++) { const x = 3 + Math.floor(r() * (W - 6)), y = 3 + Math.floor(r() * (H - 6)), cc = c[i % 5]; if (i % 2) { for (let k = 0; k < 4; k++) P.line(x, y, x + Math.cos(k * 1.6) * 3, y - 1 - Math.abs(Math.sin(k * 1.6)) * 3, cc); P.px(x, y - 3, hdLite(cc, 0.4)); } else { P.ell(x, y, 2, 2, cc); P.px(x - 1, y - 1, hdLite(cc, 0.5)); P.px(x + 1, y + 1, hdDark(cc, 0.3)); } }
+  });
+  ['0', '1'].forEach(f => make('ikan_top_' + f, 12, 6, (P) => {
+    const o = f === '1' ? 1 : 0;
+    [[4, 5], [18, 8 - o * 2]].forEach(([x, y]) => { P.ell(x + 3, y, 4, 2, '#c2c3c7'); P.rect(x + 1, y - 1, 5, 1, '#e4e4e4'); P.px(x + 6, y - 1, '#1a1c2c'); P.line(x - 1, y, x - 3, y - 2 + o * 4, '#a8a8ae'); P.line(x - 1, y, x - 3, y + 2 - o * 4, '#a8a8ae'); P.px(x + 3, y + 2, '#9fd4ff'); });
+  }));
+  make('jalur_pasir', 34, 14, (P, W, H) => {
+    P.ell(42, 17, 40, 15, '#e4d3a8'); const r = mapRand(9);
+    for (let i = 0; i < 120; i++) { const x = Math.floor(r() * W), y = Math.floor(r() * H); if (P.get(x, y)) P.px(x, y, r() < 0.6 ? '#c9b98a' : '#f4ecd0'); }
+    for (let i = 0; i < 6; i++) { const x = 10 + Math.floor(r() * 60), y = 8 + Math.floor(r() * 18); P.px(x, y, '#f4f4f4'); P.px(x + 1, y, '#ff9ac1'); }   // kerang kecil
+  }, false);
+
+  // ---------- api, kincir, kapal karam ----------
+  make('api_top', 9, 9, (P) => {
+    for (let k = 0; k < 10; k++) { const t = k / 10 * Math.PI * 2; P.ell(11 + Math.cos(t) * 8, 11 + Math.sin(t) * 8, 2, 2, k % 2 ? '#8a8f99' : '#a8a8ae'); }
+    P.ell(11, 11, 5, 5, '#e43b44'); P.ell(11, 11, 4, 4, '#ef7d57'); P.ell(11, 10, 2, 3, '#ffcd75'); P.px(11, 9, '#fff3b0');
+  });
+  make('api_unggun', 18, 16, (P, W, H) => {
+    P.shadowEll(22, H - 4, 19, 3, 0.3);
+    P.line(6, H - 8, 38, H - 13, '#5d3a1a', 3); P.line(6, H - 13, 38, H - 8, '#7a4a2a', 3); P.rect(8, H - 10, 28, 1, '#8b5a2b');
+    [[22, 18, 9, 12, '#e43b44'], [21, 22, 7, 9, '#ef7d57'], [22, 25, 4, 6, '#ffcd75']].forEach(([x, y, rx, ry, c]) => P.ell(x, y, rx, ry, c));
+    for (let k = 0; k < 3; k++) P.line(16 + k * 6, 10, 18 + k * 5, 1 + k * 2, '#ef7d57', 2);
+    P.rect(21, 24, 2, 4, '#fff3b0'); P.px(12, 4, '#ffcd75'); P.px(32, 6, '#ffcd75'); P.px(28, 2, '#ef7d57');
+  });
+  make('kincir', 30, 30, (P, W, H) => {
+    const c = 37;
+    for (let a = 0; a < 200; a++) { const t = a / 200 * Math.PI * 2; P.rect(c + 32 * Math.cos(t), c + 32 * Math.sin(t), 2, 2, '#c9a46a'); P.px(c + 29 * Math.cos(t), c + 29 * Math.sin(t), '#8b5a2b'); }
+    for (let k = 0; k < 10; k++) { const t = k / 10 * Math.PI * 2; P.line(c, c, c + 31 * Math.cos(t), c + 31 * Math.sin(t), '#8b5a2b', 2); P.rect(c + 33 * Math.cos(t) - 3, c + 33 * Math.sin(t) - 3, 6, 6, '#41a6f6'); P.rect(c + 33 * Math.cos(t) - 3, c + 33 * Math.sin(t) - 3, 6, 1, '#bfe4ff'); }
+    P.ell(c, c, 5, 5, '#5d3a1a'); P.ell(c - 1, c - 1, 2, 2, '#8b5a2b');
+  });
+  make('kapal_karam', 28, 12, (P, W, H) => {
+    P.shadow(4, H - 3, W - 6, 3, 0.25);
+    P.rect(2, 8, 60, 17, '#5d3a1a'); P.rect(4, 10, 56, 12, '#8b5a2b'); for (let x = 8; x < 60; x += 8) P.rect(x, 10, 2, 12, '#5d3a1a'); P.rect(4, 10, 56, 1, '#a0703c');
+    P.rect(58, 4, 8, 8, '#5d3a1a'); P.rect(35, 0, 2, 11, '#c2c3c7'); P.rect(37, 0, 12, 7, '#f4f4f4'); P.line(38, 6, 48, 1, '#c2c3c7');
+    P.rect(18, 13, 12, 7, '#2f6fbf'); P.rect(19, 14, 4, 1, '#9fd4ff'); P.px(48, 20, '#38b764'); P.px(49, 19, '#38b764');
+  });
+
+  // ---------- awan & jalan ----------
+  make('awan_besar', 64, 30, (P, W, H) => {
+    [[40, 45, 37, 27], [85, 35, 45, 32], [125, 47, 32, 25], [70, 55, 55, 20]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, '#f4f4f4'));
+    [[30, 32, 18, 9], [78, 20, 22, 10], [120, 36, 14, 7]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, '#ffffff'));
+    for (let x = 0; x < W; x++) for (let y = 50; y < H; y++) if (P.get(x, y) === '#f4f4f4') P.px(x, y, '#dfe6ee');
+  }, false);
+  make('cloud', 16, 6, (P, W, H) => {
+    [[13, 9, 9, 5], [21, 6, 9, 6], [29, 9, 8, 5], [20, 11, 17, 3]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, '#f4f4f4'));
+    [[17, 4, 4, 2], [11, 7, 3, 1]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, '#ffffff'));
+    for (let x = 0; x < W; x++) for (let y = 11; y < H; y++) if (P.get(x, y)) P.px(x, y, '#c2c3c7');
+  }, false);
+  make('jalan_rusak', 24, 8, (P, W, H) => {
+    P.rect(0, 0, W, H, '#6f6f70'); const r = mapRand(11);
+    for (let i = 0; i < 90; i++) P.px(Math.floor(r() * W), Math.floor(r() * H), r() < 0.5 ? '#8a8f99' : '#5d5d60');
+    [[10, 8], [30, 12], [48, 6]].forEach(([x, y]) => { P.ell(x, y, 5, 3, '#3b2a1a'); P.ell(x - 1, y, 3, 1, '#41a6f6'); P.px(x - 2, y - 1, '#9fd4ff'); P.rect(x - 5, y - 3, 3, 1, '#4a4a4c'); });
+    for (let k = 0; k < 3; k++) { let x = 5 + k * 20, y = 2; for (let j = 0; j < 8; j++) { P.px(x, y, '#3a3a3c'); x += 1; y += r() < 0.6 ? 1 : 0; } }
+  }, false);
+  make('jalan_mulus', 24, 8, (P, W, H) => {
+    P.rect(0, 0, W, H, '#333c57'); P.rect(0, 0, W, 1, '#4a5270'); P.rect(0, H - 1, W, 1, '#262c40');
+    const r = mapRand(12); for (let i = 0; i < 50; i++) P.px(Math.floor(r() * W), Math.floor(r() * H), '#3b4565');
+    for (let x = 2; x < W; x += 15) P.rect(x, 9, 8, 2, '#f4f4f4');
+  }, false);
+}
+
