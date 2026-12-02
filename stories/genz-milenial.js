@@ -197,6 +197,7 @@ const buka = (idL, idS, cuesL = [], cuesS = cuesL) => [C(idL, cuesL, { only: 'lo
 
 const STORY = {
   title: 'Andaikan Gen Z vs Milenial Terdampar',
+  hd: true,                       // sprite versi detail (src/sprites-hd*.js)
   audioDir: 'audio/genz-milenial',
   sfx: true,
   captionStyle: 'keyword',
