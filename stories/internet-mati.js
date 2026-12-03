@@ -229,10 +229,10 @@ const STORY = {
         peta([C('i-32', [...dua(0, cam('nenek', 2.4), 1500), { at: 'ujung kota', kw: 'DI *UJUNG KOTA*' }, { at: 'ramai', kw: 'JUSTRU *LEBIH RAMAI*' }, { at: 'ramai', emote: 'nenekB', icon: 'heart', dur: 1100 }])], { c: cam('sekolah', 2.4) }),
         dekat(dx => [{ sprite: 'house', x: 60 + dx, scale: 1.3 }, { sprite: 'tree', x: 168 + dx }, { sprite: 'flower', x: 150 + dx }, { sprite: 'table', x: 112 + dx, y: 101, depth: 5 },
           ...(dx ? [] : [0, 1].map(i => ({ id: 'Aph' + i, sprite: 'phone', x: 128 + i * 20, y: 82, scale: 0.9, depth: 14 }))),
-          { id: (dx ? 'B' : 'A') + 'radio', sprite: 'radio', x: 112 + dx, y: 88, scale: 1.2, depth: 9, hidden: true },
+          { id: (dx ? 'B' : 'A') + 'radio', sprite: 'radio', x: 110 + dx, y: 95, scale: 1.2, depth: 9, hidden: true },
           { id: (dx ? 'B' : 'A') + 'nasi', sprite: 'nasi_bungkus', x: 104 + dx, y: 90, scale: 1, depth: 9, hidden: true }],
           (dx, k) => [{ id: 'nenek' + k, sprite: 'nenek', x: 92 + dx, y: 101, tag: 'NENEK SUM', tagColor: '#7a3b8f' },
-            { id: 'c1' + k, sprite: 'kid', x: 130 + dx, y: 101, face: dx ? 'left' : 'right' }, { id: 'c2' + k, sprite: 'girl', x: 150 + dx, y: 101, face: dx ? 'left' : 'right' }], [
+            { id: 'c1' + k, sprite: 'kid', x: 126 + dx, y: 101, face: dx ? 'left' : 'right' }, { id: 'c2' + k, sprite: 'girl', x: 141 + dx, y: 101, face: dx ? 'left' : 'right' }], [
           { together: [{ focus: 'right' }, C('i-33', [{ at: 'nenek', kw: 'RUMAH *NENEK SUM*' }, { at: 'main', kw: 'CUCU *TANPA HP*' }, { at: 'main', jump: 'c1B', times: 2 }])] },
           C('i-34', [{ at: 'halaman', jump: 'c2B', times: 2 }, { at: 'makan', pop: 'Bnasi' }, { at: 'makan', kw: 'NGOBROL *LAGI*' }, { at: 'tidur', emote: 'c1B', icon: 'zzz', dur: 1000 }]),
           C('i-35', [{ at: 'radio', pop: 'Bradio' }, { at: 'radio', emote: 'nenekB', icon: 'note', dur: 1200 }, { at: 'radio', kw: 'RADIO *HIDUP*' }, { at: 'koran', label: 'KORAN JADI REBUTAN', x: R(112), y: 50, bg: '#ef7d57', size: 11, dur: 0 }]),
