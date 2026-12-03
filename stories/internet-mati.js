@@ -102,6 +102,7 @@ const skor = n => ({ at: 0.3, score: SKOR.slice(0, n), dur: 1300 });
 
 const STORY = {
   title: 'Andaikan Internet Mati Seminggu',
+  hd: true,                       // sprite versi detail (src/sprites-hd*.js)
   audioDir: 'audio/internet-mati',
   sfx: true,
   captionStyle: 'keyword',
