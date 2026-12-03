@@ -102,6 +102,7 @@ class Movie extends Phaser.Scene {
     if (typeof buildTokohHDTextures === 'function') buildTokohHDTextures(this);
     if (typeof buildPetaHDTextures === 'function') buildPetaHDTextures(this);
     if (typeof buildDekatHDTextures === 'function') buildDekatHDTextures(this);
+    if (typeof buildUmumHDTextures === 'function') buildUmumHDTextures(this);
     const done = this.game.hdSwapped = this.game.hdSwapped || new Set();
     this.hdMap = this.hdMap || {};
     const pairs = [];

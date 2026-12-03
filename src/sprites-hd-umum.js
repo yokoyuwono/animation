@@ -1,0 +1,143 @@
+// ============================================================
+//  BENDA UMUM HD (tampak samping) — dipakai di banyak cerita: pohon, rumah, semak, pagar, bunga,
+//  gedung kota, lampu jalan, lampu lalu lintas, meja, kelapa, HP, koin, warung, papan tulis, tenda,
+//  pohon kopi, surat, amplop, loket, rak & buku, atap, aspal. Ukuran = lama × 2,5 (kunci `${lama}_hd`).
+// ============================================================
+function buildUmumHDTextures(scene) {
+  if (typeof hdPainter !== 'function') return;
+  const make = (key, w, h, draw, outline = true) => { if (!scene.textures.exists(key)) return; const P = hdPainter(HDK(w), HDK(h)); draw(P, P.W, P.H); if (outline) P.outline(); P.toTexture(scene, `${key}_hd`); };
+  const leaves = (P, blobs, seed, base = ['#1f6a40', '#257a4a', '#2f8a55', '#38b764', '#5ccf7a']) => {
+    blobs.forEach(([x, y, rx, ry], i) => P.ell(x, y, rx, ry, base[Math.min(base.length - 1, i % 3 + (y < blobs[0][1] ? 2 : 0))]));
+    const r = mapRand(seed);
+    for (let i = 0; i < 60; i++) { const x = Math.floor(r() * P.W), y = Math.floor(r() * P.H), v = P.get(x, y); if (v && base.includes(v)) P.px(x, y, r() < 0.5 ? '#7ae08a' : '#1f6a40'); }
+  };
+
+  // ---------- alam & rumah ----------
+  make('tree', 16, 19, (P, W, H) => {
+    P.shadowEll(20, H - 2, 13, 2, 0.25);
+    P.rect(16, 26, 8, 20, '#5d3a1a'); P.rect(16, 26, 3, 20, '#8b5a2b'); P.rect(22, 26, 2, 20, '#3b2414'); P.rect(12, 44, 16, 3, '#5d3a1a');
+    P.line(20, 32, 12, 26, '#5d3a1a', 2); P.line(20, 30, 28, 24, '#5d3a1a', 2);
+    leaves(P, [[20, 18, 18, 14], [10, 20, 9, 8], [30, 20, 9, 8], [14, 10, 9, 8], [26, 9, 9, 8], [20, 5, 9, 5]], 3);
+    [[12, 7], [20, 2], [9, 15]].forEach(([x, y]) => { P.rect(x, y, 3, 1, '#b6f2a8'); P.px(x + 1, y - 1, '#b6f2a8'); });
+  });
+  make('house', 20, 17, (P, W, H) => {
+    P.shadow(4, H - 3, W - 4, 3, 0.25);
+    P.rect(4, 18, 42, 22, '#f4e8d0'); P.noise(4, 18, 42, 22, '#f4e8d0', '#e4d8c0', 0.12, 4); P.rect(43, 18, 3, 22, '#d9c8a8'); P.rect(4, 18, 42, 2, '#c9b890');
+    for (let y = 0; y < 19; y++) { const half = Math.min(25, Math.round(2 + y * 1.3)); for (let x = 25 - half; x <= 25 + half; x++) P.px(x, y, y % 3 === 2 ? '#8a2a3e' : x > 25 ? '#a8344a' : '#c8475e'); }
+    P.rect(0, 18, W, 2, '#7a2434');
+    hdWindow(P, 8, 23, 10, 9, { curtain: '#ffcd75' }); hdDoor(P, 30, 23, 9, 16, '#8b5a2b');
+    P.rect(4, 38, 42, 2, '#8a8f99'); hdBush(P, 24, 38);
+  });
+  make('bush', 14, 5, (P, W, H) => { leaves(P, [[17, 8, 15, 5], [8, 6, 7, 5], [26, 6, 8, 5], [17, 4, 7, 4]], 7); P.px(9, 4, '#ff77a8'); P.px(25, 3, '#ffcd75'); });
+  make('fence', 18, 7, (P, W, H) => {
+    P.rect(0, 6, W, 3, '#f4f4f4'); P.rect(0, 12, W, 3, '#f4f4f4'); P.rect(0, 8, W, 1, '#c2c3c7'); P.rect(0, 14, W, 1, '#c2c3c7');
+    for (let x = 1; x < W - 2; x += 9) { P.rect(x, 1, 4, 17, '#f4f4f4'); P.px(x + 1, 0, '#f4f4f4'); P.px(x + 2, 0, '#f4f4f4'); P.rect(x + 3, 1, 1, 17, '#c2c3c7'); }
+  });
+  ['flower', 'flower2'].forEach((k, i) => make(k, 5, 7, (P, W, H) => {
+    const c = i ? '#ffcd75' : '#ff77a8';
+    P.rect(6, 6, 1, 12, '#38b764'); P.line(6, 12, 3, 9, '#38b764'); P.ell(3, 9, 1, 1, '#5ccf7a'); P.line(6, 14, 9, 11, '#38b764');
+    [[6, 2], [3, 4], [9, 4], [4, 7], [8, 7]].forEach(([x, y]) => P.ell(x, y, 1, 1, c)); P.ell(6, 5, 1, 1, i ? '#ef7d57' : '#ffcd75');
+  }));
+  make('palm', 14, 14, (P, W, H) => {
+    for (let y = 14; y < H; y++) P.rect(16 + Math.round(Math.sin(y * 0.08) * 2), y, 4, 1, y % 4 === 0 ? '#7a5a3c' : '#a0703c');
+    for (let k = 0; k < 7; k++) { const t = -Math.PI + k / 6 * Math.PI; for (let r = 2; r < 15; r++) { const x = 18 + Math.cos(t) * r, y = 12 + Math.sin(t) * r * 0.6 + r * r * 0.025; P.rect(x, y, 2, 2, r > 10 ? '#2f8a55' : '#38b764'); if (r % 3 === 0) P.px(x, y + 2, '#257a4a'); } }
+    P.ell(15, 15, 2, 2, '#5d3a1a'); P.ell(21, 16, 2, 2, '#5d3a1a'); P.px(14, 14, '#8b5a2b');
+  });
+  make('kopi', 8, 9, (P, W, H) => {
+    P.rect(9, 12, 2, 11, '#5d3a1a');
+    leaves(P, [[10, 9, 9, 7], [5, 8, 4, 4], [15, 8, 4, 4], [10, 4, 5, 4]], 11);
+    [[5, 8], [12, 6], [15, 11], [8, 13], [11, 10]].forEach(([x, y]) => { P.ell(x, y, 1, 1, '#e43b44'); P.px(x - 1, y - 1, '#ff8a8a'); });
+  });
+
+  // ---------- kota ----------
+  const tower = (key, w, h, wall, win, lit, seed) => make(key, w, h, (P, W, H) => {
+    P.rect(0, 2, W, H - 2, wall); P.rect(0, 2, W, 2, hdLite(wall, 0.3)); P.rect(W - 3, 2, 3, H - 2, hdDark(wall, 0.25)); P.rect(2, 0, W - 4, 2, hdDark(wall, 0.2));
+    const r = mapRand(seed);
+    for (let y = 7; y < H - 10; y += 6) for (let x = 3; x < W - 5; x += 6) { const on = r() < lit; P.rect(x, y, 4, 4, on ? '#ffd86b' : win); P.px(x, y, on ? '#fff3b0' : hdLite(win, 0.4)); }
+    P.rect(Math.floor(W / 2) - 4, H - 9, 8, 9, '#2b2a36'); P.rect(Math.floor(W / 2) - 3, H - 8, 6, 3, '#9fd4ff'); P.rect(0, H - 2, W, 2, '#5d606b');
+  });
+  tower('building1', 16, 34, '#4a4f5c', '#2b3a5a', 0.45, 1);
+  tower('building2', 20, 46, '#5a8fc0', '#9fd4ff', 0.2, 2);
+  tower('building3', 14, 26, '#b13e53', '#5d3a1a', 0.5, 3);
+  tower('building4', 18, 40, '#29366f', '#41a6f6', 0.35, 4);
+  make('lamp', 6, 18, (P, W, H) => { P.rect(6, 6, 3, H - 6, '#4a4f5c'); P.rect(6, 6, 1, H - 6, '#8a8f99'); P.rect(3, H - 3, 9, 3, '#4a4f5c'); P.rect(1, 1, 13, 5, '#2b2a36'); P.rect(3, 5, 9, 2, '#fff3b0'); P.rect(2, 1, 11, 1, '#566c86'); });
+  make('trafficlight', 5, 18, (P, W, H) => { P.rect(5, 20, 3, H - 20, '#4a4f5c'); P.rect(1, 0, 11, 21, '#2b2a36'); P.rect(1, 0, 11, 1, '#566c86'); [['#e43b44', 3], ['#ffcd75', 9], ['#38b764', 15]].forEach(([c, y], i) => { P.ell(6, y + 1, 2, 2, i ? hdDark(c, 0.6) : c); if (!i) P.px(5, y, '#ffb0b0'); }); P.rect(3, H - 2, 7, 2, '#4a4f5c'); });
+
+  // ---------- perabot & benda ----------
+  make('table', 30, 6, (P, W, H) => { P.rect(0, 0, W, 4, '#8b5a2b'); P.rect(0, 0, W, 1, '#c9a46a'); P.rect(0, 3, W, 1, '#5d3a1a'); for (let x = 4; x < W - 4; x += 9) P.rect(x, 1, 5, 1, '#a0703c'); for (const x of [3, W - 7]) { P.rect(x, 4, 4, H - 4, '#5d3a1a'); P.rect(x, 4, 1, H - 4, '#8b5a2b'); } });
+  make('phone', 10, 13, (P, W, H) => {
+    P.rect(2, 0, 21, 33, '#1a1c2c'); P.rect(3, 1, 19, 31, '#2b2a36'); P.rect(4, 4, 17, 24, '#41a6f6'); P.rect(4, 4, 17, 3, '#9fd4ff');
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) P.rect(6 + j * 5, 9 + k * 6, 3, 3, ['#ffcd75', '#38b764', '#ff77a8'][(k + j) % 3]);
+    P.rect(10, 2, 5, 1, '#566c86'); P.rect(10, 29, 5, 2, '#566c86'); P.line(5, 26, 12, 6, 'rgba(255,255,255,0.25)');
+  });
+  make('coin', 4, 4, (P, W, H) => { P.ell(5, 5, 4, 4, '#e8b23a'); P.ell(5, 5, 3, 3, '#ffcd75'); P.rect(4, 3, 2, 4, '#e8b23a'); P.px(3, 2, '#fff3b0'); });
+  make('coins_pile', 14, 8, (P, W, H) => {
+    for (let row = 0; row < 4; row++) for (let i = 0; i < 6 - row; i++) { const x = 5 + i * 5 + row * 2.5, y = 16 - row * 4; P.ell(x, y, 3, 2, '#e8b23a'); P.ell(x, y - 1, 3, 1, '#ffcd75'); P.px(x - 1, y - 2, '#fff3b0'); }
+  });
+  make('warung', 34, 26, (P, W, H) => {
+    P.shadow(3, H - 3, W - 3, 3, 0.25);
+    for (let x = 0; x < W; x += 8) { P.rect(x, 0, 4, 14, '#e43b44'); P.rect(x + 4, 0, 4, 14, '#f4f4f4'); P.ell(x + 2, 14, 2, 1, '#e43b44'); P.ell(x + 6, 14, 2, 1, '#f4f4f4'); }
+    P.rect(0, 0, W, 2, '#b13e53');
+    P.rect(4, 16, W - 8, 30, '#8b5a2b'); P.rect(4, 16, 2, 30, '#5d3a1a'); P.rect(W - 6, 16, 2, 30, '#5d3a1a');
+    for (const y of [20, 30]) { P.rect(7, y + 7, W - 14, 2, '#5d3a1a'); for (let x = 9; x < W - 12; x += 6) { P.rect(x, y, 4, 7, ['#ffcd75', '#e43b44', '#41a6f6', '#38b764', '#ff77a8'][(x / 6 | 0) % 5]); P.rect(x, y, 4, 1, '#ffffff'); } }
+    P.rect(2, 44, W - 4, 12, '#c9a46a'); P.rect(2, 44, W - 4, 2, '#e4c48a'); P.rect(2, 54, W - 4, 2, '#8b5a2b');
+    for (let x = 10; x < W - 12; x += 16) { P.rect(x, 39, 8, 5, '#d8f4ff'); P.rect(x + 1, 41, 6, 3, '#ef7d57'); }
+    for (const x of [4, W - 8]) P.rect(x, 56, 4, H - 56, '#5d3a1a');
+  });
+  make('papan_tulis', 60, 30, (P, W, H) => {
+    P.rect(0, 0, W, H - 6, '#8b5a2b'); P.rect(0, 0, W, 2, '#c9a46a'); P.rect(5, 5, W - 10, H - 16, '#2f5a3a');
+    const r = mapRand(8); for (let i = 0; i < 120; i++) P.px(6 + Math.floor(r() * (W - 12)), 6 + Math.floor(r() * (H - 18)), '#3a6a48');
+    for (let k = 0; k < 4; k++) P.rect(14, 14 + k * 11, 40 + (k % 2) * 30, 2, 'rgba(244,244,244,0.75)');
+    P.rect(W - 50, 18, 30, 2, 'rgba(255,205,117,0.8)'); P.rect(4, H - 9, W - 8, 4, '#a0703c'); P.rect(20, H - 11, 8, 2, '#f4f4f4'); P.rect(34, H - 11, 5, 2, '#ffcd75');
+  });
+  make('tenda', 14, 8, (P, W, H) => {
+    for (let y = 0; y < H - 2; y++) { const half = Math.round(1 + y * 0.95); for (let x = 17 - half; x <= 17 + half; x++) P.px(x, y, x < 17 ? '#4a6fd8' : '#3b5dc9'); }
+    for (let y = 6; y < H - 2; y++) { const half = Math.round((y - 6) * 0.45); P.rect(17 - half, y, half * 2 + 1, 1, '#1a1c2c'); }
+    P.rect(17, 0, 1, H - 2, '#7a9af0'); P.rect(0, H - 2, W, 2, '#29366f');
+  });
+  make('surat', 11, 11, (P, W, H) => {
+    P.rect(1, 0, 25, 28, '#f4f4f4'); P.rect(24, 0, 2, 28, '#d6d6d6'); P.rect(4, 3, 12, 2, '#1a1c2c');
+    for (const y of [8, 11, 14, 17]) P.rect(4, y, 18, 1, '#8a8f99'); P.rect(13, 20, 10, 5, '#e43b44'); P.rect(14, 21, 8, 3, '#f4f4f4');
+  });
+  make('amplop', 12, 8, (P, W, H) => {
+    P.rect(0, 0, W, H, '#e8d6a8'); P.rect(W - 2, 0, 2, H, '#c9b48a'); P.rect(0, H - 2, W, 2, '#c9b48a');
+    for (let x = 0; x < W; x++) { const y = Math.round(Math.min(x, W - 1 - x) * 0.55); P.px(x, y, '#b8a074'); P.px(x, y + 1, '#d8c494'); }
+    P.ell(15, 9, 3, 3, '#b13e53'); P.px(14, 8, '#e05a6a'); P.rect(3, H - 6, 8, 2, '#5d3a1a');
+  });
+  make('rak_buku', 26, 32, (P, W, H) => {
+    P.rect(0, 0, W, H, '#5d3a1a'); P.rect(0, 0, W, 2, '#8b5a2b'); P.rect(3, 3, W - 6, H - 6, '#3b2414');
+    const r = mapRand(12), cols = ['#e43b44', '#41a6f6', '#38b764', '#ffcd75', '#7a3b8f', '#ef7d57', '#f4f4f4'];
+    for (let s = 0; s < 3; s++) {
+      const y0 = 4 + s * 25, y1 = y0 + 21; P.rect(2, y1, W - 4, 3, '#8b5a2b'); P.rect(2, y1, W - 4, 1, '#c9a46a');
+      let x = 4; while (x < W - 7) { const bw = 3 + Math.floor(r() * 3), bh = 13 + Math.floor(r() * 7), c = cols[Math.floor(r() * cols.length)]; P.rect(x, y1 - bh, bw, bh, c); P.rect(x, y1 - bh, 1, bh, hdLite(c, 0.3)); P.rect(x, y1 - bh + 3, bw, 1, hdDark(c, 0.3)); x += bw + (r() < 0.2 ? 2 : 0); }
+    }
+  });
+  ['buku', 'buku_basah'].forEach(k => make(k, 14, 7, (P, W, H) => {
+    const wet = k === 'buku_basah', pg = wet ? '#b8d4e8' : '#f4f4f4';
+    P.rect(1, 4, W - 2, H - 4, wet ? '#29366f' : '#b13e53');
+    for (let y = 0; y < 13; y++) { P.rect(2, 2 + y * 0.2, 15, 1, pg); P.rect(18, 2 + y * 0.2, 15, 1, pg); }
+    P.rect(2, 2, 15, 12, pg); P.rect(18, 2, 15, 12, pg); P.rect(17, 2, 1, 13, '#c2c3c7');
+    for (let y = 5; y < 13; y += 2) { P.rect(4, y, 11, 1, wet ? '#7a9ab8' : '#8a8f99'); P.rect(20, y, 11, 1, wet ? '#7a9ab8' : '#8a8f99'); }
+    if (wet) { [[6, 15], [24, 16], [14, 17]].forEach(([x, y]) => { P.ell(x, y, 1, 1, '#41a6f6'); }); }
+  }));
+  make('loket', 48, 40, (P, W, H) => {
+    P.rect(0, 0, W, H, '#c9c3a8'); P.noise(0, 0, W, H, '#c9c3a8', '#b8b298', 0.1, 5); P.rect(0, 0, W, 4, '#8a8f99');
+    P.rect(10, 8, W - 20, 10, '#29366f'); P.rect(12, 10, W - 24, 6, '#f4f4f4'); for (let x = 16; x < W - 16; x += 7) P.rect(x, 12, 4, 2, '#29366f');
+    P.rect(14, 24, W - 28, 46, '#4a4f5c'); P.rect(16, 26, W - 32, 34, '#9fd4ff'); P.rect(16, 26, W - 32, 4, '#d8f4ff'); P.line(20, 56, 36, 30, 'rgba(255,255,255,0.4)');
+    P.rect(Math.floor(W / 2) - 8, 50, 16, 10, '#5d606b'); P.rect(Math.floor(W / 2) - 6, 52, 12, 6, '#1a1c2c');                    // lubang loket
+    P.rect(8, 60, W - 16, 6, '#8b5a2b'); P.rect(8, 60, W - 16, 1, '#c9a46a'); P.rect(0, H - 6, W, 6, '#8a8f99');
+  });
+  ['baru', 'bocor'].forEach(st => make(`atap_${st}`, 96, 12, (P, W, H) => {
+    const bocor = st === 'bocor', r = mapRand(st.length);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) P.px(x, y, (x + (Math.floor(y / 5) % 2) * 4) % 8 === 0 || y % 5 === 4 ? '#8a2a3e' : (bocor ? '#a8485a' : '#c8475e'));
+    P.rect(0, 0, W, 2, bocor ? '#c8687a' : '#e8687e'); P.rect(0, H - 2, W, 2, '#5d1a2a');
+    if (bocor) for (let i = 0; i < 6; i++) { const x = 10 + Math.floor(r() * (W - 20)), y = 4 + Math.floor(r() * (H - 10)); P.rect(x, y, 5 + Math.floor(r() * 5), 4, '#1a1c2c'); P.rect(x + 1, y + 1, 3, 2, '#3a3a4a'); }
+  }, false));
+  ['tipis', 'lubang', 'tebal'].forEach(st => make(`aspal_${st}`, 80, st === 'tebal' ? 8 : 5, (P, W, H) => {
+    const r = mapRand(st.length + 3), base = st === 'tebal' ? '#333c57' : '#4a4f5c';
+    P.rect(0, 0, W, H, base); P.rect(0, 0, W, 1, hdLite(base, 0.2));
+    for (let i = 0; i < W * H / 6; i++) P.px(Math.floor(r() * W), Math.floor(r() * H), r() < 0.5 ? hdLite(base, 0.12) : hdDark(base, 0.15));
+    if (st === 'lubang') for (let i = 0; i < 5; i++) { const x = 15 + i * 38; P.ell(x, Math.floor(H / 2), 7, 3, '#2a1d14'); P.ell(x - 1, Math.floor(H / 2), 4, 1, '#41a6f6'); }
+    if (st === 'tebal') for (let x = 6; x < W; x += 24) P.rect(x, Math.floor(H / 2) - 1, 12, 2, '#f4f4f4');
+  }, false));
+}

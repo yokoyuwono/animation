@@ -114,6 +114,7 @@ const kutip = (quote, sub) => ({ quote, sub, dur: 1500 });
 
 const STORY = {
   title: 'Andaikan Indonesia Tanpa Koruptor',
+  hd: true,                       // sprite versi detail (src/sprites-hd*.js)
   audioDir: 'audio/tanpa-koruptor',
   sfx: true,
   captionStyle: 'keyword',
