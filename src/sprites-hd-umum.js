@@ -133,6 +133,13 @@ function buildUmumHDTextures(scene) {
     P.rect(0, 0, W, 2, bocor ? '#c8687a' : '#e8687e'); P.rect(0, H - 2, W, 2, '#5d1a2a');
     if (bocor) for (let i = 0; i < 6; i++) { const x = 10 + Math.floor(r() * (W - 20)), y = 4 + Math.floor(r() * (H - 10)); P.rect(x, y, 5 + Math.floor(r() * 5), 4, '#1a1c2c'); P.rect(x + 1, y + 1, 3, 2, '#3a3a4a'); }
   }, false));
+  make('dinding_kelas', 96, 49, (P, W, H) => {
+    P.rect(0, 0, W, H, '#e8dcc0'); P.noise(0, 0, W, H, '#e8dcc0', '#dccfb0', 0.12, 9); P.rect(0, 0, W, 6, '#c9b890'); P.rect(0, 6, W, 2, '#d8c8a0');
+    P.rect(0, 100, W, 23, '#a8a8a8'); P.rect(0, 100, W, 2, '#c2c3c7'); for (let x = 0; x < W; x += 20) P.rect(x, 102, 1, 21, '#8a8f99');      // plint
+    for (const x0 of [0, W - 10]) { P.rect(x0, 0, 10, H, '#7a5a3c'); P.rect(x0, 0, 3, H, '#a0703c'); P.rect(x0 + 8, 0, 2, H, '#4a3222'); }   // tiang kayu
+    hdWindow(P, 172, 24, 40, 34, { curtain: '#ffcd75', frame: '#5d3a1a' });
+    const r = mapRand(14); for (let i = 0; i < 6; i++) { const x = 20 + Math.floor(r() * 140), y = 10 + Math.floor(r() * 70); P.line(x, y, x + 3, y + 8, '#c9b890'); }   // retak kecil
+  }, false);
   ['tipis', 'lubang', 'tebal'].forEach(st => make(`aspal_${st}`, 80, st === 'tebal' ? 8 : 5, (P, W, H) => {
     const r = mapRand(st.length + 3), base = st === 'tebal' ? '#333c57' : '#4a4f5c';
     P.rect(0, 0, W, H, base); P.rect(0, 0, W, 1, hdLite(base, 0.2));

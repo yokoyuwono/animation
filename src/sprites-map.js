@@ -224,6 +224,11 @@ function buildMapTextures(scene) {
   mapCanvas(scene, 'padi_muda', 18, 10, (ctx, px) => { for (let x = 1; x < 18; x += 3) { px(x, 5, '#5ccf7a', 1, 3); px(x - 1, 5, '#38b764', 1, 1); px(x + 1, 6, '#38b764', 1, 1); } px(0, 8, '#41a6f6', 18, 1); px(0, 9, '#5d3a1a', 18, 1); });
 
   // ---------- seri tanpa-koruptor ----------
+  mapCanvas(scene, 'dinding_kelas', 96, 49, (ctx, px) => {                  // dinding kelas di bawah atap (adegan sekolah)
+    px(0, 0, '#e8dcc0', 96, 49); px(0, 0, '#c9b890', 96, 2); px(0, 40, '#a8a8a8', 96, 9);
+    px(0, 0, '#7a5a3c', 4, 49); px(92, 0, '#7a5a3c', 4, 49);
+    px(70, 10, '#5d3a1a', 16, 14); px(71, 11, '#9fd4ff', 14, 12); px(77, 11, '#5d3a1a', 1, 12);
+  });
   gedung('balai_top', 46, 26, '#b13e53', '#f4f4f4', (px, rh) => {
     for (let x = 4; x < 44; x += 6) px(x, rh + 2, '#c2c3c7', 2, 26 - rh - 4);
     px(19, rh + 10, '#5d3a1a', 8, 26 - rh - 11); px(10, 1, '#ffcd75', 26, 2);

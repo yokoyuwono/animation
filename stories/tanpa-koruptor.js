@@ -207,7 +207,7 @@ const STORY = {
       scenes: [
         peta([C('k-19', [...dua(0, cam('sekolah', 2.6), 1500), { at: 'dinda', glow: 'dindaA', times: 2 }, { at: 'sekolah', kw: 'DINDA *KE SEKOLAH*' }], { only: 'long' }),
           C('k-19s', [...dua(0, cam('sekolah', 2.6), 1500), { at: 'kehujanan', kw: 'KELAS *KEHUJANAN*' }, { at: 'kehujanan', emote: 'dindaA', icon: 'sweat', dur: 1000 }], { only: 'short' })], { c: cam('jalan', 2.4), aMulus: false }),
-        dekat(dx => [{ id: S_(dx) + 'atap', sprite: 'atap_bocor', x: 100 + dx, y: 52, depth: 7 }, { sprite: 'papan_tulis', x: 66 + dx, y: 82, scale: 0.6, depth: 4 },
+        dekat(dx => [{ sprite: 'dinding_kelas', x: 100 + dx, y: 101, depth: 2 }, { id: S_(dx) + 'atap', sprite: 'atap_bocor', x: 100 + dx, y: 52, depth: 7 }, { sprite: 'papan_tulis', x: 66 + dx, y: 82, scale: 0.6, depth: 4 },
           { sprite: 'table', x: 104 + dx, y: 101, depth: 5 }, { id: S_(dx) + 'buku', sprite: 'buku', x: 104 + dx, y: 88, scale: 1.4, depth: 9 },
           ...[0, 1, 2].map(i => ({ id: `${S_(dx)}tt${i}`, sprite: 'tetes', x: 104 + dx, y: 62 + i * 9, scale: 1.4, depth: 10, hidden: true })),
           { id: S_(dx) + 'rak', sprite: 'rak_buku', x: 148 + dx, y: 101, depth: 5, hidden: true }],
