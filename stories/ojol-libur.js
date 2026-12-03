@@ -181,7 +181,7 @@ const STORY = {
           { together: [{ focus: 'left' }, C('o-16', [{ at: 0, pop: 'Ahp' }, { at: 'membaik', kw: 'A: PENGHASILAN *MEMBAIK*' }, { at: 'membaik', emote: 'udinA', icon: 'heart', dur: 1100 }])] },
           { together: [{ focus: 'right' }, C('o-17', [{ at: 0, pop: 'Bhp' }, { at: 'mati', kw: 'APLIKASI *MATI*' }, { at: 'nol', tag: 'udinB', text: 'PENGHASILAN Rp0', color: RED }, { at: 'nol', emote: 'udinB', icon: 'sweat', dur: 1200 }])] },
           { together: [C('o-18', [{ at: 'cicilan', kw: 'CICILAN *TETAP JALAN*' }]),
-            { receipt: 'BANG UDIN · HARI 10 (ilustrasi)', stagger: 380, lines: [['Order hari ini', '0'], ['Cicilan motor', 'Rp45.000/hr'], ['Uang sekolah', 'Rp20.000/hr']], total: ['SALDO', 'MINUS'], note: 'ilustrasi · simulasi' }] },
+            { receipt: 'BANG UDIN · HARI 10', stagger: 380, lines: [['Order hari ini', '0'], ['Cicilan motor', 'Rp45.000/hr'], ['Uang sekolah', 'Rp20.000/hr']], total: ['SALDO', 'MINUS'], note: 'ilustrasi · simulasi' }] },
           { clear: true },
           C('o-19', [{ at: 'mangkal', move: 'udinB', to: 70 + 192, speed: 26 }, { at: 'mangkal', kw: 'MANGKAL *MANUAL*' }, { at: 'diambil', dialog: 'udinB', text: 'Penumpangnya sudah ke pangkalan...', dur: 600 }]),
           { together: [{ focus: 'both' }, C('o-20', [skor(1), { at: 'satu dapur', kw: 'SATU *DAPUR* BERHENTI NGEBUL', keepKw: true }], { punch: true })] },
