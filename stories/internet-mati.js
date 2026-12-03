@@ -178,7 +178,7 @@ const STORY = {
           C('i-18', [{ at: 'kertas', pop: 'Bbuku' }, { at: 'kertas', label: 'BOLEH UTANG DULU', x: R(70), y: 52, bg: '#ef7d57', size: 12, dur: 0 }, { at: 'utang', kw: 'BUKU *UTANG*' }]),
           { clear: true },
           { together: [{ focus: 'both' }, C('i-19', [skor(1), { at: 'gorengan', kw: 'DOMPET PENUH, *TAK BISA BELI GORENGAN*', keepKw: true }], { punch: true })] },
-        ], { clock: 'HARI 1' }),
+        ], { clock: 'HARI 1', c: { x: 88, y: 82, zoom: VERT ? 1.3 : 1.15 } }),
       ],
     },
     // ================= BAB 4 — KAK RARA =================
