@@ -124,6 +124,7 @@ const CAM_DEKAT = VERT ? { x: 96, y: 84, zoom: 1.7 } : { x: 90, y: 82, zoom: 2.2
 
 const STORY = {
   title: 'Andaikan Indonesia Tanpa Gunung Berapi',
+  hd: true,                       // sprite versi detail (src/sprites-hd*.js)
   audioDir: 'audio/tanpa-gunung-api',
   sfx: true,
   captionStyle: 'keyword',
