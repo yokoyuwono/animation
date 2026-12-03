@@ -111,6 +111,7 @@ const skor = n => ({ at: 0.3, score: SKOR.slice(0, n), dur: 1300 });
 
 const STORY = {
   title: 'Andaikan Ojol Libur Sebulan',
+  hd: true,                       // sprite versi detail (src/sprites-hd*.js)
   audioDir: 'audio/ojol-libur',
   sfx: true,
   captionStyle: 'keyword',
