@@ -323,7 +323,7 @@ const STORY = {
             C('g-23', 'Tapi ada yang pelan-pelan hilang: kesuburan tanah.', { cues: [{ at: 'pelan-pelan', kw: 'PELAN-PELAN *HILANG*' }, { at: 'kesuburan', kw: '*KESUBURAN* TANAH' }] }),
             C('g-24', 'Abu gunung itu seperti pupuk alami yang turun dari langit.', { cues: [
               { at: 0, focus: 'left' }, { at: 'abu', tint: 0.22, color: '#c2c3c7', side: 'left', dur: 600 },
-              { at: 'pupuk alami', kw: 'ABU = *PUPUK ALAMI*' }, { at: 'pupuk', label: 'ABU = PUPUK', x: 74, y: 26, bg: GREEN, size: 14, dur: 0 },
+              { at: 'pupuk alami', kw: 'ABU = *PUPUK ALAMI*' }, { at: 'pupuk', label: 'ABU = PUPUK', x: 92, y: 18, bg: GREEN, size: 14, dur: 0 },
               { at: 'langit', tint: 0, side: 'left', dur: 800 },
             ] }),
             C('g-25', 'Itu salah satu alasan Jawa jadi lumbung padi.', { cues: [{ at: 'jawa', kw: 'JAWA = *LUMBUNG PADI*' }, { at: 'lumbung', emote: 'kartoA', icon: 'heart', dur: 1200 }] }),
@@ -347,7 +347,7 @@ const STORY = {
             { id: 'pupuk1', sprite: 'karung_pupuk', x: R(70), y: 103, scale: 1.2, depth: 9, hidden: true },
             { id: 'pupuk2', sprite: 'karung_pupuk', x: R(80), y: 103, scale: 1.2, depth: 9, hidden: true },
           ]),
-          { id: 'nasiB', sprite: 'nasi_bungkus', x: R(76), y: 84, scale: 1.4, depth: 14, hidden: true }],
+          { id: 'nasiB', sprite: 'nasi_bungkus', x: R(72), y: 92, scale: 1.4, depth: 14, hidden: true }],
           actors: [
             { id: 'kartoA', sprite: 'grandpa', x: 98, y: 102, tag: 'MBAH KARTO', tagColor: KARTO },
             { id: 'kartoB', sprite: 'grandpa', x: R(98), y: 102, tag: 'MBAH KARTO', tagColor: KARTO },
