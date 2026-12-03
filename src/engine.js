@@ -1266,8 +1266,10 @@ class Movie extends Phaser.Scene {
       const base = S / 2.5;
       Object.values(this.actors).forEach(a => {
         const t = a.tagText; if (!t || !t.active || this.tweens.isTweening(t)) return;
-        const cz = this.ctl[this.split && a.spr.x >= W * S ? 1 : 0].cam.zoom;
+        const cam = this.ctl[this.split && a.spr.x >= W * S ? 1 : 0].cam, cz = cam.zoom;
         t.setScale(base * Math.min(1, 1.9 / Math.max(0.01, cz)));
+        const wv = cam.worldView, hw = t.displayWidth / 2 + 2 / cz;               // label nama tetap di dalam layar
+        if (wv.width > hw * 2) t.x = Phaser.Math.Clamp(t.x, wv.x + hw, wv.right - hw);
       });
     }
     if (this.hdMap) {                                                         // video baru: label nama yang bertumpuk dinaikkan bergantian
