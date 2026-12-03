@@ -197,7 +197,7 @@ const STORY = {
           C('i-23', [{ at: 'paket', pop: 'Bpkt' }, { at: 'menumpuk', kw: 'PAKET *MENUMPUK*' }, { at: 'dilacak', emote: 'raraB', icon: 'question', dur: 1100 }]),
           { clear: true },
           { together: [C('i-24', [{ at: 'omzet', kw: 'OMZET *IKUT HILANG*' }]),
-            { receipt: 'TOKO KAK RARA · 1 MINGGU (ilustrasi)', stagger: 380, lines: [['Pesanan masuk', '0'], ['Paket tertahan', '40'], ['Pelanggan pindah', 'banyak']], total: ['OMZET', '-1 BULAN'], note: 'ilustrasi · simulasi' }] },
+            { receipt: 'TOKO KAK RARA · 1 MINGGU', stagger: 380, lines: [['Pesanan masuk', '0'], ['Paket tertahan', '40'], ['Pelanggan pindah', 'banyak']], total: ['OMZET', '-1 BULAN'], note: 'ilustrasi · simulasi' }] },
           { clear: true },
           { together: [{ focus: 'both' }, C('i-25', [skor(2), { at: 'pintu', kw: 'TOKO *TANPA PINTU*', keepKw: true }], { punch: true })] },
         ], { clock: 'HARI 3' }),
