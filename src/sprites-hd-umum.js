@@ -159,6 +159,51 @@ function buildUmumHDTextures(scene) {
   motor('motor_park', { M: '#3b5dc9', L: '#3b5dc9', E: '#566c86' }, false);
   motor('motor_harun', { H: '#8a8f99', R: '#7d8a4a', B: '#333c57', M: '#5d3a1a', E: '#566c86', L: '#5d3a1a' });
 
+  // ---------- internet mati: paket, QR, radio, ring light, nasi bungkus, formulir, makanan ----------
+  make('paket', 20, 16, (P, W, H) => {
+    P.shadow(2, H - 3, W - 2, 3, 0.25);
+    [[0, 20, 28, 20], [25, 22, 25, 18], [7, 2, 30, 18]].forEach(([x, y, w, h], i) => {
+      P.rect(x, y, w, h, '#c9a46a'); P.rect(x, y, w, 2, '#e4c48a'); P.rect(x + w - 2, y, 2, h, '#a0703c'); P.rect(x, y + h - 1, w, 1, '#8b5a2b');
+      P.rect(x + Math.floor(w / 2) - 2, y, 4, h, '#e8d6a8'); P.rect(x + Math.floor(w / 2) - 2, y, 1, h, '#f4ecd0');                 // lakban
+      P.rect(x + 3, y + 5, 8, 5, '#f4f4f4'); P.rect(x + 4, y + 6, 6, 1, '#5d606b'); P.rect(x + 4, y + 8, 4, 1, '#5d606b');           // label alamat
+      if (i === 2) P.rect(x + w - 9, y + 4, 5, 4, '#e43b44');
+    });
+  });
+  ['ok', 'fail'].forEach(st => make(`qr_${st}`, 12, 16, (P, W, H) => {
+    P.rect(0, 0, W, 35, '#1a1c2c'); P.rect(2, 2, W - 4, 31, '#f4f4f4'); P.rect(2, 2, W - 4, 5, '#e43b44'); P.rect(7, 3, W - 14, 2, '#f4f4f4');
+    const r = mapRand(7); for (let y = 9; y < 30; y += 2) for (let x = 5; x < W - 5; x += 2) if (r() > 0.5) P.rect(x, y, 2, 2, '#1a1c2c');
+    [[5, 9], [W - 12, 9], [5, 23]].forEach(([x, y]) => { P.rect(x, y, 7, 7, '#1a1c2c'); P.rect(x + 1, y + 1, 5, 5, '#f4f4f4'); P.rect(x + 2, y + 2, 3, 3, '#1a1c2c'); });
+    P.rect(11, 35, 8, 5, '#2b2a36');
+    if (st === 'fail') for (let i = 0; i < 24; i++) { P.rect(3 + i, 7 + i, 3, 2, '#e43b44'); P.rect(W - 6 - i, 7 + i, 3, 2, '#e43b44'); }
+  }));
+  make('radio', 16, 11, (P, W, H) => {
+    P.line(28, 0, 24, 8, '#8a8f99'); P.px(28, 0, '#c2c3c7');
+    P.rect(0, 7, W, 20, '#8b5a2b'); P.rect(0, 7, W, 2, '#c9a46a'); P.rect(0, 25, W, 2, '#5d3a1a'); P.rect(W - 2, 7, 2, 20, '#6b4a2a');
+    P.ell(12, 17, 7, 7, '#2b2a36'); for (let a = 0; a < 3; a++) P.ell(12, 17, 5 - a * 2, 5 - a * 2, a % 2 ? '#2b2a36' : '#4a4858'); P.px(10, 14, '#6a6878');
+    P.rect(23, 11, 13, 6, '#2b2a36'); P.rect(24, 12, 11, 4, '#ffcd75'); P.rect(28, 12, 1, 4, '#e43b44'); for (let x = 25; x < 35; x += 2) P.px(x, 15, '#c9a046');
+    P.ell(26, 21, 2, 2, '#c2c3c7'); P.ell(33, 21, 2, 2, '#c2c3c7'); P.px(25, 20, '#ffffff');
+  });
+  ['on', 'off'].forEach(st => make(`ringlight_${st}`, 14, 30, (P, W, H) => {
+    const on = st === 'on', c = on ? '#fff6c2' : '#565c6e';
+    for (let a = 0; a < 120; a++) { const t = a / 120 * Math.PI * 2; P.rect(17 + 13 * Math.cos(t), 17 + 13 * Math.sin(t), 3, 3, c); }
+    if (on) for (let a = 0; a < 60; a++) { const t = a / 60 * Math.PI * 2; P.px(18 + 11 * Math.cos(t), 18 + 11 * Math.sin(t), '#ffffff'); }
+    P.rect(13, 11, 10, 15, '#1a1c2c'); P.rect(14, 12, 8, 12, on ? '#41a6f6' : '#333c57'); if (on) { P.rect(14, 12, 8, 3, '#9fd4ff'); P.ell(18, 19, 2, 2, '#e43b44'); }
+    P.rect(16, 32, 3, 38, '#2b2a36'); P.rect(16, 32, 1, 38, '#566c86'); P.line(17, 68, 6, H - 1, '#2b2a36', 2); P.line(17, 68, 28, H - 1, '#2b2a36', 2); P.line(17, 68, 17, H - 1, '#2b2a36', 2);
+  }));
+  make('nasi_bungkus', 10, 6, (P, W, H) => {
+    P.ell(12, 9, 11, 6, '#c9a46a'); P.ell(10, 7, 7, 3, '#e4c48a'); for (let x = 3; x < 22; x += 4) P.line(x, 4, x + 2, 13, '#a0703c');
+    P.rect(4, 7, 17, 2, '#38b764'); P.rect(4, 7, 17, 1, '#5ccf7a'); P.rect(11, 3, 3, 11, '#e43b44');                             // daun & karet
+  });
+  make('form', 10, 11, (P, W, H) => {
+    P.rect(0, 0, W, H, '#f4f4f4'); P.rect(W - 2, 0, 2, H, '#d6d6d6'); P.rect(0, H - 1, W, 1, '#c2c3c7');
+    P.rect(3, 3, 14, 2, '#29366f'); for (const y of [8, 12, 16, 20]) { P.rect(3, y, 3, 3, '#8a8f99'); P.rect(4, y + 1, 1, 1, '#f4f4f4'); P.rect(8, y + 1, 14, 1, '#8a8f99'); }
+    P.rect(14, 22, 9, 3, '#38b764');
+  });
+  make('food', 10, 8, (P, W, H) => {
+    P.ell(12, 14, 11, 5, '#f4f4f4'); P.ell(12, 13, 10, 4, '#e4e4e8'); P.ell(11, 11, 7, 4, '#f4f4f4'); P.ell(10, 10, 4, 2, '#ffffff');
+    P.rect(15, 8, 6, 4, '#c97a3a'); P.rect(15, 8, 6, 1, '#e8a060'); P.rect(4, 9, 4, 3, '#38b764'); P.px(20, 6, '#e43b44'); P.px(21, 7, '#e43b44');
+  });
+
   make('dinding_kelas', 96, 49, (P, W, H) => {
     P.rect(0, 0, W, H, '#e8dcc0'); P.noise(0, 0, W, H, '#e8dcc0', '#dccfb0', 0.12, 9); P.rect(0, 0, W, 6, '#c9b890'); P.rect(0, 6, W, 2, '#d8c8a0');
     P.rect(0, 100, W, 23, '#a8a8a8'); P.rect(0, 100, W, 2, '#c2c3c7'); for (let x = 0; x < W; x += 20) P.rect(x, 102, 1, 21, '#8a8f99');      // plint
