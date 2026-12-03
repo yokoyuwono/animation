@@ -133,6 +133,32 @@ function buildUmumHDTextures(scene) {
     P.rect(0, 0, W, 2, bocor ? '#c8687a' : '#e8687e'); P.rect(0, H - 2, W, 2, '#5d1a2a');
     if (bocor) for (let i = 0; i < 6; i++) { const x = 10 + Math.floor(r() * (W - 20)), y = 4 + Math.floor(r() * (H - 10)); P.rect(x, y, 5 + Math.floor(r() * 5), 4, '#1a1c2c'); P.rect(x + 1, y + 1, 3, 2, '#3a3a4a'); }
   }, false));
+  // ---------- motor tampak samping (pengendara menghadap kanan) ----------
+  const motor = (key, c, rider = true) => make(key, 20, 15, (P, W, H) => {
+    const M = c.M, L = c.L || c.M, wheel = (cx) => { P.ell(cx, 32, 5, 5, '#1a1c2c'); P.ell(cx, 32, 3, 3, '#5d606b'); P.ell(cx, 32, 1, 1, '#c2c3c7'); P.px(cx - 2, 30, '#8a8f99'); };
+    P.shadow(3, H - 2, W - 6, 2, 0.25);
+    wheel(8); wheel(40);
+    if (c.E) { P.rect(1, 27, 14, 3, c.E); P.rect(1, 27, 14, 1, hdLite(c.E, 0.3)); P.rect(0, 26, 2, 4, hdDark(c.E, 0.3)); }   // knalpot
+    for (let y = 19; y <= 28; y++) { const x0 = y < 22 ? 8 + (22 - y) : 5; P.rect(x0, y, 26 - x0, 1, M); }                  // bodi belakang membulat
+    P.rect(6, 20, 20, 2, hdLite(M, 0.3)); P.rect(5, 28, 21, 1, hdDark(M, 0.35)); P.rect(8, 23, 16, 2, L);
+    P.rect(9, 16, 16, 3, '#2b2a36'); P.rect(9, 16, 16, 1, '#4a4858');                                                    // jok
+    P.rect(24, 26, 9, 3, hdDark(M, 0.25));                                                                                 // pijakan
+    P.rect(31, 13, 6, 16, M); P.rect(31, 13, 2, 16, hdLite(M, 0.3)); P.rect(36, 13, 1, 16, hdDark(M, 0.3));              // tameng depan
+    P.rect(34, 24, 11, 3, M); P.rect(34, 24, 11, 1, hdLite(M, 0.3));                                                       // spakbor depan
+    P.rect(30, 10, 10, 2, '#2b2a36'); P.rect(37, 15, 3, 4, '#fff3b0'); P.px(39, 16, '#ffffff'); P.rect(3, 21, 3, 2, '#e43b44');
+    if (rider) {
+      P.line(18, 17, 26, 19, c.B, 4); P.line(26, 19, 28, 26, c.B, 3); P.rect(27, 26, 5, 2, '#2b2a36');                 // paha, betis, sepatu
+      P.line(17, 16, 20, 7, c.R, 6); P.line(17, 9, 19, 6, hdLite(c.R, 0.25));                                               // badan
+      P.line(22, 9, 31, 11, c.R, 2); P.rect(31, 10, 3, 3, '#f0b98a');                                                       // lengan
+      P.ell(20, 4, 5, 4, c.H); P.rect(22, 2, 4, 3, '#2b2a36'); P.px(23, 2, '#566c86'); P.px(17, 1, hdLite(c.H, 0.5)); P.rect(15, 7, 9, 1, hdDark(c.H, 0.3));
+      P.rect(23, 6, 2, 2, '#f0b98a');
+    }
+  });
+  if (typeof MOTOR_GAS !== 'undefined') MOTOR_GAS.forEach((c, i) => motor(`motor_gas_${i}`, c));
+  if (typeof MOTOR_EV !== 'undefined') MOTOR_EV.forEach((c, i) => motor(`motor_ev_${i}`, { ...c, E: '' }));
+  motor('motor_park', { M: '#3b5dc9', L: '#3b5dc9', E: '#566c86' }, false);
+  motor('motor_harun', { H: '#8a8f99', R: '#7d8a4a', B: '#333c57', M: '#5d3a1a', E: '#566c86', L: '#5d3a1a' });
+
   make('dinding_kelas', 96, 49, (P, W, H) => {
     P.rect(0, 0, W, H, '#e8dcc0'); P.noise(0, 0, W, H, '#e8dcc0', '#dccfb0', 0.12, 9); P.rect(0, 0, W, 6, '#c9b890'); P.rect(0, 6, W, 2, '#d8c8a0');
     P.rect(0, 100, W, 23, '#a8a8a8'); P.rect(0, 100, W, 2, '#c2c3c7'); for (let x = 0; x < W; x += 20) P.rect(x, 102, 1, 21, '#8a8f99');      // plint
