@@ -211,7 +211,7 @@ const STORY = {
         dekat(dx => [{ sprite: 'papan_tulis', x: 128 + dx, y: 80, scale: 0.6, depth: 4 }, { sprite: 'table', x: 84 + dx, y: 101, depth: 5 },
           { id: (dx ? 'B' : 'A') + 'hp', sprite: 'phone', x: 84 + dx, y: 74, scale: 1.4, depth: 14, hidden: true },
           { id: (dx ? 'B' : 'A') + 'ks', sprite: 'form', x: 84 + dx, y: 74, scale: 1.3, depth: 14, hidden: true }],
-          (dx, k) => [{ id: 'dafa' + k, sprite: 'dafa', x: 70 + dx, y: 101, tag: 'DAFA', tagColor: NAVY }, { id: 'guru' + k, sprite: 'warga', x: 140 + dx, y: 101, face: 'left', tag: 'GURU' }], [
+          (dx, k) => [{ id: 'dafa' + k, sprite: 'dafa', x: 66 + dx, y: 101, tag: 'DAFA', tagColor: NAVY }, { id: 'guru' + k, sprite: 'warga', x: 132 + dx, y: 101, face: 'left', tag: 'GURU' }], [
           C('i-27', [{ at: 'daring', pop: 'Ahp' }, { at: 'daring', pop: 'Bhp' }, { at: 'daring', kw: 'TUGAS *DARING*' }, { at: 'grup', kw: 'PENGUMUMAN DI *GRUP*' }]),
           { together: [{ focus: 'right' }, C('i-28', [{ at: 0, hide: 'Bhp' }, { at: 'papan', move: 'guruB', to: R(128), speed: 30 }, { at: 'kertas', pop: 'Bks' }, { at: 'kertas', kw: 'KEMBALI KE *KERTAS*' }])] },
           { together: [{ focus: 'both' }, C('i-29', [{ at: 'pernah', kw: 'INI *PERNAH* TERJADI' },
