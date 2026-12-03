@@ -189,7 +189,7 @@ const STORY = {
           { together: [{ focus: 'left' }, { camera: { x: 56, y: 80, zoom: VERT ? 1.5 : 1.9 }, dur: 700 }, C('k-14', [{ at: 'amplop', pop: 'Aamp' }, { at: 'tangan', move: 'Aamp', to: 66, speed: 30 },
             { at: 'meja', kw: 'AMPLOP *DI ATAS MEJA*' }, { at: 'meja', emote: 'p2A', icon: 'note', dur: 1000 }])] },
           { together: [C('k-15', [{ at: 'digunting', pop: 'Agt' }, { at: 'digunting', sfx: 'gunting' }, { at: 'kerupuk', kw: 'TIPIS *SEPERTI KERUPUK*' }]),
-            { receipt: 'ANGGARAN JALAN · KOTA A (ilustrasi)', stagger: 380, lines: [['Anggaran awal', 'Rp1 M'], ['Meja 1', '-Rp150 jt'], ['Meja 2', '-Rp200 jt'], ['Meja 3', '-Rp150 jt']], total: ['SAMPAI ASPAL', 'Rp500 jt'], note: 'ilustrasi · simulasi' }] },
+            { receipt: 'ANGGARAN JALAN · KOTA A', stagger: 380, lines: [['Anggaran awal', 'Rp1 M'], ['Meja 1', '-Rp150 jt'], ['Meja 2', '-Rp200 jt'], ['Meja 3', '-Rp150 jt']], total: ['SAMPAI ASPAL', 'Rp500 jt'], note: 'ilustrasi · simulasi' }] },
           { clear: true },
           { together: [{ camera: { x: 140, y: 82, zoom: VERT ? 1.5 : 1.9 }, dur: 700 }, C('k-16', [{ at: 0, pop: 'Aasp' }, { at: 'setahun', swap: 'Aasp', to: 'aspal_lubang' }, { at: 'berlubang', kw: '*BERLUBANG* LAGI' },
             { at: 'berlubang', work: 'slametA', stop: true }, { at: 'berlubang', emote: 'slametA', icon: 'sweat', dur: 1100 }])] },
