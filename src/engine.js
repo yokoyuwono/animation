@@ -1262,6 +1262,14 @@ class Movie extends Phaser.Scene {
 
     // label di atas kepala (saldo / nama)
     Object.values(this.actors).forEach(a => { if (a.tagText && a.tagText.active) a.tagText.setPosition(a.spr.x, a.spr.y - a.spr.height * Math.abs(a.spr.scaleX) - 2 * S).setVisible(a.spr.visible); });
+    if (this.hdMap) {                                                         // video baru: label nama tidak membesar berlebihan saat kamera zoom tinggi
+      const base = S / 2.5;
+      Object.values(this.actors).forEach(a => {
+        const t = a.tagText; if (!t || !t.active || this.tweens.isTweening(t)) return;
+        const cz = this.ctl[this.split && a.spr.x >= W * S ? 1 : 0].cam.zoom;
+        t.setScale(base * Math.min(1, 1.9 / Math.max(0.01, cz)));
+      });
+    }
     if (this.hdMap) {                                                         // video baru: label nama yang bertumpuk dinaikkan bergantian
       const tags = Object.values(this.actors).map(a => a.tagText).filter(t => t && t.active && t.visible && t.alpha > 0).sort((p, q) => p.x - q.x);
       for (let i = 1; i < tags.length; i++) for (let j = 0; j < i; j++) {
