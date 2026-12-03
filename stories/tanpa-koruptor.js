@@ -261,11 +261,11 @@ const STORY = {
         dekat(dx => [{ sprite: 'building2', x: 60 + dx, y: 90, scale: 1.2 }, { sprite: 'table', x: 128 + dx, y: 101, depth: 5 }, { sprite: 'tree', x: 182 + dx },
           ...[1, 2, 3].map((n, i) => ({ id: `${S_(dx)}bk${i}`, sprite: `berkas_${n}`, x: 122 + i * 7 + dx, y: 88 - i * 3, depth: 9 + i, hidden: true }))],
           (dx, k) => [{ id: 'jali' + k, sprite: 'jali', x: 88 + dx, y: 101, tag: 'BANG JALI', tagColor: '#c98a1a' },
-            { id: 'pj' + k, sprite: 'petugas', x: 146 + dx, y: 101, face: 'left', tag: 'PEJABAT' },
+            { id: 'pj' + k, sprite: 'petugas', x: 137 + dx, y: 101, face: 'left', tag: 'PEJABAT' },
             ...(dx ? [] : [{ id: 'kl1A', sprite: 'warga', x: 70, y: 101, face: 'right' }])], [
           C('k-31', [{ at: 'calo', kw: '*CALO*: "MEMBANTU" URUS SURAT' }, { at: 'membantu', emote: 'jaliA', icon: 'note', dur: 1000 }, { at: 'cepat', emote: 'kl1A', icon: 'heart', dur: 900 }]),
           { together: [{ focus: 'right' }, C('k-32', [{ at: 'jalur', kw: 'TAK ADA *JALUR BELAKANG*' }, { at: 'hilang', sfx: 'jangkrik', vol: 0.8 }, { at: 'hilang', emote: 'jaliB', icon: 'sweat', dur: 1300 }])] },
-          C('k-33', [{ at: 'proyek', camera: { x: R(132), y: 80, zoom: VERT ? 1.5 : 1.9 }, side: 'right', dur: 700 }, { at: 'lambat', kw: 'PROYEK *LEBIH LAMBAT*' }, { at: 'lambat', clock: 'HARI', from: 1, to: 60, dur: 1800 }]),
+          C('k-33', [{ at: 'proyek', camera: { x: R(118), y: 80, zoom: VERT ? 1.5 : 1.6 }, side: 'right', dur: 700 }, { at: 'lambat', kw: 'PROYEK *LEBIH LAMBAT*' }, { at: 'lambat', clock: 'HARI', from: 1, to: 60, dur: 1800 }]),
           C('k-34', [{ at: 'tanda tangan', pop: 'Bbk0' }, { at: 'dicek', pop: 'Bbk1' }, { at: 'tiga kali', pop: 'Bbk2' }, { at: 'tiga kali', kw: 'DICEK *3×*' }, { at: 'tiga kali', emote: 'pjB', icon: 'sweat', dur: 1000 }]),
           { clear: true },
           { together: [{ focus: 'both' }, C('k-35', [{ at: 0, label: 'BUKAN PEMBENARAN KORUPSI', x: 96, y: 40, bg: '#333c57', size: 11, dur: 0 }, { at: 0, label: 'BUKAN PEMBENARAN KORUPSI', x: R(96), y: 40, bg: '#333c57', size: 11, dur: 0 },
