@@ -310,11 +310,20 @@ function makeTokohHD(name, frame = 0) {
   if (look.stetoskop) {                          // stetoskop menggantung di leher (dokter)
     const C = '#4a4f5c';
     [[11, 19], [11, 20], [12, 21], [12, 22], [13, 23], [17, 19], [17, 20], [16, 21], [16, 22], [15, 23]].forEach(([x, yy]) => G.px(x, y(yy), C));
-    G.rect(13, y(24), 2, 2, '#c2c3c7'); G.px(13, y(24), '#f4f4f4');
+    G.rect(13, y(24), 14, y(25), '#c2c3c7'); G.px(13, y(24), '#f4f4f4');
   }
   if (look.map) {                                // map / berkas lamaran dipeluk di depan badan
-    G.rect(16, y(22), 6, 7, look.map); G.rect(16, y(22), 6, 1, hdLite(look.map, 0.35)); G.rect(21, y(22), 1, 7, hdDark(look.map, 0.3));
-    G.rect(17, y(24), 4, 1, '#f4f4f4');
+    G.rect(16, y(22), 21, y(28), look.map); G.rect(16, y(22), 21, y(22), hdLite(look.map, 0.35)); G.rect(21, y(22), 21, y(28), hdDark(look.map, 0.3));
+    G.rect(17, y(24), 20, y(24), '#f4f4f4');
+  }
+  if (look.pikul) {                              // karung dipanggul di bahu kanan, ditahan tangan
+    const K = look.pikul, K2 = hdDark(K, 0.22), K3 = hdLite(K, 0.25);
+    for (let yy = 10; yy <= 20; yy++) {
+      const k = yy - 10, x0 = 17 + Math.max(0, 2 - k), x1 = 28 - Math.max(0, k - 8);
+      for (let x = x0; x <= x1; x++) G.px(x, y(yy), x >= x1 - 1 || yy === 20 ? K2 : yy <= 11 ? K3 : K);
+    }
+    G.rect(18, y(15), 27, y(15), K2); G.px(20, y(13), K2); G.px(24, y(17), K2); G.px(26, y(12), K3);   // jahitan & lipatan karung
+    G.rect(20, y(19), 22, y(22), SK); G.rect(22, y(19), 22, y(22), SK2);                                // tangan menahan
   }
   G.outline();
   return G.g.map(r => r.map(v => v || '.'));

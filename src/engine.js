@@ -374,7 +374,16 @@ class Movie extends Phaser.Scene {
     if ('restoreColor' in st) return this.restoreColor();
     if ('blackout' in st) return this.blackout(st);
     if ('raise' in st) { const a = this.actor(st.raise); return this.tween({ targets: a.spr, y: st.to * S, duration: st.dur ?? 2500, ease: 'Sine.easeInOut' }); }
-    if ('swap' in st) { this.actor(st.swap).spr.setTexture(st.to); return this.wait(st.dur ?? 100); }
+    if ('untag' in st) {  // sembunyikan label nama tokoh: { untag: 'id' } atau { untag: ['a', 'b'] }
+      const ts = [].concat(st.untag).map(id => this.actor(id)).filter(a => a.tagText && a.tagText.active).map(a => { const t = a.tagText; a.tagText = null; return t; });
+      if (ts.length) { await this.tween({ targets: ts, alpha: 0, duration: 200 }); ts.forEach(t => t.destroy()); }
+      return;
+    }
+    if ('swap' in st) {   // tokoh: ganti kostum (mis. darman_pikul -> darman), animasi jalan ikut berganti
+      const a = this.actor(st.swap);
+      if (!a.prop && this.textures.exists(`${st.to}_0`)) { a.sprite = st.to; a.spr.setTexture(`${st.to}_0`); } else a.spr.setTexture(st.to);
+      return this.wait(st.dur ?? 100);
+    }
     if ('badge' in st) return this.badge(st);
     if ('clear' in st || 'clearLabels' in st) return this.clearAll();
     if ('label' in st) return this.label(st);
@@ -420,7 +429,7 @@ class Movie extends Phaser.Scene {
     this.props = [];
     this.trafficOn = true;
     this.ctl.forEach(c => c.cam.postFX && c.cam.postFX.clear());
-    ['bg', 'fg'].forEach(k => this.textures.exists(k) && this.textures.remove(k));
+    ['bg', 'fg', 'bgext'].forEach(k => this.textures.exists(k) && this.textures.remove(k));
   }
 
   // 9:16 + STORY.vSwap: tidak ditumpuk atas–bawah; satu sisi layar penuh, pindah sisi dengan sapuan horizontal
@@ -455,6 +464,8 @@ class Movie extends Phaser.Scene {
     // kamera & wilayah
     const regions = this.split ? [[0, W], [W, 2 * W]] : [[0, SW], [0, SW]];
     const vps = this.viewports(this.mode);
+    // 9:16 (STORY.vLow): kamera boleh turun di bawah dunia; tanah/lantai diulang ke bawah -> tokoh tidak tertutup teks bawah
+    this.extY = (this.V && STORY.vLow && !this.fitWidth && !sc.map && !sc.noExt) ? 40 : 0;
     this.ctl.forEach((c, i) => {
       c.region = regions[i];
       Object.assign(c.vp, vps[i]);
@@ -464,7 +475,7 @@ class Movie extends Phaser.Scene {
       c.z = init.zoom ?? 1;
       // peta/bumi (fit width): tanpa batas agar gambar tetap di tengah layar tinggi
       if (this.fitWidth) c.cam.removeBounds();
-      else c.cam.setBounds(c.region[0] * S, 0, (c.region[1] - c.region[0]) * S, H * S);
+      else c.cam.setBounds(c.region[0] * S, 0, (c.region[1] - c.region[0]) * S, (H + this.extY) * S);
     });
 
     // langit
@@ -575,6 +586,18 @@ class Movie extends Phaser.Scene {
       this.wobj(this.add.image(0, 0, 'fg').setOrigin(0).setScale(S).setDepth(2));
     }
 
+    if (this.extY) {   // salin pita tanah/lantai paling bawah, ulang ke bawah sepanjang extY
+      const fromFg = this.textures.exists('fg') && !sky.noGround;
+      const src = this.textures.get(fromFg ? 'fg' : 'bg').getSourceImage(), k = src.width / SW;
+      const r0 = fromFg ? GROUND + 4 : GROUND, band = H - r0;
+      const et = this.textures.createCanvas('bgext', Math.round(SW * k), Math.round(this.extY * k)), ex = et.getContext();
+      ex.imageSmoothingEnabled = false;
+      for (let y = 0; y < this.extY; y += band) ex.drawImage(src, 0, Math.round(r0 * k), src.width, Math.round(band * k), 0, Math.round(y * k), src.width, Math.round(band * k));
+      ex.fillStyle = 'rgba(0,0,0,0.12)'; ex.fillRect(0, 0, et.width, et.height);
+      et.refresh();
+      this.wobj(this.add.image(0, H * S, 'bgext').setOrigin(0).setScale(S / k).setDepth(fromFg ? 2 : 0));
+    }
+
     if (sky.clouds && !sc.noClouds) {
       const n = Math.ceil(SW / 50);
       for (let i = 0; i < n; i++) {
@@ -598,13 +621,13 @@ class Movie extends Phaser.Scene {
     if (sc.birds) this.spawnBirds(sc.birds);
     [].concat(sc.traffic || []).forEach(t => this.spawnTraffic(t));
 
-    if (sc.sky === 'night') this.wobj(this.add.rectangle(0, 0, SW * S, H * S, 0x0b0f2a, 0.25).setOrigin(0).setDepth(50));
+    if (sc.sky === 'night') this.wobj(this.add.rectangle(0, 0, SW * S, (H + this.extY) * S, 0x0b0f2a, 0.25).setOrigin(0).setDepth(50));
 
     // kabut polusi per sisi
     const hz = [].concat(sc.haze ?? 0);
     this.hazeRects = this.split
-      ? [0, 1].map(i => this.wobj(this.add.rectangle(i * W * S, 0, W * S, H * S, 0x8a7f6a, 1).setOrigin(0).setDepth(40).setAlpha(hz[i] ?? hz[0])))
-      : [this.wobj(this.add.rectangle(0, 0, SW * S, H * S, 0x8a7f6a, 1).setOrigin(0).setDepth(40).setAlpha(hz[0]))];
+      ? [0, 1].map(i => this.wobj(this.add.rectangle(i * W * S, 0, W * S, (H + this.extY) * S, 0x8a7f6a, 1).setOrigin(0).setDepth(40).setAlpha(hz[i] ?? hz[0])))
+      : [this.wobj(this.add.rectangle(0, 0, SW * S, (H + this.extY) * S, 0x8a7f6a, 1).setOrigin(0).setDepth(40).setAlpha(hz[0]))];
 
     this.clockText = null; this.kwObj = null;
     if (sc.clock) this.clock({ clock: sc.clock, instant: true });
@@ -1257,7 +1280,8 @@ class Movie extends Phaser.Scene {
         z = zs + (z - zs) * f;
       }
       cam.setZoom(base * z * breathe);
-      cam.centerOn((c.x + Math.sin(time / 3000 + c.phase) * 0.8) * S, c.y * S);
+      const yOff = this.extY ? 0.17 * H / z : 0;     // vLow 9:16: pandangan diturunkan -> kaki tokoh ±55–60% tinggi layar, di atas teks
+      cam.centerOn((c.x + Math.sin(time / 3000 + c.phase) * 0.8) * S, (c.y + yOff) * S);
     });
 
     // pemisah layar
@@ -1402,12 +1426,12 @@ class Movie extends Phaser.Scene {
       if (!st.instant) { this.clockText.setScale(1.25); await this.tween({ targets: this.clockText, scale: 1, duration: 200 }); }
       return;
     }
-    const n = st.to - st.from, step = (st.dur ?? 1500) / Math.max(1, n);
+    const d = st.to >= st.from ? 1 : -1, n = Math.abs(st.to - st.from), step = (st.dur ?? 1500) / Math.max(1, n);   // to < from: jam mundur
     this.sfx('tick', 0.6);
-    for (let i = st.from; i <= st.to; i++) {
+    for (let i = st.from; d > 0 ? i <= st.to : i >= st.to; i += d) {
       set(`${st.clock} ${i}`);
       this.clockText.setColor(i === st.to ? '#ffffff' : '#ffcd75');
-      if (i < st.to) await this.wait(step);
+      if (i !== st.to) await this.wait(step);
     }
     this.clockText.setScale(1.25);
     await this.tween({ targets: this.clockText, scale: 1, duration: 200 });
