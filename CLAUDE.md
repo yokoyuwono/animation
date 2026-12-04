@@ -100,6 +100,12 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
   Sisanya (kota, uang, politik, perang, benda kecil) otomatis lewat `src/sprites-hd-auto.js` (×5: sudut dibulatkan, cahaya/bayang tepi).
   Latar ruang (`sky.room`) & peta juga HD. Sprite baru berikutnya: buat versi `_hd` buatan tangan (×2,5) bila sering tampil besar.
   Lembar banding: `renders/tokoh-hd_*.png`, `renders/peta-hd_*.png`, `renders/dekat-hd_*.png`, `renders/auto-hd_*.png`.
+- **Layar terbelah 9:16 untuk video baru:** `STORY.vSwap = true` → TIDAK ditumpuk atas–bawah (pemilik: membingungkan); satu sisi layar penuh,
+  pindah sisi dengan sapuan, otomatis mengikuti sisi yang sedang dibicarakan (tokoh/label yang disentuh langkah). `STORY.bigTags` = label sisi besar di tengah atas.
+  Hook pembuka besar: `{ bigHook: 'ANDAIKAN 2045', chips: [['EMAS', warna], ['atau'], ['CEMAS?', warna]], dur }` (bersama kalimat pertama).
+  Bab khusus video panjang: `short: false` (dilewati `render.sh shorts`). Langkah baru: `{ move: id, toY }` (geser vertikal), `{ rain: true, side: 'right' }`.
+  `indonesia-2045` (Andaikan Kamu Bangun di Indonesia 2045: Emas atau Cemas?): naskah draf 4 pemilik (`stories/indonesia-2045.naskah.md`), 14 bab ±12 mnt,
+  10 short (Bab 3–11, 13); sprite di `src/sprites-2045.js`; Bab 1 animasi jadi.
 - **Thumbnail utama dibuat lewat Google Nano Banana** (pemilik di aplikasi Gemini, atau otomatis via ElevenLabs `creative_generate_image` model `gemini-nano-banana-2.1`, ±200 kredit/gambar, `generations_count: 1`, hanya bila diminta) dengan prompt di `tools/thumbnail-prompts.md` (hasilnya disukai).
   Untuk video baru: tulis prompt per video di file itu; simpan hasil kiriman pemilik sebagai `renders/thumbnail_<topik>_nanobanana.png` (1280×720).
   `genz-milenial` (Andaikan, draf 6: lengkap + 12 short + thumbnail + paket; wajah `face_rafi_*`/`face_bayu_*`).

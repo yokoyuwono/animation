@@ -60,7 +60,7 @@ const camPeta = { x: 96, y: 54, zoom: 1.15 };
 // ---------- ADEGAN DEKAT 2045: EMAS (puskesmas) vs CEMAS (antre lowongan, banjir) ----------
 function dekat2045(steps, { c = { x: 100, y: 76, zoom: VERT ? 1.2 : 1.45 }, clock = 'TAHUN 2045' } = {}) {
   return { transition: 'clouds', sky: 'day', split: true, focus: 'both', ...TAGS, clock, note: 'Simulasi · 2045 ilustrasi',
-    camera: c, cameraB: { ...c, x: R(c.x) },
+    camera: { ...c, x: VERT ? 104 : c.x }, cameraB: { ...c, x: R(VERT ? 72 : c.x) },   // 9:16: kamera ke tokoh utama tiap sisi
     props: [
       // EMAS
       { sprite: 'rusun', x: 24, y: 100, depth: 2 }, { sprite: 'puskesmas', x: 100, y: 100, depth: 3 },
@@ -83,6 +83,8 @@ function dekat2045(steps, { c = { x: 100, y: 76, zoom: VERT ? 1.2 : 1.45 }, cloc
 const STORY = {
   title: 'Andaikan Kamu Bangun di Indonesia 2045: Emas atau Cemas?',
   hd: true,                       // sprite versi detail (src/sprites-hd*.js)
+  vSwap: true,                    // 9:16: tidak ditumpuk atas–bawah; satu sisi layar penuh, bergantian (sapuan)
+  bigTags: true,                  // label sisi besar di tengah atas: 2045 EMAS / 2045 CEMAS
   audioDir: 'audio/indonesia-2045',
   sfx: true,
   captionStyle: 'keyword',
@@ -98,8 +100,9 @@ const STORY = {
           props: [...petaEmas(), ...petaCemas()], actors: [],
           walkers: { n: [16, 9], sprites: WARGA, scale: 0.5 },
           steps: [
-            C('e-01', [{ at: 0, move: 'Akereta', to: 60, dur: 2600 }, { at: 'bangun', kw: 'BANGUN DI *2045*' },
-              { at: 'Indonesia', glow: 'Bbanjir2', times: 2 }]),
+            // hook besar di detik pertama
+            { together: [{ bigHook: 'ANDAIKAN 2045', chips: [['EMAS', EMAS], ['atau'], ['CEMAS?', CEMAS]], dur: 2600 },
+              C('e-01', [{ at: 0, move: 'Akereta', to: 60, dur: 2600 }])] },
             { together: [{ focus: 'left' }, { camera: { x: 92, y: 46, zoom: VERT ? 1.6 : 1.9 }, dur: 1400, ease: 'Sine.easeInOut' },
               C('e-02', [{ at: 'gedung', glow: 'Arusun1', times: 2 }, { at: 'gedung', kw: 'GEDUNG *TINGGI*' },
                 { at: 'kereta', move: 'Akereta', to: 230, dur: 2400 }, { at: 'kereta', kw: 'KERETA *CEPAT*' }])] },
@@ -114,13 +117,13 @@ const STORY = {
               { at: 'jalan', emote: 'q2B', icon: 'exclaim', dur: 900 }])] },
           C('e-05', [{ at: 'antre', kw: 'ANTRE *KERJA*' }, { at: 'antre', glow: 'naylaB', times: 2 },
             { at: 'basah', emote: 'naylaB', icon: 'sweat', dur: 1400 }, { at: 'basah', emote: 'q1B', icon: 'sweat', dur: 1200 }]),
-          { together: [{ focus: 'both' }, C('e-06', [{ at: 'Nayla', tag: 'naylaA', text: 'NAYLA', color: EMAS }, { at: 'Nayla', tag: 'naylaB', text: 'NAYLA', color: CEMAS },
-            { at: 'Dua-duanya', glow: 'naylaA', times: 2 }, { at: 'Dua-duanya', glow: 'naylaB', times: 2 }, { at: 'Dua-duanya', kw: 'DUA-DUANYA *NAYLA*' }])] },
+          { together: [{ focus: 'both' }, C('e-06', [{ at: 'Namanya', tag: 'naylaA', text: 'NAYLA', color: EMAS }, { at: 'Namanya', glow: 'naylaA', times: 2 },
+            { at: 'Dua-duanya', tag: 'naylaB', text: 'NAYLA', color: CEMAS }, { at: 'Dua-duanya', glow: 'naylaB', times: 2 }, { at: 'Dua-duanya', kw: 'DUA-DUANYA *NAYLA*' }])] },
           C('e-07', [...at('Emas', lab('A', 'INDONESIA EMAS', 100, 34, EMAS, 13)), { at: 'Emas', kw: 'INDONESIA *EMAS*' }, { at: 'Emas', emote: 'naylaA', icon: 'heart', dur: 900 }]),
           C('e-08', [...at('Cemas', lab('B', 'INDONESIA CEMAS', 100, 34, CEMAS, 13)), { at: 'Cemas', kw: 'INDONESIA *CEMAS*' }, { at: 'Cemas', emote: 'naylaB', icon: 'question', dur: 900 }]),
           C('e-09', [{ at: 'nasib', kw: 'BUKAN *NASIB*' }, { at: 'dimulai', clearLabels: true }, { at: 'hari ini', kw: 'DIMULAI *HARI INI*' }]),
           // judul overlay cepat, tanpa layar hitam
-          { together: [{ title: 'ANDAIKAN', sub: 'Indonesia 2045: Emas atau Cemas?', dim: 0.3, size: 30, dur: 1300 }, C('e-10')] },
+          { together: [{ bigHook: 'ANDAIKAN 2045', chips: [['EMAS', EMAS], ['atau'], ['CEMAS?', CEMAS]], dur: 1300 }, C('e-10')] },
         ]),
       ],
     },

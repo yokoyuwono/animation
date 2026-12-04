@@ -244,10 +244,10 @@ class Movie extends Phaser.Scene {
     return {
       capSize: V ? 24 : 20,
       capW: GW - (V ? 48 : 120),
-      capY: V ? (split && this.mode === 'both' ? GH / 2 : GH * 0.76) : (this.captionTop ? 70 : GH - 70),
+      capY: V ? (split && this.mode === 'both' && !this.vSwap() ? GH / 2 : GH * 0.76) : (this.captionTop ? 70 : GH - 70),
       hookSize: V ? 30 : 28,
       hookY: V ? GH * 0.18 : GH * 0.2,
-      tagSize: V ? 14 : 13,
+      tagSize: STORY.bigTags ? (V ? 24 : 18) : (V ? 14 : 13),
       cardTitle: V ? 20 : 18,
       cardItem: V ? 17 : 16,
     };
@@ -309,6 +309,17 @@ class Movie extends Phaser.Scene {
 
   async runStep(st, run) {
     if (!this.alive(run)) return;
+    // 9:16 vSwap + fokus 'both': layar mengikuti sisi yang sedang dibicarakan (tokoh/label/benda yang disentuh langkah ini)
+    if (this.split && this.vSwap() && this.mode === 'both' && !(st.only && st.only !== (MOVIE_OPTS.chapter ? 'short' : 'long'))) {
+      const id = ['glow', 'emote', 'tag', 'pop', 'show', 'jump', 'say', 'dialog', 'move', 'swap', 'encok', 'exit', 'enter'].map(k => st[k]).find(v => typeof v === 'string');
+      const a = id && this.actors[id];
+      const side = a ? (a.spr.x >= W * S ? 1 : 0) : ('label' in st && typeof st.x === 'number' ? (st.x >= W ? 1 : 0) : (st.side ? this.sideIdx(st.side) : null));
+      if (side !== null && side !== (this.vSide || 0)) {
+        this.vSide = side;
+        const vps = this.viewports('both');
+        this.ctl.forEach((c, i) => this.tweens.add({ targets: c.vp, ...vps[i], duration: 420, ease: 'Cubic.easeInOut' }));
+      }
+    }
     // only: 'long' (kompilasi) | 'short' (satu bab saja, mis. #cerita--v--bab-3)
     if (st.only && st.only !== (MOVIE_OPTS.chapter ? 'short' : 'long')) return;
     if ('quote' in st) return this.quoteCard(st);
@@ -339,6 +350,7 @@ class Movie extends Phaser.Scene {
     }
     if ('together' in st) return Promise.all(st.together.map(s => this.runStep(s, run)));
     if ('wait' in st) return this.wait(st.wait);
+    if ('bigHook' in st) return this.hookCard(st);
     if ('hook' in st) return this.hook(st);
     if ('caption' in st) return this.caption(st, run);
     if ('say' in st) return this.say(st, run);
@@ -415,8 +427,14 @@ class Movie extends Phaser.Scene {
     ['bg', 'fg'].forEach(k => this.textures.exists(k) && this.textures.remove(k));
   }
 
+  // 9:16 + STORY.vSwap: tidak ditumpuk atas–bawah; satu sisi layar penuh, pindah sisi dengan sapuan horizontal
+  vSwap() { return this.V && !!STORY.vSwap; }
   viewports(mode) {
     const { GW, GH, V } = this;
+    if (this.split && this.vSwap()) {
+      const side = mode === 'right' ? 1 : mode === 'left' ? 0 : (this.vSide || 0);
+      return side ? [{ x: 0, y: 0, w: 0, h: GH }, { x: 0, y: 0, w: GW, h: GH }] : [{ x: 0, y: 0, w: GW, h: GH }, { x: GW, y: 0, w: 0, h: GH }];
+    }
     if (!this.split || mode === 'left') return [{ x: 0, y: 0, w: GW, h: GH }, V ? { x: 0, y: GH, w: GW, h: 0 } : { x: GW, y: 0, w: 0, h: GH }];
     if (mode === 'right') return [V ? { x: 0, y: 0, w: GW, h: 0 } : { x: 0, y: 0, w: 0, h: GH }, { x: 0, y: 0, w: GW, h: GH }];
     return V
@@ -434,6 +452,7 @@ class Movie extends Phaser.Scene {
     const SW = this.sceneW = sc.width || (this.split ? 2 * W : W);
     this.captionTop = !!sc.captionTop;
     this.mode = this.split ? (sc.focus || 'both') : 'left';
+    this.vSide = sc.focus === 'right' ? 1 : 0;
     this.fitWidth = sc.fit === 'width';
     this.ctl.forEach(c => c.cam.setBackgroundColor(sky.camBg || '#000000'));
 
@@ -601,7 +620,7 @@ class Movie extends Phaser.Scene {
       this.lastTags = { names: sc.tags, colors };
       this.tags = sc.tags.map((t, i) => this.uobj(this.add.text(0, 0, t, {
         fontFamily: FONT, fontSize: `${this.layout().tagSize}px`, color: '#ffffff',
-        backgroundColor: colors[i], padding: { x: 10, y: 8 },
+        backgroundColor: colors[i], padding: STORY.bigTags ? { x: 16, y: 10 } : { x: 10, y: 8 },
       }).setDepth(140)));
     }
   }
@@ -1248,7 +1267,8 @@ class Movie extends Phaser.Scene {
       // jam (pojok kiri atas) tidak boleh menutupi label sisi: label turun ke bawah jam
       const ck = this.clockText && this.clockText.active && this.clockText.visible ? this.clockText : null;
       if (ck && vp.x < ck.x + ck.width && Math.abs(y - ck.y) < ck.height) y = ck.y + ck.height + 6;
-      t.setVisible(vis).setPosition(vp.x + 14, y);
+      if (STORY.bigTags) t.setVisible(vis).setPosition(vp.x + vp.w / 2 - t.width / 2, y);     // label sisi besar di tengah atas
+      else t.setVisible(vis).setPosition(vp.x + 14, y);
       y += t.height + 8;
       this.badges[i].forEach(b => { b.setVisible(vis).setPosition(vp.x + 14, y); y += b.height + 6; });
     });
@@ -1659,6 +1679,7 @@ class Movie extends Phaser.Scene {
 
   async focus(mode, dur) {
     if (!this.split) return;
+    if (this.vSwap() && mode !== 'both') this.vSide = mode === 'right' ? 1 : 0;
     this.mode = mode;
     const vps = this.viewports(mode);
     await Promise.all(this.ctl.map((c, i) => this.tween({ targets: c.vp, ...vps[i], duration: dur, ease: 'Cubic.easeInOut' })));
@@ -1912,6 +1933,29 @@ class Movie extends Phaser.Scene {
     await this.wait(st.dur ?? Math.max(1400, st.text.length * 45 + 900));
     [g, txt, tag].forEach(p => p.destroy());
     await this.wait(150);
+  }
+
+  // { bigHook: 'ANDAIKAN 2045', chips: [['EMAS', '#2a8a8f'], ['atau'], ['CEMAS?', '#b13e53']], dur, keep } -> judul pembuka besar di atas gambar
+  async hookCard(st) {
+    const { GW, GH, V } = this;
+    const big = st.size || (V ? 46 : 54), chipSize = st.chipSize || (V ? 25 : 36);
+    const overlay = this.uobj(this.add.rectangle(0, 0, GW, GH, 0x000000, st.dim ?? 0.45).setOrigin(0).setDepth(200).setAlpha(0));
+    const cy = st.y ?? GH * (V ? 0.36 : 0.4);
+    const t = this.uobj(this.add.text(GW / 2, cy, st.bigHook, { fontFamily: FONT, fontSize: `${big}px`, color: '#ffcd75', align: 'center', stroke: '#1a1c2c', strokeThickness: 10, wordWrap: { width: GW - 40 } }).setOrigin(0.5).setDepth(201).setAlpha(0));
+    const chips = (st.chips || []).map(([txt, bg]) => this.uobj(this.add.text(0, 0, txt, { fontFamily: FONT, fontSize: `${chipSize}px`, color: '#ffffff', stroke: bg ? undefined : '#1a1c2c', strokeThickness: bg ? 0 : 8, backgroundColor: bg || null, padding: bg ? { x: 14, y: 10 } : { x: 4, y: 10 } }).setOrigin(0, 0.5).setDepth(201).setAlpha(0)));
+    const gap = 14, rowW = chips.reduce((w, c) => w + c.width, 0) + gap * Math.max(0, chips.length - 1);
+    let x = GW / 2 - rowW / 2; const ry = cy + t.height / 2 + (V ? 46 : 44);
+    chips.forEach(c => { c.setPosition(x, ry); x += c.width + gap; });
+    const items = [overlay, t, ...chips];
+    t.setScale(1.4); chips.forEach(c => c.setScale(0.6));
+    this.tweens.add({ targets: t, scale: 1, duration: 380, ease: 'Back.out' });
+    this.tweens.add({ targets: chips, scale: 1, duration: 380, delay: 220, ease: 'Back.out' });
+    await this.tween({ targets: items, alpha: { from: 0, to: 1 }, duration: 260 });
+    this.sfx('pop', 0.8);
+    await this.wait(st.dur || 2000);
+    if (st.keep) return;
+    await this.tween({ targets: items, alpha: 0, duration: 350 });
+    items.forEach(o => o.destroy());
   }
 
   async title(st) {
