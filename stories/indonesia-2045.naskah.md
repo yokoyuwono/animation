@@ -92,7 +92,7 @@ Naskah ini dirancang untuk **satu kali jalan** menghasilkan **1 video panjang (1
 *(short)* Kampung yang sama, 19 tahun kemudian. Dua nasib berbeda.
 
 1. Kampungnya masih di tempat yang sama. Tapi ada dua.
-2. Kiri: Indonesia Emas. Kanan: Indonesia Cemas. **[*EMAS* vs *CEMAS*]**
+2. Satu sisi Indonesia Emas. Sisi lain Indonesia Cemas. **[*EMAS* vs *CEMAS*]**
 
 **2045 EMAS**
 3. Tanggul laut tinggi melindungi pantai. **[TANGGUL *LAUT*]**
@@ -132,7 +132,7 @@ Naskah ini dirancang untuk **satu kali jalan** menghasilkan **1 video panjang (1
 10. Gajinya cukup untuk hari ini. Tidak untuk masa depan. **[CUKUP *HARI INI*]**
 
 **2045 EMAS**
-11. Di sisi kiri, ceritanya berbeda. Beasiswa kedokteran membuka jalannya. **[*BEASISWA*]**
+11. Di sisi Emas, ceritanya berbeda. Beasiswa kedokteran membuka jalannya. **[*BEASISWA*]**
 12. Kini dia dokter di puskesmas kampungnya sendiri. **[DOKTER *PUSKESMAS*]**
 13. Industri tumbuh, lowongan banyak, gaji naik.
 14. Teman-temannya bekerja di pabrik dan kantor modern.
@@ -215,7 +215,7 @@ Naskah ini dirancang untuk **satu kali jalan** menghasilkan **1 video panjang (1
 11. Setiap rupiah sudah ada yang menunggu.
 
 **2045 EMAS**
-12. Di sisi kiri, Pak Darman pensiun dengan dana yang cukup. **[*PENSIUN*]**
+12. Di sisi Emas, Pak Darman pensiun dengan dana yang cukup. **[*PENSIUN*]**
 13. Ada layanan kesehatan lansia di dekat rumah.
 14. Pagi jalan santai di atas tanggul, sore menjaga cucu.
 *(short outro)* Siapkan dana pensiun dari sekarang, atau rantai generasi sandwich terus berulang. **[SIAPKAN *PENSIUN*]**
