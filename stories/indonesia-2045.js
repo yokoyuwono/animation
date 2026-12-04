@@ -30,13 +30,15 @@ const at = (w, arr) => arr.map(st => ({ at: w, ...st }));
 
 // ---------- PETA KAMPUNG MUARA 2045 (tampak atas): EMAS vs CEMAS ----------
 // EMAS: tanggul laut, rusun, puskesmas, stasiun + kereta. CEMAS: laut naik ke daratan, rumah lama kebanjiran.
+// Jalan dipotong di rel kereta (y 56–64): warga tidak pernah berjalan di atas rel / menembus kereta.
+// Perlintasan digambar sebagai tanah (dirt) di bawah rel, jadi jalan tetap tampak menyambung.
 const MUARA_EMAS = {
-  roads: [[0, 44, 192, 44], [96, 22, 96, 78], [40, 44, 40, 58], [150, 44, 150, 58]],
-  dirt: [[0, 60, 192, 4, '#6d7686'], [0, 78, 192, 5, '#e4d3a8'], [0, 83, 192, 25, '#2f6fbf']],
+  roads: [[0, 44, 192, 44], [96, 22, 96, 53], [96, 72, 96, 78], [40, 44, 40, 52], [150, 44, 150, 52]],
+  dirt: [[94, 53, 5, 19, '#d6c79a'], [0, 60, 192, 4, '#6d7686'], [0, 78, 192, 5, '#e4d3a8'], [0, 83, 192, 25, '#2f6fbf']],
 };
 const MUARA_CEMAS = {
-  roads: [[0, 44, 192, 44], [96, 22, 96, 64], [40, 44, 40, 58], [150, 44, 150, 58]],
-  dirt: [[0, 60, 192, 4, '#7a6a5a'], [0, 64, 192, 44, '#4a7fb0']],
+  roads: [[0, 44, 192, 44], [96, 22, 96, 53], [40, 44, 40, 52], [150, 44, 150, 52]],
+  dirt: [[94, 53, 5, 11, '#d6c79a'], [0, 60, 192, 4, '#7a6a5a'], [0, 64, 192, 44, '#4a7fb0']],
 };
 const pohon = pts => pts.map(([x, y]) => ({ sprite: 'pohon_top', x, y }));
 const petaEmas = (dx = 0, s = 'A') => [
