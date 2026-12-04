@@ -307,6 +307,15 @@ function makeTokohHD(name, frame = 0) {
     if (look.kacamata) G.rect(14, y(10), 14, y(10), '#333c57');
     if (look.kacamataHitam) { G.rect(8, y(9), 20, y(9), '#1a1c2c'); G.rect(8, y(10), 12, y(12), '#1a1c2c'); G.rect(16, y(10), 20, y(12), '#1a1c2c'); G.px(9, y(10), '#566c86'); G.px(17, y(10), '#566c86'); }
   }
+  if (look.stetoskop) {                          // stetoskop menggantung di leher (dokter)
+    const C = '#4a4f5c';
+    [[11, 19], [11, 20], [12, 21], [12, 22], [13, 23], [17, 19], [17, 20], [16, 21], [16, 22], [15, 23]].forEach(([x, yy]) => G.px(x, y(yy), C));
+    G.rect(13, y(24), 2, 2, '#c2c3c7'); G.px(13, y(24), '#f4f4f4');
+  }
+  if (look.map) {                                // map / berkas lamaran dipeluk di depan badan
+    G.rect(16, y(22), 6, 7, look.map); G.rect(16, y(22), 6, 1, hdLite(look.map, 0.35)); G.rect(21, y(22), 1, 7, hdDark(look.map, 0.3));
+    G.rect(17, y(24), 4, 1, '#f4f4f4');
+  }
   G.outline();
   return G.g.map(r => r.map(v => v || '.'));
 }

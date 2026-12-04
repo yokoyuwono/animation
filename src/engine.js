@@ -55,6 +55,7 @@ class Movie extends Phaser.Scene {
     if (typeof buildAturanTextures === 'function') buildAturanTextures(this);
     if (typeof buildTA2Textures === 'function') buildTA2Textures(this);
     if (typeof buildFaceTextures === 'function') buildFaceTextures(this);
+    if (typeof build2045Textures === 'function') build2045Textures(this);
     if (STORY.hd || /[?&]hd=1/.test(location.search)) this.applyHD();     // ?hd=1: pratinjau HD untuk cerita lama
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
@@ -317,9 +318,13 @@ class Movie extends Phaser.Scene {
     if ('rain' in st) {
       if (this.rainEv) { this.rainEv.remove(); this.rainEv = null; }
       if (st.rain) this.rainEv = this.time.addEvent({ delay: 30, loop: true, callback: () => {
+        // { side: 'left'|'right' } -> hujan hanya di satu sisi layar terbelah (ikut ukuran viewport sisi itu)
+        const vp = st.side ? this.ctl[this.sideIdx(st.side)].vp : { x: 0, y: 0, w: this.GW, h: this.GH };
+        if (vp.w < 4 || vp.h < 4) return;
         for (let k = 0; k < 3; k++) {
-          const x = Phaser.Math.Between(0, this.GW), d = this.uobj(this.add.rectangle(x, -20, 2, 14, 0x9fd4ff, 0.7).setDepth(160).setAngle(12));
-          this.tweens.add({ targets: d, y: this.GH + 20, x: x - 60, duration: Phaser.Math.Between(450, 700), onComplete: () => d.destroy() });
+          const x = Phaser.Math.Between(vp.x, vp.x + vp.w + 40), d = this.uobj(this.add.rectangle(x, vp.y - 20, 2, 14, 0x9fd4ff, 0.7).setDepth(160).setAngle(12));
+          if (st.side) { const m = this.add.graphics().fillRect(vp.x, vp.y, vp.w, vp.h); m.setVisible(false); d.setMask(m.createGeometryMask()); d.once('destroy', () => m.destroy()); }
+          this.tweens.add({ targets: d, y: vp.y + vp.h + 20, x: x - 60, duration: Phaser.Math.Between(450, 700), onComplete: () => d.destroy() });
         }
       } });
       return this.wait(st.dur ?? 0);
@@ -1765,17 +1770,20 @@ class Movie extends Phaser.Scene {
   // ---------- aksi tokoh ----------
   async move(st) {
     const a = this.actor(st.move);
-    const tx = st.to * S;
-    if (Math.abs(tx - a.spr.x) < 1) return;
+    const tx = st.to !== undefined ? st.to * S : a.spr.x;            // { toY } -> geser vertikal (mis. air naik)
+    const ty = st.toY !== undefined ? st.toY * S : a.spr.y;
+    const dx = Math.abs(tx - a.spr.x);
+    if (dx < 1 && Math.abs(ty - a.spr.y) < 1) return;
     this.calm(a);
     a.work = null;
     a.busy = true;
     a.spr.setVisible(true);
-    a.spr.setFlipX(tx < a.spr.x);
-    const dur = st.dur ?? (Math.abs(tx - a.spr.x) / S / (st.speed || 30)) * 1000;
-    if (!a.prop) a.spr.play(`${a.sprite}_walk`);
-    await this.tween({ targets: a.spr, x: tx, duration: dur });
-    if (!a.prop) { a.spr.stop(); a.spr.setTexture(`${a.sprite}_0`); }
+    if (dx >= 1 && !st.keepFacing) a.spr.setFlipX(tx < a.spr.x);
+    const dur = st.dur ?? (Math.max(dx, Math.abs(ty - a.spr.y)) / S / (st.speed || 30)) * 1000;
+    const walk = !a.prop && dx >= 1;
+    if (walk) a.spr.play(`${a.sprite}_walk`);
+    await this.tween({ targets: a.spr, x: tx, y: ty, duration: dur, ease: st.ease || 'Linear' });
+    if (walk) { a.spr.stop(); a.spr.setTexture(`${a.sprite}_0`); }
     a.busy = false; a.homeX = a.spr.x; a.nextFidget = this.time.now + 1500;
   }
 
@@ -1908,7 +1916,7 @@ class Movie extends Phaser.Scene {
 
   async title(st) {
     const { GW, GH } = this;
-    const overlay = this.uobj(this.add.rectangle(0, 0, GW, GH, 0x000000, st.dark === false ? 0.5 : 1).setOrigin(0).setDepth(200).setAlpha(0));
+    const overlay = this.uobj(this.add.rectangle(0, 0, GW, GH, 0x000000, st.dim ?? (st.dark === false ? 0.5 : 1)).setOrigin(0).setDepth(200).setAlpha(0));   // { dim: 0.25 } -> overlay judul tipis
     const t = this.uobj(this.add.text(GW / 2, GH / 2 - (st.sub ? 24 : 0), st.title, { fontFamily: FONT, fontSize: `${st.size || 32}px`, color: '#ffcd75', align: 'center', stroke: '#1a1c2c', strokeThickness: 8, lineSpacing: 14, wordWrap: { width: GW - 80 } }).setOrigin(0.5).setDepth(201).setAlpha(0));
     const s = st.sub ? this.uobj(this.add.text(GW / 2, t.y + t.height / 2 + 30, st.sub, { fontFamily: FONT, fontSize: '16px', color: '#f4f4f4', align: 'center', lineSpacing: 8, wordWrap: { width: GW - 100 } }).setOrigin(0.5).setDepth(201).setAlpha(0)) : null;
     const items = [overlay, t, s].filter(Boolean);
