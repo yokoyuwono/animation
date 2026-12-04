@@ -327,17 +327,13 @@ class Movie extends Phaser.Scene {
     if ('spin' in st) { const a = this.actor(st.spin); this.tweens.killTweensOf(a.spr); if (!a._spinOrigin) { a._spinOrigin = true; a.spr.y -= a.spr.displayHeight * (a.spr.originY - 0.5); a.spr.setOrigin(0.5, 0.5); } if (!st.stop) this.tweens.add({ targets: a.spr, angle: 360, duration: st.dur || 1400, repeat: -1 }); return this.wait(0); }
     // { rain: true|false, side? } -> hujan (garis biru jatuh di layar)
     if ('rain' in st) {
-      if (this.rainEv) { this.rainEv.remove(); this.rainEv = null; }
-      if (st.rain) this.rainEv = this.time.addEvent({ delay: 30, loop: true, callback: () => {
-        // { side: 'left'|'right' } -> hujan hanya di satu sisi layar terbelah (ikut ukuran viewport sisi itu)
-        const vp = st.side ? this.ctl[this.sideIdx(st.side)].vp : { x: 0, y: 0, w: this.GW, h: this.GH };
-        if (vp.w < 4 || vp.h < 4) return;
-        for (let k = 0; k < 3; k++) {
-          const x = Phaser.Math.Between(vp.x, vp.x + vp.w + 40), d = this.uobj(this.add.rectangle(x, vp.y - 20, 2, 14, 0x9fd4ff, 0.7).setDepth(160).setAngle(12));
-          if (st.side) { const m = this.add.graphics().fillRect(vp.x, vp.y, vp.w, vp.h); m.setVisible(false); d.setMask(m.createGeometryMask()); d.once('destroy', () => m.destroy()); }
-          this.tweens.add({ targets: d, y: vp.y + vp.h + 20, x: x - 60, duration: Phaser.Math.Between(450, 700), onComplete: () => d.destroy() });
-        }
-      } });
+      // hujan ringan: satu Graphics digambar ulang tiap frame (tanpa objek/masker per tetes -> tidak tersendat)
+      this.stopRain();
+      if (st.rain) {
+        const rnd = Phaser.Math.FloatBetween;
+        this.rain = { side: st.side, g: this.uobj(this.add.graphics().setDepth(160)),
+          drops: Array.from({ length: st.drops || 90 }, () => ({ x: rnd(0, 1.15), y: rnd(-0.1, 1), v: rnd(0.0011, 0.0017) })) };
+      }
       return this.wait(st.dur ?? 0);
     }
     // { encok: id } -> tokoh memegangi pinggang (membungkuk sebentar, gemetar)
@@ -420,7 +416,7 @@ class Movie extends Phaser.Scene {
     this.tags = [];
     this.routes = {};
     this.extras = [];
-    if (this.rainEv) { this.rainEv.remove(); this.rainEv = null; }
+    this.stopRain();
     this.props = [];
     this.trafficOn = true;
     this.ctl.forEach(c => c.cam.postFX && c.cam.postFX.clear());
@@ -1223,8 +1219,25 @@ class Movie extends Phaser.Scene {
     }
   }
 
+  stopRain() { if (this.rain) { this.rain.g.destroy(); this.rain = null; } }
+  tickRain(delta) {
+    const r = this.rain; if (!r || !r.g.active) return;
+    const vp = r.side ? this.ctl[this.sideIdx(r.side)].vp : { x: 0, y: 0, w: this.GW, h: this.GH };
+    r.g.clear();
+    if (vp.w < 4 || vp.h < 4) return;
+    r.g.lineStyle(2, 0x9fd4ff, 0.7);
+    for (const d of r.drops) {
+      d.y += d.v * delta; d.x -= d.v * 0.22 * delta;
+      if (d.y > 1.05) { d.y = -0.05; d.x = Phaser.Math.FloatBetween(0, 1.15); }
+      const x = vp.x + d.x * vp.w, y = vp.y + d.y * vp.h;
+      if (x < vp.x || x > vp.x + vp.w - 3 || y < vp.y || y > vp.y + vp.h - 14) continue;
+      r.g.lineBetween(x, y, x - 3, y + 14);
+    }
+  }
+
   // ---------- loop per frame ----------
   update(time, delta) {
+    this.tickRain(delta);
     this.lifeTick(time);
     this.tickWalkers(delta / 1000);
     this.tickWork(delta);
