@@ -3,6 +3,60 @@
 Tekan link → file langsung terunduh. (Perlu login GitHub jika repo privat.)
 Folder semua file: https://github.com/yokoyuwono/animation/tree/ccr-0cfe3368-giuo4e/renders
 
+## 2045
+
+**Bab/uji**
+- [2045_bab1_contoh.png](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/2045_bab1_contoh.png)
+- [2045_bab1_layout.png](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/2045_bab1_layout.png)
+- [2045_bab2_contoh.png](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/2045_bab2_contoh.png)
+- [2045_bab3_contoh.png](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/2045_bab3_contoh.png)
+
+## andi_ref_sheet.png
+
+## auto-hd_dasar.png
+
+## auto-hd_kota.png
+
+## auto-hd_perang.png
+
+## auto-hd_peta.png
+
+## auto-hd_politik.png
+
+## auto-hd_uang.png
+
+## dekat-hd_banding.png
+
+## dekat-hd_zoom.png
+
+## galeri-sprite/00-tokoh.png
+
+## galeri-sprite/01-dasar.png
+
+## galeri-sprite/02-kota.png
+
+## galeri-sprite/03-perang.png
+
+## galeri-sprite/04-uang.png
+
+## galeri-sprite/05-politik.png
+
+## galeri-sprite/06-peta.png
+
+## galeri-sprite/07-rumah.png
+
+## galeri-sprite/08-spbu.png
+
+## galeri-sprite/09-rupiah.png
+
+## galeri-sprite/10-aturan.png
+
+## galeri-sprite/11-ta.png
+
+## galeri-sprite/12-wajah.png
+
+## galeri-sprite/13-setengah-badan.png
+
 ## genz-milenial
 
 **Video panjang**
@@ -36,6 +90,27 @@ Folder semua file: https://github.com/yokoyuwono/animation/tree/ccr-0cfe3368-giu
 
 ## genz-milenial_ilustrasi-b.png
 
+## hd_contoh_genz.png
+
+## hd_contoh_gunung.png
+
+## hd_contoh_internet.png
+
+## hd_contoh_koruptor.png
+
+## hd_contoh_ojol.png
+
+## hd_contoh_peta.png
+
+## hd_contoh_peta_lama.png
+
+## hd_contoh_ruang.png
+
+## indonesia-2045_draf
+
+**Short**
+- [indonesia-2045_draf_short_bab-3.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/indonesia-2045_draf_short_bab-3.mp4)
+
 ## internet-mati
 
 **Video panjang**
@@ -61,6 +136,8 @@ Folder semua file: https://github.com/yokoyuwono/animation/tree/ccr-0cfe3368-giu
 - [internet-mati_caption.md](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/internet-mati_caption.md)
 
 ## internet-mati_nanobanana.png
+
+## maskot_konsep.png
 
 ## mbg-berhenti
 
@@ -150,7 +227,16 @@ Folder semua file: https://github.com/yokoyuwono/animation/tree/ccr-0cfe3368-giu
 - [perang-dunia_bab4-16x9.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/perang-dunia_bab4-16x9.mp4)
 - [perang-dunia_bab4-9x16.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/perang-dunia_bab4-9x16.mp4)
 
+## peta-hd_banding.png
+
+## peta-hd_zoom.png
+
 ## rupiah-7000_draf
+
+## tanpa-aturan
+
+**Bab/uji**
+- [tanpa-aturan_uji-gaya_h.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-aturan_uji-gaya_h.mp4)
 
 ## tanpa-gunung-api
 
@@ -174,6 +260,16 @@ Folder semua file: https://github.com/yokoyuwono/animation/tree/ccr-0cfe3368-giu
 
 **Caption & hashtag**
 - [tanpa-gunung-api_caption.md](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-gunung-api_caption.md)
+
+## tokoh-hd_banding.png
+
+## tokoh-hd_jalan.png
+
+## tokoh-hd_zoom.png
+
+## umum-hd_banding.png
+
+## umum-hd_zoom.png
 
 ## wapres-kosong
 
