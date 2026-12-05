@@ -198,6 +198,22 @@ function build2045Textures(scene) {
     P.rect(128, 4, 3, 40, '#e4a63a'); P.rect(120, 4, 22, 3, '#e4a63a'); P.line(131, 6, 142, 20, '#4a4f5c');              // derek
     P.rect(W - 8, 30, 8, 25, '#6d7686'); P.rect(W - 9, 30, 9, 2, '#8a8f99');                                              // ujung dermaga
   }, false);
+  // ---------------- BAB 3: WARUNG MALAM (TV berita) ----------------
+  make('layar_mati', 16, 13, (P, W, H) => {                                                                          // tutup layar tv_tabung saat dimatikan
+    P.rect(0, 0, W, H, '#1a1c2c'); P.ell(20, 16, 18, 14, '#20243a'); P.rect(3, 3, W - 6, H - 6, '#20243a');
+    P.line(6, 5, 14, 5, 'rgba(255,255,255,0.18)'); P.rect(6, 5, 1, 7, 'rgba(255,255,255,0.12)'); P.ell(20, 16, 1, 1, '#41a6f6');
+  }, false);
+  make('awan_pikir', 44, 32, (P, W, H) => {                                                                          // gelembung pikiran
+    const C = '#f4f4f4', E = '#c9d6e3';
+    [[30, 34, 26, 20], [62, 30, 24, 20], [86, 38, 20, 16], [24, 52, 18, 14], [52, 54, 26, 16], [82, 56, 18, 13]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, E));
+    [[30, 32, 24, 18], [62, 28, 22, 18], [86, 36, 18, 14], [24, 50, 16, 12], [52, 52, 24, 14], [82, 54, 16, 11]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, C));
+    P.ell(58, 72, 5, 4, C); P.ell(66, 77, 3, 2, C);                                                                    // titik ekor ke bawah
+  });
+  make('bendera_mini', 10, 16, (P, W, H) => {
+    P.rect(4, 2, 2, H - 2, '#8b5a2b'); P.rect(4, 2, 1, H - 2, '#c9a46a'); P.ell(5, 2, 2, 2, '#ffcd75');
+    for (let x = 6; x < 23; x++) { const d = Math.round(Math.sin(x * 0.4) * 1.2); P.rect(x, 4 + d, 1, 7, '#e43b44'); P.rect(x, 11 + d, 1, 7, '#f4f4f4'); }
+    P.rect(6, 4, 1, 14, 'rgba(0,0,0,0.12)');
+  });
   // air banjir/rob (lapisan transparan bergelombang): air_banjir 40 tinggi (lama), air_rob 64 tinggi (cukup untuk 9:16 vLow)
   [['air_banjir', 40], ['air_rob', 64]].forEach(([key, hh]) => make(key, 200, hh, (P, W, H) => {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {

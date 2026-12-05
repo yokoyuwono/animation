@@ -33,6 +33,27 @@ const SP = {
   "e-22": ["Tapi Nayla tetap belajar di bawah lampu redup.", "Tapi Nayla tetap belajar di bawah lampu redup."],
   "e-23": ["Dari ujung gang, Andi—penjelajah waktu kita—memperhatikan mereka.", "Dari ujung gang, Andi, penjelajah waktu kita, memperhatikan mereka."],
   "e-24": ["\"Nayla nanti jadi apa, ya, sembilan belas tahun lagi?\"", "Nayla nanti jadi apa, ya, sembilan belas tahun lagi?"],
+  // bab 3 — janji besar 2045
+  "e-25": ["Malam itu, sebuah siaran di TV warung memancing rasa penasaran Andi.", "Malam itu, sebuah siaran di tivi warung memancing rasa penasaran Andi."],
+  "e-25s": ["Indonesia menargetkan jadi negara maju di 2045. Bisa?", "Indonesia menargetkan jadi negara maju di dua ribu empat puluh lima. Bisa?"],
+  "e-26": ["Di televisi warung, ada berita tentang 2045.", "Di televisi warung, ada berita tentang dua ribu empat puluh lima."],
+  "e-27": ["Seratus tahun Indonesia merdeka.", "Seratus tahun Indonesia merdeka."],
+  "e-28": ["Targetnya: menjadi negara maju.", "Targetnya: menjadi negara maju."],
+  "e-29": ["Pendapatan per orang sekitar US$30 ribu setahun.", "Pendapatan per orang sekitar tiga puluh ribu dolar setahun."],
+  "e-30": ["Ekonominya masuk 5 besar dunia.", "Ekonominya masuk lima besar dunia."],
+  "e-31": ["Untuk itu, ekonomi harus tumbuh 6–7%.", "Untuk itu, ekonomi harus tumbuh enam sampai tujuh persen."],
+  "e-32": ["Setiap tahun, hampir tanpa jeda.", "Setiap tahun, hampir tanpa jeda."],
+  "e-33": ["Sepuluh tahun terakhir, kita tumbuh sekitar 5%.", "Sepuluh tahun terakhir, kita tumbuh sekitar lima persen."],
+  "e-34": ["Selisihnya terlihat kecil. Tapi dua puluh tahun, jauh sekali.", "Selisihnya terlihat kecil. Tapi dua puluh tahun, jauh sekali."],
+  "e-35": ["Bu Yanti mematikan TV. \"Yang penting besok bisa jualan.\"", "Bu Yanti mematikan tivi. Yang penting besok bisa jualan."],
+  "e-36": ["Andi menatap jam dinding warung.", "Andi menatap jam dinding warung."],
+  "e-37": ["Dia sempat mengecek kalender di HP-nya.", "Dia sempat mengecek kalender di ha pe nya."],
+  "e-38": ["Kalau target itu tercapai, hidup Nayla seperti apa?", "Kalau target itu tercapai, hidup Nayla seperti apa?"],
+  "e-39": ["Kalau meleset, seperti apa?", "Kalau meleset, seperti apa?"],
+  "e-40": ["Andi memejamkan mata…", "Andi memejamkan mata..."],
+  "e-41": ["Dan waktu berlari 19 tahun.", "Dan waktu berlari sembilan belas tahun."],
+  "e-42": ["Dua puluh tahun menentukan segalanya.", "Dua puluh tahun menentukan segalanya."],
+  "e-43": ["Menurutmu, target ini tercapai?", "Menurutmu, target ini tercapai?"],
 };
 const C = (id, cues = [], extra = {}) => ({ caption: SP[id][0], vo: id, speak: SP[id][1], cues, ...extra });
 
@@ -159,11 +180,52 @@ const rumahNayla = (steps) => ({
   steps,
 });
 
+// ---------- ADEGAN DEKAT 2026 MALAM: di dalam warung Bu Yanti (TV berita) ----------
+// TV di kanan, meja panjang di tengah (Andi + pelanggan), etalase lauk di kiri (Bu Yanti).
+// Gelembung pikiran Andi: 16:9 kiri–kanan; 9:16 atas–bawah (layar sempit).
+const TV = { x: 160, y: 100 };
+const PIKIR = VERT ? [[104, 46], [104, 70]] : [[76, 58], [136, 58]];   // 9:16: ditumpuk, lebih kecil
+const PS = VERT ? 0.7 : 1, PLY = i => PIKIR[i][1] - (VERT ? 17 : 26);   // skala gelembung, y label di dalam gelembung
+const LY = (h, v) => (VERT ? v : h);   // y label: 9:16 lebih rendah (pandangan diturunkan vLow)
+const warungMalam = (steps) => ({
+  transition: 'clouds', sky: 'rumah', clock: 'TAHUN 2026', note: 'Simulasi · ilustrasi',
+  camera: { x: 112, y: 72, zoom: VERT ? 1.3 : 1.4 },
+  props: [
+    { sprite: 'jendela_malam', x: 26, y: 64, depth: 2 },
+    { id: 'jam', sprite: 'jam_dinding', x: 146, y: 50, depth: 2 },
+    { id: 'kalender', sprite: 'kalender', x: 118, y: 64, scale: 0.6, depth: 2 },
+    { id: 'lampu', sprite: 'lampu_gantung', x: 104, y: 40, depth: 31 },
+    { sprite: 'cahaya_lampu', x: 104, y: 98, scale: 1.1, depth: 30 },
+    { id: 'etalase', sprite: 'etalase', x: 44, y: 100, depth: 10 },
+    { id: 'tv', sprite: 'tv_tabung', x: TV.x, y: TV.y, depth: 4 },
+    { id: 'layar', sprite: 'layar_mati', x: TV.x - 1.8, y: TV.y - 13.2, depth: 5, hidden: true },
+    { sprite: 'meja_makan', x: 112, y: 106, depth: 12 },
+    { sprite: 'bakul_nasi', x: 126, y: 92, depth: 13 }, { sprite: 'piring_tempe', x: 104, y: 91, depth: 13 },
+    { sprite: 'gelas_teh', x: 114, y: 91, depth: 13 }, { sprite: 'teko', x: 136, y: 91, depth: 13 },
+    { id: 'bendera', sprite: 'bendera_mini', x: 142, y: 91, scale: 0.8, depth: 13, hidden: true },   // bendera kertas di gelas
+    { id: 'hp', sprite: 'phone', x: 96, y: 88, scale: 0.6, depth: 14, hidden: true },
+    { id: 'pikirA', sprite: 'awan_pikir', x: PIKIR[0][0], y: PIKIR[0][1], scale: PS, depth: 50, hidden: true },
+    { id: 'pikirB', sprite: 'awan_pikir', x: PIKIR[1][0], y: PIKIR[1][1], scale: PS, depth: 50, hidden: true },
+  ],
+  actors: [
+    { id: 'yanti', sprite: 'yanti', x: 68, y: 98 },
+    { id: 'andi', sprite: 'andi', x: 100, y: 93 },
+    { id: 'pelanggan', sprite: 'warga2', x: 130, y: 93, face: 'left' },
+    // isi gelembung pikiran (di atas gelembung)
+    { id: 'mimpiA', sprite: 'nayla_dr', x: PIKIR[0][0], y: PIKIR[0][1] - 6 * PS, scale: 0.8 * PS, depth: 51, hidden: true },
+    { id: 'mimpiB', sprite: 'nayla_kerja', x: PIKIR[1][0], y: PIKIR[1][1] - 6 * PS, scale: 0.8 * PS, depth: 51, hidden: true },
+  ],
+  steps,
+});
+// peta kampung malam (pembuka long): Andi berjalan ke warung
+const MUARA_2026_MALAM = { ...MUARA_2026 };
+
 const STORY = {
   title: 'Andaikan Kamu Bangun di Indonesia 2045: Emas atau Cemas?',
   hd: true,                       // sprite versi detail (src/sprites-hd*.js)
   vSwap: true,                    // 9:16: tidak ditumpuk atas–bawah; satu sisi layar penuh, bergantian (sapuan)
-  bigTags: true,                  // label sisi besar di tengah atas: 2045 EMAS / 2045 CEMAS
+  bigTags: true,
+  chapterCards: false,            // naskah: judul bab tidak pernah tampil di layar                  // label sisi besar di tengah atas: 2045 EMAS / 2045 CEMAS
   vLow: true,                     // 9:16: kamera boleh turun di bawah tanah -> tokoh tidak tertutup teks bawah
   audioDir: 'audio/indonesia-2045',
   sfx: true,
@@ -224,7 +286,7 @@ const STORY = {
             { together: [{ restoreColor: true, dur: 0 },
               C('e-12', [{ at: 0, kw: 'KAMPUNG *MUARA*' },
                 { at: 'rapat', camera: { x: 66, y: 64, zoom: VERT ? 1.9 : 2.3 }, dur: 900 }, ...['ra2', 'ra3', 'rb2', 'rb3'].map(id => ({ at: 'rapat', glow: id, times: 1 })),
-                { at: 'gang', camera: { x: 96, y: 66, zoom: VERT ? 2.2 : 2.6 }, dur: 800 }, { at: 'gang', label: 'GANG SEMPIT', x: 96, y: 52, bg: '#8b5a2b', size: 10, dur: 0 },
+                { at: 'gang', camera: { x: 96, y: 66, zoom: VERT ? 2.2 : 2.6 }, dur: 800 }, { at: 'gang', label: 'GANG SEMPIT', x: 96, y: 52, bg: '#8b5a2b', size: 14, dur: 0 },
                 { at: 'laut', camera: { x: 108, y: 80, zoom: VERT ? 2 : 2.4 }, dur: 900 }, { at: 'depan', glow: 'rumahNayla', times: 2 }, { at: 'depan', sfx: 'ombak', vol: 0.4 }])] },
           ],
         },
@@ -239,7 +301,7 @@ const STORY = {
           { together: [{ clearLabels: true }, { hide: 'gambar', dur: 200 }, { camera: { x: VERT ? 168 : 156, y: 84, zoom: VERT ? 1.7 : 2 }, dur: 900, ease: 'Sine.easeInOut' },
             C('e-15', [{ at: 0, untag: 'nayla' }, { at: 0, move: 'darman', to: 163, dur: 1700 }, { at: 'Darman', tag: 'darman', text: 'PAK DARMAN', color: '#3b5dc9' },
               { at: 'buruh', kw: 'BURUH *ANGKUT*' }, { at: 'buruh', swap: 'darman', to: 'darman' }, { at: 'buruh', pop: 'karung2' },
-              { at: 'pelabuhan', label: 'PELABUHAN', x: 172, y: 60, bg: NAVY, size: 12, dur: 0 }])] },
+              { at: 'pelabuhan', label: 'PELABUHAN', x: 172, y: 60, bg: NAVY, size: 15, dur: 0 }])] },
           // Bu Yanti: warung nasi di depan rumah
           { together: [{ clearLabels: true }, { camera: { x: VERT ? 34 : 44, y: 84, zoom: VERT ? 1.8 : 2.2 }, dur: 900, ease: 'Sine.easeInOut' },
             C('e-16', [{ at: 0, untag: 'darman' }, { at: 'Yanti', tag: 'yanti', text: 'BU YANTI', color: '#7a2a3a' }, { at: 'warung', glow: 'warung', times: 2 },
@@ -271,6 +333,72 @@ const STORY = {
             C('e-23', [{ at: 'ujung', show: 'andi', dur: 500 }, { at: 'Andi', tag: 'andi', text: 'ANDI', color: '#7a3b8f' }, { at: 'Andi', glow: 'andi', times: 2 },
               { at: 'penjelajah', kw: 'ANDI · *PENJELAJAH WAKTU*' }, { at: 'memperhatikan', emote: 'andi', icon: 'question', dur: 1000 }])] },
           C('e-24', [{ at: 0, dialog: 'andi', text: 'Nayla nanti jadi apa, ya, 19 tahun lagi?', dur: 300 }, { at: 'sembilan', kw: '*19 TAHUN* LAGI?' }]),
+        ]),
+      ],
+    },
+    // ================= BAB 3 — JANJI BESAR 2045 (short: Bab 3) =================
+    {
+      id: 'bab-3', title: 'Janji besar 2045',
+      scenes: [
+        // (long) jembatan: malam di peta kampung, Andi menuju warung
+        {
+          only: 'long', transition: 'clouds', sky: 'map', map: MUARA_2026_MALAM, noClouds: true, clock: 'TAHUN 2026', note: 'Simulasi · ilustrasi',
+          camera: { x: 100, y: 64, zoom: VERT ? 1.6 : 1.9 },
+          props: [...peta2026(), { id: 'cahayaWarung', sprite: 'cahaya_lampu', x: 108, y: 92, scale: 0.35, depth: 45 }],
+          actors: [{ id: 'andiPeta', sprite: 'andi', x: 90, y: 50, scale: 0.5 }],
+          walkers: { n: 5, sprites: ['warga', 'warga2', 'grandpa'], scale: 0.5 },
+          steps: [
+            { tint: 0.55, color: '#0b0f2a', dur: 0 },
+            C('e-25', [{ at: 0, move: 'andiPeta', to: 104, toY: 79, dur: 3200 }, { at: 'tivi', glow: 'warungTop', times: 2 },
+              { at: 'tivi', camera: { x: 106, y: 74, zoom: VERT ? 2.2 : 2.7 }, dur: 1600 }, { at: 'penasaran', emote: 'andiPeta', icon: 'question', dur: 900 }]),
+          ],
+        },
+        warungMalam([
+          // (short) pembuka besar
+          { only: 'short', together: [{ bigHook: 'TARGET 2045', chips: [['NEGARA MAJU', EMAS], ['BISA?', CEMAS]], dur: 2600 },
+            C('e-25s', [{ at: 'Bisa', emote: 'andi', icon: 'question', dur: 900 }])] },
+          // berita di TV
+          { together: [{ camera: { x: VERT ? 160 : 150, y: 74, zoom: VERT ? 2 : 2.3 }, dur: 900, ease: 'Sine.easeInOut' },
+            C('e-26', [{ at: 'televisi', glow: 'tv', times: 2 }, { at: 'berita', label: 'BERITA · TARGET 2045', x: 156, y: LY(56, 61), bg: '#e43b44', size: 15, dur: 0 },
+              { at: 'dua ribu', kw: 'TARGET *2045*' }])] },
+          C('e-27', [{ at: 'Seratus', pop: 'bendera' }, { at: 'Seratus', label: '1945 → 2045 = 100 TAHUN', x: 150, y: LY(44, 68), bg: NAVY, size: 14, dur: 0 }]),
+          { together: [{ clearLabels: true }, { camera: { x: VERT ? 112 : 124, y: 72, zoom: VERT ? 1.5 : 1.6 }, dur: 900, ease: 'Sine.easeInOut' },
+            C('e-28', [{ at: 'negara', kw: 'NEGARA *MAJU*' }, { at: 'maju', emote: 'andi', icon: 'exclaim', dur: 900 }, { at: 'maju', emote: 'pelanggan', icon: 'exclaim', dur: 800 }])] },
+          C('e-29', [{ at: 'Pendapatan', label: 'PENDAPATAN / ORANG / TAHUN', x: VERT ? 112 : 124, y: LY(36, 57), bg: NAVY, size: 14, dur: 0 },
+            { at: 'tiga puluh', label: '±US$30.300', x: VERT ? 112 : 124, y: LY(48, 66), bg: EMAS, size: 20, dur: 0 }, { at: 'tiga puluh', kw: '*±US$30.300* / ORANG' }]),
+          C('e-30', [...(VERT ? [{ at: 0, clearLabels: true }] : []), { at: 'lima', kw: '5 BESAR *DUNIA*' }, { at: 'lima', label: 'EKONOMI 5 BESAR DUNIA', x: VERT ? 112 : 124, y: LY(60, 60), bg: '#e4a63a', size: 15, dur: 0 },
+            { at: 'dunia', emote: 'yanti', icon: 'question', dur: 900 }]),
+          // syaratnya: tumbuh 6–7% tiap tahun, padahal sekarang ±5%
+          { together: [{ clearLabels: true }, C('e-31', [{ at: 'tumbuh', kw: 'BUTUH *6–7%*' }, { at: 'enam', label: 'BUTUH 6–7% / TAHUN', x: VERT ? 112 : 124, y: LY(40, 58), bg: EMAS, size: 18, dur: 0 }])] },
+          C('e-32', [{ at: 'Setiap', glow: 'kalender', times: 3 }, { at: 'tanpa', label: '2026 → 2045 · TIAP TAHUN', x: VERT ? 112 : 124, y: LY(54, 67), bg: NAVY, size: 14, dur: 0 }]),
+          { together: [{ clearLabels: true }, C('e-33', [{ at: 'lima', kw: 'SEKARANG *±5%*' },
+            { at: 'Sepuluh', chart: 'TUMBUH EKONOMI / TAHUN', bars: [['Butuh (6–7%)', 7, EMAS], ['10 tahun terakhir', 5, CEMAS]], suffix: '%', max: 8, place: 'left', dur: 0 }])] },
+          { together: [{ clearLabels: true }, C('e-34', [{ at: 'Selisihnya', emote: 'andi', icon: 'question', dur: 800 },
+            { at: 'dua puluh', chart: 'EKONOMI SETELAH 20 TAHUN (hitungan sederhana)', bars: [['Tumbuh 5% / tahun', 2.7, CEMAS], ['Tumbuh 7% / tahun', 3.9, EMAS]], suffix: '×', max: 4.4, place: 'left', dur: 0 },
+            { at: 'jauh', kw: 'SELISIH 20 TAHUN: *JAUH*' }])] },
+          // (long) TV dimatikan, Andi melamun lalu tertidur
+          { only: 'long', together: [{ clearLabels: true }, { camera: { x: VERT ? 150 : 132, y: 74, zoom: VERT ? 1.6 : 1.7 }, dur: 800 },
+            C('e-35', [{ at: 0, move: 'yanti', to: 152, dur: 1400 }, { at: 'mematikan', show: 'layar', dur: 150 }, { at: 'mematikan', sfx: 'tick', vol: 0.5 },
+              { at: 'Yang', dialog: 'yanti', name: 'BU YANTI', text: 'Yang penting besok bisa jualan.', dur: 300 }])] },
+          { only: 'long', together: [{ clearLabels: true }, { camera: { x: VERT ? 124 : 124, y: 62, zoom: VERT ? 1.7 : 2 }, dur: 900 },
+            C('e-36', [{ at: 'menatap', face: 'andi', dir: 'right' }, { at: 'jam', glow: 'jam', times: 3 }, { at: 'jam', sfx: 'tick', vol: 0.4 }])] },
+          C('e-37', [{ at: 0, camera: { x: VERT ? 100 : 104, y: 78, zoom: VERT ? 2.2 : 2.6 }, dur: 700 }, { at: 'mengecek', pop: 'hp' }, { at: 'kalender', kw: 'CEK *KALENDER*' },
+            { at: 'kalender', label: 'HARI INI · 2026', x: 96, y: 72, bg: NAVY, size: 14, dur: 0 }], { only: 'long' }),
+          { only: 'long', together: [{ clearLabels: true }, { hide: 'hp', dur: 200 }, { camera: { x: VERT ? 104 : 106, y: VERT ? 44 : 64, zoom: VERT ? 1.3 : 1.35 }, dur: 900 },
+            C('e-38', [{ at: 'tercapai', pop: 'pikirA' }, { at: 'tercapai', show: 'mimpiA', dur: 300 }, { at: 'tercapai', label: 'TERCAPAI', x: PIKIR[0][0], y: PLY(0), bg: EMAS, size: 15, dur: 0 },
+              { at: 'Nayla', glow: 'mimpiA', times: 2 }])] },
+          C('e-39', [{ at: 'meleset', pop: 'pikirB' }, { at: 'meleset', show: 'mimpiB', dur: 300 }, { at: 'meleset', label: 'MELESET', x: PIKIR[1][0], y: PLY(1), bg: CEMAS, size: 15, dur: 0 },
+            { at: 'seperti', emote: 'andi', icon: 'question', dur: 900 }], { only: 'long' }),
+          { only: 'long', together: [{ clearLabels: true }, { hide: 'pikirA', dur: 500 }, { hide: 'pikirB', dur: 500 }, { hide: 'mimpiA', dur: 500 }, { hide: 'mimpiB', dur: 500 },
+            { tint: 0.5, color: '#0b0f2a', dur: 1400 }, { camera: { x: 96, y: 76, zoom: VERT ? 2.2 : 2.6 }, dur: 1400 },
+            C('e-40', [{ at: 'memejamkan', emote: 'andi', icon: 'zzz', dur: 1600 }, { at: 'mata', kw: '*Zzz*...' }])] },
+          { only: 'long', together: [{ mono: true, dur: 0 }, { clock: 'TAHUN', from: 2026, to: 2045, dur: 2600 }, { camera: { x: 96, y: 70, zoom: VERT ? 1.2 : 1.1 }, dur: 2600, ease: 'Sine.easeIn' },
+            C('e-41', [{ at: 'berlari', kw: '2026 → *2045*' }, { at: 'sembilan', shake: 300 }])] },
+          // (short) penutup
+          { only: 'short', together: [{ clearLabels: true }, { camera: { x: VERT ? 104 : 106, y: VERT ? 44 : 64, zoom: VERT ? 1.3 : 1.35 }, dur: 900 },
+            C('e-42', [{ at: 'Dua', pop: 'pikirA' }, { at: 'Dua', show: 'mimpiA', dur: 300 }, { at: 'menentukan', pop: 'pikirB' }, { at: 'menentukan', show: 'mimpiB', dur: 300 }])] },
+          C('e-43', [{ at: 0, label: 'TERCAPAI', x: PIKIR[0][0], y: PLY(0), bg: EMAS, size: 15, dur: 0 },
+            { at: 'target', label: 'MELESET', x: PIKIR[1][0], y: PLY(1), bg: CEMAS, size: 15, dur: 0 }, { at: 'tercapai', kw: 'TERCAPAI ATAU *MELESET*?' }], { only: 'short' }),
         ]),
       ],
     },

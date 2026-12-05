@@ -254,13 +254,16 @@ class Movie extends Phaser.Scene {
   }
 
   // ---------- urutan adegan ----------
+  // potongan: 'short' bila satu bab diputar sendiri (#cerita--v--bab-3), kecuali #...--bab-3--long (tinjau versi long satu bab)
+  cut() { return MOVIE_OPTS.chapter && !MOVIE_OPTS.longCut ? 'short' : 'long'; }
   sequence() {
     if (!STORY.chapters) return STORY.scenes;
+    const keep = sc => !sc.only || sc.only === this.cut();          // adegan utuh khusus long/short: { only: 'long', ... }
     const ch = MOVIE_OPTS.chapter && STORY.chapters.find(c => c.id === MOVIE_OPTS.chapter);
-    if (ch) return ch.scenes;
-    // long form: adegan pertama tiap bab diberi kartu bab
+    if (ch) return ch.scenes.filter(keep);
+    // long form: adegan pertama tiap bab diberi kartu bab (STORY.chapterCards: false -> tanpa kartu judul bab)
     const n = STORY.chapters.length;
-    const body = STORY.chapters.flatMap((c, i) => c.scenes.map((sc, k) => (k ? sc : { ...sc, _chapter: `BAB ${i + 1}/${n} · ${c.title}` })));
+    const body = STORY.chapters.flatMap((c, i) => c.scenes.filter(keep).map((sc, k) => (k || STORY.chapterCards === false ? sc : { ...sc, _chapter: `BAB ${i + 1}/${n} · ${c.title}` })));
     return [...(STORY.intro || []), ...body, ...(STORY.outro || [])];
   }
 
@@ -310,7 +313,7 @@ class Movie extends Phaser.Scene {
   async runStep(st, run) {
     if (!this.alive(run)) return;
     // 9:16 vSwap + fokus 'both': layar mengikuti sisi yang sedang dibicarakan (tokoh/label/benda yang disentuh langkah ini)
-    if (this.split && this.vSwap() && this.mode === 'both' && !(st.only && st.only !== (MOVIE_OPTS.chapter ? 'short' : 'long'))) {
+    if (this.split && this.vSwap() && this.mode === 'both' && !(st.only && st.only !== this.cut())) {
       const id = ['glow', 'emote', 'tag', 'pop', 'show', 'jump', 'say', 'dialog', 'move', 'swap', 'encok', 'exit', 'enter'].map(k => st[k]).find(v => typeof v === 'string');
       const a = id && this.actors[id];
       const side = a ? (a.spr.x >= W * S ? 1 : 0) : ('label' in st && typeof st.x === 'number' ? (st.x >= W ? 1 : 0) : (st.side ? this.sideIdx(st.side) : null));
@@ -321,7 +324,7 @@ class Movie extends Phaser.Scene {
       }
     }
     // only: 'long' (kompilasi) | 'short' (satu bab saja, mis. #cerita--v--bab-3)
-    if (st.only && st.only !== (MOVIE_OPTS.chapter ? 'short' : 'long')) return;
+    if (st.only && st.only !== this.cut()) return;
     if ('quote' in st) return this.quoteCard(st);
     // { spin: id, dur } -> benda berputar terus (kincir); { spin: id, stop: true }
     if ('spin' in st) { const a = this.actor(st.spin); this.tweens.killTweensOf(a.spr); if (!a._spinOrigin) { a._spinOrigin = true; a.spr.y -= a.spr.displayHeight * (a.spr.originY - 0.5); a.spr.setOrigin(0.5, 0.5); } if (!st.stop) this.tweens.add({ targets: a.spr, angle: 360, duration: st.dur || 1400, repeat: -1 }); return this.wait(0); }
