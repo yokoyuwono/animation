@@ -9,6 +9,13 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
 - Laporan hasil kerja: cukup apa yang jadi + link/file + 1 pertanyaan lanjutan bila perlu.
 - Tabel/daftar panjang hanya jika pemilik meminta rincian.
 
+## Agentic Pixel Animation Studio (WAJIB untuk pekerjaan video)
+- Sesi utama = **Sutradara**. Pekerjaan dibagi ke 4 agen di `.claude/agents/`: `riset-naskah` (Rina), `checker-reviewer` (Cakra),
+  `visual-animasi` (Vino), `cover-copywriting` (Kara). SOP lengkap, alur gerbang A–D, dan tahap video ada di `STUDIO.md`.
+- Tiap serah-terima antar agen dicek **checker-reviewer** dulu. Pemilik menyetujui di 3 titik: naskah, animasi, dan pilihan cover/judul.
+- Status kerja ditampilkan di **Pixel Office** (https://claude.ai/artifact/XTsaidoJGVg3zpDDS4AUph). Perbarui dengan `node tools/studio.js …`,
+  lalu sinkronkan ke database halaman (`db_write` path `studio/status`, cara di `STUDIO.md`).
+
 ## Struktur
 - `index.html` — pemutar (pilih cerita / format 16:9–9:16 / bab lewat `#cerita--h|v--bab-id`).
 - `src/engine.js` — mesin (kamera A/B + UI, split screen, cues, VO, dll). Dokumentasi aksi ada di `README.md`.

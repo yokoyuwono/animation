@@ -1,0 +1,151 @@
+{
+ "updated": "2026-12-06T07:00:12+00:00",
+ "agents": [
+  {
+   "id": "riset-naskah",
+   "name": "Rina",
+   "role": "Riset & Naskah",
+   "state": "idle",
+   "task": "Menunggu ide atau topik baru",
+   "video": "",
+   "progress": null,
+   "since": "2026-12-06T09:00:00+07:00"
+  },
+  {
+   "id": "checker-reviewer",
+   "name": "Cakra",
+   "role": "Checker & Reviewer",
+   "state": "idle",
+   "task": "Belum ada yang perlu dicek",
+   "video": "",
+   "progress": null,
+   "since": "2026-12-06T09:00:00+07:00"
+  },
+  {
+   "id": "visual-animasi",
+   "name": "Vino",
+   "role": "Visual & Animasi",
+   "state": "waiting",
+   "task": "Bab 1–3 jadi + draf MP4; menunggu izin lanjut Bab 4",
+   "video": "indonesia-2045",
+   "progress": 0.21,
+   "since": "2026-12-05T15:26:00+07:00"
+  },
+  {
+   "id": "cover-copywriting",
+   "name": "Kara",
+   "role": "Cover & Copywriting",
+   "state": "idle",
+   "task": "Menunggu video final",
+   "video": "",
+   "progress": null,
+   "since": "2026-12-06T09:00:00+07:00"
+  }
+ ],
+ "videos": [
+  {
+   "id": "indonesia-2045",
+   "title": "Indonesia 2045: Emas atau Cemas?",
+   "stage": "animasi",
+   "note": "Bab 1–3 dari 14 jadi · draf MP4 tanpa suara",
+   "since": "2026-12-05T15:26:00+07:00"
+  },
+  {
+   "id": "tanpa-koruptor",
+   "title": "Andaikan Indonesia Tanpa Koruptor",
+   "stage": "render",
+   "note": "Suara + animasi jadi · render dihentikan, belum diulang",
+   "since": "2026-12-05T15:00:00+07:00"
+  },
+  {
+   "id": "tanpa-nasi",
+   "title": "Andaikan Berhenti Makan Nasi Setahun",
+   "stage": "render",
+   "note": "Suara + animasi jadi · belum dirender",
+   "since": "2026-12-05T15:00:00+07:00"
+  },
+  {
+   "id": "rupiah-7000",
+   "title": "Andaikan Rupiah Menjadi Rp7.000 Lagi",
+   "stage": "ok-animasi",
+   "note": "9 bab animasi jadi · menunggu review pemilik, belum ada suara",
+   "since": "2026-12-01T12:00:00+07:00"
+  },
+  {
+   "id": "genz-milenial",
+   "title": "Andaikan Gen Z vs Milenial Terdampar",
+   "stage": "siap-unggah",
+   "note": "Long + 12 short + thumbnail + paket",
+   "since": "2026-11-30T12:00:00+07:00"
+  },
+  {
+   "id": "internet-mati",
+   "title": "Andaikan Internet Mati Seminggu",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "since": "2026-11-28T12:00:00+07:00"
+  },
+  {
+   "id": "ojol-libur",
+   "title": "Andaikan Ojol Libur Sebulan",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "since": "2026-11-27T12:00:00+07:00"
+  },
+  {
+   "id": "tanpa-gunung-api",
+   "title": "Andaikan Indonesia Tanpa Gunung Berapi",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "since": "2026-11-25T12:00:00+07:00"
+  },
+  {
+   "id": "mbg-berhenti",
+   "title": "Andaikan MBG Berhenti Besok",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "since": "2026-11-22T12:00:00+07:00"
+  },
+  {
+   "id": "wapres-kosong",
+   "title": "Andaikan Kursi Wapres Kosong",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "since": "2026-11-20T12:00:00+07:00"
+  },
+  {
+   "id": "paylater",
+   "title": "Paylater vs Menabung",
+   "stage": "siap-unggah",
+   "note": "Long + 6 short + thumbnail + paket",
+   "since": "2026-11-18T12:00:00+07:00"
+  }
+ ],
+ "log": [
+  {
+   "t": "2026-12-05T15:05:00+07:00",
+   "agent": "sutradara",
+   "msg": "Render Tanpa Koruptor dihentikan pemilik"
+  },
+  {
+   "t": "2026-12-05T15:26:00+07:00",
+   "agent": "visual-animasi",
+   "msg": "Render draf Indonesia 2045 (Bab 1–3): 16:9, 9:16, short Bab 3"
+  },
+  {
+   "t": "2026-12-06T09:00:00+07:00",
+   "agent": "sutradara",
+   "msg": "Studio dibuka: 4 agen siap bekerja"
+  },
+  {
+   "t": "2026-12-06T06:58:14+00:00",
+   "agent": "sutradara",
+   "msg": "Pixel Office dibuka: papan status langsung"
+  },
+  {
+   "t": "2026-12-06T07:00:12+00:00",
+   "agent": "sutradara",
+   "msg": "4 agen dibuat: Rina, Cakra, Vino, Kara"
+  }
+ ]
+}

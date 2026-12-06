@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kantor game retro yang hangat; laporan kerja singkat dan jelas
+   IDEA: layar game "kantor pixel" tempat 4 agen pembuat video Andaikan bekerja
+   PICTURE: adegan kantor canvas 320x168; tiap meja hidup sesuai status agen, papan dinding = jalur produksi
+   COLOUR and TYPE: ungu malam, teal, oranye (identitas channel); Pixelify Sans, angka Press Start 2P
+   LAYOUT: judul + 3 angka, adegan besar, kartu agen, jalur produksi tiap video, catatan kerja */
+:root{color-scheme:dark;--bg:#1a1230;--panel:#241a44;--line:#3a2d63;--ink:#f1ecfb;--mut:#bdb4da;--deep:#120c24}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.card h3,.tag,.chip,.stat span,.legend,.who-key,details summary{font-family:'Pixelify Sans',system-ui,sans-serif}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:24px;line-height:1.1;margin:0 0 14px;font-weight:600}
+.sub{color:var(--mut);margin:8px 0 0;max-width:62ch}
+.num{font-family:'Press Start 2P',monospace;font-size:12px;white-space:nowrap}
+.top{padding-bottom:18px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:18px}
+.stat b{display:block;font:400 clamp(20px,3vw,28px)/1.2 'Press Start 2P',monospace;color:var(--c)}
+.stat span{color:var(--mut);font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:9px;height:9px;background:var(--c,#6c5f95)}
+.scene{background:var(--deep);padding:14px max(2vw,8px) 12px}
+.pan{overflow-x:auto;scrollbar-width:thin}
+.fig{position:relative;max-width:1000px;min-width:600px;margin:0 auto;aspect-ratio:320/168}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.tag{position:absolute;transform:translate(-50%,-50%);background:rgba(18,12,36,.88);border:2px solid var(--c);color:#fff;padding:0 8px;font-size:15px;line-height:1.5;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tag .dot{width:8px;height:8px;background:var(--d)}
+.legend{max-width:1000px;margin:10px auto 0;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--panel);border:2px solid var(--line);border-top:4px solid var(--c);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:21px;line-height:1.1}
+.role{color:var(--mut);font-size:15px;margin-top:-6px}
+.chip{align-self:flex-start;font-size:14px;padding:1px 8px;background:var(--d);color:#140e28;font-weight:600}
+.task{margin:0}
+.meta{color:var(--mut);font-size:14px}
+.bar{height:8px;background:var(--deep);border:1px solid var(--line)}.bar>i{display:block;height:100%;background:var(--c)}
+.vrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:6px 20px;padding:12px 0;border-top:2px solid var(--line)}
+.vrow h3{margin:0;font-size:18px;line-height:1.25}
+.vrow p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.pips{display:flex;gap:3px;margin:6px 0 4px}
+.pip{flex:1;max-width:26px;height:12px;background:var(--deep);border:1px solid var(--line)}
+.pip.on{background:var(--c);border-color:var(--c)}
+.pip.cur{background:var(--c);border-color:#fff;animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.4}}
+.who-key{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mut);font-size:14px;margin:-4px 0 10px}
+.who-key i{display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--c)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:7.5em 5.5em minmax(0,1fr);gap:2px 12px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.who{color:var(--c);font-weight:600}
+.when{color:var(--mut);font-size:15px;white-space:nowrap}
+details summary{cursor:pointer;color:var(--mut);padding:10px 0;min-height:44px}
+details summary:focus-visible{outline:2px solid #ff8a3d;outline-offset:2px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere;color:#d9cfee}
+.empty{color:var(--mut)}
+.cols2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:900px){.cols2{grid-template-columns:1fr}}
+@media(max-width:600px){.vrow{grid-template-columns:1fr}.log li{grid-template-columns:auto minmax(0,1fr)}.log .msg{grid-column:1/-1}.tag{font-size:13px;padding:0 5px}}
+@media(prefers-reduced-motion:reduce){.pip.cur{animation:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Pixel Office</h1>
+  <p class="sub">Kantor Agentic Pixel Animation Studio: empat agen membuat video "Andaikan" dari riset sampai siap unggah. Tiap meja menunjukkan apa yang sedang dikerjakan.</p>
+  <div class="stats">
+    <div class="stat" style="--c:#2ec4b6"><b id="nWork">0</b><span>agen bekerja</span></div>
+    <div class="stat" style="--c:#ff8a3d"><b id="nWait">0</b><span>menunggu keputusan</span></div>
+    <div class="stat" style="--c:#c9a7ff"><b id="nVid">0</b><span>video dalam produksi</span></div>
+    <div class="stat" style="--c:#7bd389"><b id="nDone">0</b><span>siap unggah</span></div>
+  </div>
+  <p class="sub"><span class="live" id="src"><i></i><span>Memuat data…</span></span> · <span id="upd"></span></p>
+</div></header>
+
+<section class="scene" aria-label="Adegan kantor pixel">
+  <div class="pan" tabindex="0" aria-label="Geser untuk melihat seluruh kantor"><div class="fig" id="fig"><canvas id="cv" width="320" height="168" role="img" aria-label="Empat agen di meja kerja masing-masing"></canvas></div></div>
+  <div class="legend">
+    <span>Papan dinding:</span>
+    <span style="--c:#2ec4b6"><i></i>Naskah</span><span style="--c:#f25f5c"><i></i>Animasi</span>
+    <span style="--c:#ff8a3d"><i></i>Suara, render &amp; cover</span><span style="--c:#7bd389"><i></i>Siap unggah</span>
+    <span>· Lampu di atas pintu menyala = ada yang menunggu pemilik</span>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Meja agen</h2>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols2">
+  <div>
+    <h2>Jalur produksi</h2>
+    <div class="who-key" id="key"></div>
+    <div id="pipe"></div>
+  </div>
+  <div>
+    <h2>Catatan kerja</h2>
+    <ol class="log" id="log"></ol>
+    <details>
+      <summary>Cara agen memperbarui kantor ini</summary>
+      <p class="meta">Agen menjalankan <code>node tools/studio.js agent &lt;agen&gt; &lt;status&gt; "&lt;tugas&gt;"</code>
+      dan <code>node tools/studio.js video &lt;nama&gt; &lt;tahap&gt; "&lt;catatan&gt;"</code>. Sutradara menyalin
+      <code>studio/status.json</code> ke halaman ini, jadi papan berubah langsung saat terbuka.</p>
+    </details>
+  </div>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const AG = {
+  'riset-naskah':      { x: 52,  acc: '#2ec4b6', skin: '#e0a878', hair: '#2ec4b6', style: 'hijab',  shirt: '#ef6f9c', prop: 'books' },
+  'checker-reviewer':  { x: 124, acc: '#f25f5c', skin: '#c98b5a', hair: '#1b1b22', style: 'short',  shirt: '#eef0f6', tie: '#f25f5c', glasses: 1, prop: 'stamp' },
+  'visual-animasi':    { x: 196, acc: '#ff8a3d', skin: '#d9a070', hair: '#ff8a3d', style: 'beanie', shirt: '#7b5cd6', prop: 'tablet' },
+  'cover-copywriting': { x: 268, acc: '#ffd166', skin: '#e6b48a', hair: '#5a3524', style: 'bun',    shirt: '#3fa7d6', prop: 'frame' }
+};
+const NAMES = { 'riset-naskah': 'Rina', 'checker-reviewer': 'Cakra', 'visual-animasi': 'Vino', 'cover-copywriting': 'Kara', pemilik: 'Pemilik', sutradara: 'Sutradara' };
+const COLOR = { pemilik: '#c9a7ff', sutradara: '#d9cfee' };
+const col = id => (AG[id] && AG[id].acc) || COLOR[id] || '#d9cfee';
+const STATE = { idle: ['Santai', '#8f86b3'], working: ['Bekerja', '#2ec4b6'], waiting: ['Menunggu', '#ff8a3d'], done: ['Selesai', '#7bd389'], blocked: ['Terhambat', '#f25f5c'] };
+const STAGES = [['ide', 'Ide', 'riset-naskah'], ['naskah', 'Naskah', 'riset-naskah'], ['gerbang-a', 'Cek naskah', 'checker-reviewer'], ['ok-naskah', 'Persetujuan naskah', 'pemilik'],
+  ['animasi', 'Animasi', 'visual-animasi'], ['gerbang-b', 'Cek animasi', 'checker-reviewer'], ['ok-animasi', 'Persetujuan animasi', 'pemilik'], ['suara', 'Suara', 'visual-animasi'],
+  ['render', 'Render', 'visual-animasi'], ['gerbang-c', 'Cek render', 'checker-reviewer'], ['cover', 'Cover & copy', 'cover-copywriting'], ['gerbang-d', 'Cek copy', 'checker-reviewer'],
+  ['siap-unggah', 'Siap unggah', 'pemilik'], ['terbit', 'Terbit', 'pemilik']];
+const SIDX = Object.fromEntries(STAGES.map((s, i) => [s[0], i]));
+const GROUP = st => { const i = SIDX[st] ?? 0; return i <= 3 ? 0 : i <= 6 ? 1 : i <= 11 ? 2 : 3; };
+const FINISHED = st => (SIDX[st] ?? 0) >= 12;
+
+let S = null, live = false;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- waktu ---------- */
+const rel = iso => { const t = Date.parse(iso); if (!t) return ''; const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'baru saja' : m < 60 ? m + ' mnt lalu' : m < 1440 ? Math.round(m / 60) + ' jam lalu' : Math.round(m / 1440) + ' hari lalu'; };
+const stamp = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+
+/* ---------- HTML ---------- */
+function render() {
+  if (!S) return;
+  const vids = S.videos, agents = S.agents;
+  $('#nWork').textContent = agents.filter(a => a.state === 'working').length;
+  $('#nWait').textContent = agents.filter(a => a.state === 'waiting').length + vids.filter(v => v.stage === 'ok-naskah' || v.stage === 'ok-animasi').length;
+  $('#nVid').textContent = vids.filter(v => !FINISHED(v.stage)).length;
+  $('#nDone').textContent = vids.filter(v => v.stage === 'siap-unggah').length;
+  $('#src').style.setProperty('--c', live ? '#2ec4b6' : '#8f86b3');
+  $('#src span').textContent = live ? 'Langsung' : 'Dari file';
+  $('#upd').textContent = 'diperbarui ' + rel(S.updated);
+  const vt = id => (vids.find(v => v.id === id) || {}).title || id;
+
+  $('#fig').querySelectorAll('.tag').forEach(t => t.remove());
+  $('#fig').insertAdjacentHTML('beforeend', Object.entries(AG).map(([id, L]) => {
+    const a = agents.find(x => x.id === id) || { state: 'idle' }, st = STATE[a.state] || STATE.idle;
+    return `<div class="tag" style="left:${L.x / 3.2}%;top:${68 / 1.68}%;--c:${L.acc};--d:${st[1]}"><span class="dot"></span>${esc(NAMES[id])}<span class="nm st">· ${st[0]}</span></div>`;
+  }).join(''));
+
+  $('#cards').innerHTML = Object.keys(AG).map(id => {
+    const a = agents.find(x => x.id === id) || { state: 'idle', task: '' }, st = STATE[a.state] || STATE.idle, L = AG[id];
+    const prog = typeof a.progress === 'number' ? `<div class="bar" aria-label="Kemajuan ${Math.round(a.progress * 100)}%"><i style="width:${Math.round(a.progress * 100)}%"></i></div>` : '';
+    return `<article class="card" style="--c:${L.acc};--d:${st[1]}">
+      <h3>${esc(NAMES[id])}</h3><div class="role">${esc(a.role || '')}</div>
+      <span class="chip">${st[0]}</span><p class="task">${esc(a.task || '—')}</p>${prog}
+      <div class="meta">${a.video ? esc(vt(a.video)) + ' · ' : ''}${esc(rel(a.since))}</div></article>`;
+  }).join('');
+
+  $('#key').innerHTML = ['riset-naskah', 'checker-reviewer', 'visual-animasi', 'cover-copywriting', 'pemilik'].map(id => `<span style="--c:${col(id)}"><i></i>${NAMES[id]}</span>`).join('');
+  const row = v => { const ci = SIDX[v.stage] ?? 0, s = STAGES[ci];
+    return `<div class="vrow"><div><h3>${esc(v.title || v.id)}</h3><p>${esc(v.note || '')}</p></div>
+      <div><span class="chip" style="--d:${col(s[2])}">${s[1]} · ${NAMES[s[2]]}</span>
+      <div class="pips" aria-label="Tahap ${ci + 1} dari ${STAGES.length}">${STAGES.map((p, i) => `<span class="pip ${i < ci ? 'on' : i === ci ? 'cur' : ''}" style="--c:${col(p[2])}" title="${p[1]}"></span>`).join('')}</div>
+      <div class="meta">${esc(rel(v.since))}</div></div></div>`; };
+  const act = vids.filter(v => !FINISHED(v.stage)), fin = vids.filter(v => FINISHED(v.stage));
+  $('#pipe').innerHTML = (act.length ? act.map(row).join('') : '<p class="empty">Belum ada video dalam produksi.</p>') +
+    (fin.length ? `<details><summary>Sudah selesai (${fin.length})</summary>${fin.map(row).join('')}</details>` : '');
+
+  $('#log').innerHTML = [...S.log].sort((a, b) => (Date.parse(b.t) || 0) - (Date.parse(a.t) || 0)).slice(0, 20).map(l => `<li><span class="when">${esc(stamp(l.t))}</span>
+    <span class="who" style="--c:${col(l.agent)}">${esc(NAMES[l.agent] || l.agent)}</span><span class="msg">${esc(l.msg)}</span></li>`).join('') || '<li class="empty">Belum ada catatan.</li>';
+}
+
+/* ---------- pixel ---------- */
+const cv = $('#cv'), X = cv.getContext('2d'), W = 320, H = 168;
+const R = (x, y, w, h, c) => { X.fillStyle = c; X.fillRect(Math.round(x), Math.round(y), w, h); };
+const G = (x, y, rows, c) => rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '1') R(x + i, y + j, 1, 1, c); });
+const GL = { q: ['0110', '1001', '0010', '0000', '0010'], ex: ['1', '1', '1', '0', '1'], ok: ['00001', '00010', '10100', '01000'],
+  z: ['1111', '0010', '0100', '1111'], hg: ['11111', '01110', '00100', '01110', '11111'], dia: ['00100', '01110', '11111', '01110', '00100'] };
+const disc = (cx, cy, r, c) => { for (let dy = -r; dy <= r; dy++) { const w = Math.floor(Math.sqrt(r * r - dy * dy)); R(cx - w, cy + dy, 2 * w + 1, 1, c); } };
+function line(x0, y0, x1, y1, c) { const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy;
+  for (let n = 0; n < 64; n++) { R(x0, y0, 1, 1, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } }
+const VC = ['#ffd166', '#ef6f9c', '#7ec8f0', '#b8f2a0', '#ffbe7a', '#c9a7ff', '#9be3dc', '#ff9f9f', '#ffe27a', '#a7c7ff', '#d4f08c', '#f5f0e1'];
+
+function room(f) {
+  R(0, 0, W, 100, '#3a2768'); for (let x = 0; x < W; x += 40) R(x, 4, 1, 90, '#33225e');
+  R(0, 0, W, 4, '#2a1c4d'); R(0, 94, W, 6, '#24183f'); R(0, 94, W, 1, '#4b3784');
+  for (let y = 100, r = 0; y < H; y += 12, r++) for (let x = -(r % 2) * 10; x < W; x += 20) R(x, y, 20, 12, ((Math.floor((x + 10) / 20) + r) & 1) ? '#1d5c5f' : '#216769');
+  for (let y = 100; y < H; y += 12) R(0, y, W, 1, '#184c4f');
+  const hr = new Date().getHours(), night = hr < 6 || hr >= 18, dusk = hr === 17 || hr === 6;      // jendela ikut jam
+  R(6, 12, 46, 34, '#d9cfee'); R(8, 14, 42, 30, night ? '#141b3d' : dusk ? '#f2a65a' : '#7ec8f0');
+  if (night) [[12, 18], [33, 22], [45, 16], [20, 36], [40, 39], [14, 27]].forEach(([a, b], i) => R(a, b, 1, 1, (f + i * 3) % 11 ? '#ffffff' : '#6677aa'));
+  else { disc(42, 22, 4, '#ffe27a'); const cx = 8 + ((f >> 2) % 46) - 8; R(cx, 32, 10, 3, '#ffffff'); R(cx + 2, 30, 6, 2, '#ffffff'); }
+  R(28, 14, 2, 30, '#d9cfee'); R(8, 28, 42, 2, '#d9cfee'); R(4, 46, 50, 3, '#b8acd6');
+  R(62, 40, 26, 54, '#5a3d2b'); R(64, 42, 22, 52, '#7a543a'); R(67, 46, 16, 19, '#6b4a33'); R(67, 69, 16, 21, '#6b4a33'); R(81, 66, 2, 3, '#ffd166');
+  const ask = S && (S.agents.some(a => a.state === 'waiting') || S.videos.some(v => v.stage === 'ok-naskah' || v.stage === 'ok-animasi'));
+  R(69, 33, 12, 5, '#24183f'); R(70, 34, 10, 3, ask ? ((f >> 1) % 2 ? '#ff8a3d' : '#ffc28f') : '#5b4a7a');
+  if (ask) R(66, 38, 18, 1, 'rgba(255,138,61,.35)');
+  R(100, 14, 30, 38, '#24183f'); R(101, 15, 14, 36, '#7b5cd6'); R(115, 15, 14, 36, '#2ec4b6'); G(113, 30, GL.dia, '#ff8a3d');
+  disc(158, 24, 9, '#24183f'); disc(158, 24, 8, '#f5f0e1');
+  const d = new Date(), mi = d.getMinutes(), ho = d.getHours() % 12 + mi / 60, ang = (v, n) => v / n * 2 * Math.PI - Math.PI / 2;
+  line(158, 24, Math.round(158 + 6 * Math.cos(ang(mi, 60))), Math.round(24 + 6 * Math.sin(ang(mi, 60))), '#24183f');
+  line(158, 24, Math.round(158 + 4 * Math.cos(ang(ho, 12))), Math.round(24 + 4 * Math.sin(ang(ho, 12))), '#f25f5c');
+  board(f);
+  R(304, 84, 10, 10, '#a0522d'); R(303, 82, 12, 3, '#b5653a'); [[307, 68], [302, 72], [311, 73], [305, 76]].forEach(([a, b]) => R(a, b, 4, 8, '#3fae6a'));
+}
+function board(f) {
+  R(184, 8, 116, 50, '#24183f'); R(186, 10, 112, 46, '#f5f3fb');
+  ['#2ec4b6', '#f25f5c', '#ff8a3d', '#7bd389'].forEach((c, i) => { R(187 + i * 28, 11, 26, 3, c); if (i) R(186 + i * 28, 10, 1, 46, '#dcd6ec'); });
+  const n = [0, 0, 0, 0];
+  (S ? S.videos : []).forEach((v, k) => { const g = GROUP(v.stage), m = n[g]++; if (m >= 9) return;
+    const busy = S.agents.some(a => a.state === 'working' && a.video === v.id), x = 189 + g * 28 + (m % 3) * 8, y = 17 + Math.floor(m / 3) * 12 - (busy && (f >> 2) % 2 ? 1 : 0);
+    R(x, y, 7, 8, VC[k % VC.length]); R(x, y, 7, 1, 'rgba(0,0,0,.2)'); if (g < 3) R(x + 3, y, 1, 1, '#f25f5c'); });
+  R(186, 56, 112, 2, '#b8acd6');
+}
+function person(px, t, L, st, f) {
+  t += st === 'idle' ? (f >> 3) % 2 : 0;
+  R(px - 7, t + 9, 14, 14, L.shirt); R(px - 7, t + 9, 14, 1, 'rgba(255,255,255,.18)');
+  if (L.tie) R(px, t + 10, 1, 6, L.tie);
+  if (L.style === 'hijab') { R(px - 5, t - 1, 10, 12, L.hair); R(px - 7, t + 9, 14, 3, L.hair); R(px - 3, t + 1, 6, 7, L.skin); }
+  else { R(px - 4, t, 8, 8, L.skin);
+    if (L.style === 'short') { R(px - 4, t - 1, 8, 3, L.hair); R(px - 4, t + 2, 1, 2, L.hair); R(px + 3, t + 2, 1, 2, L.hair); }
+    if (L.style === 'beanie') { R(px - 5, t - 2, 10, 4, L.hair); R(px - 5, t + 1, 10, 1, '#c9642a'); R(px - 1, t - 3, 2, 1, '#ffd166'); }
+    if (L.style === 'bun') { R(px - 4, t - 1, 8, 3, L.hair); R(px - 2, t - 4, 4, 3, L.hair); R(px - 4, t + 2, 1, 4, L.hair); R(px + 3, t + 2, 1, 4, L.hair); } }
+  const ey = t + 4, ec = '#1a1a2a';
+  if (st === 'idle' || f % 37 === 0) { R(px - 3, ey + 1, 2, 1, ec); R(px + 1, ey + 1, 2, 1, ec); } else { R(px - 2, ey, 1, 2, ec); R(px + 1, ey, 1, 2, ec); }
+  if (L.glasses) { R(px - 3, ey - 1, 3, 1, '#2a2a33'); R(px + 1, ey - 1, 3, 1, '#2a2a33'); R(px, ey - 1, 1, 1, '#2a2a33'); }
+  R(px - 1, t + 6, 2, 1, st === 'blocked' ? '#5a2a2a' : '#a65a5a');
+}
+function hands(px, t, L, st, f) {
+  const sk = L.skin, sh = L.shirt;
+  if (st === 'working') { R(px - 6, t + 14, 2, 4, sh); R(px + 4, t + 14, 2, 4, sh); R(px - 5, t + 19 - f % 2, 3, 2, sk); R(px + 2, t + 18 + f % 2, 3, 2, sk); }
+  else if (st === 'done') { R(px - 5, t + 19, 3, 2, sk); R(px + 6, t + 2, 2, 9, sh); R(px + 5, t - 1, 4, 3, sk); }
+  else if (st === 'waiting') { R(px - 5, t + 19, 3, 2, sk); R(px + 2, t + 10, 2, 7, sh); R(px + 1, t + 8, 3, 2, sk); }
+  else if (st === 'blocked') { R(px - 8, t + 2, 2, 9, sh); R(px + 6, t + 2, 2, 9, sh); R(px - 7, t - 1, 2, 3, sk); R(px + 5, t - 1, 2, 3, sk); }
+  else { R(px - 5, t + 19, 3, 2, sk); R(px + 2, t + 19, 3, 2, sk); }
+}
+function screen(x, y, id, L, st, f) {
+  const w = 20, h = 13;
+  if (st === 'working') {
+    if (id === 'riset-naskah') { R(x, y, w, h, '#e9f1ff'); for (let i = 0; i < 6; i++) { const yy = y + 1 + ((i * 2 + (f >> 1)) % 12); R(x + 2, yy, 5 + (i * 7 + 3) % 8, 1, '#7b8bb0'); }
+      G(x + 14, y + 6, ['0110', '1001', '1001', '0110', '0001'], (f >> 1) % 2 ? '#2ec4b6' : '#1b8f85'); }
+    else if (id === 'checker-reviewer') { R(x, y, w, h, '#fff8e1'); const k = (f >> 2) % 4;
+      for (let i = 0; i < 3; i++) { R(x + 2, y + 1 + i * 4, 3, 3, '#d8c79a'); R(x + 7, y + 2 + i * 4, 10, 1, '#b5a77a'); if (i < k) G(x + 2, y + 1 + i * 4, ['001', '101', '010'], '#2e9e5b'); } }
+    else if (id === 'visual-animasi') { R(x, y, w, h, '#8fd3ff'); R(x, y + 10, w, 3, '#3fae6a'); R(x + 15, y + 2, 3, 3, '#fff4a3');
+      const p = x + (f % 17); R(p, y + 5 + (f >> 1) % 2, 2, 2, '#ffd166'); R(p, y + 7, 2, 3, '#7b5cd6'); }
+    else { R(x, y, 10, h, '#2ec4b6'); R(x + 10, y, 10, h, '#7b5cd6'); G(x + 8, y + 4, GL.dia, (f >> 1) % 2 ? '#ff8a3d' : '#ffb36b'); }
+  } else if (st === 'waiting') { R(x, y, w, h, '#2a1d4f'); G(x + 8, y + 4, GL.hg, (f >> 2) % 2 ? '#ff8a3d' : '#ffc28f'); }
+  else if (st === 'done') { R(x, y, w, h, '#163d2a'); G(x + 8, y + 4, GL.ok, '#7bd389'); }
+  else if (st === 'blocked') { R(x, y, w, h, '#4a1414'); if ((f >> 1) % 2) G(x + 10, y + 4, GL.ex, '#ff6b6b'); }
+  else { R(x, y, w, h, '#0b0f1c'); const t = f >> 1; R(x + (t * 3) % 19, y + (t * 2) % 12, 1, 1, L.acc); }
+}
+function prop(kind, cx, f, st) {
+  if (kind === 'books') { R(cx - 29, 110, 3, 8, '#f25f5c'); R(cx - 26, 112, 3, 6, '#ffd166'); R(cx - 23, 111, 2, 7, '#7b5cd6'); }
+  if (kind === 'stamp') { R(cx - 29, 116, 8, 2, '#f5f0e1'); R(cx - 28, 113, 5, 2, '#f25f5c'); R(cx - 27, 109, 3, 4, '#8a5a3b'); }
+  if (kind === 'tablet') { R(cx - 29, 115, 9, 3, '#24183f'); R(cx - 28, 116, 7, 1, '#7ec8f0'); R(cx - 22, 110, 1, 5, '#ff8a3d'); }
+  if (kind === 'frame') { R(cx - 29, 108, 8, 10, '#5a3524'); R(cx - 28, 109, 3, 8, '#2ec4b6'); R(cx - 25, 109, 3, 8, '#7b5cd6'); R(cx - 26, 112, 1, 2, '#ff8a3d'); }
+  R(cx + 26, 113, 4, 5, '#f5f0e1'); R(cx + 30, 114, 1, 2, '#f5f0e1'); R(cx + 26, 113, 4, 1, '#6b4430');
+  if (st === 'idle') R(cx + 27, 109 - (f >> 1) % 3, 1, 2, 'rgba(255,255,255,.55)');
+}
+function bubble(px, t, st, f) {
+  const bx = px + 5, by = t - 13;
+  if (st === 'idle') { const k = f % 12; G(bx + (k >> 2), by + 6 - (k >> 1), GL.z, `rgba(230,225,255,${(1 - k / 12).toFixed(2)})`); return; }
+  R(bx, by, 11, 9, '#24183f'); R(bx + 1, by + 1, 9, 7, '#ffffff'); R(bx + 1, by + 9, 2, 1, '#24183f'); R(bx + 1, by + 8, 2, 1, '#ffffff');
+  if (st === 'working') for (let i = 0; i <= (f >> 1) % 3; i++) R(bx + 2 + i * 3, by + 4, 2, 2, '#24183f');
+  if (st === 'waiting') G(bx + 4, by + 2, GL.q, '#ff8a3d');
+  if (st === 'done') G(bx + 3, by + 2, GL.ok, '#2e9e5b');
+  if (st === 'blocked') G(bx + 5, by + 2, GL.ex, '#f25f5c');
+}
+function station(id, f) {
+  const L = AG[id], a = (S && S.agents.find(x => x.id === id)) || { state: 'idle' }, st = STATE[a.state] ? a.state : 'idle', cx = L.x, px = cx - 12, t = 96;
+  R(cx - 31, 138, 62, 4, 'rgba(0,0,0,.22)');
+  R(px - 8, 99, 16, 19, '#2b2b44'); R(px - 7, 100, 14, 17, '#3d3d5c');
+  person(px, t, L, st, f);
+  R(cx + 2, 100, 24, 17, '#1b1b2a'); R(cx + 12, 117, 3, 1, '#1b1b2a'); screen(cx + 4, 102, id, L, st, f);
+  R(cx - 30, 118, 60, 3, '#b07a50'); R(cx - 30, 121, 60, 17, '#8a5a3b'); R(cx - 30, 121, 60, 1, '#6b4430');
+  R(cx - 28, 138, 3, 4, '#5a3a26'); R(cx + 25, 138, 3, 4, '#5a3a26'); R(cx + 2, 124, 22, 8, '#7c5034'); R(cx + 12, 127, 3, 1, '#d9b38c');
+  R(px - 6, 117, 12, 1, '#d8d8e8');
+  prop(L.prop, cx, f, st); hands(px, t, L, st, f); bubble(px, t, st, f);
+  if (typeof a.progress === 'number') { R(cx - 26, 133, 26, 3, '#3b2418'); R(cx - 26, 133, Math.round(26 * Math.max(0, Math.min(1, a.progress))), 3, L.acc); }
+}
+let dx = 150, dTarget = 150, dWait = 0, dIdx = 0;
+function director(f) {
+  const ag = S ? S.agents : [], working = ag.filter(a => a.state === 'working' && AG[a.id]);
+  const ask = ag.some(a => a.state === 'waiting') || (S && S.videos.some(v => v.stage === 'ok-naskah' || v.stage === 'ok-animasi'));
+  if (Math.abs(dx - dTarget) < 2) { dx = dTarget; if (--dWait <= 0) { dIdx++;
+      const spots = working.length ? working.map(a => AG[a.id].x - 2) : ask ? [75, 150] : [40, 112, 184, 256];
+      dTarget = spots[dIdx % spots.length]; dWait = working.length ? 40 : 24; } }
+  else dx += Math.sign(dTarget - dx) * 2;
+  const x = Math.round(dx), walk = dx !== dTarget, l = walk ? f % 2 : 0, y = 140;
+  R(x - 5, 160, 11, 2, 'rgba(0,0,0,.28)');
+  R(x - 3, y + 13, 2, 6 - l, '#2b2d42'); R(x + 1, y + 13, 2, 5 + l, '#2b2d42'); R(x - 4, y + 19 - l, 3, 1, '#111'); R(x + 1, y + 18 + l, 3, 1, '#111');
+  R(x - 4, y + 6, 8, 8, '#3a3f5c'); R(x - 4, y + 6, 8, 1, '#4e557a');
+  R(x - 3, y, 6, 6, '#d6a274'); R(x - 4, y - 1, 8, 2, '#ff8a3d'); R(x + 3, y, 3, 1, '#ff8a3d');
+  R(x - 2, y + 2, 1, 1, '#1a1a2a'); R(x + 1, y + 2, 1, 1, '#1a1a2a');
+  R(x + 3, y + 7, 4, 5, '#f5f0e1'); R(x + 4, y + 6, 2, 1, '#8a8a99'); R(x + 4, y + 9, 2, 1, '#b5b5c5');
+}
+let f = 0, last = 0;
+function draw() { X.clearRect(0, 0, W, H); room(f); Object.keys(AG).forEach(id => station(id, f)); director(f); }
+function loop(t) { if (t - last > 140) { last = t; f++; draw(); } requestAnimationFrame(loop); }
+if (reduce) { draw(); setInterval(draw, 30000); } else requestAnimationFrame(loop);
+
+/* ---------- data: database halaman (langsung) atau status.json ---------- */
+function setData(d, src) {
+  if (!d || !Array.isArray(d.agents)) return;
+  S = { agents: d.agents, videos: Array.isArray(d.videos) ? d.videos : [], log: Array.isArray(d.log) ? d.log : [], updated: d.updated };
+  live = src === 'live'; render(); if (reduce) draw();
+}
+async function fromFile() { if (live) return; try { const r = await fetch('status.json', { cache: 'no-store' }); if (r.ok) setData(await r.json(), 'file'); } catch (e) {} }
+fromFile(); setInterval(fromFile, 8000); setInterval(render, 30000);
+const slow = setTimeout(() => { if (!S) $('#src span').textContent = 'Data belum bisa dimuat'; }, 10000);
+(async () => { try {
+  if (!window.claude || !claude.use) return;
+  const db = await claude.use('db'); if (!db) return;
+  db.doc('studio/status').onSnapshot(s => { if (s.exists) { clearTimeout(slow); setData(s.data(), 'live'); } }, () => {});
+} catch (e) {} })();
+}
+</script>
+</body>
+</html>
