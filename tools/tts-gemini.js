@@ -1,6 +1,6 @@
 // Suara narasi lewat Gemini TTS (Google AI Studio): alternatif gratis untuk ElevenLabs, dengan kuota harian terbatas.
 //
-//   node tools/tts-gemini.js --list                                  -> model TTS yang tersedia
+//   node tools/tts-gemini.js --list                                  -> model TTS yang tersedia (bawaan: gemini-3.8-flash-tts)
 //   node tools/tts-gemini.js <suara> <out-dir> <lines.json> [--model m] [--style "..."]
 //        suara: Charon, Algieba, Sadaltager, Iapetus, Orus, ... (30 suara bawaan)
 //        lines.json = [["k-08", "teks ucapan"], ...]  -> <out-dir>/<id>.mp3 per kalimat
@@ -16,14 +16,14 @@ const API = 'https://generativelanguage.googleapis.com/v1beta';
 const headers = { 'Content-Type': 'application/json', ...(process.env.GEMINI_API_KEY ? { 'x-goog-api-key': process.env.GEMINI_API_KEY } : {}) };
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
-const MODEL = opt('--model', 'gemini-2.5-flash-preview-tts');
-const STYLE = opt('--style', 'Read aloud in Indonesian, as a warm, steady storyteller, clear and lively:');
+const MODEL = opt('--model', 'gemini-3.8-flash-tts');
+const STYLE = opt('--style', ''); // instruksi gaya bisa ikut terbaca; kosong = teks saja
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function synth(voice, text) {
   for (let i = 0; i < 6; i++) {
     const r = await fetch(`${API}/models/${MODEL}:generateContent`, { method: 'POST', headers, body: JSON.stringify({
-      contents: [{ parts: [{ text: `${STYLE}\n${text}` }] }],
+      contents: [{ parts: [{ text: STYLE ? `${STYLE}\n${text}` : text }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
     }) });
     if (r.ok) {
