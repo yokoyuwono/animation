@@ -1,9 +1,19 @@
 # Agentic Pixel Animation Studio
 
 Studio pembuat video "Andaikan" dengan 4 agen. Sesi utama Claude berperan sebagai **Sutradara**: membagi tugas ke agen,
-menjaga urutan gerbang, dan melapor singkat ke pemilik. Agen ada di `.claude/agents/`.
+menjaga urutan gerbang, dan melapor singkat ke pemilik.
 
-| Agen | Nama | Tugas | Menulis |
+## Susunan file (agen ⇄ skill terpisah)
+```
+.claude/agents/<agen>.md          identitas + izin alat saja (jarang diubah)
+.claude/skills/<agen>/SKILL.md    SOP lengkap agen itu (ubah di sini bila aturan berubah)
+.claude/skills/studio-status/     aturan status Pixel Office (dipakai semua agen)
+```
+- Mengubah aturan satu agen = edit satu `SKILL.md` saja. Agen dan skill lain tidak tersentuh.
+- Sutradara juga bisa memakai skill yang sama langsung (tool `Skill`) tanpa memanggil agen.
+- Lampiran tambahan untuk satu skill (contoh, templat, daftar cek) disimpan di folder skill itu sendiri.
+
+| Agen & skill | Nama | Tugas | Menulis |
 |---|---|---|---|
 | `riset-naskah` | Rina | ide, riset fakta, skema bab, naskah | `stories/<nama>.riset.md`, `.plan.md`, `.naskah.md` |
 | `checker-reviewer` | Cakra | cek mutu di Gerbang A–D, LULUS/PERBAIKI | `stories/<nama>.review.md` |
