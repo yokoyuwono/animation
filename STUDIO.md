@@ -69,5 +69,13 @@ Sinkron ke halaman (agar berubah langsung tanpa terbit ulang):
 2. `db_get` artifact `f6b2ab70-1915-4445-b14a-1fca313abed2`, path `studio/status` → ambil `version`.
 3. `db_write` op `set`, path `studio/status`, `data` = JSON tadi, `ifVersion` = version tadi.
 
+Dashboard (non-pixel kecuali adegan kantor):
+- kotak **Perlu keputusanmu** untuk menyetujui atau meminta revisi
+- formulir **Kirim perintah** dengan antrian (`perintah/<id>` di database halaman)
+- **Generator cepat**: Claude di halaman membuat ide, judul & hook, atau caption, lalu hasilnya bisa dijadikan perintah
+
+Perintah membangunkan sesi Claude yang aktif lewat komentar. Bila tidak ada sesi aktif, perintah menunggu di antrian
+sampai pemilik menulis "cek antrian". Cara memprosesnya ada di skill `studio-status`.
+
 Sutradara menyinkronkan paling tidak di tiap serah-terima antar agen. Agen yang punya tool database boleh menyinkronkan sendiri saat kerja panjang.
 Status juga ikut di-commit (`studio/status.json`) supaya tersimpan di repo.

@@ -49,3 +49,19 @@ Bila tool database artifact tersedia:
 
 Bila tool database tidak tersedia, cukup perbarui file. Sutradara akan menyinkronkan di serah-terima berikutnya.
 `studio/status.json` ikut di-commit bersama hasil kerja.
+
+## Antrian perintah dari dashboard (khusus Sutradara)
+Pemilik bisa menyetujui, minta revisi, dan memberi perintah langsung dari Pixel Office. Tiap perintah disimpan di
+database halaman sebagai `perintah/<id>`:
+`{ id, aksi, label, agen, video, pilihan, catatan, status, dibuat, balasan }`.
+- `aksi`: ide, naskah, animasi, suara, render, cover, cek, setujui, revisi, terbit, lain.
+- `status`: antri → dikerjakan → selesai | ditolak (pemilik bisa mengubahnya jadi dibatalkan).
+
+Cara memproses:
+1. Perintah yang dikirim saat sesi aktif membangunkan Sutradara sebagai komentar di artifact. Baca dengan `read_comments`.
+   Bila pemilik menulis "cek antrian", baca semuanya dengan `db_list` collection `perintah` dan ambil yang `status: "antri"`.
+2. Sebelum mulai, `db_write` op `merge` dengan `ifVersion` dari versi terakhir: `status: "dikerjakan"`, `balasan` berisi rencana singkat.
+3. Jalankan alur seperti biasa (agen, gerbang Cakra, kredit ElevenLabs hanya untuk aksi `suara` dengan pilihan ElevenLabs).
+   `setujui`/`revisi` = keputusan pemilik di gerbang itu. `terbit` = pindahkan video ke tahap `terbit`.
+4. Setelah selesai: `status: "selesai"` (atau `"ditolak"` beserta alasannya), dan `balasan` 1 kalimat berisi hasil + link.
+   Balas juga di utas komentarnya dengan `reply_comment` bila perintah datang lewat komentar. Lalu sinkronkan `studio/status`.
