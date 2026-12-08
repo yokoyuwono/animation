@@ -19,6 +19,13 @@ if (typeof CHARACTERS !== 'undefined') Object.assign(CHARACTERS, {
   raya:        { body: BOY_BODY,  legs: BOY_LEGS,  colors: { H: '#1a1c2c', R: '#ff77a8', B: '#41a6f6' } },   // anak Nayla, 2 th
   pelamar_a:   { body: BOY_BODY,  legs: BOY_LEGS,  colors: { H: '#1a1c2c', R: '#e8eef4', B: '#2b2a36' } },
   pelamar_b:   { body: GIRL_BODY, legs: GIRL_LEGS, colors: { H: '#5d3a1a', R: '#e8eef4', B: '#29366f' } },
+  // bab 4–14
+  nayla_ojek:  { body: BOY_BODY,  legs: BOY_LEGS,  colors: { H: '#1a1c2c', R: '#257179', B: '#2b2a36' } },   // 27 th (CEMAS): helm + jaket ojek polos
+  darman_tua_pikul: { body: BOY_BODY, legs: BOY_LEGS, colors: { H: '#c2c3c7', R: '#566c86', B: '#4a4f5c' } }, // 59 th, masih memanggul karung
+  bidan:       { body: GIRL_BODY, legs: GIRL_LEGS, colors: { H: '#ff77a8', R: '#f4f4f4', B: '#29366f' } },   // bidan posyandu
+  ibu_muda:    { body: GIRL_BODY, legs: GIRL_LEGS, colors: { H: '#41a6f6', R: '#ffcd75', B: '#5d3a1a' } },   // ibu di posyandu
+  ojek_warga:  { body: BOY_BODY,  legs: BOY_LEGS,  colors: { H: '#1a1c2c', R: '#e4a63a', B: '#2b2a36' } },   // pelanggan warung: ojek
+  anak_sekolah:{ body: BOY_BODY,  legs: BOY_LEGS,  colors: { H: '#1a1c2c', R: '#f4f4f4', B: '#e43b44' } },   // seragam SD
 });
 if (typeof HD_LOOK !== 'undefined') Object.assign(HD_LOOK, {
   nayla_kecil: { hair: 'kuncir', top: 'kaos', legs: 'skirt' },
@@ -32,6 +39,12 @@ if (typeof HD_LOOK !== 'undefined') Object.assign(HD_LOOK, {
   raya:        { hair: 'short', top: 'kaos', legs: 'shorts' },
   pelamar_a:   { hair: 'short', top: 'kemeja', tie: '#29366f', map: '#ef7d57' },
   pelamar_b:   { hair: 'hijab', top: 'kemeja', legs: 'skirt', hairColor: '#5d3a1a', map: '#ef7d57' },
+  nayla_ojek:  { hair: 'helm', top: 'jaket' },
+  darman_tua_pikul: { hair: 'short', top: 'kaos', kumis: true, skin: 'tan', pikul: '#d8c8a0' },
+  bidan:       { hair: 'hijab', top: 'kemeja', legs: 'skirt' },
+  ibu_muda:    { hair: 'hijab', top: 'blus', legs: 'dress' },
+  ojek_warga:  { hair: 'helm', top: 'jaket', skin: 'tan' },
+  anak_sekolah:{ hair: 'short', top: 'seragam', legs: 'shorts' },
 });
 
 function build2045Textures(scene) {
@@ -215,7 +228,7 @@ function build2045Textures(scene) {
     P.rect(6, 4, 1, 14, 'rgba(0,0,0,0.12)');
   });
   // air banjir/rob (lapisan transparan bergelombang): air_banjir 40 tinggi (lama), air_rob 64 tinggi (cukup untuk 9:16 vLow)
-  [['air_banjir', 40], ['air_rob', 64]].forEach(([key, hh]) => make(key, 200, hh, (P, W, H) => {
+  [['air_banjir', 40], ['air_rob', 64], ['air_dalam', 120]].forEach(([key, hh]) => make(key, 200, hh, (P, W, H) => {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const top = 4 + Math.round(Math.sin(x * 0.12) * 2 + Math.sin(x * 0.05) * 1.5);
       if (y < top) continue;
@@ -223,4 +236,196 @@ function build2045Textures(scene) {
     }
     const r = mapRand(9); for (let i = 0; i < 90 * hh / 40; i++) { const x = Math.floor(r() * W), y = 10 + Math.floor(r() * (H - 12)); P.rect(x, y, 4 + Math.floor(r() * 8), 1, 'rgba(200,230,250,0.6)'); }
   }, false));
+
+  // ================= BAB 4–14 =================
+  // ---------- peta ----------
+  make('pipa_top', 120, 4, (P, W, H) => {                                                                            // pipa air bersih (tampak atas)
+    P.rect(0, 3, W, 5, '#2f6fbf'); P.rect(0, 3, W, 1, '#9fd4ff'); P.rect(0, 7, W, 1, '#1d4f8f');
+    for (let x = 8; x < W; x += 36) { P.rect(x, 1, 4, 9, '#5fcde4'); P.rect(x, 1, 4, 1, '#d8f4ff'); }                 // sambungan
+  });
+  make('pompa_top', 8, 8, (P, W, H) => {                                                                             // sumur bor (tampak atas)
+    P.shadowEll(10, 14, 8, 4, 0.3); P.ell(10, 10, 7, 7, '#8a8f99'); P.ell(10, 10, 5, 5, '#3b5dc9'); P.ell(9, 9, 2, 2, '#7fa3f0');
+    P.rect(14, 2, 5, 9, '#4a4f5c'); P.rect(14, 2, 5, 1, '#8a8f99');
+  });
+  // ---------- pesisir (tampak samping) ----------
+  make('tanggul', 96, 26, (P, W, H) => {                                                                             // tanggul laut: pagar + jalan di atas, dinding beton
+    const top = 12;
+    for (let x = 4; x < W; x += 20) { P.rect(x, 0, 3, top, '#c2c3c7'); P.rect(x, 0, 1, top, '#f4f4f4'); }           // tiang pagar
+    P.rect(0, 2, W, 2, '#e8e8ec'); P.rect(0, 7, W, 2, '#c2c3c7');                                                       // pagar
+    P.rect(0, top, W, 8, '#d0d0d6'); P.rect(0, top, W, 2, '#f4f4f4'); P.rect(0, top + 7, W, 1, '#8a8f99');               // jalan di atas tanggul
+    P.rect(0, top + 8, W, H - top - 8, '#a8a8ae'); P.noise(0, top + 8, W, H - top - 8, '#a8a8ae', '#9a9aa2', 0.12, 21);
+    for (let x = 0; x < W; x += 30) P.rect(x, top + 8, 1, H - top - 8, '#8a8f99');                                     // sambungan panel
+    for (let y = top + 22; y < H; y += 14) P.rect(0, y, W, 1, '#94949c');
+    P.rect(0, H - 8, W, 8, '#7a7f8c'); P.noise(0, H - 8, W, 8, '#7a7f8c', '#4f7a4f', 0.15, 22);                         // kaki tanggul berlumut
+    [[18, top + 30, 2], [70, top + 26, 3], [150, top + 34, 2], [200, top + 28, 3]].forEach(([x, y, w]) => P.rect(x, y, w, 6, '#86868e'));
+  });
+  make('cipratan', 40, 18, (P, W, H) => {                                                                           // ombak pecah di atas tanggul
+    [[20, 34, 16, 10], [46, 26, 18, 14], [74, 30, 16, 12], [36, 16, 10, 8], [60, 12, 10, 8]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, '#c4eef5'));
+    [[20, 32, 12, 7], [46, 24, 14, 10], [74, 28, 12, 8], [60, 10, 6, 5]].forEach(([x, y, rx, ry]) => P.ell(x, y, rx, ry, '#ffffff'));
+    [[8, 8], [88, 14], [30, 4], [80, 4], [52, 2]].forEach(([x, y]) => P.rect(x, y, 3, 3, '#ffffff'));
+  }, false);
+  make('bata', 20, 5, (P, W, H) => {                                                                                 // dua lapis bata merah
+    P.rect(0, 0, W, H, '#d8c8a8');
+    for (let r = 0; r < 2; r++) for (let x = (r ? -6 : 0); x < W; x += 12) {
+      P.rect(x + 1, r * 6 + 1, 10, 5, '#b1503c'); P.rect(x + 1, r * 6 + 1, 10, 1, '#d47a5a'); P.rect(x + 1, r * 6 + 5, 10, 1, '#8a3a2c');
+    }
+  });
+  make('pompa_air', 12, 16, (P, W, H) => {                                                                           // pompa air tanah (sumur bor) + pipa
+    P.shadow(2, H - 3, W - 2, 3, 0.3);
+    P.rect(12, 18, 6, H - 18, '#8a8f99'); P.rect(12, 18, 2, H - 18, '#c2c3c7');                                        // pipa masuk tanah
+    P.rect(4, 8, 22, 12, '#3b5dc9'); P.rect(4, 8, 22, 2, '#7fa3f0'); P.rect(4, 18, 22, 2, '#29366f');                    // mesin
+    for (let x = 7; x < 24; x += 4) P.rect(x, 11, 2, 6, '#29366f');
+    P.rect(24, 12, 6, 4, '#8a8f99'); P.rect(26, 4, 4, 10, '#8a8f99'); P.rect(26, 4, 4, 1, '#c2c3c7');                      // pipa keluar
+    P.rect(2, 2, 8, 6, '#e4a63a'); P.rect(3, 3, 3, 2, '#fff3b0');                                                         // saklar
+  });
+  // ---------- kerja ----------
+  make('kereta_samping', 120, 24, (P, W, H) => {                                                                     // kereta komuter (tampak samping), 2 gerbong
+    for (const x0 of [0, 150]) {
+      const w = 148;
+      P.rect(x0 + 2, 6, w - 4, 46, '#f4f4f4'); P.rect(x0 + 2, 6, w - 4, 3, '#ffffff'); P.rect(x0 + 2, 46, w - 4, 6, '#c2c3c7');
+      P.rect(x0 + 2, 34, w - 4, 6, '#2a8a8f'); P.rect(x0 + 2, 40, w - 4, 2, '#5fcde4');
+      for (let x = x0 + 12; x < x0 + w - 16; x += 22) hdWindow(P, x, 13, 16, 15, { glass: '#7fc8f8', frame: '#29366f' });
+      for (const dx of [40, 98]) { P.rect(x0 + dx, 12, 10, 34, '#c2c3c7'); P.rect(x0 + dx + 1, 13, 8, 20, '#9fd4ff'); }   // pintu
+      for (const dx of [18, 40, w - 40, w - 18]) { P.ell(x0 + dx, 54, 6, 5, '#2b2a36'); P.ell(x0 + dx, 54, 2, 2, '#8a8f99'); }
+    }
+    P.rect(W - 8, 14, 6, 18, '#2a8a8f'); P.rect(W - 4, 30, 3, 4, '#fff3b0');                                             // moncong + lampu
+    P.rect(0, 57, W, 3, '#4a4f5c');                                                                                       // rel
+  });
+  make('kunci', 8, 10, (P, W, H) => {
+    for (let y = -7; y <= 7; y++) for (let x = -7; x <= 7; x++) { const d = Math.hypot(x, y); if (d <= 6.4 && d >= 3) P.px(10 + x, 7 + y, d < 4 ? '#e4a63a' : x + y < -3 ? '#fff3b0' : '#ffcd75'); }
+    P.rect(9, 12, 3, 12, '#ffcd75'); P.rect(9, 12, 1, 12, '#fff3b0'); P.rect(12, 18, 4, 2, '#e4a63a'); P.rect(12, 22, 3, 2, '#e4a63a');
+    P.rect(4, 1, 2, 4, '#e43b44');                                                                                        // gantungan
+  });
+  // ---------- jendela bonus demografi (raksasa) ----------
+  const jendela = mode => (P, W, H) => {
+    const open = mode !== 'tutup';
+    const F = '#8b5a2b', F2 = '#5d3a1a', F3 = '#c9a46a';
+    const cx = W / 2, ox = 30, ow = W - 60, oy = 18, oh = H - 34;                                                         // lubang jendela
+    P.rect(ox - 8, oy - 8, ow + 16, oh + 16, F); P.rect(ox - 8, oy - 8, ow + 16, 3, F3); P.rect(ox - 8, oy + oh + 5, ow + 16, 3, F2);
+    for (let y = 0; y < oy; y++) { const half = Math.round((ow / 2 + 8) * Math.sqrt(Math.max(0, 1 - ((oy - y) / oy) ** 2))); P.rect(cx - half, y, half * 2, 1, y < 3 ? F3 : F); }   // lengkung atas
+    if (open) {
+      for (let y = oy; y < oy + oh; y++) P.rect(ox, y, ow, 1, hdMix('#9fd4ff', '#fff3b0', (y - oy) / oh * 0.7));       // langit terang
+      P.ell(cx, oy + oh - 18, 16, 16, '#ffe08a'); P.ell(cx, oy + oh - 18, 11, 11, '#fff3b0');                            // matahari terbit
+      P.rect(ox, oy + oh - 14, ow, 14, '#38b764'); P.rect(ox, oy + oh - 14, ow, 2, '#7ae08a');                          // bukit
+      for (const x of [ox + 14, ox + ow - 30]) { P.rect(x, oy + oh - 30, 12, 16, '#e8dcc0'); for (let y = oy + oh - 27; y < oy + oh - 16; y += 5) P.rect(x + 2, y, 8, 2, '#7fc8f8'); }   // gedung jauh
+      // daun jendela terbuka ke samping (dilihat miring); 'separuh' -> daun kiri sudah menutup
+      if (mode === 'separuh') {
+        P.rect(ox, oy, ow / 2, oh, '#a8744a'); for (let x = ox + 3; x < ox + ow / 2 - 2; x += 7) P.rect(x, oy, 1, oh, '#8b5a2b');
+        P.rect(ox + 4, oy + 6, ow / 2 - 8, oh / 2 - 9, '#8b5a2b'); P.rect(ox + 4, oy + oh / 2 + 3, ow / 2 - 8, oh / 2 - 9, '#8b5a2b');
+      }
+      for (const s of (mode === 'separuh' ? [1] : [-1, 1])) for (let y = oy - 6; y < oy + oh + 6; y++) {
+        const x0 = s < 0 ? ox - 30 : ox + ow + 8;
+        for (let x = 0; x < 22; x++) P.px(x0 + (s < 0 ? x : 21 - x), y + Math.round(x * 0.25), x % 7 === 0 ? F2 : x < 3 ? F3 : '#a8744a');
+      }
+    } else {
+      for (const s of [0, 1]) {                                                                                           // dua daun jendela tertutup
+        const x0 = ox + s * ow / 2;
+        P.rect(x0, oy, ow / 2, oh, '#a8744a');
+        for (let x = x0 + 3; x < x0 + ow / 2 - 2; x += 7) P.rect(x, oy, 1, oh, '#8b5a2b');
+        P.rect(x0 + 4, oy + 6, ow / 2 - 8, oh / 2 - 9, '#8b5a2b'); P.rect(x0 + 4, oy + oh / 2 + 3, ow / 2 - 8, oh / 2 - 9, '#8b5a2b');
+        P.rect(x0 + 6, oy + 8, ow / 2 - 12, oh / 2 - 13, '#9a6a40'); P.rect(x0 + 6, oy + oh / 2 + 5, ow / 2 - 12, oh / 2 - 13, '#9a6a40');
+      }
+      P.rect(cx - 1, oy, 2, oh, F2); P.rect(cx - 5, oy + oh / 2 - 3, 10, 6, '#c2c3c7'); P.rect(cx - 2, oy + oh / 2 - 1, 4, 2, '#4a4f5c');   // gerendel
+    }
+    P.rect(ox - 14, oy + oh + 6, ow + 28, 6, F3); P.rect(ox - 14, oy + oh + 11, ow + 28, 2, F2);                          // ambang
+  };
+  make('jendela_buka', 64, 56, jendela('buka'));
+  make('jendela_separuh', 64, 56, jendela('separuh'));
+  make('jendela_tutup', 64, 56, jendela('tutup'));
+  // ---------- warung 2045 ----------
+  make('buku_utang', 12, 5, (P, W, H) => {
+    P.rect(1, 3, W - 2, H - 4, '#f4ecd8'); for (let y = 5; y < H - 2; y += 2) P.rect(2, y, W - 5, 1, '#d8cfb8');
+    P.rect(0, 1, W, 3, '#b13e53'); P.rect(0, H - 2, W, 2, '#b13e53'); P.rect(W - 3, 1, 3, H - 1, '#7a2434');
+  });
+  make('buku_utang_tebal', 12, 12, (P, W, H) => {
+    P.rect(1, 3, W - 2, H - 4, '#f4ecd8'); for (let y = 5; y < H - 2; y += 2) P.rect(2, y, W - 5, 1, y % 6 === 1 ? '#c8bfa8' : '#e0d8c0');
+    for (const [y, c] of [[9, '#ffcd75'], [15, '#41a6f6'], [21, '#ef7d57']]) P.rect(W - 6, y, 6, 3, c);                  // kertas selip
+    P.rect(0, 1, W, 3, '#b13e53'); P.rect(0, H - 2, W, 2, '#b13e53'); P.rect(W - 3, 1, 3, H - 1, '#7a2434');
+  });
+  make('piring_kecap', 14, 7, (P, W, H) => {                                                                         // nasi + kecap, tanpa lauk
+    P.ell(17, 12, 16, 4, '#c2c3c7'); P.ell(17, 11, 15, 4, '#f4f4f4'); P.ell(17, 11, 11, 2, '#e8e8ec');
+    P.ell(15, 8, 8, 5, '#ffffff'); P.ell(14, 6, 5, 3, '#f8f8f8');
+    [[12, 6, 5], [15, 8, 6], [18, 5, 3]].forEach(([x, y, w]) => P.rect(x, y, w, 1, '#3a2418'));
+    P.ell(20, 9, 2, 1, '#5d3a1a');
+  });
+  make('kecap', 4, 11, (P, W, H) => {
+    P.rect(3, 8, 5, H - 9, '#2b1a12'); P.rect(3, 8, 1, H - 9, '#5d3a1a'); P.rect(4, 3, 3, 6, '#2b1a12'); P.rect(4, 1, 3, 2, '#e43b44');
+    P.rect(3, 14, 5, 6, '#ffcd75'); P.rect(4, 16, 3, 1, '#b13e53');
+  });
+  make('panci', 12, 7, (P, W, H) => {
+    P.rect(4, 5, 22, 12, '#a8a8ae'); P.rect(4, 5, 22, 2, '#e4e4e8'); P.rect(22, 5, 4, 12, '#8a8f99');
+    P.rect(2, 3, 26, 3, '#c2c3c7'); P.rect(12, 0, 6, 3, '#4a4f5c'); P.rect(0, 9, 4, 2, '#4a4f5c'); P.rect(26, 9, 4, 2, '#4a4f5c');
+  });
+  make('tas_ungsi', 12, 10, (P, W, H) => {                                                                           // buntelan kain pengungsi
+    P.shadow(2, H - 3, W - 2, 3, 0.3);
+    P.ell(15, 15, 13, 9, '#3b5dc9'); P.ell(13, 13, 9, 6, '#5a7fe0'); for (let i = 0; i < 6; i++) P.px(8 + i * 3, 12 + (i % 2) * 4, '#ffcd75');
+    P.rect(11, 2, 8, 6, '#3b5dc9'); P.rect(9, 4, 4, 3, '#29366f'); P.rect(18, 4, 4, 3, '#29366f');                        // simpul
+  });
+  // ---------- kesehatan ----------
+  make('obat', 8, 7, (P, W, H) => {
+    P.rect(2, 4, 10, 13, '#f4f4f4'); P.rect(2, 4, 2, 13, '#ffffff'); P.rect(3, 1, 8, 4, '#e43b44');
+    P.rect(4, 8, 6, 4, '#38b764'); P.rect(6, 7, 2, 6, '#f4f4f4');
+    P.rect(13, 9, 6, 8, '#c2c3c7'); for (const [x, y] of [[14, 10], [17, 10], [14, 14], [17, 14]]) P.rect(x, y, 2, 2, '#ffcd75');   // strip pil
+  });
+  make('timbangan', 18, 9, (P, W, H) => {                                                                            // timbangan bayi
+    P.shadow(2, H - 3, W - 2, 3, 0.3);
+    P.ell(22, 7, 20, 6, '#f4f4f4'); P.ell(22, 8, 18, 4, '#d8e4f0');                                                       // baki
+    P.rect(6, 12, 34, 9, '#41a6f6'); P.rect(6, 12, 34, 2, '#9fd4ff'); P.rect(6, 19, 34, 2, '#2f6fbf');
+    P.rect(16, 14, 14, 5, '#1a1c2c'); P.rect(18, 15, 10, 3, '#a7f070');
+  });
+  make('buku_kia', 8, 10, (P, W, H) => {
+    P.rect(1, 1, W - 2, H - 2, '#ff77a8'); P.rect(1, 1, 3, H - 2, '#d04f86'); P.rect(6, 4, W - 9, 6, '#ffffff');
+    P.ell(12, 16, 3, 3, '#ffcd75'); P.ell(12, 16, 1, 1, '#ef7d57');
+  });
+  const kms = ok => (P, W, H) => {                                                                                  // grafik pertumbuhan (KMS)
+    P.rect(0, 0, W, H, '#fbf6e8'); P.rect(0, 0, W, 7, ok ? '#38b764' : '#e43b44'); for (let x = 4; x < W - 10; x += 6) P.rect(x, 2, 4, 3, '#ffffff');
+    const band = (y0, col) => { for (let x = 6; x < W - 4; x++) { const y = Math.round(y0 - (x - 6) * 0.42); P.rect(x, y, 1, 8, col); } };
+    band(H - 12, '#ffcd75'); band(H - 20, '#a7f070'); band(H - 28, '#a7f070');
+    P.rect(6, 9, 1, H - 13, '#8a8f99'); P.rect(6, H - 4, W - 10, 1, '#8a8f99');
+    const pts = ok ? [[10, H - 22], [20, H - 26], [30, H - 30], [40, H - 34], [52, H - 40]] : [[10, H - 22], [20, H - 22], [30, H - 18], [40, H - 15], [52, H - 12]];
+    for (let i = 0; i < pts.length - 1; i++) P.line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], '#29366f', 2);
+    const [lx, ly] = pts[pts.length - 1]; P.ell(lx, ly, 3, 3, ok ? '#1d6a40' : '#e43b44'); P.px(lx - 1, ly - 1, '#ffffff');
+  };
+  make('kms_ok', 26, 20, kms(true));
+  make('kms_bawah', 26, 20, kms(false));
+  make('posyandu', 76, 44, (P, W, H) => {
+    P.shadow(4, H - 3, W - 4, 3, 0.25);
+    P.rect(6, 22, W - 12, H - 24, '#f4ecd8'); P.noise(6, 22, W - 12, H - 24, '#f4ecd8', '#e8dcc0', 0.1, 31); P.rect(W - 12, 22, 6, H - 24, '#d8c8a8');
+    for (let y = 0; y < 18; y++) P.rect(Math.max(0, 12 - y), 6 + y, W - Math.max(0, 12 - y) * 2, 1, y % 3 === 2 ? '#1d5f63' : '#2a8a8f');   // atap
+    P.rect(W / 2 - 50, 26, 100, 14, '#ff77a8'); P.rect(W / 2 - 48, 28, 96, 10, '#ffffff');                                 // papan POSYANDU
+    for (let x = W / 2 - 42; x < W / 2 + 40; x += 8) P.rect(x, 30, 6, 6, '#d04f86');
+    hdWindow(P, 18, 50, 26, 22, { glass: '#9fd4ff', curtain: '#ff77a8' }); hdWindow(P, W - 46, 50, 26, 22, { glass: '#9fd4ff', curtain: '#ff77a8' });
+    hdDoor(P, W / 2 - 12, 52, 24, H - 55, '#2a8a8f');
+    for (let x = 10; x < W - 10; x += 14) P.rect(x, H - 4, 8, 2, '#ff77a8');                                              // bendera kecil di bawah
+    hdBush(P, 10, H - 6); hdBush(P, W - 12, H - 6);
+  });
+  // ---------- bab 12–14 ----------
+  make('piring_nasi', 14, 7, (P, W, H) => {                                                                          // nasi putih saja
+    P.ell(17, 12, 16, 4, '#c2c3c7'); P.ell(17, 11, 15, 4, '#f4f4f4'); P.ell(17, 11, 11, 2, '#e8e8ec');
+    P.ell(16, 8, 8, 5, '#ffffff'); P.ell(15, 6, 5, 3, '#f8f8f8'); P.px(13, 5, '#e8e8ec'); P.px(18, 7, '#e8e8ec');
+  });
+  make('tiang_ukur', 6, 40, (P, W, H) => {                                                                           // tiang ukur muka air/tanah
+    P.rect(5, 0, 6, H, '#f4f4f4'); P.rect(5, 0, 2, H, '#ffffff'); P.rect(10, 0, 1, H, '#c2c3c7');
+    for (let y = 0; y < H; y += 10) P.rect(5, y, 6, 5, '#e43b44');
+    for (let y = 0; y < H; y += 5) P.rect(11, y, 3, 1, '#1a1c2c');
+    P.rect(3, H - 3, 10, 3, '#4a4f5c');
+  });
+  make('garis_tengah', 2, 120, (P, W, H) => {
+    for (let y = 0; y < H; y += 14) P.rect(0, y, W, 9, '#f4f4f4');
+  }, false);
+  make('kabut_cemas', 96, 150, (P, W, H) => { P.rect(0, 0, W, H, 'rgba(42,53,80,0.38)'); }, false);
+  make('catatan', 120, 84, (P, W, H) => {                                                                            // buku catatan Andi (terbuka)
+    P.shadow(6, H - 6, W - 6, 6, 0.35);
+    P.rect(4, 4, W - 8, H - 10, '#fbf6e8'); P.rect(4, 4, W - 8, 3, '#ffffff'); P.rect(W - 8, 4, 4, H - 10, '#e8dcc0');
+    for (let y = 30; y < H - 10; y += 18) P.rect(16, y, W - 32, 1, '#a8c8e8');
+    P.rect(30, 8, 2, H - 16, '#f0a0a8');                                                                                  // garis margin
+    for (let y = 14; y < H - 12; y += 12) { P.ell(10, y, 3, 3, '#8a8f99'); P.ell(10, y, 1, 1, '#4a4f5c'); }              // spiral
+    P.rect(W - 60, 10, 46, 8, '#ffcd75');                                                                                 // stiker judul
+  });
+  make('kotak_suara', 12, 12, (P, W, H) => {                                                                         // kotak suara netral (tanpa logo)
+    P.shadow(2, H - 3, W - 2, 3, 0.3);
+    P.rect(2, 6, W - 4, H - 8, '#c2c3c7'); P.rect(2, 6, W - 4, 2, '#e8e8ec'); P.rect(W - 6, 6, 4, H - 8, '#8a8f99');
+    P.rect(8, 9, W - 16, 3, '#1a1c2c'); P.rect(12, 0, 8, 10, '#f4f4f4'); P.rect(13, 2, 6, 1, '#8a8f99'); P.rect(13, 4, 4, 1, '#8a8f99');
+    P.rect(8, 16, W - 16, 8, '#29366f');
+  });
 }

@@ -2,3 +2,4 @@ renders/*_paket.zip
 renders/**/*.up.mp4
 renders/*.up.mp4
 studio/lib/*/
+tools/.*_tmp.js

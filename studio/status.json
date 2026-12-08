@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08T14:59:38+00:00",
+ "updated": "2026-12-08T14:59:52+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
    "state": "working",
-   "task": "tanpa-nyamuk selesai; naskah lain masih ditulis",
-   "video": "tanpa-nyamuk",
+   "task": "tanpa-uang-tunai selesai; borobudur masih ditulis",
+   "video": "borobudur-hari-ini",
    "progress": null,
-   "since": "2026-12-08T14:58:38+00:00"
+   "since": "2026-12-08T14:59:52+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -61,8 +61,8 @@
    "id": "tanpa-uang-tunai",
    "title": "Andaikan Uang Tunai Dihapus Besok Pagi",
    "stage": "naskah",
-   "note": "Rina meriset & menulis naskah",
-   "since": "2026-12-08T14:46:36+00:00"
+   "note": "Riset+skema+naskah draf 1 jadi (11 bab, ±7,6 mnt, 8 short), siap Gerbang A",
+   "since": "2026-12-08T14:59:42+00:00"
   },
   {
    "id": "proklamasi-1945",
@@ -178,26 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-07T12:18:40+00:00",
-   "agent": "visual-animasi",
-   "msg": "7 video siap unggah di-upscale ke 1080p (gratis)"
-  },
-  {
-   "t": "2026-12-08T04:21:43+00:00",
-   "agent": "sutradara",
-   "msg": "Tab Animasi di Pixel Office: 14 cerita, 59 bab bisa diputar langsung"
-  },
-  {
-   "t": "2026-12-08T08:09:03+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Terlempar ke Roma 50 M: render — Long 16:9 + 9:16 bersuara jadi · short, thumbnail & caption belum · cabang romawi-kuno"
-  },
-  {
-   "t": "2026-12-08T08:09:03+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Aku Satu-satunya Pria di Dunia: ok-animasi — Draf 16:9 tanpa suara · menunggu review · cabang andaikan-satu-pria"
-  },
   {
    "t": "2026-12-08T08:09:03+00:00",
    "agent": "sutradara",
@@ -377,6 +357,26 @@
    "t": "2026-12-08T14:59:38+00:00",
    "agent": "checker-reviewer",
    "msg": "Mulai: Gerbang A naskah tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-08T14:59:42+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Naskah draf 1 Tanpa Uang Tunai siap Gerbang A"
+  },
+  {
+   "t": "2026-12-08T14:59:42+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Uang Tunai Dihapus Besok Pagi: naskah — Riset+skema+naskah draf 1 jadi (11 bab, ±7,6 mnt, 8 short), siap Gerbang A"
+  },
+  {
+   "t": "2026-12-08T14:59:42+00:00",
+   "agent": "riset-naskah",
+   "msg": "tanpa-uang-tunai: riset, plan, naskah draf 1 selesai"
+  },
+  {
+   "t": "2026-12-08T14:59:52+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: tanpa-uang-tunai selesai; borobudur masih ditulis"
   }
  ]
 }
