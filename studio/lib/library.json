@@ -1,0 +1,626 @@
+{
+ "updated": "2026-12-08T04:09:27.350Z",
+ "player": "https://claude.ai/artifact/8rpomo7GzqcbnZqkKaTstX",
+ "stories": [
+  {
+   "id": "motor-listrik",
+   "title": "Motor Listrik dan Bumi",
+   "stage": "",
+   "note": "",
+   "long": [],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "120 juta motor jadi listrik"
+    },
+    {
+     "id": "bab-2",
+     "title": "Apa yang keluar dari knalpot"
+    },
+    {
+     "id": "bab-3",
+     "title": "Listriknya dari mana"
+    },
+    {
+     "id": "bab-4",
+     "title": "Harga tersembunyi baterai"
+    },
+    {
+     "id": "bab-5",
+     "title": "Apakah Bumi lebih baik"
+    }
+   ]
+  },
+  {
+   "id": "perang-dunia",
+   "title": "Perang Dunia dan Indonesia",
+   "stage": "",
+   "note": "",
+   "long": [],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Indonesia di pihak mana"
+    },
+    {
+     "id": "bab-2",
+     "title": "Pelajaran Perang Dunia II"
+    },
+    {
+     "id": "bab-3",
+     "title": "Laut kita tidak bisa netral"
+    },
+    {
+     "id": "bab-4",
+     "title": "Dari dompet sampai dapur"
+    },
+    {
+     "id": "bab-5",
+     "title": "Indonesia untung dari perang"
+    },
+    {
+     "id": "bab-6",
+     "title": "Perang tanpa peluru"
+    },
+    {
+     "id": "bab-7",
+     "title": "Kalau ancaman sampai ke sini"
+    },
+    {
+     "id": "bab-8",
+     "title": "Apa yang bisa kita siapkan"
+    }
+   ]
+  },
+  {
+   "id": "paylater",
+   "title": "Paylater vs Menabung",
+   "stage": "siap-unggah",
+   "note": "Long + 6 short + thumbnail + paket",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/paylater_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/paylater_long_9x16.mp4",
+     "draf": false
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Gaji sama, nasib beda"
+    },
+    {
+     "id": "bab-2",
+     "title": "Gali lubang tutup lubang"
+    },
+    {
+     "id": "bab-3",
+     "title": "Saat musibah datang"
+    },
+    {
+     "id": "bab-4",
+     "title": "KPR ditolak gara-gara paylater"
+    },
+    {
+     "id": "bab-5",
+     "title": "Kenapa bisa begini"
+    },
+    {
+     "id": "bab-6",
+     "title": "4 aturan aman paylater"
+    }
+   ]
+  },
+  {
+   "id": "wapres-kosong",
+   "title": "Andaikan Kursi Wapres Kosong",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/wapres-kosong_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/wapres-kosong_long_9x16.mp4",
+     "draf": false
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Satu surat, satu kursi kosong"
+    },
+    {
+     "id": "bab-2",
+     "title": "Aturan 60 hari"
+    },
+    {
+     "id": "bab-3",
+     "title": "1998 vs 2001"
+    },
+    {
+     "id": "bab-4",
+     "title": "Dampak politik"
+    },
+    {
+     "id": "bab-5",
+     "title": "Investor benci ketidakpastian"
+    },
+    {
+     "id": "bab-6",
+     "title": "Dampaknya ke dompet kita"
+    },
+    {
+     "id": "bab-7",
+     "title": "Kalau dua kursi kosong"
+    },
+    {
+     "id": "bab-8",
+     "title": "Bukan kursinya, tapi kepastiannya"
+    }
+   ]
+  },
+  {
+   "id": "mbg-berhenti",
+   "title": "Andaikan MBG Berhenti Besok",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/mbg-berhenti_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/mbg-berhenti_long_9x16.mp4",
+     "draf": false
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "58 juta piring kosong"
+    },
+    {
+     "id": "bab-2",
+     "title": "Seberapa besar MBG?"
+    },
+    {
+     "id": "bab-3",
+     "title": "Sari dan bekal Rp300 ribu"
+    },
+    {
+     "id": "bab-4",
+     "title": "Bu Tini kehilangan honor"
+    },
+    {
+     "id": "bab-5",
+     "title": "Pembeli raksasa bernama MBG"
+    },
+    {
+     "id": "bab-6",
+     "title": "Kasus keracunan"
+    },
+    {
+     "id": "bab-7",
+     "title": "Hemat Rp600 miliar sehari?"
+    },
+    {
+     "id": "bab-8",
+     "title": "Bukan saklar lampu"
+    }
+   ]
+  },
+  {
+   "id": "tanpa-gunung-api",
+   "title": "Andaikan Indonesia Tanpa Gunung Berapi",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-gunung-api_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-gunung-api_long_9x16.mp4",
+     "draf": false
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Semua gunung api padam"
+    },
+    {
+     "id": "bab-2",
+     "title": "127 gunung api aktif"
+    },
+    {
+     "id": "bab-3",
+     "title": "Hidup tanpa letusan"
+    },
+    {
+     "id": "bab-4",
+     "title": "Gunung yang mengisi piring"
+    },
+    {
+     "id": "bab-5",
+     "title": "Listrik dari perut bumi"
+    },
+    {
+     "id": "bab-6",
+     "title": "Bromo, Ijen, Toba, dan kopi"
+    },
+    {
+     "id": "bab-7",
+     "title": "Indonesia mungkin tidak ada"
+    },
+    {
+     "id": "bab-8",
+     "title": "Tetangga galak tapi dermawan"
+    }
+   ]
+  },
+  {
+   "id": "ojol-libur",
+   "title": "Andaikan Ojol Libur Sebulan",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/ojol-libur_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/ojol-libur_long_9x16.mp4",
+     "draf": false
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Kota tanpa jaket hijau"
+    },
+    {
+     "id": "bab-2",
+     "title": "Seberapa besar ojol?"
+    },
+    {
+     "id": "bab-3",
+     "title": "Bang Udin, driver ojol"
+    },
+    {
+     "id": "bab-4",
+     "title": "Warung Mak Ijah sepi"
+    },
+    {
+     "id": "bab-5",
+     "title": "Nadia dan jalanan macet"
+    },
+    {
+     "id": "bab-6",
+     "title": "Twist: yang justru untung"
+    },
+    {
+     "id": "bab-7",
+     "title": "Hari ke-30"
+    },
+    {
+     "id": "bab-8",
+     "title": "Jembatan bernama ojol"
+    }
+   ]
+  },
+  {
+   "id": "internet-mati",
+   "title": "Andaikan Internet Mati Seminggu",
+   "stage": "siap-unggah",
+   "note": "Long + 8 short + thumbnail + paket",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/internet-mati_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/internet-mati_long_9x16.mp4",
+     "draf": false
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Sinyal hilang"
+    },
+    {
+     "id": "bab-2",
+     "title": "Seberapa tergantung kita?"
+    },
+    {
+     "id": "bab-3",
+     "title": "Pak Hasan dan QRIS"
+    },
+    {
+     "id": "bab-4",
+     "title": "Toko online Kak Rara"
+    },
+    {
+     "id": "bab-5",
+     "title": "Dafa dan layanan publik"
+    },
+    {
+     "id": "bab-6",
+     "title": "Twist: rumah Nenek Sum"
+    },
+    {
+     "id": "bab-7",
+     "title": "Hari ke-7"
+    },
+    {
+     "id": "bab-8",
+     "title": "Baru terasa saat padam"
+    }
+   ]
+  },
+  {
+   "id": "tanpa-nasi",
+   "title": "Andaikan Berhenti Makan Nasi Setahun",
+   "stage": "render",
+   "note": "Suara + animasi jadi · belum dirender",
+   "long": [],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Piring tanpa nasi"
+    },
+    {
+     "id": "bab-2",
+     "title": "Seberapa besar nasi?"
+    },
+    {
+     "id": "bab-3",
+     "title": "Pak Wiryo, petani padi"
+    },
+    {
+     "id": "bab-4",
+     "title": "Penggantinya dari mana?"
+    },
+    {
+     "id": "bab-5",
+     "title": "Twist: pangan lokal bangkit"
+    },
+    {
+     "id": "bab-6",
+     "title": "Bu Endang dan warteg"
+    },
+    {
+     "id": "bab-7",
+     "title": "Bulan ke-12"
+    },
+    {
+     "id": "bab-8",
+     "title": "Nasi dan piring kita"
+    }
+   ]
+  },
+  {
+   "id": "tanpa-koruptor",
+   "title": "Andaikan Indonesia Tanpa Koruptor",
+   "stage": "render",
+   "note": "Suara + animasi jadi · render dihentikan, belum diulang",
+   "long": [],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Kota yang tiba-tiba jujur"
+    },
+    {
+     "id": "bab-2",
+     "title": "Seberapa besar korupsi kita?"
+    },
+    {
+     "id": "bab-3",
+     "title": "Jalan Pak Slamet"
+    },
+    {
+     "id": "bab-4",
+     "title": "Sekolah Dinda"
+    },
+    {
+     "id": "bab-5",
+     "title": "Bu Wati urus izin"
+    },
+    {
+     "id": "bab-6",
+     "title": "Twist: yang justru rugi"
+    },
+    {
+     "id": "bab-7",
+     "title": "Tahun ke-5"
+    },
+    {
+     "id": "bab-8",
+     "title": "Koruptor itu siapa?"
+    }
+   ]
+  },
+  {
+   "id": "genz-milenial",
+   "title": "Andaikan Gen Z vs Milenial Terdampar",
+   "stage": "siap-unggah",
+   "note": "Long + 12 short + thumbnail + paket",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/genz-milenial_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/genz-milenial_long_9x16.mp4",
+     "draf": false
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Dua kapal karam"
+    },
+    {
+     "id": "tahun-1",
+     "title": "Tahun 1: malam pertama"
+    },
+    {
+     "id": "tahun-2",
+     "title": "Tahun 2: kerja tanpa hiburan"
+    },
+    {
+     "id": "tahun-3",
+     "title": "Tahun 3: lapar membuat ribut"
+    },
+    {
+     "id": "tahun-4",
+     "title": "Tahun 4: kemarau"
+    },
+    {
+     "id": "tahun-5",
+     "title": "Tahun 5: memikul air"
+    },
+    {
+     "id": "tahun-6",
+     "title": "Tahun 6: yang malas tapi minta jatah"
+    },
+    {
+     "id": "tahun-7",
+     "title": "Tahun 7: tukar yang adil"
+    },
+    {
+     "id": "tahun-8",
+     "title": "Tahun 8: badai"
+    },
+    {
+     "id": "tahun-9",
+     "title": "Tahun 9: wabah"
+    },
+    {
+     "id": "tahun-10",
+     "title": "Tahun 10: dua pulau bertemu"
+    },
+    {
+     "id": "penutup",
+     "title": "Siapa yang bertahan?"
+    }
+   ]
+  },
+  {
+   "id": "rupiah-7000",
+   "title": "Andaikan Rupiah Menjadi Rp7.000 Lagi",
+   "stage": "ok-animasi",
+   "note": "9 bab animasi jadi · menunggu review pemilik, belum ada suara",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/rupiah-7000_draf_16x9.mp4",
+     "draf": true
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Malam di meja makan"
+    },
+    {
+     "id": "bab-2",
+     "title": "Pagi di pom bensin"
+    },
+    {
+     "id": "bab-3",
+     "title": "Dapur Bu Sri"
+    },
+    {
+     "id": "bab-4",
+     "title": "HP Bima"
+    },
+    {
+     "id": "bab-5",
+     "title": "Pabrik Dina"
+    },
+    {
+     "id": "bab-6",
+     "title": "Kebun kopi Pak Harun"
+    },
+    {
+     "id": "bab-7",
+     "title": "Tabungan umrah Bu Sri"
+    },
+    {
+     "id": "bab-8",
+     "title": "Bulan ke-6"
+    },
+    {
+     "id": "bab-9",
+     "title": "Kembali ke meja makan"
+    }
+   ]
+  },
+  {
+   "id": "indonesia-2045",
+   "title": "Indonesia 2045: Emas atau Cemas?",
+   "stage": "animasi",
+   "note": "Bab 1–3 dari 14 jadi · draf MP4 tanpa suara",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/indonesia-2045_draf_16x9.mp4",
+     "draf": true
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/indonesia-2045_draf_9x16.mp4",
+     "draf": true
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Dua masa depan"
+    },
+    {
+     "id": "bab-2",
+     "title": "Kampung Muara, 2026"
+    },
+    {
+     "id": "bab-3",
+     "title": "Janji besar 2045"
+    }
+   ]
+  },
+  {
+   "id": "tanpa-aturan",
+   "title": "Andaikan Kamu Terlempar ke Dunia Tanpa Aturan",
+   "stage": "",
+   "note": "",
+   "long": [],
+   "chapters": [
+    {
+     "id": "uji-gaya",
+     "title": "Uji gaya: perempatan"
+    }
+   ]
+  }
+ ]
+}
