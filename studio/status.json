@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08T09:09:06+00:00",
+ "updated": "2026-12-08T09:12:20+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "idle",
-   "task": "Menunggu ide atau topik baru",
+   "state": "working",
+   "task": "Riset 3 ide Andaikan baru",
    "video": "",
-   "progress": null,
-   "since": "2026-12-06T09:00:00+07:00"
+   "progress": 0.1,
+   "since": "2026-12-08T09:09:56+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -60,9 +60,9 @@
   {
    "id": "semua-kaya",
    "title": "Andaikan Semua Orang Kaya Raya",
-   "stage": "ok-animasi",
-   "note": "Draf 16:9 tanpa suara + thumbnail kasar · menunggu review · cabang andaikan-semua-kaya",
-   "since": "2026-12-08T08:09:03+00:00"
+   "stage": "suara",
+   "note": "Animasi disetujui · suara: ±2.900 kredit ElevenLabs (sisa 57, reset 16 Des) atau Gemini gratis · cabang andaikan-semua-kaya",
+   "since": "2026-12-08T09:12:20+00:00"
   },
   {
    "id": "satu-pria",
@@ -241,6 +241,26 @@
    "t": "2026-12-08T09:09:06+00:00",
    "agent": "sutradara",
    "msg": "Naskah Proklamasi 1945 disetujui lewat dashboard, diteruskan ke chat Proklamasi"
+  },
+  {
+   "t": "2026-12-08T09:09:44+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Menyusun 3 ide naskah baru (perintah dashboard)"
+  },
+  {
+   "t": "2026-12-08T09:09:56+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset 3 ide Andaikan baru"
+  },
+  {
+   "t": "2026-12-08T09:12:20+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Kaya Raya: suara — Animasi disetujui · suara: ±2.900 kredit ElevenLabs (sisa 57, reset 16 Des) atau Gemini gratis · cabang andaikan-semua-kaya"
+  },
+  {
+   "t": "2026-12-08T09:12:20+00:00",
+   "agent": "sutradara",
+   "msg": "Animasi Semua Kaya disetujui lewat dashboard; suara menunggu pilihan (ElevenLabs 16 Des / Gemini)"
   }
  ]
 }
