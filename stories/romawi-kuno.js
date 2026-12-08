@@ -107,7 +107,18 @@ const SP = {
   'r-82':  ['Kalau kamu terlempar, ilmu apa yang kamu pakai? Tulis di komentar.', 'Kalau kamu terlempar, ilmu apa yang kamu pakai? Tulis di komentar.'],
   'r-83':  ['Tag temanmu yang bakal langsung menyerah di arena!', 'Tag temanmu yang bakal langsung menyerah di arena!'],
 };
-const C = (id, cues = [], extra = {}) => ({ caption: SP[id][0], vo: id, speak: SP[id][1], cues, ...extra });
+// VO_TUNDA: kredit ElevenLabs habis (reset 16 Des) → kalimat tanpa suara diganti sementara:
+//  pembuka/CTA khusus short dilewati dan short memakai kalimat jembatan long; r-78 jadi judul layar tanpa narasi.
+//  Setelah suaranya dibuat: set VO_TUNDA = false lalu render ulang.
+const VO_TUNDA = true;
+const LEWATI = ['r-28s', 'r-37s', 'r-47s', 'r-55s', 'r-64s', 'r-78s', 'r-83'];
+const UNTUK_SEMUA = ['r-28', 'r-37', 'r-47', 'r-55', 'r-64', 'r-82'];
+const C = (id, cues = [], extra = {}) => {
+  if (VO_TUNDA && LEWATI.includes(id)) return { wait: 0 };
+  if (VO_TUNDA && id === 'r-78') return { title: 'BISA BERTAHAN HIDUP?', sub: 'Orang modern di Roma kuno', dark: false, size: 22, dur: 2600 };
+  if (VO_TUNDA && UNTUK_SEMUA.includes(id)) { const { only, ...rest } = extra; extra = rest; }
+  return { caption: SP[id][0], vo: id, speak: SP[id][1], cues, ...extra };
+};
 
 const VERT = typeof location !== 'undefined' && location.hash.split('--')[1] === 'v';
 const FITW = VERT ? undefined : 'width';
@@ -137,6 +148,7 @@ function peta(steps, { c = { x: 96, y: 54, zoom: 1 }, transition = 'clouds', clo
 // ---------- adegan dekat: jalan Roma tampak samping ----------
 const JALAN = [{ sprite: 'jalan_batu', x: 96, y: 108, depth: 2.5 }];
 const CAM_DEKAT = VERT ? { x: 96, y: 72, zoom: 1.3 } : { x: 96, y: 71, zoom: 1.4 };
+const CAM_ARENA = VERT ? { x: 96, y: 90, zoom: 1.05 } : CAM_DEKAT;   // 9:16: arena dilihat lebih lebar & rendah agar gladiator di atas teks kata kunci
 const r = (id, sprite, x, ex = {}) => ({ id, sprite, x, y: 94, ...ex });
 const LAPAR = (value, ex = {}) => ({ meter: 'LAPAR', value, color: MERAH, ...ex });
 const PELUANG = (value, ex = {}) => ({ meter: 'PELUANG HIDUP', value, color: '#38b764', text: `${Math.round(value * 100)}%`, ...ex });
@@ -155,7 +167,7 @@ const LUDUS_MALAM = [...[{ sprite: 'jalan_batu', x: 96, y: 108, depth: 2.5 }],
   { sprite: 'gagang_obor', x: 56, y: 66, depth: 3 }, { sprite: 'api_obor_0', anim: 'api_obor', x: 56, y: 56, depth: 3.1 },
   { sprite: 'gagang_obor', x: 146, y: 66, depth: 3 }, { sprite: 'api_obor_0', anim: 'api_obor', x: 146, y: 56, depth: 3.1 }];
 const LUDUS_PETA = { x: 97, y: 24 };
-const X = v => VERT ? Math.round(96 + (v - 96) * 0.4) : v;   // 9:16: rapatkan posisi aksi ke tengah layar
+const X = v => VERT ? Math.round(96 + (v - 96) * 0.25) : v;   // 9:16: rapatkan posisi aksi ke tengah layar
 const petaLudus = { sprite: 'ludus_peta', x: 98, y: 21, scale: 0.5, center: true, depth: 1.5 };
 
 const STORY = {
@@ -609,7 +621,7 @@ const STORY = {
 
         // 3) Di dalam arena: tribun bersorak, duel murmillo vs thraex (musik arena)
         {
-          transition: 'zoom', music: 'arena', sky: 'day', noHills: true, fit: FITW, camera: CAM_DEKAT, clock: 'HARI 15', meter: LAPAR(1, { text: 'KRITIS' }),
+          transition: 'zoom', music: 'arena', sky: 'day', noHills: true, fit: FITW, camera: CAM_ARENA, clock: 'HARI 15', meter: LAPAR(1, { text: 'KRITIS' }),
           props: [
             { sprite: 'tribun_0', anim: 'tribun', x: 96, y: 88, depth: 2 },
             { sprite: 'velarium', x: 96, y: 26, depth: 2.1 },
@@ -856,7 +868,7 @@ const STORY = {
           actors: [ r('dimas', 'dimas_duduk', 74, { name: 'Dimas', tag: 'DIMAS', tagColor: UNGU }) ],
           steps: [
             C('r-48', [
-              { at: 0, move: 'g1', to: 124, dur: 900 }, { at: 0, move: 'g2', to: 140, dur: 900 },
+              { at: 0, move: 'g1', to: X(124), dur: 900 }, { at: 0, move: 'g2', to: X(140), dur: 900 },
               { at: 'menonton', kw: '*MENGAMATI*' }, { at: 'menonton', emote: 'dimas', icon: 'question', dur: 900 },
               { at: 'gladiator', swap: 'g1', to: 'gl_murmillo_serang' }, { at: 'gladiator', pop: 'denting' },
               { at: 'berlatih', swap: 'g1', to: 'gl_murmillo' }, { at: 'berlatih', swap: 'g2', to: 'gl_thraex_serang' }, { at: 'berlatih', pop: 'denting' },
@@ -885,7 +897,7 @@ const STORY = {
           steps: [
             C('r-50', [
               { at: 0, say: 'varus', text: 'Bruno, Taurus!', dur: 1300, shout: true },
-              { at: 'bruno', move: 'bruno', to: 134, dur: 1300 }, { at: 'bruno', kw: 'BRUNO · *7× MENANG*' },
+              { at: 'bruno', move: 'bruno', to: X(134), dur: 1300 }, { at: 'bruno', kw: 'BRUNO · *7× MENANG*' },
               { at: 'banteng', label: 'BRUNO "SI BANTENG"', x: X(134), y: 50, bg: MERAH, size: 15, dur: 0 }, { at: 'banteng', shake: 200 },
               ...[0, 1, 2, 3, 4, 5, 6].map(i => ({ at: i < 3 ? 'juara' : i < 5 ? 'tujuh' : 'kali', pop: `p${i}` })),
               { at: 'juara', emote: 'dimasR', icon: 'sweat', dur: 1200 },
@@ -910,7 +922,7 @@ const STORY = {
           steps: [
             C('r-51', [
               { at: 0, kw: 'SELALU *MENYERBU*' },
-              { at: 'bruno', swap: 'bruno', to: 'gl_bruno_serang' }, { at: 'bruno', move: 'bruno', to: 146, dur: 700 },
+              { at: 'bruno', swap: 'bruno', to: 'gl_bruno_serang' }, { at: 'bruno', move: 'bruno', to: X(146), dur: 700 },
               { at: 'menyerbu', pop: 'denting' }, { at: 'menyerbu', shake: 220 }, { at: 'menyerbu', jump: 'g1', times: 1, height: 4 },
               { at: 'awal', pop: 'papanB' }, { at: 'pertama', emote: 'dimas', icon: 'note', dur: 900 },
             ]),
@@ -923,7 +935,7 @@ const STORY = {
             C('r-53', [
               { at: 0, kw: 'PUTAR *KIRI*' }, { at: 0, hide: 'napas', dur: 200 },
               { at: 'ketiga', label: '3. SELALU PUTAR KE KIRI', x: X(96), y: 58, bg: '#4a3b28', size: 15, dur: 0 },
-              { at: 'memutar', pop: 'panah' }, { at: 'memutar', move: 'bruno', to: 118, dur: 900 },
+              { at: 'memutar', pop: 'panah' }, { at: 'memutar', move: 'bruno', to: X(118), dur: 900 },
             ]),
             { wait: 900 },
             C('r-54', [
@@ -949,7 +961,7 @@ const STORY = {
 
         // 2) Arena: missio (minta ampun), kaisar Claudius & retiarius tanpa helm
         {
-          transition: 'zoom', music: 'arena', sky: 'day', noHills: true, fit: FITW, camera: CAM_DEKAT, clock: 'BULAN 2', meter: PELUANG(0.35),
+          transition: 'zoom', music: 'arena', sky: 'day', noHills: true, fit: FITW, camera: CAM_ARENA, clock: 'BULAN 2', meter: PELUANG(0.35),
           props: [...ARENA,
             { id: 'sec', sprite: 'gl_secutor', x: X(112), y: 102, depth: 10, flip: true },
             { id: 'ret', sprite: 'ret_berlutut', x: X(86), y: 102, depth: 10 },
@@ -1075,7 +1087,7 @@ const STORY = {
 
         // 2) Duel di arena
         {
-          transition: 'zoom', music: 'arena', sky: 'day', noHills: true, fit: FITW, camera: CAM_DEKAT, clock: 'BULAN 3', meter: PELUANG(0.55),
+          transition: 'zoom', music: 'arena', sky: 'day', noHills: true, fit: FITW, camera: CAM_ARENA, clock: 'BULAN 3', meter: PELUANG(0.55),
           props: [...ARENA,
             { sprite: 'gerbang_arena', x: X(14), y: 92, depth: 2.6 }, { sprite: 'gerbang_arena', x: X(178), y: 92, depth: 2.6 },
             { id: 'dimasR', sprite: 'gl_dimas_ret', x: X(14), y: 102, depth: 10, hidden: true },
@@ -1090,8 +1102,8 @@ const STORY = {
           actors: [],
           steps: [
             C('r-65', [
-              { at: 0, kw: '*ARENA*' }, { at: 0, show: 'dimasR', dur: 300 }, { at: 0, move: 'dimasR', to: 60, dur: 1500 },
-              { at: 0, show: 'bruno', dur: 300 }, { at: 0, move: 'bruno', to: 132, dur: 1500 },
+              { at: 0, kw: '*ARENA*' }, { at: 0, show: 'dimasR', dur: 300 }, { at: 0, move: 'dimasR', to: X(60), dur: 1500 },
+              { at: 0, show: 'bruno', dur: 300 }, { at: 0, move: 'bruno', to: X(132), dur: 1500 },
               { at: 'ribuan', label: 'RIBUAN PENONTON', x: X(150), y: 44, bg: GELAP, size: 14, dur: 0 }, { at: 'bersorak', shake: 200 },
             ]),
             { clearLabels: true },
@@ -1104,28 +1116,28 @@ const STORY = {
             { wait: 700 },
             { clearLabels: true },
             C('r-67', [
-              { at: 0, kw: 'BRUNO *MENYERBU*' }, { at: 0, swap: 'bruno', to: 'gl_bruno_serang' }, { at: 0, move: 'bruno', to: 78, dur: 1100 },
-              { at: 'menyerbu', raise: 'dimasR', to: 94, dur: 500 }, { at: 'menyerbu', move: 'dimasR', to: 96, dur: 700 },
+              { at: 0, kw: 'BRUNO *MENYERBU*' }, { at: 0, swap: 'bruno', to: 'gl_bruno_serang' }, { at: 0, move: 'bruno', to: X(78), dur: 1100 },
+              { at: 'menyerbu', raise: 'dimasR', to: 94, dur: 500 }, { at: 'menyerbu', move: 'dimasR', to: X(96), dur: 700 },
               { at: 'persis', label: 'CATATAN 1: BENAR', x: X(96), y: 60, bg: '#38b764', size: 14, dur: 0 },
             ]),
             { together: [{ face: 'bruno', dir: 'right' }, { face: 'dimasR', dir: 'left' }, { raise: 'dimasR', to: 102, dur: 400 }, { swap: 'bruno', to: 'gl_bruno' }, { wait: 400 }] },
             { clearLabels: true },
             C('r-68', [
               { at: 0, kw: 'PUTAR *KANAN*' }, { at: 0, pop: 'panah' },
-              { at: 'mundur', move: 'dimasR', to: 124, dur: 900 }, { at: 'mundur', move: 'bruno', to: 100, dur: 1100 },
-              { at: 'selalu', raise: 'dimasR', to: 95, dur: 400 }, { at: 'selalu', move: 'dimasR', to: 150, dur: 900 },
+              { at: 'mundur', move: 'dimasR', to: X(124), dur: 900 }, { at: 'mundur', move: 'bruno', to: X(100), dur: 1100 },
+              { at: 'selalu', raise: 'dimasR', to: 95, dur: 400 }, { at: 'selalu', move: 'dimasR', to: X(150), dur: 900 },
               { at: 'kanan.', label: 'BRUNO SELALU KE KIRI', x: X(110), y: 60, bg: GELAP, size: 13, dur: 0 },
             ]),
             { together: [{ hide: 'panah', dur: 200 }, { raise: 'dimasR', to: 102, dur: 300 }, { face: 'dimasR', dir: 'left' }, { wait: 300 }] },
             { clearLabels: true },
             C('r-69', [
-              { at: 'menghitung', kw: 'MENGHITUNG…' }, { at: 'menghitung', move: 'bruno', to: 128, dur: 1400 },
-              { at: 'hati', kw: '*50*…' }, { at: 'lima', move: 'dimasR', to: 160, dur: 700 },
-              { at: 'delapan', kw: '*50*… *80*…' }, { at: 'delapan', move: 'bruno', to: 140, dur: 900 },
+              { at: 'menghitung', kw: 'MENGHITUNG…' }, { at: 'menghitung', move: 'bruno', to: X(128), dur: 1400 },
+              { at: 'hati', kw: '*50*…' }, { at: 'lima', move: 'dimasR', to: X(160), dur: 700 },
+              { at: 'delapan', kw: '*50*… *80*…' }, { at: 'delapan', move: 'bruno', to: X(140), dur: 900 },
             ], { keepKw: true }),
             { together: [{ face: 'dimasR', dir: 'left' }, { wait: 300 }] },
             C('r-70', [
-              { at: 'helm', move: 'napas', to: 146, dur: 10 }, { at: 'helm', show: 'napas', dur: 300 },
+              { at: 'helm', move: 'napas', to: X(146), dur: 10 }, { at: 'helm', show: 'napas', dur: 300 },
               { at: 'bruno', kw: 'BRUNO *TERENGAH*' }, { at: 'terengah', emote: 'bruno', icon: 'sweat', dur: 1200 },
               { at: 0, camera: { x: X(146), y: 84, zoom: 2.2 }, dur: 900 },
             ]),
@@ -1135,16 +1147,16 @@ const STORY = {
               { at: 'tangan', label: 'TANGAN TURUN', x: X(146), y: 72, bg: MERAH, size: 14, dur: 0 },
             ], { keepKw: true }),
             { wait: 500 },
-            { together: [{ clearLabels: true }, { camera: CAM_DEKAT, dur: 700 }, { hide: 'napas', dur: 300 }] },
+            { together: [{ clearLabels: true }, { camera: CAM_ARENA, dur: 700 }, { hide: 'napas', dur: 300 }] },
             C('r-72', [
               { at: 0, kw: '*TERJERAT*!' },
-              { at: 0, move: 'jaring', to: 150, dur: 10 }, { at: 0, raise: 'jaring', to: 80, dur: 10 }, { at: 0, show: 'jaring', dur: 100 },
-              { at: 'dilempar', move: 'jaring', to: 140, dur: 600 }, { at: 'dilempar', raise: 'jaring', to: 96, dur: 600 },
-              { at: 'terjerat', hide: 'bruno', dur: 100 }, { at: 'terjerat', move: 'brunoT', to: 138, dur: 10 }, { at: 'terjerat', show: 'brunoT', dur: 200 },
+              { at: 0, move: 'jaring', to: X(150), dur: 10 }, { at: 0, raise: 'jaring', to: 80, dur: 10 }, { at: 0, show: 'jaring', dur: 100 },
+              { at: 'dilempar', move: 'jaring', to: X(140), dur: 600 }, { at: 'dilempar', raise: 'jaring', to: 96, dur: 600 },
+              { at: 'terjerat', hide: 'bruno', dur: 100 }, { at: 'terjerat', move: 'brunoT', to: X(138), dur: 10 }, { at: 'terjerat', show: 'brunoT', dur: 200 },
               { at: 'terjerat', hide: 'jaring', dur: 200 }, { at: 'jatuh', shake: 350 },
             ], { keepKw: true }),
             C('r-73', [
-              { at: 0, move: 'dimasR', to: 158, dur: 500 }, { at: 'trisula', swap: 'dimasR', to: 'gl_dimas_ret_serang' },
+              { at: 0, move: 'dimasR', to: X(158), dur: 500 }, { at: 'trisula', swap: 'dimasR', to: 'gl_dimas_ret_serang' },
               { at: 'trisula', kw: 'TUNGGU…' },
               { at: 'seluruh', tint: 0.45, color: GELAP, dur: 700 }, { at: 'seluruh', camera: { x: X(146), y: 88, zoom: 2.4 }, dur: 1200 },
             ], { keepKw: true }),
@@ -1159,11 +1171,11 @@ const STORY = {
               { at: 'ampuni', label: 'AMPUNI!', x: X(96), y: 40, bg: '#38b764', size: 15, dur: 0 }, { at: 'ampuni', shake: 200 },
             ]),
             { together: [{ wait: 700 }, { glow: 'kaisar', times: 2 }] },
-            { together: [{ clearLabels: true }, { camera: CAM_DEKAT, dur: 700 }] },
+            { together: [{ clearLabels: true }, { camera: CAM_ARENA, dur: 700 }] },
             C('r-76', [
-              { at: 0, hide: 'brunoT', dur: 200 }, { at: 0, swap: 'bruno', to: 'gl_bruno' }, { at: 0, move: 'bruno', to: 132, dur: 10 }, { at: 0, raise: 'bruno', to: 102, dur: 10 }, { at: 0, show: 'bruno', dur: 300 },
+              { at: 0, hide: 'brunoT', dur: 200 }, { at: 0, swap: 'bruno', to: 'gl_bruno' }, { at: 0, move: 'bruno', to: X(132), dur: 10 }, { at: 0, raise: 'bruno', to: 102, dur: 10 }, { at: 0, show: 'bruno', dur: 300 },
               { at: 'gladiator', kw: 'KEDUANYA *HIDUP*' },
-              { at: 'keluar', move: 'dimasR', to: 14, dur: 1800 }, { at: 'keluar', move: 'bruno', to: 178, dur: 1800 },
+              { at: 'keluar', move: 'dimasR', to: X(14), dur: 1800 }, { at: 'keluar', move: 'bruno', to: X(178), dur: 1800 },
               { at: 'hidup-hidup', stamp: 'MISSIO', color: '#38b764', at_: [0.5, 0.34] },
               { at: 'penonton', label: 'Banyak duel tidak berakhir mati', x: X(96), y: 60, bg: GELAP, size: 12, dur: 0 },
             ]),
