@@ -56,6 +56,7 @@ Status kerja dilaporkan lewat skill `studio-status` (id agen: `visual-animasi`; 
 - `tools/render.sh <nama> long` → `renders/<nama>_long_16x9.mp4` + `_9x16.mp4`.
 - `tools/render.sh <nama> shorts` → `renders/shorts/<nama>_short_<bab>.mp4`.
 - Render lama yang masih 960×540 / 540×960: `tools/upscale.sh <nama|all>` → 1080p (piksel digandakan 2×, gratis, tanpa AI).
+- Setelah render baru: `node tools/galeri.js` → perbarui tab Animasi di Pixel Office (terbitkan `studio/lib/<cerita>/*` sebagai `lib/<cerita>/*` + `lib/library.json`).
 - Render berjalan real-time, jadi jalankan di latar belakang.
 - Draf tanpa suara diberi nama `renders/<nama>_draf_*.mp4`.
 - Setelah render: `tools/links.sh`, commit & push. Halaman HP: lepas audio cerita lama yang sudah dirender bila mendekati batas 512 file.

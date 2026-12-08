@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:09:27.350Z",
+ "updated": "2026-12-08T04:18:58.483Z",
  "player": "https://claude.ai/artifact/8rpomo7GzqcbnZqkKaTstX",
  "stories": [
   {
@@ -92,27 +92,63 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Gaji sama, nasib beda"
+     "title": "Gaji sama, nasib beda",
+     "clip": "lib/paylater/bab-1.mp4",
+     "preview": "lib/paylater/bab-1.webp",
+     "still": "lib/paylater/bab-1.jpg",
+     "dur": 76,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/paylater_short_bab-1.mp4"
     },
     {
      "id": "bab-2",
-     "title": "Gali lubang tutup lubang"
+     "title": "Gali lubang tutup lubang",
+     "clip": "lib/paylater/bab-2.mp4",
+     "preview": "lib/paylater/bab-2.webp",
+     "still": "lib/paylater/bab-2.jpg",
+     "dur": 31,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/paylater_short_bab-2.mp4"
     },
     {
      "id": "bab-3",
-     "title": "Saat musibah datang"
+     "title": "Saat musibah datang",
+     "clip": "lib/paylater/bab-3.mp4",
+     "preview": "lib/paylater/bab-3.webp",
+     "still": "lib/paylater/bab-3.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/paylater_short_bab-3.mp4"
     },
     {
      "id": "bab-4",
-     "title": "KPR ditolak gara-gara paylater"
+     "title": "KPR ditolak gara-gara paylater",
+     "clip": "lib/paylater/bab-4.mp4",
+     "preview": "lib/paylater/bab-4.webp",
+     "still": "lib/paylater/bab-4.jpg",
+     "dur": 41,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/paylater_short_bab-4.mp4"
     },
     {
      "id": "bab-5",
-     "title": "Kenapa bisa begini"
+     "title": "Kenapa bisa begini",
+     "clip": "lib/paylater/bab-5.mp4",
+     "preview": "lib/paylater/bab-5.webp",
+     "still": "lib/paylater/bab-5.jpg",
+     "dur": 69,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/paylater_short_bab-5.mp4"
     },
     {
      "id": "bab-6",
-     "title": "4 aturan aman paylater"
+     "title": "4 aturan aman paylater",
+     "clip": "lib/paylater/bab-6.mp4",
+     "preview": "lib/paylater/bab-6.webp",
+     "still": "lib/paylater/bab-6.jpg",
+     "dur": 33,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/paylater_short_bab-6.mp4"
     }
    ]
   },
@@ -136,35 +172,83 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Satu surat, satu kursi kosong"
+     "title": "Satu surat, satu kursi kosong",
+     "clip": "lib/wapres-kosong/bab-1.mp4",
+     "preview": "lib/wapres-kosong/bab-1.webp",
+     "still": "lib/wapres-kosong/bab-1.jpg",
+     "dur": 30,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-1.mp4"
     },
     {
      "id": "bab-2",
-     "title": "Aturan 60 hari"
+     "title": "Aturan 60 hari",
+     "clip": "lib/wapres-kosong/bab-2.mp4",
+     "preview": "lib/wapres-kosong/bab-2.webp",
+     "still": "lib/wapres-kosong/bab-2.jpg",
+     "dur": 36,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-2.mp4"
     },
     {
      "id": "bab-3",
-     "title": "1998 vs 2001"
+     "title": "1998 vs 2001",
+     "clip": "lib/wapres-kosong/bab-3.mp4",
+     "preview": "lib/wapres-kosong/bab-3.webp",
+     "still": "lib/wapres-kosong/bab-3.jpg",
+     "dur": 38,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-3.mp4"
     },
     {
      "id": "bab-4",
-     "title": "Dampak politik"
+     "title": "Dampak politik",
+     "clip": "lib/wapres-kosong/bab-4.mp4",
+     "preview": "lib/wapres-kosong/bab-4.webp",
+     "still": "lib/wapres-kosong/bab-4.jpg",
+     "dur": 45,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-4.mp4"
     },
     {
      "id": "bab-5",
-     "title": "Investor benci ketidakpastian"
+     "title": "Investor benci ketidakpastian",
+     "clip": "lib/wapres-kosong/bab-5.mp4",
+     "preview": "lib/wapres-kosong/bab-5.webp",
+     "still": "lib/wapres-kosong/bab-5.jpg",
+     "dur": 35,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-5.mp4"
     },
     {
      "id": "bab-6",
-     "title": "Dampaknya ke dompet kita"
+     "title": "Dampaknya ke dompet kita",
+     "clip": "lib/wapres-kosong/bab-6.mp4",
+     "preview": "lib/wapres-kosong/bab-6.webp",
+     "still": "lib/wapres-kosong/bab-6.jpg",
+     "dur": 67,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-6.mp4"
     },
     {
      "id": "bab-7",
-     "title": "Kalau dua kursi kosong"
+     "title": "Kalau dua kursi kosong",
+     "clip": "lib/wapres-kosong/bab-7.mp4",
+     "preview": "lib/wapres-kosong/bab-7.webp",
+     "still": "lib/wapres-kosong/bab-7.jpg",
+     "dur": 32,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-7.mp4"
     },
     {
      "id": "bab-8",
-     "title": "Bukan kursinya, tapi kepastiannya"
+     "title": "Bukan kursinya, tapi kepastiannya",
+     "clip": "lib/wapres-kosong/bab-8.mp4",
+     "preview": "lib/wapres-kosong/bab-8.webp",
+     "still": "lib/wapres-kosong/bab-8.jpg",
+     "dur": 22,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/wapres-kosong_short_bab-8.mp4"
     }
    ]
   },
@@ -188,35 +272,83 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "58 juta piring kosong"
+     "title": "58 juta piring kosong",
+     "clip": "lib/mbg-berhenti/bab-1.mp4",
+     "preview": "lib/mbg-berhenti/bab-1.webp",
+     "still": "lib/mbg-berhenti/bab-1.jpg",
+     "dur": 31,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-1.mp4"
     },
     {
      "id": "bab-2",
-     "title": "Seberapa besar MBG?"
+     "title": "Seberapa besar MBG?",
+     "clip": "lib/mbg-berhenti/bab-2.mp4",
+     "preview": "lib/mbg-berhenti/bab-2.webp",
+     "still": "lib/mbg-berhenti/bab-2.jpg",
+     "dur": 31,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-2.mp4"
     },
     {
      "id": "bab-3",
-     "title": "Sari dan bekal Rp300 ribu"
+     "title": "Sari dan bekal Rp300 ribu",
+     "clip": "lib/mbg-berhenti/bab-3.mp4",
+     "preview": "lib/mbg-berhenti/bab-3.webp",
+     "still": "lib/mbg-berhenti/bab-3.jpg",
+     "dur": 36,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-3.mp4"
     },
     {
      "id": "bab-4",
-     "title": "Bu Tini kehilangan honor"
+     "title": "Bu Tini kehilangan honor",
+     "clip": "lib/mbg-berhenti/bab-4.mp4",
+     "preview": "lib/mbg-berhenti/bab-4.webp",
+     "still": "lib/mbg-berhenti/bab-4.jpg",
+     "dur": 35,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-4.mp4"
     },
     {
      "id": "bab-5",
-     "title": "Pembeli raksasa bernama MBG"
+     "title": "Pembeli raksasa bernama MBG",
+     "clip": "lib/mbg-berhenti/bab-5.mp4",
+     "preview": "lib/mbg-berhenti/bab-5.webp",
+     "still": "lib/mbg-berhenti/bab-5.jpg",
+     "dur": 60,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-5.mp4"
     },
     {
      "id": "bab-6",
-     "title": "Kasus keracunan"
+     "title": "Kasus keracunan",
+     "clip": "lib/mbg-berhenti/bab-6.mp4",
+     "preview": "lib/mbg-berhenti/bab-6.webp",
+     "still": "lib/mbg-berhenti/bab-6.jpg",
+     "dur": 42,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-6.mp4"
     },
     {
      "id": "bab-7",
-     "title": "Hemat Rp600 miliar sehari?"
+     "title": "Hemat Rp600 miliar sehari?",
+     "clip": "lib/mbg-berhenti/bab-7.mp4",
+     "preview": "lib/mbg-berhenti/bab-7.webp",
+     "still": "lib/mbg-berhenti/bab-7.jpg",
+     "dur": 38,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-7.mp4"
     },
     {
      "id": "bab-8",
-     "title": "Bukan saklar lampu"
+     "title": "Bukan saklar lampu",
+     "clip": "lib/mbg-berhenti/bab-8.mp4",
+     "preview": "lib/mbg-berhenti/bab-8.webp",
+     "still": "lib/mbg-berhenti/bab-8.jpg",
+     "dur": 23,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/mbg-berhenti_short_bab-8.mp4"
     }
    ]
   },
@@ -240,35 +372,83 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Semua gunung api padam"
+     "title": "Semua gunung api padam",
+     "clip": "lib/tanpa-gunung-api/bab-1.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-1.webp",
+     "still": "lib/tanpa-gunung-api/bab-1.jpg",
+     "dur": 35,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-1.mp4"
     },
     {
      "id": "bab-2",
-     "title": "127 gunung api aktif"
+     "title": "127 gunung api aktif",
+     "clip": "lib/tanpa-gunung-api/bab-2.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-2.webp",
+     "still": "lib/tanpa-gunung-api/bab-2.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-2.mp4"
     },
     {
      "id": "bab-3",
-     "title": "Hidup tanpa letusan"
+     "title": "Hidup tanpa letusan",
+     "clip": "lib/tanpa-gunung-api/bab-3.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-3.webp",
+     "still": "lib/tanpa-gunung-api/bab-3.jpg",
+     "dur": 40,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-3.mp4"
     },
     {
      "id": "bab-4",
-     "title": "Gunung yang mengisi piring"
+     "title": "Gunung yang mengisi piring",
+     "clip": "lib/tanpa-gunung-api/bab-4.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-4.webp",
+     "still": "lib/tanpa-gunung-api/bab-4.jpg",
+     "dur": 51,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-4.mp4"
     },
     {
      "id": "bab-5",
-     "title": "Listrik dari perut bumi"
+     "title": "Listrik dari perut bumi",
+     "clip": "lib/tanpa-gunung-api/bab-5.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-5.webp",
+     "still": "lib/tanpa-gunung-api/bab-5.jpg",
+     "dur": 42,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-5.mp4"
     },
     {
      "id": "bab-6",
-     "title": "Bromo, Ijen, Toba, dan kopi"
+     "title": "Bromo, Ijen, Toba, dan kopi",
+     "clip": "lib/tanpa-gunung-api/bab-6.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-6.webp",
+     "still": "lib/tanpa-gunung-api/bab-6.jpg",
+     "dur": 37,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-6.mp4"
     },
     {
      "id": "bab-7",
-     "title": "Indonesia mungkin tidak ada"
+     "title": "Indonesia mungkin tidak ada",
+     "clip": "lib/tanpa-gunung-api/bab-7.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-7.webp",
+     "still": "lib/tanpa-gunung-api/bab-7.jpg",
+     "dur": 32,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-7.mp4"
     },
     {
      "id": "bab-8",
-     "title": "Tetangga galak tapi dermawan"
+     "title": "Tetangga galak tapi dermawan",
+     "clip": "lib/tanpa-gunung-api/bab-8.mp4",
+     "preview": "lib/tanpa-gunung-api/bab-8.webp",
+     "still": "lib/tanpa-gunung-api/bab-8.jpg",
+     "dur": 21,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-gunung-api_short_bab-8.mp4"
     }
    ]
   },
@@ -292,35 +472,83 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Kota tanpa jaket hijau"
+     "title": "Kota tanpa jaket hijau",
+     "clip": "lib/ojol-libur/bab-1.mp4",
+     "preview": "lib/ojol-libur/bab-1.webp",
+     "still": "lib/ojol-libur/bab-1.jpg",
+     "dur": 27,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-1.mp4"
     },
     {
      "id": "bab-2",
-     "title": "Seberapa besar ojol?"
+     "title": "Seberapa besar ojol?",
+     "clip": "lib/ojol-libur/bab-2.mp4",
+     "preview": "lib/ojol-libur/bab-2.webp",
+     "still": "lib/ojol-libur/bab-2.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-2.mp4"
     },
     {
      "id": "bab-3",
-     "title": "Bang Udin, driver ojol"
+     "title": "Bang Udin, driver ojol",
+     "clip": "lib/ojol-libur/bab-3.mp4",
+     "preview": "lib/ojol-libur/bab-3.webp",
+     "still": "lib/ojol-libur/bab-3.jpg",
+     "dur": 33,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-3.mp4"
     },
     {
      "id": "bab-4",
-     "title": "Warung Mak Ijah sepi"
+     "title": "Warung Mak Ijah sepi",
+     "clip": "lib/ojol-libur/bab-4.mp4",
+     "preview": "lib/ojol-libur/bab-4.webp",
+     "still": "lib/ojol-libur/bab-4.jpg",
+     "dur": 31,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-4.mp4"
     },
     {
      "id": "bab-5",
-     "title": "Nadia dan jalanan macet"
+     "title": "Nadia dan jalanan macet",
+     "clip": "lib/ojol-libur/bab-5.mp4",
+     "preview": "lib/ojol-libur/bab-5.webp",
+     "still": "lib/ojol-libur/bab-5.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-5.mp4"
     },
     {
      "id": "bab-6",
-     "title": "Twist: yang justru untung"
+     "title": "Twist: yang justru untung",
+     "clip": "lib/ojol-libur/bab-6.mp4",
+     "preview": "lib/ojol-libur/bab-6.webp",
+     "still": "lib/ojol-libur/bab-6.jpg",
+     "dur": 25,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-6.mp4"
     },
     {
      "id": "bab-7",
-     "title": "Hari ke-30"
+     "title": "Hari ke-30",
+     "clip": "lib/ojol-libur/bab-7.mp4",
+     "preview": "lib/ojol-libur/bab-7.webp",
+     "still": "lib/ojol-libur/bab-7.jpg",
+     "dur": 27,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-7.mp4"
     },
     {
      "id": "bab-8",
-     "title": "Jembatan bernama ojol"
+     "title": "Jembatan bernama ojol",
+     "clip": "lib/ojol-libur/bab-8.mp4",
+     "preview": "lib/ojol-libur/bab-8.webp",
+     "still": "lib/ojol-libur/bab-8.jpg",
+     "dur": 23,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/ojol-libur_short_bab-8.mp4"
     }
    ]
   },
@@ -344,35 +572,83 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Sinyal hilang"
+     "title": "Sinyal hilang",
+     "clip": "lib/internet-mati/bab-1.mp4",
+     "preview": "lib/internet-mati/bab-1.webp",
+     "still": "lib/internet-mati/bab-1.jpg",
+     "dur": 27,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-1.mp4"
     },
     {
      "id": "bab-2",
-     "title": "Seberapa tergantung kita?"
+     "title": "Seberapa tergantung kita?",
+     "clip": "lib/internet-mati/bab-2.mp4",
+     "preview": "lib/internet-mati/bab-2.webp",
+     "still": "lib/internet-mati/bab-2.jpg",
+     "dur": 21,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-2.mp4"
     },
     {
      "id": "bab-3",
-     "title": "Pak Hasan dan QRIS"
+     "title": "Pak Hasan dan QRIS",
+     "clip": "lib/internet-mati/bab-3.mp4",
+     "preview": "lib/internet-mati/bab-3.webp",
+     "still": "lib/internet-mati/bab-3.jpg",
+     "dur": 35,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-3.mp4"
     },
     {
      "id": "bab-4",
-     "title": "Toko online Kak Rara"
+     "title": "Toko online Kak Rara",
+     "clip": "lib/internet-mati/bab-4.mp4",
+     "preview": "lib/internet-mati/bab-4.webp",
+     "still": "lib/internet-mati/bab-4.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-4.mp4"
     },
     {
      "id": "bab-5",
-     "title": "Dafa dan layanan publik"
+     "title": "Dafa dan layanan publik",
+     "clip": "lib/internet-mati/bab-5.mp4",
+     "preview": "lib/internet-mati/bab-5.webp",
+     "still": "lib/internet-mati/bab-5.jpg",
+     "dur": 30,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-5.mp4"
     },
     {
      "id": "bab-6",
-     "title": "Twist: rumah Nenek Sum"
+     "title": "Twist: rumah Nenek Sum",
+     "clip": "lib/internet-mati/bab-6.mp4",
+     "preview": "lib/internet-mati/bab-6.webp",
+     "still": "lib/internet-mati/bab-6.jpg",
+     "dur": 22,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-6.mp4"
     },
     {
      "id": "bab-7",
-     "title": "Hari ke-7"
+     "title": "Hari ke-7",
+     "clip": "lib/internet-mati/bab-7.mp4",
+     "preview": "lib/internet-mati/bab-7.webp",
+     "still": "lib/internet-mati/bab-7.jpg",
+     "dur": 22,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-7.mp4"
     },
     {
      "id": "bab-8",
-     "title": "Baru terasa saat padam"
+     "title": "Baru terasa saat padam",
+     "clip": "lib/internet-mati/bab-8.mp4",
+     "preview": "lib/internet-mati/bab-8.webp",
+     "still": "lib/internet-mati/bab-8.jpg",
+     "dur": 20,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/internet-mati_short_bab-8.mp4"
     }
    ]
   },
@@ -478,51 +754,123 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Dua kapal karam"
+     "title": "Dua kapal karam",
+     "clip": "lib/genz-milenial/bab-1.mp4",
+     "preview": "lib/genz-milenial/bab-1.webp",
+     "still": "lib/genz-milenial/bab-1.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_bab-1.mp4"
     },
     {
      "id": "tahun-1",
-     "title": "Tahun 1: malam pertama"
+     "title": "Tahun 1: malam pertama",
+     "clip": "lib/genz-milenial/tahun-1.mp4",
+     "preview": "lib/genz-milenial/tahun-1.webp",
+     "still": "lib/genz-milenial/tahun-1.jpg",
+     "dur": 37,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-1.mp4"
     },
     {
      "id": "tahun-2",
-     "title": "Tahun 2: kerja tanpa hiburan"
+     "title": "Tahun 2: kerja tanpa hiburan",
+     "clip": "lib/genz-milenial/tahun-2.mp4",
+     "preview": "lib/genz-milenial/tahun-2.webp",
+     "still": "lib/genz-milenial/tahun-2.jpg",
+     "dur": 30,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-2.mp4"
     },
     {
      "id": "tahun-3",
-     "title": "Tahun 3: lapar membuat ribut"
+     "title": "Tahun 3: lapar membuat ribut",
+     "clip": "lib/genz-milenial/tahun-3.mp4",
+     "preview": "lib/genz-milenial/tahun-3.webp",
+     "still": "lib/genz-milenial/tahun-3.jpg",
+     "dur": 31,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-3.mp4"
     },
     {
      "id": "tahun-4",
-     "title": "Tahun 4: kemarau"
+     "title": "Tahun 4: kemarau",
+     "clip": "lib/genz-milenial/tahun-4.mp4",
+     "preview": "lib/genz-milenial/tahun-4.webp",
+     "still": "lib/genz-milenial/tahun-4.jpg",
+     "dur": 33,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-4.mp4"
     },
     {
      "id": "tahun-5",
-     "title": "Tahun 5: memikul air"
+     "title": "Tahun 5: memikul air",
+     "clip": "lib/genz-milenial/tahun-5.mp4",
+     "preview": "lib/genz-milenial/tahun-5.webp",
+     "still": "lib/genz-milenial/tahun-5.jpg",
+     "dur": 32,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-5.mp4"
     },
     {
      "id": "tahun-6",
-     "title": "Tahun 6: yang malas tapi minta jatah"
+     "title": "Tahun 6: yang malas tapi minta jatah",
+     "clip": "lib/genz-milenial/tahun-6.mp4",
+     "preview": "lib/genz-milenial/tahun-6.webp",
+     "still": "lib/genz-milenial/tahun-6.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-6.mp4"
     },
     {
      "id": "tahun-7",
-     "title": "Tahun 7: tukar yang adil"
+     "title": "Tahun 7: tukar yang adil",
+     "clip": "lib/genz-milenial/tahun-7.mp4",
+     "preview": "lib/genz-milenial/tahun-7.webp",
+     "still": "lib/genz-milenial/tahun-7.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-7.mp4"
     },
     {
      "id": "tahun-8",
-     "title": "Tahun 8: badai"
+     "title": "Tahun 8: badai",
+     "clip": "lib/genz-milenial/tahun-8.mp4",
+     "preview": "lib/genz-milenial/tahun-8.webp",
+     "still": "lib/genz-milenial/tahun-8.jpg",
+     "dur": 25,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-8.mp4"
     },
     {
      "id": "tahun-9",
-     "title": "Tahun 9: wabah"
+     "title": "Tahun 9: wabah",
+     "clip": "lib/genz-milenial/tahun-9.mp4",
+     "preview": "lib/genz-milenial/tahun-9.webp",
+     "still": "lib/genz-milenial/tahun-9.jpg",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-9.mp4"
     },
     {
      "id": "tahun-10",
-     "title": "Tahun 10: dua pulau bertemu"
+     "title": "Tahun 10: dua pulau bertemu",
+     "clip": "lib/genz-milenial/tahun-10.mp4",
+     "preview": "lib/genz-milenial/tahun-10.webp",
+     "still": "lib/genz-milenial/tahun-10.jpg",
+     "dur": 22,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_tahun-10.mp4"
     },
     {
      "id": "penutup",
-     "title": "Siapa yang bertahan?"
+     "title": "Siapa yang bertahan?",
+     "clip": "lib/genz-milenial/penutup.mp4",
+     "preview": "lib/genz-milenial/penutup.webp",
+     "still": "lib/genz-milenial/penutup.jpg",
+     "dur": 20,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/genz-milenial_short_penutup.mp4"
     }
    ]
   },
@@ -605,7 +953,13 @@
     },
     {
      "id": "bab-3",
-     "title": "Janji besar 2045"
+     "title": "Janji besar 2045",
+     "clip": "lib/indonesia-2045/bab-3.mp4",
+     "preview": "lib/indonesia-2045/bab-3.webp",
+     "still": "lib/indonesia-2045/bab-3.jpg",
+     "dur": 42,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/indonesia-2045_draf_short_bab-3.mp4"
     }
    ]
   },

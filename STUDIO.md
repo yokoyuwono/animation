@@ -73,6 +73,8 @@ Dashboard (non-pixel kecuali adegan kantor):
 - kotak **Perlu keputusanmu** untuk menyetujui atau meminta revisi
 - formulir **Kirim perintah** dengan antrian (`perintah/<id>` di database halaman)
 - **Generator cepat**: Claude di halaman membuat ide, judul & hook, atau caption, lalu hasilnya bisa dijadikan perintah
+- tab **Animasi**: semua cerita & bab langsung dalam daftar, pratinjau bergerak per bab, pemutar klip, dan unduhan kualitas penuh.
+  Isinya dibuat `node tools/galeri.js` (klip ringan di `studio/lib/`, tidak di-commit kecuali `library.json`), lalu file `lib/...` + `index.html` diterbitkan ke artifact Pixel Office.
 
 Perintah membangunkan sesi Claude yang aktif lewat komentar. Bila tidak ada sesi aktif, perintah menunggu di antrian
 sampai pemilik menulis "cek antrian". Cara memprosesnya ada di skill `studio-status`.

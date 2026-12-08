@@ -4,7 +4,7 @@
 //   node tools/galeri.js --json     -> hanya library.json (tanpa membuat ulang klip)
 //
 // Sumber klip: renders/shorts/<cerita>_short_<bab>.mp4 (atau renders/<cerita>_draf_short_<bab>.mp4).
-// Tiap bab: <bab>.mp4 (540x960, ringan, bersuara), <bab>.webp (pratinjau bergerak 2,5 dtk), <bab>.jpg (gambar diam).
+// --previews: buat ulang pratinjau saja. Tiap bab: <bab>.mp4 (540x960, ringan, bersuara), <bab>.webp (pratinjau bergerak 2,5 dtk), <bab>.jpg (gambar diam).
 // Klip yang sudah ada dan lebih baru dari sumbernya dilewati. Media di studio/lib tidak masuk git (bisa dibuat ulang).
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +20,16 @@ const ids = JSON.parse((html.match(/const STORIES = (\[[^\]]+\])/) || [, '[]'])[
 const status = JSON.parse(fs.readFileSync(path.join(ROOT, 'studio/status.json'), 'utf8'));
 const dur = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
 const ff = args => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args]);
+// Cari detik pratinjau yang bukan awan/transisi: kecerahan stabil, tidak putih/hitam penuh.
+const yavg = (f, at) => execFileSync('ffmpeg', ['-v', 'error', '-ss', String(at), '-t', '2.5', '-i', f, '-vf',
+  'fps=2,scale=54:96,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-an', '-f', 'null', '-']).toString()
+  .match(/YAVG=[0-9.]+/g)?.map(v => +v.slice(5)) || [];
+const pickAt = (f, d) => {
+  const cands = [8, 12, 16, 20, 25, 30, d * 0.5, 6].filter(t => t < d - 3);
+  for (const t of cands) { const y = yavg(f, t); if (y.length && Math.max(...y) < 195 && Math.min(...y) > 25 && Math.max(...y) - Math.min(...y) < 25) return t.toFixed(2); }
+  return Math.min(6, d * 0.3).toFixed(2);
+};
+const previews = process.argv.includes('--previews');
 const fresh = (out, src) => fs.existsSync(out) && fs.statSync(out).mtimeMs > fs.statSync(src).mtimeMs;
 
 const stories = [];
@@ -43,10 +53,11 @@ for (const id of ids) {
     if (cand) {
       const dir = path.join(OUT, id), base = path.join(dir, c.id);
       fs.mkdirSync(dir, { recursive: true });
-      const d = dur(cand), at = Math.min(6, d * 0.3).toFixed(2);
-      if (!onlyJson && !fresh(base + '.mp4', cand)) {
-        ff(['-i', cand, '-vf', 'scale=540:960:flags=neighbor', '-c:v', 'libx264', '-preset', 'slow', '-crf', '34', '-tune', 'animation', '-pix_fmt', 'yuv420p',
-          '-c:a', 'aac', '-b:a', '48k', '-ac', '1', '-movflags', '+faststart', base + '.mp4']);
+      const d = dur(cand), redo = !onlyJson && !fresh(base + '.mp4', cand);
+      if (redo) ff(['-i', cand, '-vf', 'scale=540:960:flags=neighbor', '-c:v', 'libx264', '-preset', 'slow', '-crf', '34', '-tune', 'animation', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '48k', '-ac', '1', '-movflags', '+faststart', base + '.mp4']);
+      if (redo || (previews && !onlyJson)) {
+        const at = pickAt(cand, d);
         ff(['-ss', at, '-t', '2.5', '-i', cand, '-vf', 'fps=6,scale=216:384:flags=neighbor', '-c:v', 'libwebp', '-q:v', '45', '-loop', '0', '-an', base + '.webp']);
         ff(['-ss', at, '-i', cand, '-frames:v', '1', '-vf', 'scale=216:384:flags=neighbor', '-q:v', '4', base + '.jpg']);
         console.log('->', id, c.id);
