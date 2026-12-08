@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:08:36.127Z",
+ "updated": "2026-12-08T08:33:08.247Z",
  "player": "https://claude.ai/artifact/8rpomo7GzqcbnZqkKaTstX",
  "stories": [
   {
@@ -979,8 +979,8 @@
   {
    "id": "romawi-kuno",
    "title": "Andaikan Terlempar ke Roma 50 M",
-   "stage": "",
-   "note": "",
+   "stage": "render",
+   "note": "Long 16:9 + 9:16 bersuara jadi · short, thumbnail & caption belum · cabang romawi-kuno",
    "long": [
     {
      "label": "16:9",
@@ -996,39 +996,84 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Minggu pertama: bisu"
+     "title": "Minggu pertama: bisu",
+     "dur": 50,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-1.mp4",
+     "preview": "lib/romawi-kuno/bab-1.webp",
+     "still": "lib/romawi-kuno/bab-1.jpg"
     },
     {
      "id": "bab-2",
-     "title": "Dunia serba manual"
+     "title": "Dunia serba manual",
+     "dur": 50,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-2.mp4",
+     "preview": "lib/romawi-kuno/bab-2.webp",
+     "still": "lib/romawi-kuno/bab-2.jpg"
     },
     {
      "id": "bab-3",
-     "title": "Kelaparan"
+     "title": "Kelaparan",
+     "dur": 43,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-3.mp4",
+     "preview": "lib/romawi-kuno/bab-3.webp",
+     "still": "lib/romawi-kuno/bab-3.jpg"
     },
     {
      "id": "bab-4",
-     "title": "Arena"
+     "title": "Arena",
+     "dur": 53,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-4.mp4",
+     "preview": "lib/romawi-kuno/bab-4.webp",
+     "still": "lib/romawi-kuno/bab-4.jpg"
     },
     {
      "id": "bab-5",
-     "title": "Ludus & ilmu fisika"
+     "title": "Ludus & ilmu fisika",
+     "dur": 57,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-5.mp4",
+     "preview": "lib/romawi-kuno/bab-5.webp",
+     "still": "lib/romawi-kuno/bab-5.jpg"
     },
     {
      "id": "bab-6",
-     "title": "Ilmu kedua: data"
+     "title": "Ilmu kedua: data",
+     "dur": 41,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-6.mp4",
+     "preview": "lib/romawi-kuno/bab-6.webp",
+     "still": "lib/romawi-kuno/bab-6.jpg"
     },
     {
      "id": "bab-7",
-     "title": "Ilmu ketiga: penonton"
+     "title": "Ilmu ketiga: penonton",
+     "dur": 54,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-7.mp4",
+     "preview": "lib/romawi-kuno/bab-7.webp",
+     "still": "lib/romawi-kuno/bab-7.jpg"
     },
     {
      "id": "bab-8",
-     "title": "Duel"
+     "title": "Duel",
+     "dur": 62,
+     "draf": false,
+     "clip": "lib/romawi-kuno/bab-8.mp4",
+     "preview": "lib/romawi-kuno/bab-8.webp",
+     "still": "lib/romawi-kuno/bab-8.jpg"
     },
     {
      "id": "penutup",
-     "title": "Penutup"
+     "title": "Penutup",
+     "dur": 31,
+     "draf": false,
+     "clip": "lib/romawi-kuno/penutup.mp4",
+     "preview": "lib/romawi-kuno/penutup.webp",
+     "still": "lib/romawi-kuno/penutup.jpg"
     }
    ],
    "branch": "romawi-kuno",
@@ -1037,8 +1082,8 @@
   {
    "id": "satu-pria",
    "title": "Andaikan Aku Satu-satunya Pria di Dunia",
-   "stage": "",
-   "note": "",
+   "stage": "ok-animasi",
+   "note": "Draf 16:9 tanpa suara · menunggu review · cabang andaikan-satu-pria",
    "long": [
     {
      "label": "16:9",
@@ -1051,35 +1096,73 @@
      "id": "bab-1",
      "title": "Dikejar satu kota",
      "dur": 22,
-     "draf": true
+     "draf": true,
+     "clip": "lib/satu-pria/bab-1.mp4",
+     "preview": "lib/satu-pria/bab-1.webp",
+     "still": "lib/satu-pria/bab-1.jpg"
     },
     {
      "id": "bab-2",
-     "title": "Ditolak 10 kali"
+     "title": "Ditolak 10 kali",
+     "dur": 48,
+     "draf": true,
+     "clip": "lib/satu-pria/bab-2.mp4",
+     "preview": "lib/satu-pria/bab-2.webp",
+     "still": "lib/satu-pria/bab-2.jpg"
     },
     {
      "id": "bab-3",
-     "title": "Bangun di Negeri Sekar"
+     "title": "Bangun di Negeri Sekar",
+     "dur": 36,
+     "draf": true,
+     "clip": "lib/satu-pria/bab-3.mp4",
+     "preview": "lib/satu-pria/bab-3.webp",
+     "still": "lib/satu-pria/bab-3.jpg"
     },
     {
      "id": "bab-4",
-     "title": "Mendadak selebriti"
+     "title": "Mendadak selebriti",
+     "dur": 29,
+     "draf": true,
+     "clip": "lib/satu-pria/bab-4.mp4",
+     "preview": "lib/satu-pria/bab-4.webp",
+     "still": "lib/satu-pria/bab-4.jpg"
     },
     {
      "id": "bab-5",
-     "title": "Diperebutkan"
+     "title": "Diperebutkan",
+     "dur": 54,
+     "draf": true,
+     "clip": "lib/satu-pria/bab-5.mp4",
+     "preview": "lib/satu-pria/bab-5.webp",
+     "still": "lib/satu-pria/bab-5.jpg"
     },
     {
      "id": "bab-6",
-     "title": "Kencan maraton"
+     "title": "Kencan maraton",
+     "dur": 30,
+     "draf": true,
+     "clip": "lib/satu-pria/bab-6.mp4",
+     "preview": "lib/satu-pria/bab-6.webp",
+     "still": "lib/satu-pria/bab-6.jpg"
     },
     {
      "id": "bab-7",
-     "title": "Tidak sanggup lagi"
+     "title": "Tidak sanggup lagi",
+     "dur": 42,
+     "draf": true,
+     "clip": "lib/satu-pria/bab-7.mp4",
+     "preview": "lib/satu-pria/bab-7.webp",
+     "still": "lib/satu-pria/bab-7.jpg"
     },
     {
      "id": "bab-8",
-     "title": "Permohonan terakhir"
+     "title": "Permohonan terakhir",
+     "dur": 54,
+     "draf": true,
+     "clip": "lib/satu-pria/bab-8.mp4",
+     "preview": "lib/satu-pria/bab-8.webp",
+     "still": "lib/satu-pria/bab-8.jpg"
     }
    ],
    "branch": "andaikan-satu-pria",
@@ -1088,8 +1171,8 @@
   {
    "id": "semua-kaya",
    "title": "Andaikan Semua Orang Kaya Raya",
-   "stage": "",
-   "note": "",
+   "stage": "ok-animasi",
+   "note": "Draf 16:9 tanpa suara + thumbnail kasar · menunggu review · cabang andaikan-semua-kaya",
    "long": [
     {
      "label": "16:9",
@@ -1100,35 +1183,75 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Gorengan sejuta"
+     "title": "Gorengan sejuta",
+     "dur": 30,
+     "draf": true,
+     "clip": "lib/semua-kaya/bab-1.mp4",
+     "preview": "lib/semua-kaya/bab-1.webp",
+     "still": "lib/semua-kaya/bab-1.jpg"
     },
     {
      "id": "hari-1",
-     "title": "Hari pertama: borong!"
+     "title": "Hari pertama: borong!",
+     "dur": 24,
+     "draf": true,
+     "clip": "lib/semua-kaya/hari-1.mp4",
+     "preview": "lib/semua-kaya/hari-1.webp",
+     "still": "lib/semua-kaya/hari-1.jpg"
     },
     {
      "id": "minggu-1",
-     "title": "Siapa angkut sampah?"
+     "title": "Siapa angkut sampah?",
+     "dur": 27,
+     "draf": true,
+     "clip": "lib/semua-kaya/minggu-1.mp4",
+     "preview": "lib/semua-kaya/minggu-1.webp",
+     "still": "lib/semua-kaya/minggu-1.jpg"
     },
     {
      "id": "bulan-1",
-     "title": "Gorengan sejuta"
+     "title": "Gorengan sejuta",
+     "dur": 37,
+     "draf": true,
+     "clip": "lib/semua-kaya/bulan-1.mp4",
+     "preview": "lib/semua-kaya/bulan-1.webp",
+     "still": "lib/semua-kaya/bulan-1.jpg"
     },
     {
      "id": "bulan-3",
-     "title": "Uang cuma tiket"
+     "title": "Uang cuma tiket",
+     "dur": 31,
+     "draf": true,
+     "clip": "lib/semua-kaya/bulan-3.mp4",
+     "preview": "lib/semua-kaya/bulan-3.webp",
+     "still": "lib/semua-kaya/bulan-3.jpg"
     },
     {
      "id": "bulan-6",
-     "title": "Uang jadi kertas"
+     "title": "Uang jadi kertas",
+     "dur": 30,
+     "draf": true,
+     "clip": "lib/semua-kaya/bulan-6.mp4",
+     "preview": "lib/semua-kaya/bulan-6.webp",
+     "still": "lib/semua-kaya/bulan-6.jpg"
     },
     {
      "id": "tahun-1",
-     "title": "Bangkit lagi"
+     "title": "Bangkit lagi",
+     "dur": 24,
+     "draf": true,
+     "clip": "lib/semua-kaya/tahun-1.mp4",
+     "preview": "lib/semua-kaya/tahun-1.webp",
+     "still": "lib/semua-kaya/tahun-1.jpg"
     },
     {
      "id": "penutup",
-     "title": "Dunia mana yang menang?"
+     "title": "Dunia mana yang menang?",
+     "dur": 23,
+     "draf": true,
+     "clip": "lib/semua-kaya/penutup.mp4",
+     "preview": "lib/semua-kaya/penutup.webp",
+     "still": "lib/semua-kaya/penutup.jpg"
     }
    ],
    "branch": "andaikan-semua-kaya",
@@ -1137,8 +1260,8 @@
   {
    "id": "bangun-2126",
    "title": "Andaikan Kamu Terbangun 100 Tahun Lagi",
-   "stage": "",
-   "note": "",
+   "stage": "ok-animasi",
+   "note": "Draf 16:9 (naskah draf 7) tanpa suara · menunggu review · cabang andaikan-2126",
    "long": [
     {
      "label": "16:9",
@@ -1149,35 +1272,75 @@
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Denda"
+     "title": "Denda",
+     "dur": 30,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-1.mp4",
+     "preview": "lib/bangun-2126/bab-1.webp",
+     "still": "lib/bangun-2126/bab-1.jpg"
     },
     {
      "id": "bab-2",
-     "title": "Malam terakhir di 2026"
+     "title": "Malam terakhir di 2026",
+     "dur": 60,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-2.mp4",
+     "preview": "lib/bangun-2126/bab-2.webp",
+     "still": "lib/bangun-2126/bab-2.jpg"
     },
     {
      "id": "bab-3",
-     "title": "Selamat pagi, 2126"
+     "title": "Selamat pagi, 2126",
+     "dur": 41,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-3.mp4",
+     "preview": "lib/bangun-2126/bab-3.webp",
+     "still": "lib/bangun-2126/bab-3.jpg"
     },
     {
      "id": "bab-4",
-     "title": "Rencana 1: belanja hemat"
+     "title": "Rencana 1: belanja hemat",
+     "dur": 47,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-4.mp4",
+     "preview": "lib/bangun-2126/bab-4.webp",
+     "still": "lib/bangun-2126/bab-4.jpg"
     },
     {
      "id": "bab-5",
-     "title": "Rencana 2: cari kerja"
+     "title": "Rencana 2: cari kerja",
+     "dur": 60,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-5.mp4",
+     "preview": "lib/bangun-2126/bab-5.webp",
+     "still": "lib/bangun-2126/bab-5.jpg"
     },
     {
      "id": "bab-6",
-     "title": "Rencana 3: barang antik"
+     "title": "Rencana 3: barang antik",
+     "dur": 50,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-6.mp4",
+     "preview": "lib/bangun-2126/bab-6.webp",
+     "still": "lib/bangun-2126/bab-6.jpg"
     },
     {
      "id": "bab-7",
-     "title": "HP yang menyala lagi"
+     "title": "HP yang menyala lagi",
+     "dur": 46,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-7.mp4",
+     "preview": "lib/bangun-2126/bab-7.webp",
+     "still": "lib/bangun-2126/bab-7.jpg"
     },
     {
      "id": "bab-8",
-     "title": "Warisan yang tidak menyusut"
+     "title": "Warisan yang tidak menyusut",
+     "dur": 67,
+     "draf": true,
+     "clip": "lib/bangun-2126/bab-8.mp4",
+     "preview": "lib/bangun-2126/bab-8.webp",
+     "still": "lib/bangun-2126/bab-8.jpg"
     }
    ],
    "branch": "andaikan-2126",
