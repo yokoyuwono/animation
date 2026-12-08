@@ -107,6 +107,57 @@ h4{font-size:15px;margin:22px 0 4px}
 .log{list-style:none;margin:0;padding:0}
 .log li{display:grid;grid-template-columns:7.2em 5.6em minmax(0,1fr);gap:2px 12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
 .lw{color:var(--c);font-weight:700}
+.tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs a{font-weight:700;font-size:16px;color:var(--mut);text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pri)}
+.tabs a:focus-visible{outline:2px solid var(--org);outline-offset:-2px}
+.tabs b{font-size:13px;background:var(--soft);color:var(--mut);border-radius:999px;padding:0 8px;margin-left:8px}
+.libhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.libtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.libtools input{width:min(260px,100%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;border-radius:999px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp{font-size:14px;font-weight:700;color:var(--mut);margin:30px 0 0}
+.story{padding:18px 0 6px;border-top:1px solid var(--line)}
+.grp+.story{border-top:0}
+.sh{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.sh h3{font-size:20px;letter-spacing:-.01em}
+.sm{color:var(--mut);font-size:14px;margin-top:4px}
+.sh .btn{min-height:36px;font-size:14px}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.ch{flex:none;width:150px;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px;text-decoration:none;font:inherit;min-height:0;white-space:normal;border-radius:12px}
+.pic{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#1a1230;border:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.pic .n,.pic .d{position:absolute;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(18,12,36,.82);color:#fff}
+.pic .n{left:8px;top:8px}.pic .d{right:8px;bottom:8px;font-variant-numeric:tabular-nums}
+.pic .pl{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.92);opacity:0;transition:opacity .15s}
+.pic .pl::after{content:"";position:absolute;left:17px;top:13px;border-left:14px solid #1a1230;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ch:hover .pl,.ch:focus-visible .pl{opacity:1}
+.ch:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+.ch .t{font-size:14px;font-weight:600;line-height:1.35}
+.ch.none .pic{background:repeating-linear-gradient(135deg,var(--soft) 0 10px,transparent 10px 20px);border-style:dashed;display:grid;place-items:center;text-align:center}
+.ch.none .nr{font-size:13px;color:var(--mut);padding:0 10px}.ch.none .nr u{color:var(--pri);font-weight:600}
+.ch.none .t{color:var(--mut)}
+.dr{position:absolute;right:8px;top:8px;font-size:12px;font-weight:700;background:#ff8a3d;color:#1a1230;border-radius:999px;padding:0 7px}
+dialog#pv{border:0;padding:0;background:#120c24;color:#f1ecfb;border-radius:16px;max-width:min(980px,calc(100vw - 24px));width:100%;max-height:calc(100svh - 24px)}
+dialog#pv::backdrop{background:rgba(10,6,22,.78)}
+.pvbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:18px}
+.pvbox video{height:min(76svh,720px);aspect-ratio:9/16;background:#000;border-radius:10px;display:block}
+.pvside{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pvside .k{color:#c9b8ff;font-size:14px;font-weight:600}
+.pvside h3{font-size:24px;line-height:1.15}
+.pvside p{color:#bdb4da;font-size:15px}
+.pvside button,.pvside .btn{background:#2f2457;border-color:#4a3c78;color:#fff}
+.pvside button.pri{background:#ff8a3d;border-color:#ff8a3d;color:#1a1230}
+.pvside label{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px;color:#d9d2ef;min-height:32px}
+.pvside input[type=checkbox]{width:18px;height:18px;min-height:0}
+.pvlist{list-style:none;margin:6px 0 0;padding:0;overflow:auto;max-height:240px;border-top:1px solid #3a2d63}
+.pvlist button{width:100%;justify-content:flex-start;background:none;border:0;border-bottom:1px solid #2a2150;border-radius:0;color:#d9d2ef;font-weight:500;gap:10px;min-height:38px}
+.pvlist button[aria-current=true]{color:#fff;font-weight:700;background:#241a44}
+.pvlist button:disabled{opacity:.45}
+.pvx{margin-top:auto}
+@media(max-width:700px){.pvbox{grid-template-columns:1fr;padding:12px;gap:12px}.pvbox video{height:auto;width:100%;max-height:62svh;margin:0 auto}.pvlist{max-height:160px}}
 @media(max-width:1000px){.sgrid{grid-template-columns:1fr}.agents{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,auto)}}
 @media(max-width:600px){.fig{min-width:560px}.vrow{grid-template-columns:minmax(0,1fr) auto}.vrow>.vs{grid-column:1/-1;grid-row:2}.log li{grid-template-columns:auto minmax(0,1fr)}.log .lm{grid-column:1/-1}.two{grid-template-columns:1fr}.q li{grid-template-columns:auto minmax(0,1fr)}.q li>.when{grid-column:2}}
@@ -118,6 +169,10 @@ h4{font-size:15px;margin:22px 0 4px}
   <div>
     <h1>Pixel Office</h1>
     <p class="sub">Dashboard studio video Andaikan · <span class="live" id="src"><i></i><span>Memuat data…</span></span> · <span id="upd"></span></p>
+    <nav class="tabs" role="tablist" aria-label="Tampilan">
+      <a href="#studio" role="tab" id="tStudio" aria-controls="vStudio" aria-selected="true">Studio</a>
+      <a href="#animasi" role="tab" id="tAnim" aria-controls="vAnim" aria-selected="false">Animasi<b id="tAnimN">…</b></a>
+    </nav>
   </div>
   <div class="kpis">
     <div class="kpi" style="--c:var(--org)"><b id="nAsk">0</b><span>perlu keputusanmu</span></div>
@@ -127,6 +182,7 @@ h4{font-size:15px;margin:22px 0 4px}
   </div>
 </div></header>
 
+<div id="vStudio" role="tabpanel" aria-labelledby="tStudio">
 <section class="stage" aria-label="Kantor studio">
   <div class="wrap sgrid">
     <div>
@@ -182,6 +238,39 @@ h4{font-size:15px;margin:22px 0 4px}
     <ol class="log" id="log"></ol>
   </div>
 </div></section>
+</div>
+
+<div id="vAnim" role="tabpanel" aria-labelledby="tAnim" hidden>
+<section class="band" style="padding-top:20px"><div class="wrap">
+  <div class="libhead">
+    <div><h2>Hasil animasi</h2><p class="sm" id="libSum">Memuat daftar…</p></div>
+    <div class="libtools">
+      <input id="libQ" type="search" placeholder="Cari judul atau bab" aria-label="Cari judul atau bab">
+      <div class="chips" id="libF" role="group" aria-label="Saring">
+        <button type="button" data-f="all" aria-pressed="true">Semua</button><button type="button" data-f="ready" aria-pressed="false">Siap unggah</button>
+        <button type="button" data-f="prod" aria-pressed="false">Dalam produksi</button><button type="button" data-f="arch" aria-pressed="false">Arsip</button>
+      </div>
+    </div>
+  </div>
+  <div id="lib"></div>
+</div></section>
+</div>
+
+<dialog id="pv" aria-labelledby="pvT">
+  <div class="pvbox">
+    <video id="pvV" controls playsinline preload="metadata"></video>
+    <div class="pvside">
+      <p class="k" id="pvS"></p>
+      <h3 id="pvT"></h3>
+      <p id="pvM"></p>
+      <div class="btns"><button type="button" id="pvPrev">Bab sebelumnya</button><button type="button" class="pri" id="pvNext">Bab berikutnya</button></div>
+      <label><input type="checkbox" id="pvAuto" checked> Lanjut otomatis ke bab berikutnya</label>
+      <a class="btn" id="pvDl" target="_blank" rel="noopener">Unduh kualitas penuh</a>
+      <ol class="pvlist" id="pvL"></ol>
+      <button type="button" class="pvx" id="pvX">Tutup</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 {
@@ -535,6 +624,86 @@ let f = 0, last = 0;
 function draw() { X.clearRect(0, 0, W, H); room(f); Object.keys(AG).forEach(id => station(id, f)); director(f); }
 function loop(t) { if (t - last > 140) { last = t; f++; draw(); } requestAnimationFrame(loop); }
 if (reduce) { draw(); setInterval(draw, 30000); } else requestAnimationFrame(loop);
+
+/* ---------- tab & galeri animasi ---------- */
+let LIB = null, LF = 'all', PV = null;
+const stLabel = st => st && st in SIDX ? STAGES[SIDX[st]][1] : 'Arsip';
+const grpOf = s => !s.stage || !(s.stage in SIDX) ? 'arch' : FINISHED(s.stage) ? 'ready' : 'prod';
+const GRP = { ready: 'Siap unggah', prod: 'Dalam produksi', arch: 'Arsip & eksperimen' };
+const GCOL = { ready: 'var(--ok)', prod: 'var(--org)', arch: 'var(--mut)' };
+const mmss = t => { t = Math.round(t || 0); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+const okUrl = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u);
+const okPath = u => typeof u === 'string' && /^lib\/[a-z0-9-]+\/[a-z0-9-]+\.(mp4|webp|jpg)$/.test(u);
+function route() {
+  const anim = location.hash === '#animasi';
+  $('#vStudio').hidden = anim; $('#vAnim').hidden = !anim;
+  $('#tStudio').setAttribute('aria-selected', String(!anim)); $('#tAnim').setAttribute('aria-selected', String(anim));
+}
+window.addEventListener('hashchange', route);
+async function loadLib() {
+  try { const r = await fetch('lib/library.json', { cache: 'no-store' }); if (!r.ok) throw 0; LIB = await r.json(); if (!Array.isArray(LIB.stories)) throw 0; renderLib(); }
+  catch (e) { $('#libSum').textContent = 'Daftar animasi belum bisa dimuat.'; $('#tAnimN').textContent = '0'; }
+}
+function renderLib() {
+  if (!LIB) return;
+  const q = $('#libQ').value.trim().toLowerCase(), all = LIB.stories;
+  const clips = all.reduce((a, s) => a + s.chapters.filter(c => okPath(c.clip)).length, 0), chs = all.reduce((a, s) => a + s.chapters.length, 0);
+  $('#tAnimN').textContent = clips;
+  $('#libSum').textContent = `${all.length} cerita · ${clips} bab bisa diputar · ${chs - clips} bab belum dirender`;
+  const show = all.map((s, i) => ({ s, i })).filter(({ s }) => (LF === 'all' || grpOf(s) === LF) &&
+    (!q || String(s.title).toLowerCase().includes(q) || s.chapters.some(c => String(c.title).toLowerCase().includes(q))));
+  let h = '';
+  for (const g of ['ready', 'prod', 'arch']) {
+    const list = show.filter(({ s }) => grpOf(s) === g); if (!list.length) continue;
+    h += `<h3 class="grp">${GRP[g]} · ${list.length}</h3>` + list.map(({ s, i }) => storyHTML(s, i)).join('');
+  }
+  $('#lib').innerHTML = h || '<p class="calm">Tidak ada yang cocok.</p>';
+}
+function storyHTML(s, i) {
+  const t = s.chapters.reduce((a, c) => a + (c.dur || 0), 0), n = s.chapters.filter(c => okPath(c.clip)).length, g = grpOf(s);
+  const links = (s.long || []).filter(l => okUrl(l.url)).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${l.draf ? 'Draf' : 'Video lengkap'} ${esc(l.label)}</a>`).join('');
+  return `<section class="story"><div class="sh"><div><h3>${esc(s.title)}</h3>
+    <p class="sm"><span class="st" style="--c:${GCOL[g]}">${esc(stLabel(s.stage))}</span> · ${s.chapters.length} bab${n < s.chapters.length ? ` · ${n} dirender` : ''}${t ? ' · ' + mmss(t) : ''}</p></div>
+    <div class="btns">${links}${safeId(s.id) ? `<a class="btn" href="${PLAYER}#${s.id}--h" target="_blank" rel="noopener">Pemutar</a>` : ''}</div></div>
+    <div class="reel">${s.chapters.map((c, j) => chHTML(s, i, c, j)).join('')}</div></section>`;
+}
+function chHTML(s, i, c, j) {
+  const lab = `Bab ${j + 1}`;
+  if (!okPath(c.clip)) {
+    const href = safeId(s.id) && safeId(c.id) ? `${PLAYER}#${s.id}--v--${c.id}` : PLAYER;
+    return `<a class="ch none" href="${href}" target="_blank" rel="noopener"><span class="pic"><span class="nr">Belum dirender<br><u>Tonton di pemutar</u></span><span class="n">${lab}</span></span><span class="t">${esc(c.title)}</span></a>`;
+  }
+  const img = reduce ? c.still : c.preview;
+  return `<button type="button" class="ch" data-s="${i}" data-c="${j}" aria-label="Putar ${lab}: ${esc(c.title)}"><span class="pic">${okPath(img) ? `<img src="${img}" alt="" loading="lazy">` : ''}<span class="n">${lab}</span>${c.draf ? '<span class="dr">Draf</span>' : ''}<span class="d">${mmss(c.dur)}</span><span class="pl"></span></span><span class="t">${esc(c.title)}</span></button>`;
+}
+$('#lib').addEventListener('click', e => { const b = e.target.closest('button.ch'); if (b) openPV(+b.dataset.s, +b.dataset.c); });
+$('#libQ').addEventListener('input', renderLib);
+$('#libF').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; LF = b.dataset.f;
+  $('#libF').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderLib(); });
+const pv = $('#pv'), pvV = $('#pvV');
+function nextIdx(d) { const s = LIB.stories[PV.si]; for (let j = PV.ci + d; j >= 0 && j < s.chapters.length; j += d) if (okPath(s.chapters[j].clip)) return j; return -1; }
+function openPV(si, ci) {
+  const s = LIB && LIB.stories[si], c = s && s.chapters[ci]; if (!c || !okPath(c.clip)) return;
+  PV = { si, ci };
+  pvV.poster = okPath(c.still) ? c.still : ''; pvV.src = c.clip;
+  $('#pvS').textContent = `${s.title} · Bab ${ci + 1} dari ${s.chapters.length}`;
+  $('#pvT').textContent = c.title;
+  $('#pvM').textContent = `${mmss(c.dur)}${c.draf ? ' · draf' : ''} · versi ringan untuk ditonton di sini`;
+  const dl = $('#pvDl'); dl.hidden = !okUrl(c.full); if (okUrl(c.full)) dl.href = c.full;
+  $('#pvPrev').disabled = nextIdx(-1) < 0; $('#pvNext').disabled = nextIdx(1) < 0;
+  $('#pvL').innerHTML = s.chapters.map((x, j) => `<li><button type="button" data-j="${j}"${j === ci ? ' aria-current="true"' : ''}${okPath(x.clip) ? '' : ' disabled'}>${j + 1}. ${esc(x.title)}${okPath(x.clip) ? '' : ' (belum dirender)'}</button></li>`).join('');
+  if (!pv.open) pv.showModal();
+  pvV.play().catch(() => {});
+}
+$('#pvPrev').addEventListener('click', () => { const j = nextIdx(-1); if (j >= 0) openPV(PV.si, j); });
+$('#pvNext').addEventListener('click', () => { const j = nextIdx(1); if (j >= 0) openPV(PV.si, j); });
+$('#pvL').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b && !b.disabled) openPV(PV.si, +b.dataset.j); });
+pvV.addEventListener('ended', () => { if (!$('#pvAuto').checked) return; const j = nextIdx(1); if (j >= 0) openPV(PV.si, j); });
+$('#pvX').addEventListener('click', () => pv.close());
+pv.addEventListener('close', () => { pvV.pause(); pvV.removeAttribute('src'); pvV.load(); });
+pv.addEventListener('click', e => { if (e.target === pv) pv.close(); });
+pv.addEventListener('keydown', e => { if (e.target === pvV) return; if (e.key === 'ArrowRight') $('#pvNext').click(); if (e.key === 'ArrowLeft') $('#pvPrev').click(); });
+route(); loadLib();
 
 /* ---------- data: database halaman (langsung) atau status.json ---------- */
 function setData(d, src) {
