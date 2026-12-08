@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-08T14:46:44+00:00",
+ "updated": "2026-12-08T14:59:38+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
    "state": "working",
-   "task": "Riset & naskah Andaikan Nyamuk Hilang",
+   "task": "tanpa-nyamuk selesai; naskah lain masih ditulis",
    "video": "tanpa-nyamuk",
-   "progress": 0.05,
-   "since": "2026-12-08T14:46:37+00:00"
+   "progress": null,
+   "since": "2026-12-08T14:58:38+00:00"
   },
   {
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "idle",
-   "task": "Belum ada yang perlu dicek",
-   "video": "",
-   "progress": null,
-   "since": "2026-12-06T09:00:00+07:00"
+   "state": "working",
+   "task": "Gerbang A naskah tanpa-nyamuk",
+   "video": "tanpa-nyamuk",
+   "progress": 0.1,
+   "since": "2026-12-08T14:59:38+00:00"
   },
   {
    "id": "visual-animasi",
@@ -47,8 +47,8 @@
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
    "stage": "naskah",
-   "note": "Rina menulis riset, plan, naskah",
-   "since": "2026-12-08T14:46:37+00:00"
+   "note": "Naskah draf 1 siap: 11 bab ±7,4 mnt, 8 short; menunggu Gerbang A",
+   "since": "2026-12-08T14:58:22+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -178,41 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-05T15:05:00+07:00",
-   "agent": "sutradara",
-   "msg": "Render Tanpa Koruptor dihentikan pemilik"
-  },
-  {
-   "t": "2026-12-05T15:26:00+07:00",
-   "agent": "visual-animasi",
-   "msg": "Render draf Indonesia 2045 (Bab 1–3): 16:9, 9:16, short Bab 3"
-  },
-  {
-   "t": "2026-12-06T09:00:00+07:00",
-   "agent": "sutradara",
-   "msg": "Studio dibuka: 4 agen siap bekerja"
-  },
-  {
-   "t": "2026-12-06T06:58:14+00:00",
-   "agent": "sutradara",
-   "msg": "Pixel Office dibuka: papan status langsung"
-  },
-  {
-   "t": "2026-12-06T07:00:12+00:00",
-   "agent": "sutradara",
-   "msg": "4 agen dibuat: Rina, Cakra, Vino, Kara"
-  },
-  {
-   "t": "2026-12-06T07:11:51+00:00",
-   "agent": "sutradara",
-   "msg": "SOP agen dipisah ke .claude/skills/"
-  },
-  {
-   "t": "2026-12-07T06:25:28+00:00",
-   "agent": "sutradara",
-   "msg": "Pixel Office jadi dashboard: keputusan, perintah & generator"
-  },
   {
    "t": "2026-12-07T12:18:40+00:00",
    "agent": "visual-animasi",
@@ -362,6 +327,56 @@
    "t": "2026-12-08T14:46:44+00:00",
    "agent": "sutradara",
    "msg": "Perintah pemilik: jalankan semua yang belum selesai tanpa persetujuan — render, animasi 2045 Bab 4–14, 3 naskah baru"
+  },
+  {
+   "t": "2026-12-08T14:52:21+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset fakta selesai, menulis riset.md"
+  },
+  {
+   "t": "2026-12-08T14:53:48+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset fakta selesai, menulis riset.md"
+  },
+  {
+   "t": "2026-12-08T14:54:47+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset fakta Borobudur selesai, menulis skema"
+  },
+  {
+   "t": "2026-12-08T14:55:03+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Menulis naskah tanpa-nyamuk (11 bab)"
+  },
+  {
+   "t": "2026-12-08T14:58:20+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Naskah draf 1 jadi, menulis skema plan.md"
+  },
+  {
+   "t": "2026-12-08T14:58:22+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Riset, plan, naskah tanpa-nyamuk siap Gerbang A"
+  },
+  {
+   "t": "2026-12-08T14:58:22+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: naskah — Naskah draf 1 siap: 11 bab ±7,4 mnt, 8 short; menunggu Gerbang A"
+  },
+  {
+   "t": "2026-12-08T14:58:22+00:00",
+   "agent": "riset-naskah",
+   "msg": "tanpa-nyamuk: riset+plan+naskah draf 1 selesai (11 bab, 8 short)"
+  },
+  {
+   "t": "2026-12-08T14:58:38+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: tanpa-nyamuk selesai; naskah lain masih ditulis"
+  },
+  {
+   "t": "2026-12-08T14:59:38+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang A naskah tanpa-nyamuk"
   }
  ]
 }
