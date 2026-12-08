@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:21:43+00:00",
+ "updated": "2026-12-08T08:09:03+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -43,6 +43,41 @@
   }
  ],
  "videos": [
+  {
+   "id": "proklamasi-1945",
+   "title": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945)",
+   "stage": "ok-naskah",
+   "note": "Naskah draf 2 + riset + PRD · menunggu persetujuan naskah · cabang andaikan-proklamasi-1945",
+   "since": "2026-12-08T08:09:03+00:00"
+  },
+  {
+   "id": "bangun-2126",
+   "title": "Andaikan Kamu Terbangun 100 Tahun Lagi",
+   "stage": "ok-animasi",
+   "note": "Draf 16:9 (naskah draf 7) tanpa suara · menunggu review · cabang andaikan-2126",
+   "since": "2026-12-08T08:09:03+00:00"
+  },
+  {
+   "id": "semua-kaya",
+   "title": "Andaikan Semua Orang Kaya Raya",
+   "stage": "ok-animasi",
+   "note": "Draf 16:9 tanpa suara + thumbnail kasar · menunggu review · cabang andaikan-semua-kaya",
+   "since": "2026-12-08T08:09:03+00:00"
+  },
+  {
+   "id": "satu-pria",
+   "title": "Andaikan Aku Satu-satunya Pria di Dunia",
+   "stage": "ok-animasi",
+   "note": "Draf 16:9 tanpa suara · menunggu review · cabang andaikan-satu-pria",
+   "since": "2026-12-08T08:09:03+00:00"
+  },
+  {
+   "id": "romawi-kuno",
+   "title": "Andaikan Terlempar ke Roma 50 M",
+   "stage": "render",
+   "note": "Long 16:9 + 9:16 bersuara jadi · short, thumbnail & caption belum · cabang romawi-kuno",
+   "since": "2026-12-08T08:09:03+00:00"
+  },
   {
    "id": "indonesia-2045",
    "title": "Indonesia 2045: Emas atau Cemas?",
@@ -166,6 +201,31 @@
    "t": "2026-12-08T04:21:43+00:00",
    "agent": "sutradara",
    "msg": "Tab Animasi di Pixel Office: 14 cerita, 59 bab bisa diputar langsung"
+  },
+  {
+   "t": "2026-12-08T08:09:03+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Terlempar ke Roma 50 M: render — Long 16:9 + 9:16 bersuara jadi · short, thumbnail & caption belum · cabang romawi-kuno"
+  },
+  {
+   "t": "2026-12-08T08:09:03+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Aku Satu-satunya Pria di Dunia: ok-animasi — Draf 16:9 tanpa suara · menunggu review · cabang andaikan-satu-pria"
+  },
+  {
+   "t": "2026-12-08T08:09:03+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Kaya Raya: ok-animasi — Draf 16:9 tanpa suara + thumbnail kasar · menunggu review · cabang andaikan-semua-kaya"
+  },
+  {
+   "t": "2026-12-08T08:09:03+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kamu Terbangun 100 Tahun Lagi: ok-animasi — Draf 16:9 (naskah draf 7) tanpa suara · menunggu review · cabang andaikan-2126"
+  },
+  {
+   "t": "2026-12-08T08:09:03+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945): ok-naskah — Naskah draf 2 + riset + PRD · menunggu persetujuan naskah · cabang andaikan-proklamasi-1945"
   }
  ]
 }

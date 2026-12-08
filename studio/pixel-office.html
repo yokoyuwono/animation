@@ -663,13 +663,14 @@ function storyHTML(s, i) {
   const t = s.chapters.reduce((a, c) => a + (c.dur || 0), 0), n = s.chapters.filter(c => okPath(c.clip)).length, g = grpOf(s);
   const links = (s.long || []).filter(l => okUrl(l.url)).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${l.draf ? 'Draf' : 'Video lengkap'} ${esc(l.label)}</a>`).join('');
   return `<section class="story"><div class="sh"><div><h3>${esc(s.title)}</h3>
-    <p class="sm"><span class="st" style="--c:${GCOL[g]}">${esc(stLabel(s.stage))}</span> · ${s.chapters.length} bab${n < s.chapters.length ? ` · ${n} dirender` : ''}${t ? ' · ' + mmss(t) : ''}</p></div>
-    <div class="btns">${links}${safeId(s.id) ? `<a class="btn" href="${PLAYER}#${s.id}--h" target="_blank" rel="noopener">Pemutar</a>` : ''}</div></div>
+    <p class="sm"><span class="st" style="--c:${GCOL[g]}">${esc(stLabel(s.stage))}</span> · ${s.chapters.length} bab${n < s.chapters.length ? ` · ${n} dirender` : ''}${t ? ' · ' + mmss(t) : ''}${s.branch ? ` · cabang ${esc(s.branch)}` : ''}</p></div>
+    <div class="btns">${links}${s.player !== false && safeId(s.id) ? `<a class="btn" href="${PLAYER}#${s.id}--h" target="_blank" rel="noopener">Pemutar</a>` : ''}</div></div>
     <div class="reel">${s.chapters.map((c, j) => chHTML(s, i, c, j)).join('')}</div></section>`;
 }
 function chHTML(s, i, c, j) {
   const lab = `Bab ${j + 1}`;
   if (!okPath(c.clip)) {
+    if (s.player === false) return `<span class="ch none"><span class="pic"><span class="nr">Belum dirender</span><span class="n">${lab}</span></span><span class="t">${esc(c.title)}</span></span>`;
     const href = safeId(s.id) && safeId(c.id) ? `${PLAYER}#${s.id}--v--${c.id}` : PLAYER;
     return `<a class="ch none" href="${href}" target="_blank" rel="noopener"><span class="pic"><span class="nr">Belum dirender<br><u>Tonton di pemutar</u></span><span class="n">${lab}</span></span><span class="t">${esc(c.title)}</span></a>`;
   }
