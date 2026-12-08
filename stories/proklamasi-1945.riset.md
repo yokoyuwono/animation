@@ -62,3 +62,11 @@ Catatan: situs setneg.go.id & id.wikipedia.org tidak bisa dibuka dari sesi cloud
 
 ## B. Alur (direvisi sesuai arahan pemilik: 1942 → 1945, > 10 menit)
 Lihat `proklamasi-1945.naskah.md` (draf 1: pembuka + 13 bab + penutup, 180 kalimat long ≈ ±11,5 menit) dan `proklamasi-1945.plan.md` (skema visual).
+
+## C. Verifikasi tambahan (8 Des 2026)
+- ✅ Wajib memberi hormat/membungkuk saat bertemu tentara Jepang; yang tidak (atau kurang dalam) bisa ditampar. Ada juga saikeirei tiap pagi ke arah Kaisar. [Republika "Hidup pada masa pendudukan Jepang"; Tirto "Muda bersama saudara tua" (memoar F. Fanggidaej)] → p-32 diubah dari "pos jaga" menjadi "bertemu tentara Jepang".
+- ✅ Lampu hampir tiap malam dimatikan dengan alasan serangan udara, diumumkan peronda ("Kusyu-keiho!"); warga berlindung di lubang perlindungan. [Republika] → p-80 disesuaikan.
+- ✅ Tanjung Priok dibom pesawat Jepang ±25 Feb 1942 (komunike Batavia via koran NZ PapersPast); lapangan terbang sekitar Batavia juga diserang Feb 1942. Tidak ditemukan pengeboman Maret → Bab 1 dimulai akhir Februari 1942.
+- ✅ Seinendan dibentuk 9 Mar 1943 (usia ±15–25), Keibodan 29 Apr 1943; foto parade Seinendan membawa bambu runcing. [Ruangguru; Wikipedia Seinendan] → Ujang dibuat 13 th (1942) agar 15 th saat ikut latihan 1944.
+- ✅ Kekurangan pakaian di masa pendudukan [jurnal Lontar UNJ]. ❓ "baju karung goni" tetap tidak dipakai di naskah.
+- Masih ❓: waktu Tokyo (baru 1 sumber, VIVA) · Indonesia Raya tanpa iringan musik (tidak dipakai di naskah) · jumlah hadirin (tidak dipakai).

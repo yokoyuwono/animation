@@ -1,7 +1,7 @@
 # Naskah — Andaikan Kamu Terlempar ke Zaman Penjajahan Jepang (1942–1945): Bertahan Sampai Proklamasi  (draf 2)
 
 > **Premis:** ANDI (tokoh tetap channel, dari 2026) terlempar ke Batavia, Maret 1942. Dia bertahan 1.261 hari sampai 17 Agustus 1945
-> bersama keluarga fiktif **Pak Karta** (warung kopi dekat Cikini): **Mak Inah**, **Sari** (16 th), **Ujang** (12 th).
+> bersama keluarga fiktif **Pak Karta** (warung kopi dekat Cikini): **Mak Inah**, **Sari** (16 th), **Ujang** (13 th).
 > Andi **tidak mengubah sejarah**: hanya menyaksikan, bertahan, dan membantu dengan cara kecil (kebun ubi, air rebus, oralit, menyalin pamflet).
 > **Misteri yang dibuka sejak hook dan dijawab di penutup:** bendera pudar di lemari kaca · nasib Pak Karta · untuk apa Sari menyimpan kain.
 > **Benang merah:** angka di dinding warung (HUD hitung mundur) · kain merah-putih Sari · Indonesia Raya (dilarang → dinyanyikan) · peci Pak Karta · Ujang (dipukul → berbaris → pembawa kabar).
@@ -19,13 +19,13 @@ p-03. Tapi kamu harus bertahan seribu dua ratus enam puluh satu hari dulu. **[*1
 p-04. Dan di akhir, kamu akan tahu kenapa bendera ini membuatnya menangis. **[?]** *(kilasan bendera pudar di lemari kaca, buram)*
 p-05. Andaikan kamu terlempar ke zaman penjajahan… ayo kita lihat! **[Judul: ANDAIKAN]**
 
-## Bab 1 — Maret 1942: Hujan bom  *(TEGANG)*
-p-06. *(long)* Maret 1942. Batavia, ibu kota Hindia Belanda. **[BATAVIA · *MARET 1942*]** *(peta pusat)*
+## Bab 1 — Februari–Maret 1942: Hujan bom  *(TEGANG)*
+p-06. *(long)* Akhir Februari 1942. Batavia, ibu kota Hindia Belanda. **[BATAVIA · *FEBRUARI 1942*]** *(peta pusat)*
 p-06s. *(short)* Bangun tidur, kamu sudah di zaman perang. Bisa selamat? **[BANGUN DI *ZAMAN PERANG*]**
 p-07. Kilat menyambar. Andi terbangun di pinggir jalan berdebu. **[*KILAT*]**
 p-08. HP-nya mati. Refleks, dia mencari colokan. Tentu tidak ada. **[CARI *COLOKAN*?]** *(selingan lucu, stiker)*
 p-09. Lalu sirene meraung. Orang-orang berlarian. **[*SIRENE*]** *(sfx sirene, warga lari)*
-p-10. Pesawat lewat rendah. Ledakan terdengar di kejauhan. **[*BOM*]** *(asap di tepi peta, layar bergetar)*
+p-10. Pesawat Jepang menyerang pelabuhan Tanjung Priok. **[TANJUNG PRIOK *DIBOM*]** *(asap di tepi peta, layar bergetar)*
 p-11. Seorang gadis menarik Andi ke parit. "Tiarap!" **["*TIARAP!*"]** *(dialog: Sari)*
 p-12. Tanah bergetar. Debu turun dari atap. Andi menahan napas. **[*TAHAN NAPAS*]**
 p-13. Ini perang. Jepang menyerbu Jawa, Belanda kewalahan. **[JEPANG VS *BELANDA*]** *(peta Jawa kecil, panah)*
@@ -38,7 +38,7 @@ p-19. Tiga hari kemudian, Belanda menyerah di Kalijati. **[8 MARET · BELANDA *M
 p-20. Gadis itu bernama Sari. Keluarganya punya warung kopi. **[SARI · *WARUNG KOPI*]**
 p-21. Ada Mak Inah, ibunya. Ujang, adiknya. Dan Pak Karta, ayahnya. **[KELUARGA *PAK KARTA*]**
 p-22. Mereka menampung Andi. Dia mengaku sepupu dari desa. **[NGAKU *SEPUPU*]**
-p-23. Malam itu, Andi menulis angka di dinding dengan arang. **[*1.261*]**
+p-23. Sejak hari Jepang masuk, Andi menghitung hari dengan arang di dinding. **[*1.261*]**
 p-24. Jumlah hari sampai merdeka. Hanya dia yang tahu. *(punchline)* **[HARI LAGI · *HANYA DIA YANG TAHU*]** *(HUD hitung mundur mulai)*
 p-25. *(long)* Tapi besok paginya, dia belajar: di zaman ini, salah gerak bisa berbahaya. → **[SALAH GERAK = *BAHAYA*]**
 
@@ -49,8 +49,8 @@ p-28. Merah Putih sempat boleh berkibar. Tak lama, dilarang. **[MERAH PUTIH *DIL
 p-29. Lagu Indonesia Raya juga tak boleh dinyanyikan. **[INDONESIA RAYA *DILARANG*]**
 p-30. Bendera Jepang wajib berkibar di kantor dan sekolah. **[WAJIB *HINOMARU*]**
 p-31. Jam pun dimajukan, disamakan dengan waktu Tokyo. **[JAM = *WAKTU TOKYO*]** *(jam dinding diputar)*
-p-32. Dan setiap lewat pos jaga, warga harus membungkuk hormat. **[WAJIB *MEMBUNGKUK*]**
-p-33. Suatu sore, Ujang lewat sambil berlari. Dia lupa membungkuk. **[UJANG *LUPA*]**
+p-32. Dan setiap bertemu tentara Jepang, warga wajib membungkuk hormat. **[WAJIB *MEMBUNGKUK*]**
+p-33. Suatu sore, Ujang berlari melewati penjaga. Dia lupa membungkuk. **[UJANG *LUPA*]**
 p-34. Penjaga berteriak. Lalu… sebuah tamparan. **[*PLAK!*]** *(layar memutih sekejap, tanpa wajah dipukul ditampilkan)*
 p-35. Ujang pulang dengan pipi merah, menahan tangis. **[*MENAHAN TANGIS*]**
 p-36. Andi mengepalkan tangan. Dia ingin membalas. **[ANDI *MARAH*]** *(wajah besar marah)*
@@ -103,7 +103,7 @@ p-76. Obat pun sulit dicari. Banyak orang sakit perut dan demam. **[OBAT *LANGKA
 p-77. Suatu malam, Ujang diare. Badannya makin lemas. **[UJANG *LEMAS*]**
 p-78. Andi tahu: diare berbahaya karena tubuh kehilangan cairan. **[KEHILANGAN *CAIRAN*]**
 p-79. Dia butuh garam dan gula. Di warung, keduanya habis. **[GARAM & GULA *HABIS*]**
-p-80. Malam itu lampu kota padam. Latihan bahaya udara. **[KOTA *GELAP*]** *(peta gelap total)*
+p-80. Malam itu lampu kota dipadamkan, takut serangan udara. **[KOTA *GELAP*]** *(peta gelap total)*
 p-81. Andi menyelinap ke rumah tetangga di ujung gang. **[*MENYELINAP*]**
 p-82. Senter patroli menyapu jalan. Andi merapat ke tembok. **[*SENTER PATROLI*]**
 p-83. "Siapa itu?!" Sebuah tembakan peringatan ke udara. **[*DOR!*]** *(kilatan; layar bergetar; jangkrik diam)*
