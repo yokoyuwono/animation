@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08T09:14:02+00:00",
+ "updated": "2026-12-08T14:46:44+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "done",
-   "task": "3 ide siap: stories/ide-2026-12-08.md",
-   "video": "",
-   "progress": 1,
-   "since": "2026-12-08T09:14:02+00:00"
+   "state": "working",
+   "task": "Riset & naskah Andaikan Nyamuk Hilang",
+   "video": "tanpa-nyamuk",
+   "progress": 0.05,
+   "since": "2026-12-08T14:46:37+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "Bab 1–3 jadi + draf MP4; menunggu izin lanjut Bab 4",
+   "state": "working",
+   "task": "Animasi Bab 4-14 Indonesia 2045 (tanpa suara)",
    "video": "indonesia-2045",
    "progress": 0.21,
-   "since": "2026-12-05T15:26:00+07:00"
+   "since": "2026-12-08T14:46:17+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -44,6 +44,27 @@
  ],
  "videos": [
   {
+   "id": "tanpa-nyamuk",
+   "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
+   "stage": "naskah",
+   "note": "Rina menulis riset, plan, naskah",
+   "since": "2026-12-08T14:46:37+00:00"
+  },
+  {
+   "id": "borobudur-hari-ini",
+   "title": "Andaikan Borobudur Dibangun Hari Ini",
+   "stage": "naskah",
+   "note": "Riset + skema + naskah sedang ditulis",
+   "since": "2026-12-08T14:46:37+00:00"
+  },
+  {
+   "id": "tanpa-uang-tunai",
+   "title": "Andaikan Uang Tunai Dihapus Besok Pagi",
+   "stage": "naskah",
+   "note": "Rina meriset & menulis naskah",
+   "since": "2026-12-08T14:46:36+00:00"
+  },
+  {
    "id": "proklamasi-1945",
    "title": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945)",
    "stage": "animasi",
@@ -53,9 +74,9 @@
   {
    "id": "bangun-2126",
    "title": "Andaikan Kamu Terbangun 100 Tahun Lagi",
-   "stage": "ok-animasi",
-   "note": "Draf 16:9 (naskah draf 7) tanpa suara · menunggu review · cabang andaikan-2126",
-   "since": "2026-12-08T08:09:03+00:00"
+   "stage": "suara",
+   "note": "Draf 16:9 (naskah draf 7) · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-2126",
+   "since": "2026-12-08T14:46:44+00:00"
   },
   {
    "id": "semua-kaya",
@@ -67,9 +88,9 @@
   {
    "id": "satu-pria",
    "title": "Andaikan Aku Satu-satunya Pria di Dunia",
-   "stage": "ok-animasi",
-   "note": "Draf 16:9 tanpa suara · menunggu review · cabang andaikan-satu-pria",
-   "since": "2026-12-08T08:09:03+00:00"
+   "stage": "suara",
+   "note": "Draf 16:9 · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-satu-pria",
+   "since": "2026-12-08T14:46:44+00:00"
   },
   {
    "id": "romawi-kuno",
@@ -89,22 +110,22 @@
    "id": "tanpa-koruptor",
    "title": "Andaikan Indonesia Tanpa Koruptor",
    "stage": "render",
-   "note": "Suara + animasi jadi · render dihentikan, belum diulang",
-   "since": "2026-12-05T15:00:00+07:00"
+   "note": "Suara + animasi jadi · antre render setelah Tanpa Nasi",
+   "since": "2026-12-08T14:46:44+00:00"
   },
   {
    "id": "tanpa-nasi",
    "title": "Andaikan Berhenti Makan Nasi Setahun",
    "stage": "render",
-   "note": "Suara + animasi jadi · belum dirender",
-   "since": "2026-12-05T15:00:00+07:00"
+   "note": "Suara + animasi jadi · render long + short berjalan",
+   "since": "2026-12-08T14:46:44+00:00"
   },
   {
    "id": "rupiah-7000",
    "title": "Andaikan Rupiah Menjadi Rp7.000 Lagi",
-   "stage": "ok-animasi",
-   "note": "9 bab animasi jadi · menunggu review pemilik, belum ada suara",
-   "since": "2026-12-01T12:00:00+07:00"
+   "stage": "suara",
+   "note": "9 bab animasi jadi · persetujuan dilewati (perintah pemilik) · suara Fikri ±4.700 kredit, menunggu reset 16 Des",
+   "since": "2026-12-08T14:46:44+00:00"
   },
   {
    "id": "genz-milenial",
@@ -276,6 +297,71 @@
    "t": "2026-12-08T09:14:02+00:00",
    "agent": "riset-naskah",
    "msg": "3 ide Andaikan: tanpa-uang-tunai, borobudur-hari-ini, tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-08T14:46:17+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Animasi Bab 4-14 Indonesia 2045 (tanpa suara)"
+  },
+  {
+   "t": "2026-12-08T14:46:36+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset & naskah Andaikan Uang Tunai Dihapus"
+  },
+  {
+   "t": "2026-12-08T14:46:36+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Uang Tunai Dihapus Besok Pagi: naskah — Rina meriset & menulis naskah"
+  },
+  {
+   "t": "2026-12-08T14:46:37+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset & naskah Borobudur Dibangun Hari Ini"
+  },
+  {
+   "t": "2026-12-08T14:46:37+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Borobudur Dibangun Hari Ini: naskah — Riset + skema + naskah sedang ditulis"
+  },
+  {
+   "t": "2026-12-08T14:46:37+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset & naskah Andaikan Nyamuk Hilang"
+  },
+  {
+   "t": "2026-12-08T14:46:37+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: naskah — Rina menulis riset, plan, naskah"
+  },
+  {
+   "t": "2026-12-08T14:46:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Rupiah Menjadi Rp7.000 Lagi: suara — 9 bab animasi jadi · persetujuan dilewati (perintah pemilik) · suara Fikri ±4.700 kredit, menunggu reset 16 Des"
+  },
+  {
+   "t": "2026-12-08T14:46:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Aku Satu-satunya Pria di Dunia: suara — Draf 16:9 · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-satu-pria"
+  },
+  {
+   "t": "2026-12-08T14:46:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kamu Terbangun 100 Tahun Lagi: suara — Draf 16:9 (naskah draf 7) · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-2126"
+  },
+  {
+   "t": "2026-12-08T14:46:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Berhenti Makan Nasi Setahun: render — Suara + animasi jadi · render long + short berjalan"
+  },
+  {
+   "t": "2026-12-08T14:46:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Indonesia Tanpa Koruptor: render — Suara + animasi jadi · antre render setelah Tanpa Nasi"
+  },
+  {
+   "t": "2026-12-08T14:46:44+00:00",
+   "agent": "sutradara",
+   "msg": "Perintah pemilik: jalankan semua yang belum selesai tanpa persetujuan — render, animasi 2045 Bab 4–14, 3 naskah baru"
   }
  ]
 }
