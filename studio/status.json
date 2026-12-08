@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:34:58+00:00",
+ "updated": "2026-12-08T09:09:06+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "proklamasi-1945",
    "title": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945)",
-   "stage": "ok-naskah",
-   "note": "Naskah draf 2 + riset + PRD · menunggu persetujuan naskah · cabang andaikan-proklamasi-1945",
-   "since": "2026-12-08T08:09:03+00:00"
+   "stage": "animasi",
+   "note": "Naskah draf 2 disetujui · chat Proklamasi lanjut cek fakta → sprite → animasi tanpa suara · cabang andaikan-proklamasi-1945",
+   "since": "2026-12-08T09:09:06+00:00"
   },
   {
    "id": "bangun-2126",
@@ -231,6 +231,16 @@
    "t": "2026-12-08T08:34:58+00:00",
    "agent": "sutradara",
    "msg": "Galeri: + Romawi, Satu Pria, Semua Kaya, 2126 (33 bab dari chat Romawi)"
+  },
+  {
+   "t": "2026-12-08T09:09:06+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945): animasi — Naskah draf 2 disetujui · chat Proklamasi lanjut cek fakta → sprite → animasi tanpa suara · cabang andaikan-proklamasi-1945"
+  },
+  {
+   "t": "2026-12-08T09:09:06+00:00",
+   "agent": "sutradara",
+   "msg": "Naskah Proklamasi 1945 disetujui lewat dashboard, diteruskan ke chat Proklamasi"
   }
  ]
 }
