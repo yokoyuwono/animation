@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08T09:12:20+00:00",
+ "updated": "2026-12-08T09:14:02+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "working",
-   "task": "Riset 3 ide Andaikan baru",
+   "state": "done",
+   "task": "3 ide siap: stories/ide-2026-12-08.md",
    "video": "",
-   "progress": 0.1,
-   "since": "2026-12-08T09:09:56+00:00"
+   "progress": 1,
+   "since": "2026-12-08T09:14:02+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -261,6 +261,21 @@
    "t": "2026-12-08T09:12:20+00:00",
    "agent": "sutradara",
    "msg": "Animasi Semua Kaya disetujui lewat dashboard; suara menunggu pilihan (ElevenLabs 16 Des / Gemini)"
+  },
+  {
+   "t": "2026-12-08T09:13:14+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Menulis 3 ide Andaikan (ide-2026-12-08.md)"
+  },
+  {
+   "t": "2026-12-08T09:14:02+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: 3 ide siap: stories/ide-2026-12-08.md"
+  },
+  {
+   "t": "2026-12-08T09:14:02+00:00",
+   "agent": "riset-naskah",
+   "msg": "3 ide Andaikan: tanpa-uang-tunai, borobudur-hari-ini, tanpa-nyamuk"
   }
  ]
 }
