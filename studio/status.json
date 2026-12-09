@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:17:22+00:00",
+ "updated": "2026-12-09T13:23:53+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
-   "stage": "animasi",
-   "note": "11 bab animasi draf jadi, siap Gerbang B",
-   "since": "2026-12-09T09:12:17+00:00"
+   "stage": "ok-animasi",
+   "note": "11 bab animasi jadi (draf tanpa suara) · render draf berjalan",
+   "since": "2026-12-09T13:23:53+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:46:36+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Uang Tunai Dihapus Besok Pagi: naskah — Rina meriset & menulis naskah"
-  },
   {
    "t": "2026-12-08T14:46:37+00:00",
    "agent": "riset-naskah",
@@ -377,6 +372,11 @@
    "t": "2026-12-09T09:17:22+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Perbaikan Gerbang B tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-09T13:23:53+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: ok-animasi — 11 bab animasi jadi (draf tanpa suara) · render draf berjalan"
   }
  ]
 }
