@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:29:01+00:00",
+ "updated": "2026-12-09T08:29:39+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Gerbang A PERBAIKI: 2 temuan wajib",
+   "state": "done",
+   "task": "Gerbang A LULUS",
    "video": "tanpa-nyamuk",
    "progress": null,
-   "since": "2026-12-09T08:28:35+00:00"
+   "since": "2026-12-09T08:29:27+00:00"
   },
   {
    "id": "visual-animasi",
@@ -46,9 +46,9 @@
   {
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
-   "stage": "naskah",
-   "note": "Naskah draf 1 siap: 11 bab ±7,4 mnt, 8 short; menunggu Gerbang A",
-   "since": "2026-12-08T14:58:22+00:00"
+   "stage": "animasi",
+   "note": "Naskah lulus Gerbang A · berikutnya cast sheet lalu animasi",
+   "since": "2026-12-09T08:29:39+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -178,16 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T08:09:03+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945): ok-naskah — Naskah draf 2 + riset + PRD · menunggu persetujuan naskah · cabang andaikan-proklamasi-1945"
-  },
-  {
-   "t": "2026-12-08T08:34:58+00:00",
-   "agent": "sutradara",
-   "msg": "Galeri: + Romawi, Satu Pria, Semua Kaya, 2126 (33 bab dari chat Romawi)"
-  },
   {
    "t": "2026-12-08T09:09:06+00:00",
    "agent": "sutradara",
@@ -377,6 +367,16 @@
    "t": "2026-12-09T08:29:01+00:00",
    "agent": "riset-naskah",
    "msg": "Selesai: Perbaikan Gerbang A tanpa-nyamuk selesai"
+  },
+  {
+   "t": "2026-12-09T08:29:27+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Gerbang A LULUS"
+  },
+  {
+   "t": "2026-12-09T08:29:39+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: animasi — Naskah lulus Gerbang A · berikutnya cast sheet lalu animasi"
   }
  ]
 }

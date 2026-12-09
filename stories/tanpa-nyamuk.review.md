@@ -16,3 +16,10 @@
 Lolos: semua 181 baris ucapan ≤ 60 huruf (maks 60); long ±7,4 mnt sesuai plan; short Bab 3–10 31–53 dtk; *(short)*/*(short outro)* lengkap; judul bab tidak diucapkan; "Andaikan… ayo kita lihat!" ada; jembatan via Andi/tokoh; tanpa merek; Papua netral; pesan akhir "dijinakkan, bukan dimusnahkan"; angka ilustrasi berlabel.
 Terverifikasi web: malaria 2025 706.297 (+30%, sebagian penemuan aktif), 95% Tanah Papua (Kemenkes/CNBC/Jakarta Post); WHO WMR 2025: 610.000 kematian 2024; DBD 98.946 s.d. Okt 2026 (NU Online).
 Dicek: skrip hitung panjang/durasi (scratchpad len.py), web search 3 angka utama, baca riset/plan/naskah.
+
+## Gerbang A (cek ulang) — 2026-12-09 — LULUS
+1. Temuan WAJIB 1 beres: tahun absolut di Bab 4 b3/b6 & Bab 5 b3; Catatan ucapan diperbarui.
+2. Temuan WAJIB 2 beres: Bab 9 b9 "a-é-des justru betah di sekitar rumah kita" + outro "Tetap waspada!".
+3. Saran 3, 4, 6, 8 diterapkan (raket listrik, "jentik di parit", "deng-gi", label studi/uji).
+4. [SARAN] tetap terbuka untuk Vino: label nama tokoh di tiap short, peta pusat di awal Bab 5 & 10; F01 (265 kematian) tetap ⚠, cek sebelum VO.
+Dicek: grep perubahan, len.py (182 baris, semua ≤ 60 huruf, long ±7,4 mnt).
