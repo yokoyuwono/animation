@@ -8,14 +8,10 @@
 // id → [teks layar, teks ucapan, kata kunci, only]
 const SP = {
   // bab 1
-  "n1-1": ["Andaikan malam ini, semua nyamuk di Indonesia lenyap.", "Andaikan malam ini, semua nyamuk di Indonesia lenyap.", "NYAMUK *LENYAP*"],
-  "n1-2": ["Tidak ada lagi dengung di telinga.", "Tidak ada lagi dengung di telinga.", "TANPA *NGIIING*"],
-  "n1-3": ["Ranjang demam berdarah di puskesmas kosong.", "Ranjang demam berdarah di puskesmas kosong.", "RANJANG DBD *KOSONG*"],
-  "n1-4": ["Raka tidur pulas dengan jendela terbuka.", "Raka tidur pulas dengan jendela terbuka.", "TIDUR *PULAS*"],
-  "n1-5": ["Tapi di kolam Pak Tarno, ikan-ikan kecil bingung cari makan.", "Tapi di kolam Pak Tarno, ikan-ikan kecil bingung cari makan.", "IKAN *LAPAR?*"],
-  "n1-6": ["Dan rawa di ujung kampung mendadak sepi.", "Dan rawa di ujung kampung mendadak sepi.", "RAWA *SEPI*"],
-  "n1-7": ["Surga tanpa gigitan… atau ada yang ikut hilang?", "Surga tanpa gigitan... atau ada yang ikut hilang?", "SURGA *ATAU* MASALAH?"],
-  "n1-8": ["Andaikan… ayo kita lihat!", "Andaikan... ayo kita lihat!", "ANDAIKAN"],
+  "n1-1": ["Malam ini, semua nyamuk di Indonesia lenyap.", "Malam ini, semua nyamuk di Indonesia lenyap.", "NYAMUK *LENYAP*"],
+  "n1-2": ["Ranjang demam berdarah kosong. Raka tidur pulas.", "Ranjang demam berdarah kosong. Raka tidur pulas.", "RANJANG DBD *KOSONG*"],
+  "n1-3": ["Tapi ikan Pak Tarno bingung cari makan.", "Tapi ikan Pak Tarno bingung cari makan.", "IKAN *LAPAR?*"],
+  "n1-4": ["Andaikan… ayo kita lihat!", "Andaikan... ayo kita lihat!", "ANDAIKAN"],
   // bab 2
   "n2-j": ["Semuanya berawal dari satu kampung di tepi rawa.", "Semuanya berawal dari satu kampung di tepi rawa.", "", "long"],
   "n2-1": ["Ini Kampung Rawa Indah. Ada sawah, rawa, dan selokan.", "Ini Kampung Rawa Indah. Ada sawah, rawa, dan selokan.", "KAMPUNG *RAWA INDAH*"],
@@ -431,26 +427,18 @@ const STORY = {
       scenes: [
         peta([
           { tint: 0.5, color: MALAM, dur: 0 },
-          L('n1-1', [{ bigHook: 'ANDAIKAN TANPA NYAMUK', chips: [['ADA NYAMUK', ADA], ['vs'], ['TANPA?', TANPA]], dur: 2000 }, camL(104, 62, 1.6, 1.4, 2600)]),
-          L('n1-2', [camL(110, 62, 2.6, 2.2, 1400)], [{ at: 'dengung', sticker: 'cool', at_: [0.78, 0.3] }, { at: 'telinga', emote: 'raka', icon: 'zzz', dur: 900 }]),
+          L('n1-1', [{ bigHook: 'ANDAIKAN TANPA NYAMUK', chips: [['ADA NYAMUK', ADA], ['vs'], ['TANPA?', TANPA]], dur: 2000 }, camL(104, 62, 1.8, 1.6, 2400)],
+            [{ at: 'lenyap', sticker: 'cool', at_: [0.78, 0.3] }]),
         ], { transition: null, clock: 'MALAM 1', actors: [topTokoh('raka', 112, 70), topTokoh('andi', 104, 70)], walkers: 4 }),
         puskesmas([
-          L('n1-3', [camR(78, 84, 2.2, 1.9, 900)], [{ at: 'Ranjang', glow: 'Br1', times: 2 }, { at: 'kosong', emote: 'yuliB', icon: 'heart', dur: 900 }]),
-        ], { focus: 'right', clock: 'MALAM 1' }),
-        kamar([
           { tint: 0.18, color: MALAM, side: 'right', dur: 0 },
-          L('n1-4', [camR(100, 86, 2.6, 2.1, 1600)], [{ at: 'tidur', emote: 'BrakaTidur', icon: 'zzz', dur: 1400 }, { at: 'jendela', glow: 'Bjendela', times: 2 }]),
-        ], { focus: 'right' }),
+          L('n1-2', [camR(78, 84, 2.2, 1.9, 900)], [{ at: 'kosong', glow: 'Br1', times: 1 }, { at: 'Raka', show: 'rakaB', dur: 200 },
+            { at: 'pulas', emote: 'rakaB', icon: 'zzz', dur: 900 }]),
+        ], { focus: 'right', clock: 'MALAM 1', actors: [{ id: 'rakaB', sprite: 'ny_raka', x: R(100), y: 101, scale: TS, hidden: true }] }),
         kolam([
-          L('n1-5', [kanan, camR(112, 84, 2.4, 2, 1200)], [{ at: 'ikan', glow: 'Bkolam', times: 2 }, { at: 'bingung', mug: 'ny_tarno_face_pusing', name: 'PAK TARNO', color: TANPA, life: 1600 },
-            { at: 'bingung', emote: 'tarnoB', icon: 'question', dur: 1000 }]),
+          L('n1-3', [kanan, camR(112, 84, 2.4, 2, 900)], [{ at: 'ikan', glow: 'Bkolam', times: 1 }, { at: 'bingung', mug: 'ny_tarno_face_pusing', name: 'PAK TARNO', color: TANPA, life: 1400 }]),
+          L('n1-4', [{ bigHook: 'ANDAIKAN…', chips: [['AYO KITA LIHAT!', TANPA]], dur: 1500 }, dua, cam(110, 84, 1.2, 1200)]),
         ], { clock: 'BULAN 3' }),
-        rawa([
-          L('n1-6', [kanan, camR(120, 84, 2.2, 1.9, 1800)], [{ at: 'sepi', emote: 'andiB', icon: 'question', dur: 1000 }, { at: 0, move: 'andiB', to: R(70), dur: 1800 }]),
-          L('n1-7', [dua, cam(110, 84, 1.3, 1200)], [{ at: 'Surga', glow: 'Bbunga1', times: 2 }, { at: 'hilang', glow: 'AnyJantan', times: 2 }]),
-          L('n1-8', [camR(110, 80, 1.6, 1.4, 1000)], [{ at: 0, sticker: 'cool', at_: [0.5, 0.3] }]),
-        ], { clock: 'BULAN 6' }),
-
       ],
     },
     // ================= BAB 2 — KAMPUNG RAWA INDAH (khusus long) =================
