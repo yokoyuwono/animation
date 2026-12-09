@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:12:17+00:00",
+ "updated": "2026-12-09T09:12:43+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Gerbang A LULUS",
+   "state": "working",
+   "task": "Gerbang B tanpa-nyamuk",
    "video": "tanpa-nyamuk",
    "progress": null,
-   "since": "2026-12-09T08:29:27+00:00"
+   "since": "2026-12-09T09:12:43+00:00"
   },
   {
    "id": "visual-animasi",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T09:14:02+00:00",
-   "agent": "riset-naskah",
-   "msg": "3 ide Andaikan: tanpa-uang-tunai, borobudur-hari-ini, tanpa-nyamuk"
-  },
   {
    "t": "2026-12-08T14:46:17+00:00",
    "agent": "visual-animasi",
@@ -377,6 +372,11 @@
    "t": "2026-12-09T09:12:17+00:00",
    "agent": "visual-animasi",
    "msg": "tanpa-nyamuk: animasi 11 bab tanpa suara, contoh di renders/tanpa-nyamuk_bab*_contoh.png"
+  },
+  {
+   "t": "2026-12-09T09:12:43+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B tanpa-nyamuk"
   }
  ]
 }
