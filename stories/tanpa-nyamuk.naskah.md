@@ -27,14 +27,10 @@ Naskah ini dipakai **satu kali jalan** untuk **1 video panjang (16:9 / 9:16)** d
 dengung hilang (stiker ngiiing dicoret) → ranjang puskesmas kosong → Raka tidur, jendela terbuka → ikan cupang berebut di kolam → rawa sepi
 (katak diam, capung jarang) → judul. Tanpa jeda hitam.*
 
-1. Andaikan malam ini, semua nyamuk di Indonesia lenyap. **[NYAMUK *LENYAP*]**
-2. Tidak ada lagi dengung di telinga. **[TANPA *NGIIING*]**
-3. Ranjang demam berdarah di puskesmas kosong. **[RANJANG DBD *KOSONG*]**
-4. Raka tidur pulas dengan jendela terbuka. **[TIDUR *PULAS*]**
-5. Tapi di kolam Pak Tarno, ikan-ikan kecil bingung cari makan. **[IKAN *LAPAR?*]**
-6. Dan rawa di ujung kampung mendadak sepi. **[RAWA *SEPI*]**
-7. Surga tanpa gigitan… atau ada yang ikut hilang? **[SURGA *ATAU* MASALAH?]**
-8. Andaikan… ayo kita lihat! **[ANDAIKAN]**
+1. Malam ini, semua nyamuk di Indonesia lenyap. **[NYAMUK *LENYAP*]**
+2. Ranjang demam berdarah kosong. Raka tidur pulas. **[RANJANG DBD *KOSONG*]**
+3. Tapi ikan Pak Tarno bingung cari makan. **[IKAN *LAPAR?*]**
+4. Andaikan… ayo kita lihat! **[ANDAIKAN]**
 
 ---
 
