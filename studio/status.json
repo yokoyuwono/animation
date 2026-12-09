@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:23:53+00:00",
+ "updated": "2026-12-09T23:58:13+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Perbaikan Gerbang B tanpa-nyamuk",
+   "task": "Sprite Tanpa Nyamuk diseragamkan ke gaya HD",
    "video": "tanpa-nyamuk",
-   "progress": null,
-   "since": "2026-12-09T09:17:22+00:00"
+   "progress": 1,
+   "since": "2026-12-09T23:58:13+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -178,21 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:46:37+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset & naskah Borobudur Dibangun Hari Ini"
-  },
-  {
-   "t": "2026-12-08T14:46:37+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Borobudur Dibangun Hari Ini: naskah — Riset + skema + naskah sedang ditulis"
-  },
-  {
-   "t": "2026-12-08T14:46:37+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset & naskah Andaikan Nyamuk Hilang"
-  },
   {
    "t": "2026-12-08T14:46:37+00:00",
    "agent": "sutradara",
@@ -377,6 +362,21 @@
    "t": "2026-12-09T13:23:53+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: ok-animasi — 11 bab animasi jadi (draf tanpa suara) · render draf berjalan"
+  },
+  {
+   "t": "2026-12-09T23:43:39+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Samakan sprite tanpa-nyamuk dengan gaya HD"
+  },
+  {
+   "t": "2026-12-09T23:58:13+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Sprite Tanpa Nyamuk diseragamkan ke gaya HD"
+  },
+  {
+   "t": "2026-12-09T23:58:13+00:00",
+   "agent": "visual-animasi",
+   "msg": "Tanpa Nyamuk: tokoh peta & adegan dekat pakai pola HD (andi asli + ny_* 29x40), benda peta HD, cast sheet & lembar banding baru"
   }
  ]
 }

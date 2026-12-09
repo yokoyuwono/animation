@@ -1,9 +1,10 @@
 // ============================================================
 //  SPRITE "ANDAIKAN SEMUA NYAMUK HILANG" (stories/tanpa-nyamuk.js)
-//  Cast: Andi (kostum Rawa Indah), Raka, Bu Ningsih, Pak Tarno, Bidan Yuli, nyamuk & jentik.
-//  Side view besar (grid 40x64, HD buatan tangan): diam, jalan A/B/C, lari, duduk.
-//  Wajah 24x24: senang, kaget, sedih/gatal, pusing. Peta tampak atas 14x14.
-//  Kunci tekstur: ny_<tokoh>_<pose>, ny_<tokoh>_face_<ekspresi>, ny_<tokoh>_top, ny_nyamuk_*, ny_jentik_*.
+//  Cast: Andi (sprite tetap `andi`), Raka, Bu Ningsih, Pak Tarno, Bidan Yuli — SEMUA memakai pola tokoh HD
+//  (src/sprites-hd.js, grid 29x40 ×0,4) dengan satu desain untuk peta (kecil) & adegan dekat (besar).
+//  Tokoh: ny_<tokoh> (diam/jalan otomatis), pose ny_<tokoh>_sit / ny_raka_tidur / ny_andi_sit.
+//  Wajah besar: ny_<tokoh>_face_<senang|kaget|gatal|pusing> (makePortrait, sama dengan wajah andi_*).
+//  Peta: nyp_*_top / nyp_genangan versi HD buatan tangan (NY_PETA_HD). Nyamuk & jentik: ny_nyamuk_*, ny_jentik_*.
 //  Dipakai di mesin: buildNyamukTextures(scene) (aman dipanggil berkali-kali).
 // ============================================================
 
@@ -29,122 +30,96 @@ function nyGrid(w, h) {
   return G;
 }
 
-// ---------- Data tokoh ----------
-// h = tinggi badan (piksel grid 64 = dewasa 60); warna: S kulit, H rambut, T atas, B bawah, A aksen
+// ---------- Data tokoh (gaya HD yang sama dengan semua tokoh lain: src/sprites-hd.js grid 29x40, skala 0,4) ----------
+// Andi = sprite tetap channel `andi` (desain HD yang sudah ada). Tokoh lokal = CHARACTERS + HD_LOOK baru berkunci ny_<tokoh>,
+// jadi peta (tampak atas, kecil) dan adegan dekat (tampak samping, besar) memakai SATU desain yang sama.
 const NY_CAST = {
-  andi:   { nama: 'Andi',       umur: 'penjelajah', h: 54, S: '#e0a47a', H: '#1a1c2c', T: '#5d3fa6', B: '#333c57', A: '#ef7d57',
-            hair: 'spiky', top: 'hoodie', extra: ['goggles', 'syal', 'senter'], note: 'Kostum Rawa Indah: hoodie ungu, syal oranye, kacamata selam, sepatu bot karet, senter' },
-  raka:   { nama: 'Raka',       umur: '9 th', h: 40, S: '#c98b5e', H: '#1a1c2c', T: '#73eff7', B: '#41a6f6', A: '#ffcd75',
-            hair: 'short', top: 'piyama', extra: ['bentol'], note: 'Piyama bintang biru muda, bentol merah di lengan/pipi' },
-  ningsih:{ nama: 'Bu Ningsih', umur: 'ibu, kader jumantik', h: 56, S: '#b5774f', H: '#257179', T: '#ef7d57', B: '#5d275d', A: '#ffcd75',
-            hair: 'jilbab', top: 'rompi', extra: ['senter'], note: 'Jilbab teal, rompi kader oranye, rok panjang, senter jentik' },
-  tarno:  { nama: 'Pak Tarno',  umur: 'peternak cupang', h: 58, S: '#9e6440', H: '#566c86', T: '#a7f070', B: '#4a4f5c', A: '#c2a06a',
-            hair: 'topi', top: 'kaos', extra: ['saringan', 'kumis'], note: 'Topi caping cokelat, kaos hijau, celana digulung, saringan jentik' },
-  yuli:   { nama: 'Bidan Yuli', umur: 'puskesmas', h: 57, S: '#d69a72', H: '#f4f4f4', T: '#f4f4f4', B: '#41a6f6', A: '#38b764',
-            hair: 'jilbab', top: 'seragam', extra: ['stetoskop'], note: 'Jilbab putih, seragam putih kerah hijau, celana biru, stetoskop' },
+  andi:   { key: 'andi',       nama: 'Andi',       umur: 'penjelajah', note: 'Sprite tetap andi: hoodie ungu, syal oranye, kacamata selam cyan di dahi' },
+  raka:   { key: 'ny_raka',    nama: 'Raka',       umur: '9 th', kid: true, note: 'Piyama biru muda motif bintang, bentol merah di pipi & tangan' },
+  ningsih:{ key: 'ny_ningsih', nama: 'Bu Ningsih', umur: 'ibu, kader jumantik', note: 'Jilbab teal, rompi kader oranye, rok ungu tua' },
+  tarno:  { key: 'ny_tarno',   nama: 'Pak Tarno',  umur: 'peternak cupang', note: 'Caping, kaos hijau, kumis, celana digulung' },
+  yuli:   { key: 'ny_yuli',    nama: 'Bidan Yuli', umur: 'puskesmas', note: 'Jilbab putih, seragam putih kerah hijau, rok biru, stetoskop' },
 };
+if (typeof CHARACTERS !== 'undefined' && typeof BOY_BODY !== 'undefined') Object.assign(CHARACTERS, {
+  ny_raka:    { body: BOY_BODY,  legs: BOY_LEGS,  colors: { H: '#1a1c2c', R: '#7cc6f2', B: '#4a8fd8' } },
+  ny_ningsih: { body: GIRL_BODY, legs: GIRL_LEGS, colors: { H: '#257179', R: '#ef7d57', B: '#5d275d' } },
+  ny_tarno:   { body: BOY_BODY,  legs: BOY_LEGS,  colors: { H: '#c9a86a', R: '#4f9a4a', B: '#4a4f5c' } },
+  ny_yuli:    { body: GIRL_BODY, legs: GIRL_LEGS, colors: { H: '#f4f4f4', R: '#f4f4f4', B: '#41a6f6' } },
+});
+if (typeof HD_LOOK !== 'undefined') Object.assign(HD_LOOK, {
+  ny_raka:    { hair: 'short', top: 'kaos', skin: 'mid' },
+  ny_ningsih: { hair: 'hijab', top: 'rompi', legs: 'skirt', skin: 'tan' },
+  ny_tarno:   { hair: 'caping', top: 'kaos', kumis: true, skin: 'tan' },
+  ny_yuli:    { hair: 'hijab', top: 'kemeja', legs: 'skirt', stetoskop: true },
+});
 
-// ---------- Tokoh tampak samping (40x64, menghadap kanan) ----------
-// pose: idle | walk0 | walk1 | walk2 | run | sit
-function nyBody(key, pose) {
-  const c = NY_CAST[key], G = nyGrid(40, 64);
-  const s = c.h / 58;                       // skala tubuh (Raka lebih kecil)
-  const foot = 61, headR = Math.round(7 * (key === 'raka' ? 1.05 : 1));
-  const legL = Math.round(20 * s), torso = Math.round(18 * s);
-  const sit = pose === 'sit', run = pose === 'run';
-  const hipY = sit ? foot - 10 : foot - legL, shY = hipY - torso;
-  const lean = run ? 3 : 0, cx = 19;
-  const hy = shY - headR - 1;
-  // kaki: [depan, belakang] offset x di telapak
-  const step = { idle: [0, 0], walk0: [4, -4], walk1: [0, 0], walk2: [-4, 4], run: [8, -7], sit: [0, 0] }[pose];
-  const shoe = c.extra.includes('syal') ? '#2b2a36' : nyDk(c.B, 0.5);
-  const leg = (dx, col) => {
-    if (sit) { G.rect(cx - 2, hipY, cx + 9, hipY + 3, col); G.rect(cx + 7, hipY + 3, cx + 9, foot - 2, col); G.rect(cx + 7, foot - 1, cx + 12, foot, shoe); return; }
-    const kx = cx + dx * 0.6 + (run && dx > 0 ? 3 : 0), ky = hipY + legL / 2 - (run && dx > 0 ? 3 : 0);
-    G.line(cx - 1, hipY, kx - 1, ky, col, 4); G.line(kx - 1, ky, cx + dx - 1, foot - 2, col, 4);
-    G.rect(cx + dx - 2, foot - 1, cx + dx + 4, foot, shoe);
-  };
-  const longSkirt = key === 'ningsih';
-  leg(step[1], nyDk(c.B, 0.2));
-  if (longSkirt && !sit) G.rect(cx - 5, hipY - 1, cx + 5, foot - 4, c.B), G.rect(cx - 5, hipY - 1, cx - 5, foot - 4, nyLt(c.B, .2));
-  leg(step[0], c.B);
-  if (key === 'tarno' && !sit) G.rect(cx + step[0] - 2, foot - 6, cx + step[0] + 2, foot - 2, c.S); // celana digulung
-  // badan
-  const tx = cx - 6 + lean;
-  G.shade(tx, shY, tx + 11, hipY + 1, c.T);
-  if (c.top === 'piyama') [[2, 3], [7, 8], [4, 12], [9, 14]].forEach(([x, y]) => y + shY < hipY && G.px(tx + x, shY + y, c.A));
-  if (c.top === 'rompi') { G.rect(tx, shY, tx + 2, hipY, '#f4f4f4'); G.rect(tx + 5, shY + 3, tx + 11, shY + 4, '#ffcd75'); G.rect(tx + 5, hipY - 4, tx + 11, hipY - 3, '#ffcd75'); }
-  if (c.top === 'seragam') { G.rect(tx + 4, shY, tx + 9, shY + 2, c.A); G.rect(tx + 7, shY + 6, tx + 9, shY + 8, '#b13e53'); G.px(tx + 8, shY + 5, '#b13e53'); G.px(tx + 8, shY + 9, '#b13e53'); }
-  if (c.top === 'hoodie') { G.rect(tx + 3, hipY - 5, tx + 9, hipY - 2, nyDk(c.T, .2)); G.rect(tx - 1, shY - 1, tx + 3, shY + 3, nyDk(c.T, .15)); }
-  if (c.top === 'kaos') G.rect(tx + 2, shY + 1, tx + 9, shY + 1, nyDk(c.T, .2));
-  // kepala
-  const hx = cx + lean + 1;
-  G.ell(hx, hy, headR, headR, c.S);
-  G.rect(hx - 1, hy + headR - 1, hx + 2, shY, c.S);                    // leher
-  if (c.hair === 'spiky') { G.ell(hx - 1, hy - 3, headR, headR - 3, c.H); for (let i = -6; i <= 4; i += 3) G.px(hx + i, hy - headR - 1, c.H); }
-  if (c.hair === 'short') G.ell(hx - 1, hy - 3, headR, headR - 3, c.H), G.px(hx + 6, hy - 6, c.H);
-  if (c.hair === 'jilbab') { G.ell(hx - 1, hy, headR + 2, headR + 2, c.H); G.ell(hx + 2, hy + 1, headR - 2, headR - 2, c.S); G.rect(hx - 8, hy + 3, hx + 3, shY + 5, c.H); }
-  if (c.hair === 'topi') { G.ell(hx - 1, hy - 3, headR, headR - 4, c.H); G.rect(hx - 12, hy - 5, hx + 10, hy - 4, c.A); G.ell(hx - 1, hy - 8, 5, 3, nyDk(c.A, .15)); }
-  // wajah (samping)
-  G.px(hx + 4, hy, NY_INK); G.px(hx + 4, hy - 1, NY_INK); G.px(hx + 5, hy - 1, '#ffffff');
-  G.px(hx + 7, hy + 1, nyDk(c.S, .25));
-  G.rect(hx + 3, hy + 4, hx + 5, hy + 4, run ? NY_INK : nyDk(c.S, .45));
-  G.px(hx + 2, hy + 2, nyMix(c.S, '#b13e53', .35));
-  if (c.extra.includes('kumis')) G.rect(hx + 3, hy + 3, hx + 6, hy + 3, '#333c57');
-  if (c.extra.includes('goggles')) { G.rect(hx - 6, hy - 5, hx + 6, hy - 4, NY_INK); G.rect(hx + 1, hy - 7, hx + 6, hy - 4, '#73eff7'); G.px(hx + 2, hy - 6, '#ffffff'); }
-  if (c.extra.includes('syal')) { G.rect(hx - 4, shY - 1, hx + 4, shY + 1, c.A); G.line(hx - 4, shY, hx - 8 - (run ? 4 : 0), shY + 6 - (run ? 4 : 0), c.A, 2); }
-  if (c.extra.includes('bentol')) { G.px(hx + 1, hy + 2, '#b13e53'); }
-  if (c.extra.includes('stetoskop')) { G.line(tx + 3, shY + 1, tx + 5, shY + 9, '#566c86'); G.ell(tx + 5, shY + 10, 1, 1, '#94b0c2'); }
-  // lengan & benda di tangan
-  const swing = { idle: 0, walk0: -4, walk1: 0, walk2: 4, run: 7, sit: 3 }[pose];
-  const ax = tx + 6, ay = shY + 2, hdx = ax + swing, hdy = ay + Math.round(13 * s) - Math.abs(swing) / 2 - (run ? 4 : 0);
-  G.line(ax, ay, hdx, hdy, nyDk(c.T, 0.12), 3); G.rect(hdx, hdy + 2, hdx + 2, hdy + 3, c.S);
-  if (c.extra.includes('bentol')) G.px(hdx + 1, hdy + 2, '#b13e53');
-  if (c.extra.includes('senter')) { G.rect(hdx + 1, hdy + 1, hdx + 5, hdy + 2, '#566c86'); G.px(hdx + 6, hdy + 1, '#ffcd75'); G.px(hdx + 6, hdy + 2, '#ffcd75'); }
-  if (c.extra.includes('saringan')) { G.line(hdx + 1, hdy + 2, hdx + 7, hdy - 6, '#8b5a2b'); G.ell(hdx + 9, hdy - 8, 3, 3, '#c2c3c7'); G.ell(hdx + 9, hdy - 8, 2, 2, '#e8eef4'); }
-  if (sit) G.rect(cx - 8, hipY + 4, cx + 12, hipY + 5, '#8b5a2b'), G.rect(cx - 7, hipY + 6, cx - 6, foot, '#5c3a1e'), G.rect(cx + 10, hipY + 6, cx + 11, foot, '#5c3a1e');
-  return G.outline();
+// ---------- tokoh HD + detail khas (ditambahkan di atas hasil makeTokohHD, tanpa mengubah tokoh lain) ----------
+const NY_SKIN = new Set();
+function nyHDCells(key, frame = 0) {
+  const g = makeTokohHD(key, frame).map(r => r.map(v => v === '.' ? null : v));
+  const at = (x, y) => (g[y] || [])[x], set = (x, y, c) => { if (g[y] && x >= 0 && x < g[y].length && g[y][x] && g[y][x] !== HD_INK) g[y][x] = c; };
+  const ch = CHARACTERS[key] || {}, col = ch.colors || {};
+  if (key === 'ny_raka') {                       // piyama bintang + bentol
+    const TP = col.R, BT = col.B, isCloth = v => v && v !== HD_INK && (hdHex(v)[2] > 150) && v !== '#ffffff';
+    [[10, 24], [17, 23], [12, 28], [18, 28], [10, 33], [17, 35], [11, 36]].forEach(([x, y]) => { if (isCloth(at(x, y))) set(x, y, '#ffcd75'); });
+    [[20, 15], [8, 16], [5, 30]].forEach(([x, y]) => set(x, y, '#e43b44'));
+  }
+  if (key === 'ny_tarno')                        // celana digulung: betis kelihatan
+    for (let y = 34; y <= 36; y++) for (let x = 7; x <= 21; x++) { const v = at(x, y); if (v && v !== HD_INK && v !== '#2b2a36') set(x, y, y === 34 ? hdLite(col.B, 0.25) : (v === hdDark(col.B, 0.18) ? hdDark(HD_SKIN.tan, 0.18) : HD_SKIN.tan)); }
+  if (key === 'ny_yuli')                         // kerah hijau
+    for (let y = 21; y <= 23; y++) for (let x = 9; x <= 19; x++) if (at(x, y) === '#e8e8ea') set(x, y, '#38b764');
+  if (key === 'ny_ningsih') { set(10, 23, '#ffcd75'); set(11, 23, '#ffcd75'); set(10, 24, '#ffcd75'); }   // lencana kader
+  return g;
+}
+function nyOutline(g) {
+  const H = g.length, W = g[0].length, add = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!g[y][x] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => (g[y + b] || [])[x + a] && g[y + b][x + a] !== HD_INK)) add.push([x, y]);
+  add.forEach(([x, y]) => g[y][x] = HD_INK); return g;
+}
+// pose tambahan dari desain HD yang sama: 'sit' (duduk bersila) | 'tidur' (mata terpejam, untuk diputar di kasur)
+function nyHDPose(key, pose) {
+  const src = nyHDCells(key, 0), H = src.length, W = src[0].length;
+  if (pose === 'tidur') {
+    const g = src.map(r => r.slice()), SK = g[14][12];
+    for (const ex of [10, 17]) { for (let y = 12; y <= 14; y++) for (let x = ex; x <= ex + 1; x++) g[y][x] = g[y][x] && g[y][x] !== HD_INK ? SK : g[y][x]; g[14][ex] = '#1a1c2c'; g[14][ex + 1] = '#1a1c2c'; g[13][ex - 1] = '#1a1c2c'; }
+    for (let x = 12; x <= 16; x++) if (g[16][x] && g[16][x] !== HD_INK) g[16][x] = SK;
+    g[17][13] = '#a0405a'; g[17][14] = '#a0405a'; g[17][15] = '#a0405a';
+    return g;
+  }
+  const d = 5, cut = 31, g = Array.from({ length: H }, () => Array(W).fill(null));
+  for (let y = 0; y < cut; y++) for (let x = 0; x < W; x++) if (y + d < H) g[y + d][x] = src[y][x];
+  const ch = CHARACTERS[key] || {}, BT = (ch.colors || {}).B || '#3b5dc9', look = HD_LOOK[key] || {};
+  const girl = ch.body === GIRL_BODY || ['skirt', 'dress'].includes(look.legs);
+  const LC = girl && look.legs === 'dress' ? (ch.colors || {}).R : BT;
+  for (let y = 34; y <= 37; y++) for (let x = 4; x <= 24; x++) {          // pangkuan + lutut bersila
+    if (y === 34 && (x < 7 || x > 21)) continue;
+    g[y][x] = y === 34 ? hdLite(LC, 0.2) : x >= 20 ? hdDark(LC, 0.2) : LC;
+  }
+  for (const [x0, x1] of [[4, 8], [20, 24]]) { g[38][x0] = '#2b2a36'; for (let x = x0; x <= x1; x++) g[38][x] = '#2b2a36'; g[38][x0 + 1] = '#45435a'; }   // telapak
+  for (let y = 33; y <= 35; y++) { g[y][5] = g[y][5] || null; }
+  return nyOutline(g);
 }
 
-// ---------- Wajah depan 24x24 ----------
-// ekspresi: senang | kaget | gatal (sedih) | pusing
-function nyFace(key, ex) {
-  const c = NY_CAST[key], G = nyGrid(24, 24);
-  if (c.hair === 'jilbab') G.ell(12, 12, 11, 11, c.H);
-  G.ell(12, 13, 8, 9, c.S); G.rect(5, 13, 6, 15, nyDk(c.S, .12));
-  if (c.hair === 'spiky' || c.hair === 'short') { G.ell(12, 6, 9, 4, c.H); if (c.hair === 'spiky') [4, 8, 12, 16, 20].forEach(x => G.px(x, 1, c.H)); }
-  if (c.hair === 'topi') { G.ell(12, 6, 8, 3, c.H); G.rect(0, 5, 23, 6, c.A); G.ell(12, 3, 6, 2, nyDk(c.A, .15)); }
-  if (c.hair === 'jilbab') G.rect(4, 4, 19, 5, c.H);
-  const eye = (x) => {
-    if (ex === 'senang') { G.px(x - 1, 12, NY_INK); G.px(x, 11, NY_INK); G.px(x + 1, 12, NY_INK); }
-    else if (ex === 'kaget') { G.rect(x - 1, 10, x + 1, 13, '#ffffff'); G.rect(x, 11, x, 12, NY_INK); }
-    else if (ex === 'gatal') { G.rect(x - 1, 12, x + 1, 13, NY_INK); G.px(x + (x < 12 ? -1 : 1), 10, NY_INK); G.px(x, 11, NY_INK); }
-    else { G.px(x - 1, 11, NY_INK); G.px(x + 1, 13, NY_INK); G.px(x, 12, NY_INK); G.px(x + 1, 11, NY_INK); G.px(x - 1, 13, NY_INK); }
-  };
-  eye(9); eye(15);
-  if (ex === 'senang') { G.rect(9, 17, 15, 17, NY_INK); G.rect(10, 18, 14, 18, '#b13e53'); G.px(6, 15, '#ef7d57'); G.px(18, 15, '#ef7d57'); }
-  if (ex === 'kaget') G.ell(12, 18, 2, 2, NY_INK);
-  if (ex === 'gatal') { G.rect(10, 18, 14, 18, NY_INK); G.px(9, 19, NY_INK); G.px(15, 19, NY_INK); G.px(17, 16, '#b13e53'); G.px(7, 17, '#b13e53'); G.px(19, 12, '#73eff7'); G.px(19, 13, '#73eff7'); }
-  if (ex === 'pusing') { G.line(9, 18, 15, 17, NY_INK); [[3, 3], [20, 2], [21, 8]].forEach(([x, y]) => G.px(x, y, '#ffcd75')); }
-  if (c.extra.includes('kumis')) G.rect(9, 16, 15, 16, '#333c57');
-  if (c.extra.includes('goggles')) { G.rect(4, 6, 20, 6, NY_INK); G.rect(6, 4, 11, 7, '#73eff7'); G.rect(13, 4, 18, 7, '#73eff7'); G.px(7, 5, '#fff'); G.px(14, 5, '#fff'); }
-  if (c.extra.includes('bentol')) G.px(17, 14, '#b13e53');
-  if (c.extra.includes('syal')) G.rect(6, 22, 18, 23, c.A);
-  else G.rect(7, 22, 17, 23, c.T);
-  return G.outline();
-}
-
-// ---------- Tampak atas 14x14 (peta) ----------
-function nyTop(key, f = 0) {
-  const c = NY_CAST[key], G = nyGrid(14, 14);
-  G.ell(7, 8, 4, 3, c.T);                                              // bahu
-  G.rect(3 + (f ? 1 : 0), 10, 4 + (f ? 1 : 0), 12, c.S); G.rect(9 - (f ? 1 : 0), 10, 10 - (f ? 1 : 0), 12, c.S);
-  if (c.hair === 'topi') G.ell(7, 6, 5, 4, c.A), G.ell(7, 6, 2, 2, nyDk(c.A, .2));
-  else G.ell(7, 6, 3, 3, c.H);
-  if (c.extra.includes('syal')) G.rect(4, 8, 10, 8, c.A);
-  if (c.extra.includes('goggles')) G.rect(5, 4, 9, 4, '#73eff7');
-  if (c.top === 'rompi') G.rect(4, 9, 10, 9, '#ffcd75');
-  return G.outline();
+// ---------- Wajah besar (makePortrait, sama dengan wajah andi_* di sprites-faces.js) ----------
+const NY_FACE_MAP = { senang: 'happy', kaget: 'shock', gatal: 'cry', pusing: 'panic' };
+const NY_FACE_LOOK = {
+  andi:    { hair: '#1a1c2c', shirt: '#7a3b8f', style: 'spiky', acc: ['goggles'], accColor: '#73eff7', accColor2: '#5d3a1a' },
+  raka:    { hair: '#1a1c2c', shirt: '#7cc6f2', style: 'neat' },
+  ningsih: { hair: '#257179', shirt: '#ef7d57', style: 'hijab' },
+  tarno:   { hair: '#2b2a36', shirt: '#4f9a4a', style: 'neat', acc: ['kumis'], accColor: '#c9a86a', accColor2: '#8b6a3a' },
+  yuli:    { hair: '#f4f4f4', shirt: '#f4f4f4', style: 'hijab' },
+};
+function nyFaceData(k, ex) {
+  const f = makePortrait({ ...NY_FACE_LOOK[k], face: NY_FACE_MAP[ex] || ex });
+  const rows = f.rows.map(r => r.split('')), colors = { ...f.colors };
+  const px = (x, y, c) => { if (rows[y] && rows[y][x] !== undefined) rows[y][x] = c; };
+  if (k === 'tarno') {                                       // caping anyaman
+    for (let y = 0; y <= 13; y++) { const half = Math.round(3 + y * 1.55); for (let x = 22 - half; x <= 21 + half; x++) px(x, y, y === 13 || x === 22 - half || x === 21 + half ? 'K' : ((x + y) % 4 === 0 ? 'A' : 'a')); }
+  }
+  if (k === 'raka') { colors.b = '#e43b44'; [[33, 27], [34, 27], [33, 28], [10, 34]].forEach(([x, y]) => px(x, y, 'b')); [[18, 47], [25, 49], [21, 52]].forEach(([x, y]) => px(x, y, 'Y')); colors.Y = '#ffcd75'; }
+  if (k === 'yuli') { colors.Z = '#38b764'; for (let i = 0; i < 4; i++) { px(18 + i, 44 + i, 'Z'); px(25 - i, 44 + i, 'Z'); } }
+  if (k === 'ningsih') { colors.Z = '#ffcd75'; [[14, 50], [15, 50], [14, 51], [15, 51]].forEach(([x, y]) => px(x, y, 'Z')); }
+  return { rows: rows.map(r => r.join('')), colors };
 }
 
 // ---------- Nyamuk & jentik ----------
@@ -221,6 +196,12 @@ function nyProps() {
   mk('ikon', 7, 5, G => { G.rect(1, 3, 4, 3, '#566c86'); G.ell(3, 1, 2, 1, '#c2e6f7'); G.px(5, 3, '#566c86'); G.px(6, 4, '#566c86'); });
   mk('ikon_merah', 7, 5, G => { G.rect(1, 3, 4, 3, '#e43b44'); G.ell(3, 1, 2, 1, '#ffb0b0'); G.px(5, 3, '#e43b44'); G.px(6, 4, '#e43b44'); });
   mk('sepatu', 12, 6, G => { G.rect(1, 2, 7, 4, '#29366f'); G.rect(5, 3, 11, 4, '#29366f'); G.rect(1, 5, 11, 5, '#ffffff'); G.px(3, 3, '#ffffff'); });
+  mk('tirai', 64, 56, G => {                                            // tirai jendela (ukuran = jendela_buka 64x56, dipasang tepat di atasnya)
+    G.rect(0, 0, 63, 2, '#8b5a2b'); G.rect(0, 0, 63, 0, '#b07a42'); G.ell(1, 1, 1, 1, '#5d3a1a'); G.ell(62, 1, 1, 1, '#5d3a1a');
+    for (let x = 1; x < 63; x++) { const y1 = 8 + Math.round(Math.sin(x / 5) * 2); G.rect(x, 3, x, y1, x % 6 < 3 ? '#e8e0c8' : '#d6cba8'); }
+    const drape = (x0, dir) => { for (let y = 3; y < 54; y++) { const w = 9 - Math.round(Math.max(0, y - 30) / 8) * dir * 0; for (let i = 0; i < w; i++) { const x = dir > 0 ? x0 + i : x0 - i; G.px(x, y, i % 3 === 1 ? '#c9b98a' : '#e8e0c8'); } } G.rect(dir > 0 ? x0 : x0 - 8, 32, dir > 0 ? x0 + 8 : x0, 33, '#b13e53'); };
+    drape(1, 1); drape(62, -1);
+  });
   // peta tampak atas
   mk('genangan', 10, 5, G => { G.ell(5, 2, 4, 2, '#5aa0d6'); G.px(3, 1, '#a8e4f0'); });
   mk('teratai_top', 5, 4, G => { G.ell(2, 2, 2, 1, '#38b764'); G.px(2, 1, '#f4a6c8'); });
@@ -230,16 +211,52 @@ function nyProps() {
   return P;
 }
 
+// ---------- Peta tampak atas: benda baru versi HD buatan tangan (gaya src/sprites-hd-peta.js, kunci `${lama}_hd`) ----------
+// ukuran [w, h] = ukuran lama (nyp_*), digambar ×2,5 lewat hdPainter; mesin menukar otomatis saat STORY.hd.
+const NY_PETA_HD = {
+  nyp_genangan: [10, 5, P => {                                   // genangan air hujan
+    P.ell(12, 6, 11, 5, '#3f86c4'); P.ell(12, 6, 10, 4, '#5aa0d6'); P.ell(10, 5, 7, 2, '#7cc0ea');
+    P.rect(6, 3, 4, 1, '#c8ecf8'); P.px(16, 4, '#c8ecf8'); P.ell(17, 8, 2, 1, '#3f86c4'); P.px(5, 8, '#a8e4f0');
+  }, false],
+  nyp_teratai_top: [5, 4, P => {                                 // daun teratai + bunga
+    P.ell(6, 5, 5, 4, '#2f8a55'); P.ell(5, 4, 4, 3, '#38b764'); P.rect(6, 1, 1, 4, '#257a4a'); P.px(3, 3, '#7ae08a');
+    P.ell(8, 3, 2, 1, '#f4a6c8'); P.px(8, 2, '#ffffff'); P.px(9, 3, '#e06a9a');
+  }],
+  nyp_rumput_top: [6, 6, P => {                                  // rumpun rumput rawa + bunga ekor kucing
+    P.shadowEll(7, 13, 6, 2, 0.25);
+    [[3, 14, 1, 4, '#257a4a'], [6, 14, 5, 1, '#2f8a55'], [8, 14, 9, 2, '#38b764'], [11, 14, 13, 5, '#257a4a'], [5, 14, 3, 7, '#38b764'], [10, 14, 11, 6, '#2f8a55']].forEach(([a, b, x, y, c]) => P.line(a, b, x, y, c));
+    P.rect(5, 0, 2, 4, '#8b5a2b'); P.px(5, 0, '#b07a42'); P.rect(9, 1, 2, 4, '#7a4a2a'); P.px(9, 1, '#a0703c');
+  }],
+  nyp_kolam_top: [20, 12, P => {                                 // kolam semen ikan cupang
+    P.shadow(3, 27, 47, 3, 0.3);
+    P.rect(0, 0, 50, 28, '#9a9aa2'); P.noise(0, 0, 50, 28, '#9a9aa2', '#86868e', 0.18, 11);
+    for (let x = 6; x < 50; x += 8) P.rect(x, 0, 1, 3, '#7a7a84'); for (let x = 2; x < 50; x += 8) P.rect(x, 25, 1, 3, '#7a7a84');
+    P.rect(0, 0, 50, 1, '#c2c3c7'); P.rect(3, 3, 44, 22, '#235f9a'); P.rect(3, 3, 44, 3, '#1a4a7a');
+    P.rect(4, 6, 42, 18, '#2f6fbf'); P.ell(30, 16, 14, 6, '#3f86d0'); P.rect(8, 8, 6, 1, '#7cc0ea'); P.rect(34, 20, 4, 1, '#7cc0ea');
+    const ikan = (x, y, c, f) => { P.ell(x, y, 3, 1, c); P.rect(x + (f ? 3 : -5), y - 1, 2, 3, hdLite(c, 0.25)); P.px(x + (f ? -2 : 2), y - 1, '#1a1c2c'); };
+    ikan(14, 13, '#e43b44', false); ikan(30, 18, '#ef7d57', true); ikan(38, 10, '#7a3bd0', false); ikan(22, 20, '#41a6f6', true);
+    P.ell(41, 21, 3, 2, '#38b764'); P.px(41, 20, '#f4a6c8');
+  }],
+  nyp_pos_top: [12, 10, P => {                                   // pos ronda kayu, atap seng, kentongan
+    P.shadow(3, 22, 27, 3, 0.3);
+    for (let y = 0; y < 11; y++) { const ins = Math.max(0, Math.round((10 - y) * 0.4)); for (let x = ins; x < 30 - ins; x++) P.px(x, y, x % 4 === 0 ? '#7a7f8c' : x % 4 === 1 ? '#c2c3c7' : '#9aa0ac'); }
+    P.rect(0, 10, 30, 1, '#566c86');
+    P.rect(2, 11, 26, 12, '#8b5a2b'); P.rect(2, 11, 26, 2, '#5d3a1a');
+    for (let y = 14; y < 23; y += 3) P.rect(3, y, 24, 1, '#a0703c');
+    P.rect(2, 11, 2, 12, '#6b4220'); P.rect(26, 11, 2, 12, '#6b4220');
+    P.rect(22, 12, 2, 7, '#c9a86a'); P.rect(22, 12, 1, 7, '#e0c48a'); P.px(23, 18, '#5d3a1a');
+    P.rect(6, 19, 12, 2, '#c9a86a');
+  }],
+};
+
 // ---------- Daftar semua tekstur ----------
-const NY_POSES = ['idle', 'walk0', 'walk1', 'walk2', 'run', 'sit'];
-const NY_FACES = ['senang', 'kaget', 'gatal', 'pusing'];
-function nyAllGrids() {
+function nyGridToCanvas(g, px = 1) {
+  const H = g.length, W = g[0].length, cv = document.createElement('canvas'); cv.width = W * px; cv.height = H * px;
+  const ctx = cv.getContext('2d'); g.forEach((r, y) => r.forEach((c, x) => { if (c && c !== '.') { ctx.fillStyle = c; ctx.fillRect(x * px, y * px, px, px); } }));
+  return cv;
+}
+function nyAllGrids() {                                     // nyamuk & jentik (grid lama, gaya 24x16 tetap)
   const out = {};
-  Object.keys(NY_CAST).forEach(k => {
-    NY_POSES.forEach(p => out[`ny_${k}_${p}`] = nyBody(k, p));
-    NY_FACES.forEach(e => out[`ny_${k}_face_${e}`] = nyFace(k, e));
-    out[`ny_${k}_top`] = nyTop(k, 0); out[`ny_${k}_top_1`] = nyTop(k, 1);
-  });
   ['betina', 'jantan', 'w'].forEach(k => { out[`ny_nyamuk_${k}_0`] = nyMosq(k, 0); out[`ny_nyamuk_${k}_1`] = nyMosq(k, 1); });
   out.ny_jentik_0 = nyLarva(0); out.ny_jentik_1 = nyLarva(1);
   return out;
@@ -253,19 +270,32 @@ function buildNyamukTextures(scene, px = 1) {
     if (scene.textures.exists(k)) return;
     const t = scene.textures.createCanvas(k, G.w * px, G.h * px); nyPaint(t.getContext(), G, 0, 0, px); t.refresh();
   });
-  // alias untuk mesin: <nama>_0/_1/_2 + <nama>_walk (side view: ny_<tokoh>; peta: nyt_<tokoh>; nyamuk terbang: ny_nyamuk_<jenis>)
+  // tekstur kanvas: versi HD `${k}_hd` + versi lama (HD diperkecil) `${k}`; mesin menukar keduanya saat STORY.hd
+  const add = (k, cv) => { if (scene.textures.exists(k)) return; const t = scene.textures.createCanvas(k, cv.width, cv.height); t.getContext().drawImage(cv, 0, 0); t.refresh(); };
+  const pair = (k, hdCv, w, h) => {
+    add(`${k}_hd`, hdCv);
+    if (!scene.textures.exists(k)) { const t = scene.textures.createCanvas(k, w, h), c = t.getContext(); c.imageSmoothingEnabled = false; c.drawImage(hdCv, 0, 0, w, h); t.refresh(); }
+  };
+  if (typeof makeTokohHD === 'function') {
+    // tokoh lokal: frame HD diam/jalan (detail khas) sebelum buildTokohHDTextures membuat versi polos
+    Object.values(NY_CAST).forEach(c => { if (c.key !== 'andi') [0, 1, 2].forEach(f => add(`${c.key}_hd_${f}`, nyGridToCanvas(nyHDCells(c.key, f)))); });
+    // pose tambahan (kunci tanpa _0 → dipakai lewat swap/prop)
+    [['andi', 'sit'], ['ny_raka', 'sit'], ['ny_raka', 'tidur'], ['ny_ningsih', 'sit'], ['ny_tarno', 'sit'], ['ny_yuli', 'sit']].forEach(([k, p]) => {
+      const name = `${k === 'andi' ? 'ny_andi' : k}_${p}`;
+      pair(name, nyGridToCanvas(nyHDPose(k, p)), 12, 16);
+    });
+  }
+  if (typeof makePortrait === 'function' && typeof pxTexture === 'function')
+    Object.keys(NY_CAST).forEach(k => Object.keys(NY_FACE_MAP).forEach(ex => { const f = nyFaceData(k, ex); pxTexture(scene, `ny_${k}_face_${ex}`, f.rows, { ...PALETTE, ...f.colors }); }));
+  if (typeof hdPainter === 'function')
+    Object.entries(NY_PETA_HD).forEach(([k, [w, h, draw, outline]]) => {
+      if (scene.textures.exists(`${k}_hd`)) return;
+      const P = hdPainter(HDK(w), HDK(h)); draw(P); if (outline !== false) P.outline(); P.toTexture(scene, `${k}_hd`);
+    });
+  // alias nyamuk terbang + animasi
   const alias = (k, src) => { if (scene.textures.exists(k) || !scene.textures.exists(src)) return; const s = scene.textures.get(src).getSourceImage(), c = scene.textures.createCanvas(k, s.width, s.height); c.getContext().drawImage(s, 0, 0); c.refresh(); };
-  Object.keys(NY_CAST).forEach(k => {
-    alias(`ny_${k}_0`, `ny_${k}_idle`); alias(`ny_${k}_1`, `ny_${k}_walk0`); alias(`ny_${k}_2`, `ny_${k}_walk2`);
-    alias(`nyt_${k}_0`, `ny_${k}_top`); alias(`nyt_${k}_1`, `ny_${k}_top_1`); alias(`nyt_${k}_2`, `ny_${k}_top`);
-  });
   ['betina', 'jantan', 'w'].forEach(k => alias(`ny_nyamuk_${k}_2`, `ny_nyamuk_${k}_0`));
   const anim = (key, frames, rate) => { if (!scene.anims.exists(key)) scene.anims.create({ key, frames: frames.map(f => ({ key: f })), frameRate: rate, repeat: -1 }); };
-  Object.keys(NY_CAST).forEach(k => {
-    anim(`ny_${k}_walk`, ['walk0', 'walk1', 'walk2', 'walk1'].map(p => `ny_${k}_${p}`), 7);
-    anim(`ny_${k}_lari`, ['run', 'walk1', 'run', 'walk0'].map(p => `ny_${k}_${p}`), 12);
-    anim(`ny_${k}_topwalk`, [`ny_${k}_top`, `ny_${k}_top_1`], 4); anim(`nyt_${k}_walk`, [`nyt_${k}_0`, `nyt_${k}_1`], 5);
-  });
   ['betina', 'jantan', 'w'].forEach(k => { anim(`ny_nyamuk_${k}`, [`ny_nyamuk_${k}_0`, `ny_nyamuk_${k}_1`], 18); anim(`ny_nyamuk_${k}_walk`, [`ny_nyamuk_${k}_0`, `ny_nyamuk_${k}_1`], 18); });
   anim('ny_jentik', ['ny_jentik_0', 'ny_jentik_1'], 3);
 }

@@ -1,56 +1,86 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Cast sheet — Andaikan Tanpa Nyamuk</title>
+<html lang="id"><head><meta charset="utf-8"><title>Cast sheet — Andaikan Tanpa Nyamuk (HD)</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#1a1c2c}canvas{display:block}</style>
+<script src="../src/sprites.js"></script>
+<script src="../src/sprites-map.js"></script>
+<script src="../src/sprites-faces.js"></script>
+<script src="../src/sprites-hd.js"></script>
+<script src="../src/sprites-hd-peta.js"></script>
 <script src="../src/sprites-nyamuk.js"></script></head>
-<body><canvas id="c" width="1920" height="1880"></canvas>
+<body><canvas id="c" width="1920" height="2300"></canvas>
 <script>
+// Lembar tokoh "Andaikan Semua Nyamuk Hilang" — SEMUA tokoh memakai pola HD (src/sprites-hd.js, grid 29x40):
+// Andi = sprite tetap `andi`; tokoh lokal = ny_* (src/sprites-nyamuk.js). Satu desain untuk peta & adegan dekat.
+// Render: node tools/thumbnail.js tools/cast-tanpa-nyamuk.html a renders/cast_tanpa-nyamuk.png 1920 2300
 (async () => {
   try { await document.fonts.load('20px "Pixelify Sans"'); await document.fonts.load('12px "Press Start 2P"'); } catch (e) {}
-  const cv = document.getElementById('c'), x = cv.getContext('2d'), A = nyAllGrids();
+  const cv = document.getElementById('c'), x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
+  // adegan tiruan: cukup untuk hdPainter.toTexture / pxTexture / buildPetaHDTextures
+  const T = {}, scene = { textures: {
+    exists: k => !!T[k],
+    createCanvas: (k, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; T[k] = c; return { getContext: () => c.getContext('2d'), refresh() {}, getSourceImage: () => c }; },
+    get: k => ({ getSourceImage: () => T[k] }),
+  }, anims: { exists: () => true, create() {} } };
+  buildPetaHDTextures(scene); buildNyamukTextures(scene);
   const F = (s, w = 500) => `${w} ${s}px "Pixelify Sans", monospace`;
   const txt = (t, X, Y, s, col = '#f4f4f4', w) => { x.font = F(s, w); x.fillStyle = col; x.fillText(t, X, Y); };
+  const grid = (g, X, Y, p) => g.forEach((r, yy) => r.forEach((c, xx) => { if (c && c !== '.') { x.fillStyle = c; x.fillRect(X + xx * p, Y + yy * p, p, p); } }));
+  const img = (k, X, Y, s) => { const c = T[k]; x.drawImage(c, X, Y, c.width * s, c.height * s); };
+  const rows = (rw, X, Y, p, pal) => rw.forEach((r, yy) => [...r].forEach((ch, xx) => { const c = pal[ch]; if (c) { x.fillStyle = c; x.fillRect(X + xx * p, Y + yy * p, p, p); } }));
+  const tok = (k, f) => k === 'andi' ? makeTokohHD('andi', f).map(r => r.map(v => v === '.' ? null : v)) : nyHDCells(k, f);
   // latar ungu/teal
   const gr = x.createLinearGradient(0, 0, 1920, 0); gr.addColorStop(0, '#2b1d48'); gr.addColorStop(1, '#14363d');
-  x.fillStyle = gr; x.fillRect(0, 0, 1920, 1880);
-  // judul + palet
+  x.fillStyle = gr; x.fillRect(0, 0, 1920, 2300);
   txt('CAST SHEET', 40, 64, 52, '#ffcd75', 700);
-  txt('Andaikan Semua Nyamuk Hilang — gaya peta + side view (HD)', 400, 62, 28);
-  x.fillStyle = '#ef7d57'; x.fillRect(1240, 24, 320, 52); x.fillStyle = '#38b764'; x.fillRect(1580, 24, 300, 52);
-  txt('ADA NYAMUK', 1290, 61, 30, '#1a1c2c', 700); txt('TANPA NYAMUK', 1610, 61, 30, '#1a1c2c', 700);
-  NY_PAL.ada.forEach((c, i) => { x.fillStyle = c; x.fillRect(1240 + i * 80, 82, 72, 18); });
-  NY_PAL.tanpa.forEach((c, i) => { x.fillStyle = c; x.fillRect(1580 + i * 75, 82, 68, 18); });
-  // baris per tokoh
-  const poses = [['idle', 'diam'], ['walk0', 'jalan 1'], ['walk1', 'jalan 2'], ['walk2', 'jalan 3'], ['run', 'lari'], ['sit', 'duduk']];
+  txt('Andaikan Semua Nyamuk Hilang — tokoh HD (grid 29x40, sama dengan semua video HD)', 400, 62, 26);
+  x.fillStyle = '#ef7d57'; x.fillRect(1240, 84, 320, 44); x.fillStyle = '#38b764'; x.fillRect(1580, 84, 300, 44);
+  txt('ADA NYAMUK', 1300, 116, 28, '#1a1c2c', 700); txt('TANPA NYAMUK', 1612, 116, 28, '#1a1c2c', 700);
+  txt('peta & adegan dekat memakai desain yang sama · Andi = sprite tetap andi', 40, 112, 20, '#94b0c2');
+  const poses = [[0, 'diam'], [1, 'jalan A'], [2, 'jalan B'], ['sit', 'duduk']];
   const faces = ['senang', 'kaget', 'gatal', 'pusing'];
-  let y = 130;
+  let y = 150;
   Object.entries(NY_CAST).forEach(([k, c], r) => {
-    x.fillStyle = r % 2 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.18)'; x.fillRect(20, y - 6, 1880, 272);
-    txt(c.nama, 40, y + 34, 34, '#ffcd75', 700); txt(c.umur, 40, y + 64, 20, '#94b0c2');
-    x.font = F(16); x.fillStyle = '#c2c3c7';
-    c.note.split(', ').forEach((l, i) => x.fillText(l, 40, y + 96 + i * 22));
-    [c.S, c.H, c.T, c.B, c.A].forEach((col, i) => { x.fillStyle = col; x.fillRect(40 + i * 34, y + 228, 28, 22); });
-    poses.forEach(([p, lab], i) => { nyPaint(x, A[`ny_${k}_${p}`], 300 + i * 165, y, 4); txt(lab, 330 + i * 165, y + 266, 16, '#94b0c2'); });
-    faces.forEach((e, i) => { nyPaint(x, A[`ny_${k}_face_${e}`], 1300 + (i % 2) * 130, y + Math.floor(i / 2) * 130, 5); txt(e, 1300 + (i % 2) * 130, y + 128 + Math.floor(i / 2) * 130, 14, '#94b0c2'); });
-    // peta tampak atas
-    x.fillStyle = '#4d7a3a'; x.fillRect(1580, y + 20, 300, 200); x.fillStyle = '#8b6b44'; x.fillRect(1580, y + 100, 300, 40);
-    nyPaint(x, A[`ny_${k}_top`], 1620, y + 90, 4); nyPaint(x, A[`ny_${k}_top_1`], 1720, y + 90, 4); nyPaint(x, A[`ny_${k}_top`], 1830, y + 104, 2);
-    txt('tampak atas (peta) ×4 · ×2', 1590, y + 246, 15, '#94b0c2');
-    y += 280;
+    x.fillStyle = r % 2 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.18)'; x.fillRect(20, y - 6, 1880, 286);
+    txt(c.nama, 40, y + 36, 34, '#ffcd75', 700); txt(c.umur, 40, y + 66, 20, '#94b0c2');
+    x.font = F(16); x.fillStyle = '#c2c3c7'; c.note.split(', ').forEach((l, i) => x.fillText(l, 40, y + 98 + i * 22));
+    txt(`kunci: ${c.key}`, 40, y + 250, 15, '#73eff7');
+    const key = c.key;
+    poses.forEach(([p, lab], i) => {
+      const g = p === 'sit' ? nyHDPose(key, 'sit') : tok(key, p);
+      grid(g, 300 + i * 175, y + 10, 6); txt(lab, 330 + i * 175, y + 272, 16, '#94b0c2');
+    });
+    if (k === 'raka') { x.save(); x.translate(985, y + 200); x.rotate(-Math.PI / 2); grid(nyHDPose(key, "tidur"), 0, 0, 3); x.restore(); txt("tidur", 1010, y + 272, 16, '#94b0c2'); }
+    faces.forEach((e, i) => { const f = nyFaceData(k, e); rows(f.rows, 1120 + i * 115, y + 40, 2, { ...PALETTE, ...f.colors }); txt(e, 1124 + i * 115, y + 170, 14, '#94b0c2'); });
+    // peta tampak atas: ukuran sama seperti di video (bingkai HD, skala peta) dibesarkan ×4
+    x.fillStyle = '#3f8a3a'; x.fillRect(1590, y + 10, 290, 240); x.fillStyle = '#c9b48a'; x.fillRect(1590, y + 150, 290, 28);
+    img('rumah_top_' + (r % 4) + '_hd', 1600, y + 20, 1.6 * 0.4 * 2.5); img('pohon_top_hd', 1800, y + 40, 1.6);
+    grid(tok(key, 0), 1735, y + 112, 2); grid(tok(key, 1), 1790, y + 112, 2);
+    txt('peta (skala video ×4)', 1600, y + 272, 15, '#94b0c2');
+    y += 296;
   });
-  // nyamuk & jentik
-  x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(20, y - 6, 900, 300);
+  // nyamuk, jentik & benda peta HD
+  x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(20, y - 6, 900, 330);
   txt('Nyamuk & jentik', 40, y + 34, 34, '#ffcd75', 700);
-  const bugs = [['betina', 'betina loreng (Aedes)'], ['jantan', 'jantan, antena berbulu'], ['w', 'lencana W (Wolbachia)']];
-  bugs.forEach(([b, lab], i) => { nyPaint(x, A[`ny_nyamuk_${b}_0`], 40 + i * 230, y + 60, 6); nyPaint(x, A[`ny_nyamuk_${b}_1`], 40 + i * 230, y + 170, 6); txt(lab, 40 + i * 230, y + 280, 15, '#94b0c2'); });
+  const A = nyAllGrids();
+  [['betina', 'betina loreng (Aedes)'], ['jantan', 'jantan, antena berbulu'], ['w', 'lencana W (Wolbachia)']].forEach(([b, lab], i) => { nyPaint(x, A[`ny_nyamuk_${b}_0`], 40 + i * 230, y + 60, 6); nyPaint(x, A[`ny_nyamuk_${b}_1`], 40 + i * 230, y + 170, 6); txt(lab, 40 + i * 230, y + 290, 15, '#94b0c2'); });
   x.fillStyle = '#41a6f6'; x.fillRect(740, y + 90, 160, 6);
   nyPaint(x, A.ny_jentik_0, 760, y + 84, 6); nyPaint(x, A.ny_jentik_1, 830, y + 84, 6); txt('jentik ×2 frame', 760, y + 200, 15, '#94b0c2');
-  // perbandingan tinggi
-  x.fillStyle = 'rgba(255,255,255,.04)'; x.fillRect(940, y - 6, 960, 300);
-  txt('Perbandingan tinggi', 960, y + 34, 34, '#ffcd75', 700);
-  for (let i = 0; i <= 4; i++) { x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(960, y + 280 - i * 60, 920, 2); }
-  Object.keys(NY_CAST).forEach((k, i) => { nyPaint(x, A[`ny_${k}_idle`], 990 + i * 150, y + 30, 4); txt(NY_CAST[k].nama, 990 + i * 150, y + 296, 15, '#f4f4f4'); });
-  nyPaint(x, A.ny_nyamuk_betina_0, 1760, y + 210, 2); txt('nyamuk (×2 dibesarkan)', 1700, y + 296, 13, '#94b0c2');
+  x.fillStyle = 'rgba(255,255,255,.04)'; x.fillRect(940, y - 6, 960, 330);
+  txt('Peta Rawa Indah — benda HD baru', 960, y + 34, 30, '#ffcd75', 700);
+  x.fillStyle = '#3f8a3a'; x.fillRect(960, y + 56, 920, 220);
+  [['nyp_pos_top_hd', 'pos ronda'], ['nyp_kolam_top_hd', 'kolam cupang'], ['nyp_genangan_hd', 'genangan'], ['nyp_teratai_top_hd', 'teratai'], ['nyp_rumput_top_hd', 'rumput rawa']].forEach(([k, lab], i) => {
+    const X = 980 + [0, 170, 390, 560, 720][i]; img(k, X, y + 90, 4 * 0.4 * 2.5 / 2.5 * 1.6); txt(lab, X, y + 300, 15, '#94b0c2');
+  });
+  // perbandingan tinggi (skala adegan dekat: dewasa 1.15, Raka 0.85)
+  y += 340;
+  x.fillStyle = 'rgba(255,255,255,.04)'; x.fillRect(20, y - 6, 1880, 300);
+  txt('Perbandingan tinggi (skala adegan dekat)', 40, y + 34, 30, '#ffcd75', 700);
+  for (let i = 0; i <= 4; i++) { x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(40, y + 270 - i * 50, 1840, 2); }
+  Object.entries(NY_CAST).forEach(([k, c], i) => {
+    const s = (c.kid ? 0.85 : 1.15) * 0.4 * 9, g = tok(c.key, 0), cvs = nyGridToCanvas(g);
+    x.drawImage(cvs, 120 + i * 300, y + 272 - 40 * s, 29 * s, 40 * s); txt(c.nama, 120 + i * 300, y + 292, 16);
+  });
   window.READY = true;
 })();
 </script></body></html>

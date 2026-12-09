@@ -1,8 +1,8 @@
 // ============================================================
 //  "ANDAIKAN SEMUA NYAMUK HILANG DARI INDONESIA" — seri Andaikan
 //  Naskah: stories/tanpa-nyamuk.naskah.md · skema: .plan.md · review: .review.md
-//  Gaya: peta Kampung Rawa Indah (pusat, tokoh tampak atas nyt_*) + adegan dekat tampak samping (porsi utama,
-//  tokoh besar dari cast sheet ny_*: src/sprites-nyamuk.js). Layar terbelah: kiri ADA NYAMUK, kanan TANPA NYAMUK.
+//  Gaya: peta Kampung Rawa Indah (pusat) + adegan dekat tampak samping (porsi utama,
+//  tokoh HD yang sama (andi + ny_*: src/sprites-nyamuk.js, pola src/sprites-hd.js) di peta & adegan dekat). Layar terbelah: kiri ADA NYAMUK, kanan TANPA NYAMUK.
 //  Bab 1, 2, 11 khusus long (short: false). Short: Bab 3–10. Angka cerita = ilustrasi (diberi label).
 // ============================================================
 // id → [teks layar, teks ucapan, kata kunci, only]
@@ -202,7 +202,7 @@ const VERT = typeof location !== 'undefined' && location.hash.split('--')[1] ===
 const R = x => x + 192;
 const ADA = '#c8452f', TANPA = '#1f8f86', NAVY = '#29366f', MALAM = '#0b0f2a';
 const TAGS = { tags: ['ADA NYAMUK', 'TANPA NYAMUK'], tagColors: [ADA, TANPA] };
-const TS = 0.3;                                   // skala tokoh cast (grid 40x64 → ±16 px dunia)
+const TS = 1.15, TK = 0.85;                       // skala tokoh HD di adegan dekat (dewasa / Raka 9 th); bingkai HD 12x16 → ±18 px dunia
 const NOTE = 'Simulasi · ilustrasi';
 
 // kata kunci otomatis: muncul saat kata pertamanya diucapkan
@@ -252,7 +252,7 @@ const petaProps = (dx = 0, s = 'A') => [
   ...pohon([[4, 56], [88, 30], [104, 30], [144, 28], [78, 92], [100, 96], [190, 76]], dx),
 ];
 const WARGA = ['warga', 'warga2', 'girl', 'boy', 'kid', 'grandpa'];
-const topTokoh = (k, x, y, ex = {}) => ({ id: k, sprite: `nyt_${k}`, x, y, scale: 0.62, ...ex });
+const topTokoh = (k, x, y, ex = {}) => ({ id: k, sprite: k === 'andi' ? 'andi' : `ny_${k}`, x, y, scale: k === 'raka' ? 0.42 : 0.5, ...ex });   // tokoh HD yang sama dengan adegan dekat
 // peta tunggal (dunia nyata / sebelum terbelah)
 const peta = (steps, o = {}) => ({
   transition: o.transition ?? 'clouds', sky: 'map', map: RAWA_MAP, noClouds: true, clock: o.clock, note: NOTE,
@@ -276,7 +276,7 @@ const genangan = (s, at = 0) => [0, 1, 2, 3, 4, 5, 6].map(i => ({ at, pop: `${s}
 const kamarProps = (dx, s, buka) => [
   { id: s + 'jendela', sprite: buka ? 'jendela_buka' : 'jendela_tutup', x: 56 + dx, y: 82, scale: 0.42, depth: 2 },
   { id: s + 'dipan', sprite: 'nyp_dipan', x: 104 + dx, y: 101, depth: 6 },
-  { id: s + 'rakaTidur', sprite: 'ny_raka_idle', x: 106 + dx, y: 94, scale: TS, angle: -90, depth: 7 },
+  { id: s + 'rakaTidur', sprite: 'ny_raka_tidur', x: 106 + dx, y: 94, scale: TK, angle: -90, depth: 7 },
   { sprite: 'lampu_gantung', x: 104 + dx, y: 40, depth: 3, scale: 0.8 },
   { sprite: 'jam_dinding', x: 150 + dx, y: 60, depth: 2 },
 ];
@@ -290,13 +290,13 @@ const kamar = (steps, o = {}) => ({
     { id: 'Aspiral', sprite: 'nyp_spiral', x: 150, y: 101, depth: 8, smoke: { dy: -5, every: 260 } },
     { id: 'Anyamuk', anim: 'ny_nyamuk_betina', sprite: 'ny_nyamuk_betina', x: 30, y: 62, scale: 0.3, depth: 40 },
     ...(o.split !== false ? [...kamarProps(192, 'B', true),
-      { id: 'Btirai', sprite: 'tirai', x: R(56), y: 64, scale: 0.5, depth: 3, sway: true }] : []),
+      { id: 'Btirai', sprite: 'nyp_tirai', x: R(56), y: 82, scale: 0.42, depth: 3 }] : []),
     ...(o.props || []),
   ],
   actors: [
-    { id: 'rakaA', sprite: 'ny_raka', x: 112, y: 101, scale: TS, hidden: true, face: 'left' },
-    { id: 'andiA', sprite: 'ny_andi', x: 170, y: 101, scale: TS, face: 'left', hidden: !o.andi },
-    ...(o.split !== false ? [{ id: 'andiB', sprite: 'ny_andi', x: R(178), y: 101, scale: TS, face: 'left', hidden: true }] : []),
+    { id: 'rakaA', sprite: 'ny_raka', x: 112, y: 101, scale: TK, hidden: true, face: 'left' },
+    { id: 'andiA', sprite: 'andi', x: 170, y: 101, scale: TS, face: 'left', hidden: !o.andi },
+    ...(o.split !== false ? [{ id: 'andiB', sprite: 'andi', x: R(178), y: 101, scale: TS, face: 'left', hidden: true }] : []),
     ...(o.actors || []),
   ],
   steps,
@@ -308,7 +308,7 @@ const puskProps = (dx, s, isi) => [
   ...[40, 78, 116].map((x, i) => ({ id: `${s}r${i}`, sprite: isi ? 'nyp_ranjang_isi' : 'nyp_ranjang', x: x + dx, y: 101, depth: 6 })),
   ...(isi ? [56, 94, 132].map((x, i) => ({ id: `${s}inf${i}`, sprite: 'nyp_infus', x: x + dx - 2, y: 101, depth: 5 })) : []),
   { sprite: 'jendela_buka', x: 22 + dx, y: 70, scale: 0.36, depth: 2 },
-  { sprite: 'tirai', x: 22 + dx, y: 52, scale: 0.4, depth: 3, sway: true },
+  { sprite: 'nyp_tirai', x: 22 + dx, y: 70, scale: 0.36, depth: 3 },
   { sprite: 'kalender', x: 186 + dx, y: 62, scale: 0.6, depth: 2 }, { sprite: 'timbangan', x: 186 + dx, y: 101, depth: 4 },
   { sprite: 'lampu_gantung', x: 96 + dx, y: 40, depth: 3, scale: 0.8 },
 ];
@@ -350,8 +350,8 @@ const kolam = (steps, o = {}) => ({
   actors: [
     { id: 'tarnoA', sprite: 'ny_tarno', x: 100, y: 101, scale: TS },
     { id: 'tarnoB', sprite: 'ny_tarno', x: R(100), y: 101, scale: TS },
-    { id: 'andiA', sprite: 'ny_andi', x: -12, y: 101, scale: TS, hidden: true },
-    { id: 'andiB', sprite: 'ny_andi', x: R(-12), y: 101, scale: TS, hidden: true },
+    { id: 'andiA', sprite: 'andi', x: -12, y: 101, scale: TS, hidden: true },
+    { id: 'andiB', sprite: 'andi', x: R(-12), y: 101, scale: TS, hidden: true },
   ],
   steps,
 });
@@ -379,8 +379,8 @@ const rawa = (steps, o = {}) => ({
   props: [...rawaProps(0, 'A', true), ...rawaProps(192, 'B', false),
     ...[0, 1, 2].map(i => ({ id: 'serbuk' + i, sprite: 'nyp_serbuk', x: 126 + i * 2, y: 84 + i, depth: 32, hidden: true })), ...(o.props || [])],
   actors: [
-    { id: 'andiA', sprite: 'ny_andi', x: -10, y: 101, scale: TS }, { id: 'rakaA', sprite: 'ny_raka', x: -24, y: 101, scale: TS },
-    { id: 'andiB', sprite: 'ny_andi', x: R(100), y: 101, scale: TS }, { id: 'rakaB', sprite: 'ny_raka', x: R(86), y: 101, scale: TS },
+    { id: 'andiA', sprite: 'andi', x: -10, y: 101, scale: TS }, { id: 'rakaA', sprite: 'ny_raka', x: -24, y: 101, scale: TK },
+    { id: 'andiB', sprite: 'andi', x: R(100), y: 101, scale: TS }, { id: 'rakaB', sprite: 'ny_raka', x: R(86), y: 101, scale: TK },
   ],
   steps,
 });
@@ -399,10 +399,10 @@ const makan = (steps, o = {}) => ({
     ...[['nyp_spiral', 70], ['nyp_losion', 80], ['nyp_semprot', 118], ['nyp_raket', 128], ['nyp_kelambu', 140]].map(([sp, x], i) => ({ id: 'Abeli' + i, sprite: sp, x, y: 92, scale: sp === 'nyp_kelambu' ? 0.3 : 1, depth: 14, hidden: true })),
     { id: 'Bsepatu', sprite: 'nyp_sepatu', x: R(126), y: 101, depth: 14, hidden: true }],
   actors: [
-    { id: 'ningsihA', sprite: 'ny_ningsih', x: 76, y: 99, scale: TS }, { id: 'rakaA', sprite: 'ny_raka', x: 132, y: 99, scale: TS, face: 'left' },
-    { id: 'ningsihB', sprite: 'ny_ningsih', x: R(76), y: 99, scale: TS }, { id: 'rakaB', sprite: 'ny_raka', x: R(132), y: 99, scale: TS, face: 'left' },
-    { id: 'andiA', sprite: 'ny_andi', x: 170, y: 101, scale: TS, face: 'left', hidden: true },
-    { id: 'andiB', sprite: 'ny_andi', x: R(170), y: 101, scale: TS, face: 'left', hidden: true },
+    { id: 'ningsihA', sprite: 'ny_ningsih', x: 76, y: 99, scale: TS }, { id: 'rakaA', sprite: 'ny_raka', x: 132, y: 99, scale: TK, face: 'left' },
+    { id: 'ningsihB', sprite: 'ny_ningsih', x: R(76), y: 99, scale: TS }, { id: 'rakaB', sprite: 'ny_raka', x: R(132), y: 99, scale: TK, face: 'left' },
+    { id: 'andiA', sprite: 'andi', x: 170, y: 101, scale: TS, face: 'left', hidden: true },
+    { id: 'andiB', sprite: 'andi', x: R(170), y: 101, scale: TS, face: 'left', hidden: true },
   ],
   steps,
 });
@@ -434,7 +434,7 @@ const STORY = {
           { tint: 0.18, color: MALAM, side: 'right', dur: 0 },
           L('n1-2', [camR(78, 84, 2.2, 1.9, 900)], [{ at: 'kosong', glow: 'Br1', times: 1 }, { at: 'Raka', show: 'rakaB', dur: 200 },
             { at: 'pulas', emote: 'rakaB', icon: 'zzz', dur: 900 }]),
-        ], { focus: 'right', clock: 'MALAM 1', actors: [{ id: 'rakaB', sprite: 'ny_raka', x: R(100), y: 101, scale: TS, hidden: true }] }),
+        ], { focus: 'right', clock: 'MALAM 1', actors: [{ id: 'rakaB', sprite: 'ny_raka', x: R(100), y: 101, scale: TK, hidden: true }] }),
         kolam([
           L('n1-3', [kanan, camR(112, 84, 2.4, 2, 900)], [{ at: 'ikan', glow: 'Bkolam', times: 1 }, { at: 'bingung', mug: 'ny_tarno_face_pusing', name: 'PAK TARNO', color: TANPA, life: 1400 }]),
           L('n1-4', [{ bigHook: 'ANDAIKAN…', chips: [['AYO KITA LIHAT!', TANPA]], dur: 1500 }, dua, cam(110, 84, 1.2, 1200)]),
@@ -467,7 +467,7 @@ const STORY = {
           L('n2-12', [{ untag: 'yuli' }, camL(104, 56, 2.4, 2, 1000), { tint: 0.5, color: MALAM, dur: 1400 }], [{ at: 0, move: 'andi', to: 108, toY: 70, dur: 2600, follow: true },
             { at: 'Andi', tag: 'andi', text: 'ANDI', color: '#5d3fa6' }, { at: 'menginap', clock: 'MALAM' }]),
         ], { clock: 'NOVEMBER', walkers: 12, actors: [topTokoh('raka', 110, 70), topTokoh('ningsih', 100, 70), topTokoh('tarno', 140, 68),
-          topTokoh('yuli', 26, 50), topTokoh('andi', 96, 30), { id: 'rakaD', sprite: 'ny_raka', x: -40, y: 50, scale: TS, hidden: true }] }),
+          topTokoh('yuli', 26, 50), topTokoh('andi', 96, 30), { id: 'rakaD', sprite: 'ny_raka', x: -40, y: 50, scale: 0.42, hidden: true }] }),
         kamar([
           { tint: 0.45, color: MALAM, dur: 0 },
           L('n2-13', [cam(150, 84, VERT ? 2.4 : 2.8, 1200)], [{ at: 0, sfx: 'jangkrik', vol: 0.4 }, { at: 0, move: 'Anyamuk', to: 120, toY: 70, dur: 1200 },
@@ -551,8 +551,8 @@ const STORY = {
           L('n4-o', [kanan, camR(150, 84, 2.4, 2, 900)], [{ at: 'Cerita', emote: 'yuliB', icon: 'note', dur: 1000 }]),
         ], { clock: 'BULAN 1', props: [{ id: 'Anyamuk', anim: 'ny_nyamuk_betina', sprite: 'ny_nyamuk_betina', x: 160, y: 60, scale: 0.3, depth: 40, hidden: true },
           { id: 'Atermo', sprite: 'nyp_termometer', x: 46, y: 90, depth: 9, hidden: true }],
-          actors: [{ id: 'rakaA', sprite: 'ny_raka', x: 58, y: 101, scale: TS, hidden: true }, { id: 'rakaB', sprite: 'ny_raka', x: R(48), y: 101, scale: TS, hidden: true },
-            { id: 'andiB', sprite: 'ny_andi', x: R(66), y: 101, scale: TS, face: 'left', hidden: true }, { id: 'ibuB', sprite: 'ny_ningsih', x: R(146), y: 101, scale: TS, hidden: true }] }),
+          actors: [{ id: 'rakaA', sprite: 'ny_raka', x: 58, y: 101, scale: TK, hidden: true }, { id: 'rakaB', sprite: 'ny_raka', x: R(48), y: 101, scale: TK, hidden: true },
+            { id: 'andiB', sprite: 'andi', x: R(66), y: 101, scale: TS, face: 'left', hidden: true }, { id: 'ibuB', sprite: 'ny_ningsih', x: R(146), y: 101, scale: TS, hidden: true }] }),
       ],
     },
     // ================= BAB 5 — HEWAN PALING MEMATIKAN (short) =================
@@ -595,7 +595,7 @@ const STORY = {
           L('n5-o', [kiri, camL(110, 78, 3, 2.4, 900)], [{ at: 'kecil', show: 'Anyk', dur: 300 }, { at: 'kuku', emote: 'yuliA', icon: 'exclaim', dur: 900 }]),
         ], { clock: 'BULAN 2', props: [{ id: 'Akel', sprite: 'nyp_kelambu', x: 26, y: 92, scale: 0.35, depth: 30, hidden: true },
           { id: 'Anyk', anim: 'ny_nyamuk_betina', sprite: 'ny_nyamuk_betina', x: 110, y: 74, scale: 0.4, depth: 40, hidden: true }],
-          actors: [{ id: 'wargaA', sprite: 'ny_tarno', x: 44, y: 101, scale: TS, face: 'right' }, { id: 'andiB', sprite: 'ny_andi', x: R(70), y: 101, scale: TS, hidden: true }] }),
+          actors: [{ id: 'wargaA', sprite: 'ny_tarno', x: 44, y: 101, scale: TS, face: 'right' }, { id: 'andiB', sprite: 'andi', x: R(70), y: 101, scale: TS, hidden: true }] }),
       ],
     },
     // ================= BAB 6 — KOLAM PAK TARNO (short) =================
@@ -714,7 +714,7 @@ const STORY = {
             { id: 'aedes', anim: 'ny_nyamuk_betina', sprite: 'ny_nyamuk_betina', x: 150, y: 66, scale: 0.5, depth: 31, hidden: true },
             { id: 'jantan', anim: 'ny_nyamuk_jantan', sprite: 'ny_nyamuk_jantan', x: 60, y: 60, scale: 0.4, depth: 31, hidden: true },
             { id: 'bunga', sprite: 'nyp_bunga_rawa', x: 60, y: 76, depth: 30, hidden: true }],
-          actors: [{ id: 'andi', sprite: 'ny_andi', x: 50, y: 101, scale: TS }, { id: 'yuli', sprite: 'ny_yuli', x: 160, y: 101, scale: TS, face: 'left' }],
+          actors: [{ id: 'andi', sprite: 'andi', x: 50, y: 101, scale: TS }, { id: 'yuli', sprite: 'ny_yuli', x: 160, y: 101, scale: TS, face: 'left' }],
           steps: [
             L('n9-1', [cam(104, 84, 2, 900)], [{ at: 0, tag: 'yuli', text: 'BIDAN YULI', color: '#38b764' }, { at: 0, tag: 'andi', text: 'ANDI', color: '#5d3fa6' },
               { at: 'Semua', dialog: 'andi', face: 'ny_andi_face_kaget', name: 'ANDI', text: 'Semua nyamuk berbahaya?', dur: 200 }]),
@@ -789,7 +789,7 @@ const STORY = {
           L('n10-17', [{ clearLabels: true }, cam(96, 60, 1.1, 1400), { quote: 'Bukan dimusnahkan. Tapi dijinakkan.', sub: 'Wolbachia + 3M Plus · Andaikan', dur: 2800 }]),
           L('n10-o', [camL(110, 64, 1.8, 1.6, 900)], [{ at: 'komentar', emote: 'andi', icon: 'note', dur: 1000 }]),
         ], { clock: 'HARI INI', actors: [topTokoh('ningsih', 100, 66), topTokoh('andi', 108, 70), topTokoh('tarno', 140, 66), topTokoh('raka', 116, 70),
-          { id: 'tarnoD', sprite: 'ny_tarno', x: -40, y: 50, scale: TS, hidden: true }] }),
+          { id: 'tarnoD', sprite: 'ny_tarno', x: -40, y: 50, scale: 0.5, hidden: true }] }),
       ],
     },
     // ================= BAB 11 — PENUTUP (khusus long) =================
