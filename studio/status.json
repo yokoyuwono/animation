@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:29:39+00:00",
+ "updated": "2026-12-09T08:46:39+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "working",
-   "task": "Animasi Bab 4-14 Indonesia 2045 (tanpa suara)",
-   "video": "indonesia-2045",
-   "progress": 0.21,
-   "since": "2026-12-08T14:46:17+00:00"
+   "task": "Cast sheet tanpa-nyamuk",
+   "video": "tanpa-nyamuk",
+   "progress": null,
+   "since": "2026-12-09T08:46:39+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T09:09:06+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945): animasi — Naskah draf 2 disetujui · chat Proklamasi lanjut cek fakta → sprite → animasi tanpa suara · cabang andaikan-proklamasi-1945"
-  },
   {
    "t": "2026-12-08T09:09:06+00:00",
    "agent": "sutradara",
@@ -377,6 +372,11 @@
    "t": "2026-12-09T08:29:39+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: animasi — Naskah lulus Gerbang A · berikutnya cast sheet lalu animasi"
+  },
+  {
+   "t": "2026-12-09T08:46:39+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Cast sheet tanpa-nyamuk"
   }
  ]
 }
