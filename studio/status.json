@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:59:52+00:00",
+ "updated": "2026-12-09T08:28:35+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "working",
-   "task": "Gerbang A naskah tanpa-nyamuk",
+   "state": "blocked",
+   "task": "Gerbang A PERBAIKI: 2 temuan wajib",
    "video": "tanpa-nyamuk",
-   "progress": 0.1,
-   "since": "2026-12-08T14:59:38+00:00"
+   "progress": null,
+   "since": "2026-12-09T08:28:35+00:00"
   },
   {
    "id": "visual-animasi",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T08:09:03+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Kaya Raya: ok-animasi — Draf 16:9 tanpa suara + thumbnail kasar · menunggu review · cabang andaikan-semua-kaya"
-  },
   {
    "t": "2026-12-08T08:09:03+00:00",
    "agent": "sutradara",
@@ -377,6 +372,11 @@
    "t": "2026-12-08T14:59:52+00:00",
    "agent": "riset-naskah",
    "msg": "Mulai: tanpa-uang-tunai selesai; borobudur masih ditulis"
+  },
+  {
+   "t": "2026-12-09T08:28:35+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang A PERBAIKI: 2 temuan wajib"
   }
  ]
 }
