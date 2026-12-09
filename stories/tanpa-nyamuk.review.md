@@ -23,3 +23,14 @@ Dicek: skrip hitung panjang/durasi (scratchpad len.py), web search 3 angka utama
 3. Saran 3, 4, 6, 8 diterapkan (raket listrik, "jentik di parit", "deng-gi", label studi/uji).
 4. [SARAN] tetap terbuka untuk Vino: label nama tokoh di tiap short, peta pusat di awal Bab 5 & 10; F01 (265 kematian) tetap ⚠, cek sebelum VO.
 Dicek: grep perubahan, len.py (182 baris, semua ≤ 60 huruf, long ±7,4 mnt).
+
+## Gerbang B — 2026-12-09 — PERBAIKI
+1. [WAJIB] bab-1 (stories/tanpa-nyamuk.js:427) — hook ±28 dtk (pace.js), target 10–12 dtk; urutan judul → peta → puskesmas → rawa → peta tahun 1 → judul lagi terlalu panjang. → Padatkan jadi 3–4 potongan kilas maju (≤12 dtk), buang pengulangan judul di akhir.
+2. [WAJIB] bab-10 n10-17 (js:799) & bab-11 n11-6 (js:816) — kartu kutipan `{ quote, dur: 300 }` tidak tampil di cuplikan 2 dtk (h & v); padahal ini kartu untuk screenshot. → Tahan kartu ≥2,5 dtk (dur lebih panjang / langkah sendiri), cek ulang.
+3. [WAJIB] bab-5 adegan 3 (16:9) — label sisi "TANPA NYAMUK" terpotong di tepi kanan saat layar terbelah puskesmas; papan skor bertumpuk dengan label sisi. → Geser label ke dalam layar / sembunyikan tag saat skor tampil.
+4. [SARAN] bab-5 akhir — adegan kamar gelap (ADA NYAMUK) ±4 dtk hampir hitam. → Terangkan sedikit atau persingkat.
+5. [SARAN] Latar puskesmas polos (lantai kotak-kotak saja, bab-4/5) → tambah dinding, jendela, poster 3M, tirai.
+6. [SARAN] 9:16 bab-10 — latar tanah/peta bagian bawah terlalu luas, tokoh kecil. → Naikkan zoom atau `vLow` lebih rendah.
+7. [SARAN] Skor bab-10 tidak terlihat di cuplikan (skor bab-11 SKOR AKHIR 2:4 tampil, tapi hanya ±1 cuplikan). → Pastikan `skor()` dipanggil di akhir bab-10 dan tahan ≥2 dtk.
+Lolos: pace.js semua jeda ≤4,0 dtk (total ±9m35s); clouds.js hanya konversi otomatis ke 'zoom'; tanpa error halaman (bab-11); cast sheet konsisten (5 tokoh, palet & tinggi jelas, wajah 4 ekspresi); Andi sesuai ciri channel.
+Dicek: pace.js, clouds.js, lembar kontak renders/tanpa-nyamuk_bab{1,5,10}_contoh.png, renders/cast_tanpa-nyamuk.png, preview-frames bab-11 16:9 (port 8154), grep score/quote.
