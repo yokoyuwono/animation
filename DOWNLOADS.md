@@ -261,6 +261,38 @@ Folder semua file: https://github.com/yokoyuwono/animation/tree/ccr-0cfe3368-giu
 **Caption & hashtag**
 - [tanpa-gunung-api_caption.md](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-gunung-api_caption.md)
 
+## tanpa-koruptor
+
+**Video panjang**
+- [tanpa-koruptor_long_16x9.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-koruptor_long_16x9.mp4)
+- [tanpa-koruptor_long_9x16.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-koruptor_long_9x16.mp4)
+
+**Short**
+- [tanpa-koruptor_short_bab-1.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-1.mp4)
+- [tanpa-koruptor_short_bab-2.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-2.mp4)
+- [tanpa-koruptor_short_bab-3.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-3.mp4)
+- [tanpa-koruptor_short_bab-4.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-4.mp4)
+- [tanpa-koruptor_short_bab-5.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-5.mp4)
+- [tanpa-koruptor_short_bab-6.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-6.mp4)
+- [tanpa-koruptor_short_bab-7.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-7.mp4)
+- [tanpa-koruptor_short_bab-8.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-8.mp4)
+
+## tanpa-nasi
+
+**Video panjang**
+- [tanpa-nasi_long_16x9.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nasi_long_16x9.mp4)
+- [tanpa-nasi_long_9x16.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nasi_long_9x16.mp4)
+
+**Short**
+- [tanpa-nasi_short_bab-1.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-1.mp4)
+- [tanpa-nasi_short_bab-2.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-2.mp4)
+- [tanpa-nasi_short_bab-3.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-3.mp4)
+- [tanpa-nasi_short_bab-4.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-4.mp4)
+- [tanpa-nasi_short_bab-5.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-5.mp4)
+- [tanpa-nasi_short_bab-6.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-6.mp4)
+- [tanpa-nasi_short_bab-7.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-7.mp4)
+- [tanpa-nasi_short_bab-8.mp4](https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-8.mp4)
+
 ## tokoh-hd_banding.png
 
 ## tokoh-hd_jalan.png
