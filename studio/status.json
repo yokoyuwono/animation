@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:13:49+00:00",
+ "updated": "2026-12-09T09:17:22+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Animasi tanpa-nyamuk 11 bab (draf, tanpa suara)",
+   "task": "Perbaikan Gerbang B tanpa-nyamuk",
    "video": "tanpa-nyamuk",
-   "progress": 1,
-   "since": "2026-12-09T09:12:17+00:00"
+   "progress": null,
+   "since": "2026-12-09T09:17:22+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:46:36+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset & naskah Andaikan Uang Tunai Dihapus"
-  },
   {
    "t": "2026-12-08T14:46:36+00:00",
    "agent": "sutradara",
@@ -377,6 +372,11 @@
    "t": "2026-12-09T09:13:49+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Gerbang B PERBAIKI: 3 temuan wajib"
+  },
+  {
+   "t": "2026-12-09T09:17:22+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Perbaikan Gerbang B tanpa-nyamuk"
   }
  ]
 }

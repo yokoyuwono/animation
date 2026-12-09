@@ -224,7 +224,7 @@ const L = (id, vis = [], cues = [], extra = {}) => {
   return st;
 };
 const cam = (x, y, zoom, dur = 1000, side) => ({ camera: { x, y, zoom }, dur, ease: 'Sine.easeInOut', ...(side ? { side } : {}) });
-const camL = (x, y, zH, zV = zH * 0.85, dur) => cam(x, y, VERT ? zV : zH, dur);
+const camL = (x, y, zH, zV = zH, dur) => cam(x, y, VERT ? zV : zH, dur);
 const camR = (x, y, zH, zV = zH * 0.85, dur) => cam(R(x), y, VERT ? zV : zH, dur, 'right');
 const SKOR = [['Tidur', 'B'], ['Kesehatan', 'B'], ['Nyawa', 'B'], ['Kolam', 'A'], ['Alam', 'A'], ['Dompet', 'B']];
 const skor = n => ({ at: 0.4, score: SKOR.slice(0, n), corner: true, dur: 1900 });
@@ -312,9 +312,12 @@ const puskProps = (dx, s, isi) => [
   ...[40, 78, 116].map((x, i) => ({ id: `${s}r${i}`, sprite: isi ? 'nyp_ranjang_isi' : 'nyp_ranjang', x: x + dx, y: 101, depth: 6 })),
   ...(isi ? [56, 94, 132].map((x, i) => ({ id: `${s}inf${i}`, sprite: 'nyp_infus', x: x + dx - 2, y: 101, depth: 5 })) : []),
   { sprite: 'jendela_buka', x: 22 + dx, y: 70, scale: 0.36, depth: 2 },
+  { sprite: 'tirai', x: 22 + dx, y: 52, scale: 0.4, depth: 3, sway: true },
+  { sprite: 'kalender', x: 186 + dx, y: 62, scale: 0.6, depth: 2 }, { sprite: 'timbangan', x: 186 + dx, y: 101, depth: 4 },
+  { sprite: 'lampu_gantung', x: 96 + dx, y: 40, depth: 3, scale: 0.8 },
 ];
 const puskesmas = (steps, o = {}) => ({
-  transition: o.transition ?? 'clouds', sky: 'indoor', split: o.split !== false, focus: o.focus || 'both', ...(o.split !== false ? TAGS : {}),
+  transition: o.transition ?? 'clouds', sky: 'rumah', split: o.split !== false, focus: o.focus || 'both', ...(o.split !== false ? TAGS : {}),
   clock: o.clock, note: NOTE,
   camera: { x: 96, y: 80, zoom: VERT ? 1.4 : 1.5 }, cameraB: { x: R(96), y: 80, zoom: VERT ? 1.4 : 1.5 },
   props: [...puskProps(0, 'A', o.split !== false), ...(o.split !== false ? puskProps(192, 'B', false) : []), ...(o.props || [])],
@@ -428,14 +431,14 @@ const STORY = {
       scenes: [
         peta([
           { tint: 0.5, color: MALAM, dur: 0 },
-          L('n1-1', [{ bigHook: 'ANDAIKAN TANPA NYAMUK', chips: [['ADA NYAMUK', ADA], ['vs'], ['TANPA?', TANPA]], dur: 2600 }, camL(104, 62, 1.6, 1.4, 2600)]),
+          L('n1-1', [{ bigHook: 'ANDAIKAN TANPA NYAMUK', chips: [['ADA NYAMUK', ADA], ['vs'], ['TANPA?', TANPA]], dur: 2000 }, camL(104, 62, 1.6, 1.4, 2600)]),
           L('n1-2', [camL(110, 62, 2.6, 2.2, 1400)], [{ at: 'dengung', sticker: 'cool', at_: [0.78, 0.3] }, { at: 'telinga', emote: 'raka', icon: 'zzz', dur: 900 }]),
         ], { transition: null, clock: 'MALAM 1', actors: [topTokoh('raka', 112, 70), topTokoh('andi', 104, 70)], walkers: 4 }),
         puskesmas([
           L('n1-3', [camR(78, 84, 2.2, 1.9, 900)], [{ at: 'Ranjang', glow: 'Br1', times: 2 }, { at: 'kosong', emote: 'yuliB', icon: 'heart', dur: 900 }]),
         ], { focus: 'right', clock: 'MALAM 1' }),
         kamar([
-          { tint: 0.4, color: MALAM, side: 'right', dur: 0 },
+          { tint: 0.18, color: MALAM, side: 'right', dur: 0 },
           L('n1-4', [camR(100, 86, 2.6, 2.1, 1600)], [{ at: 'tidur', emote: 'BrakaTidur', icon: 'zzz', dur: 1400 }, { at: 'jendela', glow: 'Bjendela', times: 2 }]),
         ], { focus: 'right' }),
         kolam([
@@ -444,11 +447,10 @@ const STORY = {
         ], { clock: 'BULAN 3' }),
         rawa([
           L('n1-6', [kanan, camR(120, 84, 2.2, 1.9, 1800)], [{ at: 'sepi', emote: 'andiB', icon: 'question', dur: 1000 }, { at: 0, move: 'andiB', to: R(70), dur: 1800 }]),
+          L('n1-7', [dua, cam(110, 84, 1.3, 1200)], [{ at: 'Surga', glow: 'Bbunga1', times: 2 }, { at: 'hilang', glow: 'AnyJantan', times: 2 }]),
+          L('n1-8', [camR(110, 80, 1.6, 1.4, 1000)], [{ at: 0, sticker: 'cool', at_: [0.5, 0.3] }]),
         ], { clock: 'BULAN 6' }),
-        petaBelah([
-          L('n1-7', [{ focus: 'both', dur: 600 }, cam(96, 62, 1.3, 1400)], [{ at: 'Surga', glow: 'BrumahRaka', times: 2 }, { at: 'hilang', glow: 'Akolam', times: 2 }]),
-          L('n1-8', [{ bigHook: 'ANDAIKAN TANPA NYAMUK', chips: [['ADA NYAMUK', ADA], ['vs'], ['TANPA?', TANPA]], dur: 1500 }, cam(96, 60, 1.1, 1400)]),
-        ], { clock: 'TAHUN 1' }),
+
       ],
     },
     // ================= BAB 2 — KAMPUNG RAWA INDAH (khusus long) =================
@@ -601,7 +603,7 @@ const STORY = {
           L('n5-13', [{ clearLabels: true }, kanan, camR(96, 84, 1.6, 1.4, 900)], [{ at: 'berhenti', label: 'MALARIA BERHENTI', x: R(96), y: 58, bg: TANPA, size: 15, dur: 0 }]),
           L('n5-14', [camR(150, 76, 2.2, 1.9, 900)], [{ at: 'Target', stamp: 'TARGET 2030 ✓', color: TANPA, at_: [0.5, 0.4] }]),
           L('n5-15', [{ clearLabels: true }, { show: 'andiB', dur: 400 }, camR(70, 86, 2.6, 2.2, 900)], [{ at: 'membayangkan', mug: 'ny_andi_face_senang', name: 'ANDI', color: TANPA, life: 1800 }]),
-          L('n5-16', [dua, cam(96, 82, 1.3, 1000)], [skor(3)]),
+          L('n5-16', [kanan, camR(96, 82, 1.5, 1.4, 1000)], [skor(3)]),
           L('n5-o', [kiri, camL(110, 78, 3, 2.4, 900)], [{ at: 'kecil', show: 'Anyk', dur: 300 }, { at: 'kuku', emote: 'yuliA', icon: 'exclaim', dur: 900 }]),
         ], { clock: 'BULAN 2', props: [{ id: 'Akel', sprite: 'nyp_kelambu', x: 26, y: 92, scale: 0.35, depth: 30, hidden: true },
           { id: 'Anyk', anim: 'ny_nyamuk_betina', sprite: 'ny_nyamuk_betina', x: 110, y: 74, scale: 0.4, depth: 40, hidden: true }],
@@ -716,7 +718,7 @@ const STORY = {
           L('n9-s', [{ bigHook: 'SEMUA NYAMUK JAHAT?', chips: [['TERNYATA', NAVY], ['TIDAK', TANPA]], dur: 2400 }, cam(30, 48, 2, 1800)]),
         ], { clock: 'TAHUN 1' }),
         {
-          transition: 'clouds', sky: 'indoor', clock: 'TAHUN 1', note: NOTE, camera: { x: 96, y: 74, zoom: VERT ? 1.4 : 1.5 },
+          transition: 'clouds', sky: 'rumah', clock: 'TAHUN 1', note: NOTE, camera: { x: 96, y: 74, zoom: VERT ? 1.4 : 1.5 },
           props: [{ sprite: 'nyp_poster_peta', x: 30, y: 64, depth: 2 }, { sprite: 'nyp_ranjang', x: 40, y: 101, depth: 6 },
             ...Array.from({ length: 100 }, (_, i) => ({ id: 'ik' + i, sprite: 'nyp_ikon', x: 74 + (i % 10) * 8, y: 34 + Math.floor(i / 10) * 6, depth: 4, hidden: true })),
             ...[22, 57, 83].map((i, k) => ({ id: 'ikM' + k, sprite: 'nyp_ikon_merah', x: 74 + (i % 10) * 8, y: 34 + Math.floor(i / 10) * 6, depth: 5, hidden: true })),
@@ -796,7 +798,7 @@ const STORY = {
           L('n10-15', [camL(136, 72, 3.2, 2.6, 800)], [{ at: 'tertawa', mug: 'ny_tarno_face_senang', name: 'PAK TARNO', color: TANPA, life: 1500 },
             { at: 'pahlawan', dialog: 'tarnoD', face: 'ny_tarno_face_senang', name: 'PAK TARNO', text: 'Berarti cupang saya pahlawan!', dur: 200 }]),
           L('n10-16', [camL(96, 60, 1.3, 1.2, 1200)], [{ at: 'nol', label: 'TARGET: NOL KEMATIAN DENGUE 2030', x: 96, y: 30, bg: TANPA, size: 13, dur: 0 }]),
-          L('n10-17', [{ clearLabels: true }, cam(96, 60, 1.1, 1400), { quote: 'Bukan dimusnahkan. Tapi dijinakkan.', sub: 'Wolbachia + 3M Plus · Andaikan', dur: 300 }]),
+          L('n10-17', [{ clearLabels: true }, cam(96, 60, 1.1, 1400), { quote: 'Bukan dimusnahkan. Tapi dijinakkan.', sub: 'Wolbachia + 3M Plus · Andaikan', dur: 2800 }]),
           L('n10-o', [camL(110, 64, 1.8, 1.6, 900)], [{ at: 'komentar', emote: 'andi', icon: 'note', dur: 1000 }]),
         ], { clock: 'HARI INI', actors: [topTokoh('ningsih', 100, 66), topTokoh('andi', 108, 70), topTokoh('tarno', 140, 66), topTokoh('raka', 116, 70),
           { id: 'tarnoD', sprite: 'ny_tarno', x: -40, y: 50, scale: TS, hidden: true }] }),
@@ -813,7 +815,7 @@ const STORY = {
           L('n11-3', [camL(110, 64, 2.4, 2, 900)], [{ at: 'ranjang', glow: 'Apusk', times: 1 }, { at: 'dompet', glow: 'ArumahRaka', times: 1 }]),
           L('n11-4', [camL(70, 86, 2, 1.7, 1000)], [{ at: 'kolam', glow: 'Akolam', times: 1 }, { at: 'rawa', camera: { x: 34, y: 92, zoom: VERT ? 1.8 : 2.2 }, dur: 700 }]),
           L('n11-5', [cam(96, 60, 1.3, 1000)]),
-          L('n11-6', [cam(96, 60, 1.1, 1600), { quote: 'Bukan dunia tanpa nyamuk. Tapi dunia tanpa DBD dan malaria.', sub: 'Andaikan · Kampung Rawa Indah', dur: 300 }]),
+          L('n11-6', [cam(96, 60, 1.1, 1600), { quote: 'Bukan dunia tanpa nyamuk. Tapi dunia tanpa DBD dan malaria.', sub: 'Andaikan · Kampung Rawa Indah', dur: 2800 }]),
           L('n11-7', [camL(110, 66, 2.8, 2.3, 1000)], [{ at: 'bak', label: 'MULAI DARI BAK MANDI', x: 110, y: 52, bg: TANPA, size: 13, dur: 0 }]),
           L('n11-8', [{ clearLabels: true }, camL(110, 66, 3, 2.4, 1000)], [{ at: 'Raka', move: 'raka', to: 116, toY: 66, dur: 900 }, { at: 'Andi', move: 'andi', to: 104, toY: 66, dur: 1100 }]),
           L('n11-9', [camL(104, 64, 2, 1.8, 900)], [{ at: 'komentar', emote: 'andi', icon: 'heart', dur: 1100 }]),
