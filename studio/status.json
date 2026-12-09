@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:46:39+00:00",
+ "updated": "2026-12-09T08:48:30+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Cast sheet tanpa-nyamuk",
+   "state": "done",
+   "task": "Cast sheet tanpa-nyamuk jadi",
    "video": "tanpa-nyamuk",
    "progress": null,
-   "since": "2026-12-09T08:46:39+00:00"
+   "since": "2026-12-09T08:48:30+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T09:09:06+00:00",
-   "agent": "sutradara",
-   "msg": "Naskah Proklamasi 1945 disetujui lewat dashboard, diteruskan ke chat Proklamasi"
-  },
   {
    "t": "2026-12-08T09:09:44+00:00",
    "agent": "riset-naskah",
@@ -377,6 +372,11 @@
    "t": "2026-12-09T08:46:39+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Cast sheet tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-09T08:48:30+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Cast sheet tanpa-nyamuk jadi"
   }
  ]
 }
