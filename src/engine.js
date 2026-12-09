@@ -56,6 +56,7 @@ class Movie extends Phaser.Scene {
     if (typeof buildTA2Textures === 'function') buildTA2Textures(this);
     if (typeof buildFaceTextures === 'function') buildFaceTextures(this);
     if (typeof build2045Textures === 'function') build2045Textures(this);
+    if (typeof buildNyamukTextures === 'function') buildNyamukTextures(this);   // tanpa-nyamuk: cast ny_* (sudah detail, tidak di-HD otomatis) + properti nyp_*
     if (STORY.hd || /[?&]hd=1/.test(location.search)) this.applyHD();     // ?hd=1: pratinjau HD untuk cerita lama
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
@@ -133,7 +134,7 @@ class Movie extends Phaser.Scene {
     });
     // sisanya (belum ada versi buatan tangan): HD otomatis 5x (src/sprites-hd-auto.js) — kecuali wajah/potret besar
     if (typeof autoHDCanvas !== 'function') return;
-    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_/.test(k) || done.has(k) || this.hdMap[k];
+    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_/.test(k) || done.has(k) || this.hdMap[k];
     const swapped = new Set();
     for (const k of this.textures.getTextureKeys()) {
       if (skip(k)) continue;
@@ -364,6 +365,7 @@ class Movie extends Phaser.Scene {
     if ('smoke' in st) { const sm = this.smokers.find(x => x.obj === this.actor(st.smoke).spr); if (sm) sm.on = st.on !== false; return this.wait(0); }
     if ('tag' in st) return this.setTag(st);
     if ('sticker' in st) return this.sticker(st);
+    if ('mug' in st) return this.mug(st);
     if ('sfx' in st) { this.sfx(st.sfx, st.vol ?? 1); return this.wait(st.dur ?? 0); }
     if ('mono' in st && st.mono) this.sfx('scratch', 0.8);
     if ('swap' in st && /^jar_/.test(st.to || '')) this.sfx('coin', 0.7);
@@ -659,6 +661,7 @@ class Movie extends Phaser.Scene {
     const dep = p.depth ?? (this.mapMode ? 4 + (p.y ?? GROUND) / 200 : 5);
     const img = this.wobj((p.anim ? this.add.sprite(x, y, `${p.anim}_0`) : this.add.image(x, y, p.sprite)).setOrigin(0.5, p.center ? 0.5 : 1).setScale(sc).setDepth(dep + i * 0.0001));
     if (p.flip) img.setFlipX(true);
+    if (p.angle) img.setAngle(p.angle);            // mis. tokoh cast berbaring (tidur)
     if (p.alpha !== undefined) img.setAlpha(p.alpha);
     if (p.sway) this.tweens.add({ targets: img, angle: 4, yoyo: true, repeat: -1, duration: 900, ease: 'Sine.inOut' });
     else if (this.life && p.still !== true && !p.bob && !p.spin && /^(tree|palm|bush|padi|sprout|kopi|flag|spanduk|grass|bamboo)/.test(p.sprite || ''))
@@ -1520,6 +1523,23 @@ class Movie extends Phaser.Scene {
   }
 
   // stiker reaksi: { sticker: 'cool', at: [0.75, 0.3] } (posisi relatif layar)
+  // { mug: 'ny_raka_face_gatal', at: [fx, fy], life, side } -> bingkai wajah besar (ekspresi) muncul sebentar, tidak menahan langkah
+  async mug(st) {
+    const V = this.V, [fx, fy] = st.at || (V ? [0.76, 0.3] : [st.side === 'left' ? 0.13 : 0.87, 0.34]);
+    const sz = V ? 150 : 124, x = this.GW * fx, y = this.GH * fy;
+    const fr = this.uobj(this.add.rectangle(x, y, sz, sz, Phaser.Display.Color.HexStringToColor(st.color || '#5fcde4').color).setStrokeStyle(5, INK).setDepth(176));
+    const im = this.uobj(this.add.image(x, y, st.mug).setDepth(177));
+    im.setScale((sz - 14) / im.width);
+    const parts = [fr, im];
+    if (st.name) parts.push(this.uobj(this.add.text(x, y + sz / 2 + 2, st.name, { fontFamily: FONT, fontSize: V ? '15px' : '13px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 5, y: 3 } }).setOrigin(0.5, 0.5).setDepth(178)));
+    parts.forEach(o => { o.baseScale = o.scale; o.setScale(0); });
+    this.extras.push(...parts);
+    parts.forEach(o => this.tweens.add({ targets: o, scale: o.baseScale, duration: 240, ease: 'Back.out' }));
+    this.tweens.add({ targets: parts, angle: { from: -3, to: 3 }, yoyo: true, repeat: -1, duration: 420, delay: 240 });
+    this.time.delayedCall(st.life ?? 1800, () => parts.forEach(o => o.active && this.tweens.add({ targets: o, scale: 0, duration: 160, onComplete: () => o.destroy() })));
+    await this.wait(st.dur ?? 100);
+  }
+
   async sticker(st) {
     const [fx, fy] = st.at || [0.78, 0.32];
     const img = this.uobj(this.add.image(this.GW * fx, this.GH * fy, `stk_${st.sticker}`).setDepth(175).setScale(0)
@@ -1842,8 +1862,15 @@ class Movie extends Phaser.Scene {
     if (dx >= 1 && !st.keepFacing) a.spr.setFlipX(tx < a.spr.x);
     const dur = st.dur ?? (Math.max(dx, Math.abs(ty - a.spr.y)) / S / (st.speed || 30)) * 1000;
     const walk = !a.prop && dx >= 1;
-    if (walk) a.spr.play(`${a.sprite}_walk`);
+    // { run: true } -> animasi lari <sprite>_lari bila ada; { follow: true | angka } -> kamera sisi tokoh ikut bergeser (opsional)
+    if (walk) a.spr.play(st.run && this.anims.exists(`${a.sprite}_lari`) ? `${a.sprite}_lari` : `${a.sprite}_walk`);
+    let fol = null;
+    if (st.follow) {
+      const c = this.ctl[this.split && a.spr.x >= W * S ? 1 : 0], lead = (typeof st.follow === 'number' ? st.follow : 0) * Math.sign(tx - a.spr.x);
+      fol = this.time.addEvent({ delay: 16, loop: true, callback: () => { c.x += (a.spr.x / S + lead - c.x) * 0.12; } });
+    }
     await this.tween({ targets: a.spr, x: tx, y: ty, duration: dur, ease: st.ease || 'Linear' });
+    if (fol) fol.remove();
     if (walk) { a.spr.stop(); a.spr.setTexture(`${a.sprite}_0`); }
     a.busy = false; a.homeX = a.spr.x; a.nextFidget = this.time.now + 1500;
   }

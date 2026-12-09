@@ -167,6 +167,69 @@ function nyLarva(f = 0) {                    // 10x16 jentik menggantung di perm
   return G.outline();
 }
 
+
+// ---------- Properti adegan (skala dunia 1:1; dibuat sebelum HD → ikut dihaluskan HD otomatis) ----------
+// Kunci: nyp_* (benda) — tanpa merek. Tokoh tetap HANYA sprite cast di atas.
+function nyProps() {
+  const P = {}, mk = (k, w, h, fn, plain) => { const G = nyGrid(w, h); fn(G); P['nyp_' + k] = plain ? G : G.outline(); };
+  const bed = (G, isi) => {                                              // ranjang besi puskesmas 30x14
+    G.rect(1, 2, 2, 13, '#94b0c2'); G.rect(27, 5, 28, 13, '#94b0c2');
+    G.rect(2, 8, 27, 9, '#f4f4f4'); G.rect(2, 10, 27, 10, '#94b0c2'); G.rect(3, 6, 8, 7, '#e8f6fd');
+    if (isi) { G.rect(8, 5, 26, 7, '#ef7d57'); G.ell(5, 5, 2, 2, '#c98b5e'); G.px(4, 5, NY_INK); G.rect(9, 4, 25, 4, '#ef7d57'); }
+    else { G.rect(9, 6, 26, 7, '#73eff7'); G.rect(9, 6, 26, 6, '#a7f0f7'); }
+  };
+  mk('ranjang', 30, 14, G => bed(G, false)); mk('ranjang_isi', 30, 14, G => bed(G, true));
+  mk('infus', 8, 24, G => { G.rect(3, 2, 3, 23, '#94b0c2'); G.rect(1, 23, 6, 23, '#566c86'); G.rect(4, 3, 7, 8, '#e8f6fd'); G.rect(5, 6, 6, 8, '#ffcd75'); G.line(6, 9, 6, 14, '#e8f6fd'); });
+  mk('dipan', 30, 10, G => { G.rect(0, 0, 1, 9, '#8b5a2b'); G.rect(28, 2, 29, 9, '#8b5a2b'); G.rect(1, 4, 28, 6, '#b86f50'); G.rect(2, 2, 27, 3, '#e8f6fd'); G.rect(3, 1, 8, 2, '#ffffff'); });
+  mk('kelambu', 34, 26, G => { for (let y = 1; y < 26; y++) for (let x = 1; x < 33; x++) { const edge = x === 1 || x === 32 || y === 1; if (edge) G.px(x, y, 'rgba(232,246,253,0.7)'); else if (x % 4 === 0 || y % 4 === 0) G.px(x, y, 'rgba(232,246,253,0.22)'); } G.rect(15, 0, 18, 1, '#e8f6fd'); }, true);
+  mk('spiral', 12, 6, G => { G.rect(1, 4, 10, 5, '#94b0c2'); G.ell(6, 3, 4, 1, '#38b764'); G.ell(6, 3, 2, 0, '#257179'); G.px(10, 2, '#ef7d57'); });
+  mk('toples', 8, 10, G => { G.rect(1, 1, 6, 9, 'rgba(160,220,240,0.7)'); G.rect(1, 0, 6, 0, '#94b0c2'); G.ell(4, 6, 2, 1, '#e43b44'); G.px(2, 5, '#e43b44'); G.px(5, 7, '#ffcd75'); });
+  mk('toples_b', 8, 10, G => { G.rect(1, 1, 6, 9, 'rgba(160,220,240,0.7)'); G.rect(1, 0, 6, 0, '#94b0c2'); G.ell(4, 5, 2, 1, '#3b5dc9'); G.px(2, 4, '#5d3fa6'); G.px(5, 6, '#73eff7'); });
+  mk('rak_toples', 40, 4, G => { G.rect(0, 0, 39, 1, '#8b5a2b'); G.rect(1, 2, 2, 3, '#5d3a1a'); G.rect(37, 2, 38, 3, '#5d3a1a'); });
+  const sar = (G, isi) => { G.ell(5, 4, 4, 2, '#e8f6fd'); G.ell(5, 4, 3, 1, isi ? '#566c86' : '#c2e6f7'); if (isi) [[3, 4], [5, 3], [7, 4]].forEach(([x, y]) => G.px(x, y, '#1a1c2c')); G.line(9, 3, 15, 0, '#8b5a2b'); };
+  mk('saringan', 16, 7, G => sar(G, true)); mk('saringan_kosong', 16, 7, G => sar(G, false));
+  mk('cacing', 8, 10, G => { G.rect(1, 2, 6, 9, 'rgba(232,246,253,0.8)'); G.rect(2, 5, 5, 8, '#b13e53'); G.rect(3, 1, 4, 1, '#ffcd75'); });
+  mk('kolam', 40, 12, G => { G.rect(0, 0, 39, 11, '#8b8b8b'); G.rect(2, 1, 37, 10, '#2f6fbf'); G.rect(2, 1, 37, 2, '#5fb0e8'); [[8, 6, '#e43b44'], [20, 7, '#ef7d57'], [30, 5, '#5d3fa6']].forEach(([x, y, c]) => { G.ell(x, y, 2, 1, c); G.px(x - 3, y, c); }); });
+  mk('parit', 60, 6, G => { G.rect(0, 0, 59, 5, '#6b5434'); G.rect(1, 1, 58, 4, '#3d6a6a'); G.rect(1, 1, 58, 1, '#5d8f86'); });
+  mk('air_rawa', 120, 10, G => { G.rect(0, 0, 119, 9, '#2f6f6a'); G.rect(0, 0, 119, 1, '#5aa89a'); for (let x = 4; x < 120; x += 13) G.rect(x, 3, x + 4, 3, '#4d9a8c'); });
+  mk('teratai', 14, 5, G => { G.ell(7, 3, 6, 1, '#38b764'); G.ell(7, 2, 2, 1, '#f4a6c8'); G.px(7, 1, '#ffffff'); });
+  mk('rumput_rawa', 14, 14, G => { [[2, 13, 1, 2], [5, 13, 4, 0], [8, 13, 9, 1], [11, 13, 13, 3], [6, 13, 7, 4]].forEach(([a, b, x, y]) => G.line(a, b, x, y, '#257179')); G.rect(4, 0, 4, 2, '#8b5a2b'); G.rect(9, 1, 9, 3, '#8b5a2b'); });
+  mk('bunga_rawa', 8, 14, G => { G.line(4, 13, 4, 5, '#38b764'); G.px(3, 9, '#38b764'); G.ell(4, 3, 3, 2, '#ffcd75'); G.px(4, 3, '#ef7d57'); });
+  mk('anggrek', 10, 14, G => { G.line(5, 13, 5, 4, '#38b764'); G.ell(5, 3, 3, 2, '#c4a6f7'); G.ell(5, 3, 1, 1, '#5d3fa6'); G.ell(8, 7, 1, 1, '#c4a6f7'); });
+  mk('katak', 8, 6, G => { G.ell(4, 3, 3, 2, '#38b764'); G.px(2, 1, '#ffffff'); G.px(5, 1, '#ffffff'); G.px(2, 1, NY_INK); G.rect(0, 5, 1, 5, '#257179'); G.rect(6, 5, 7, 5, '#257179'); });
+  mk('capung', 12, 6, G => { G.rect(1, 3, 9, 3, '#41a6f6'); G.px(10, 3, '#29366f'); G.ell(5, 1, 3, 1, 'rgba(200,240,255,0.8)'); G.ell(5, 5, 3, 1, 'rgba(200,240,255,0.8)'); });
+  mk('nimfa', 10, 5, G => { G.ell(5, 2, 4, 2, '#6b5434'); G.px(8, 1, '#ffcd75'); G.line(2, 4, 0, 4, '#6b5434'); G.line(7, 4, 9, 4, '#6b5434'); });
+  mk('kelelawar', 14, 7, G => { G.ell(7, 3, 1, 2, '#333c57'); G.line(0, 1, 6, 3, '#333c57', 2); G.line(13, 1, 8, 3, '#333c57', 2); G.px(7, 1, '#b13e53'); });
+  mk('ngengat', 8, 6, G => { G.ell(2, 3, 2, 2, '#c2a06a'); G.ell(6, 3, 2, 2, '#c2a06a'); G.rect(4, 1, 4, 5, '#6b5434'); });
+  mk('kakao', 8, 10, G => { G.ell(4, 5, 3, 4, '#ef7d57'); G.line(4, 1, 4, 9, '#b13e53'); G.rect(4, 0, 4, 0, '#6b5434'); });
+  mk('agas', 5, 4, G => { G.rect(1, 2, 3, 2, '#333c57'); G.ell(2, 1, 1, 0, '#c2e6f7'); });
+  mk('serbuk', 3, 3, G => { G.ell(1, 1, 1, 1, '#ffcd75'); });
+  mk('raket', 7, 14, G => { G.ell(3, 3, 3, 3, '#ffcd75'); G.ell(3, 3, 2, 2, 'rgba(255,255,255,0.3)'); G.rect(3, 7, 3, 13, '#333c57'); });
+  mk('losion', 4, 9, G => { G.rect(0, 2, 3, 8, '#73eff7'); G.rect(1, 0, 2, 1, '#41a6f6'); G.rect(0, 5, 3, 5, '#ffffff'); });
+  mk('semprot', 5, 11, G => { G.rect(0, 3, 4, 10, '#a7f070'); G.rect(1, 0, 3, 2, '#566c86'); G.rect(0, 6, 4, 7, '#ffffff'); });
+  mk('kotak_obat', 8, 6, G => { G.rect(0, 0, 7, 5, '#38b764'); G.rect(1, 2, 6, 3, '#ffffff'); G.ell(4, 2, 1, 0, '#38b764'); });
+  mk('bak', 20, 14, G => { G.rect(0, 0, 19, 13, '#94b0c2'); G.rect(1, 1, 18, 4, '#5fcde4'); G.rect(0, 0, 19, 0, '#c2e6f7'); });
+  mk('ban', 12, 6, G => { G.ell(6, 3, 5, 2, '#333c57'); G.ell(6, 3, 3, 1, '#566c86'); });
+  mk('termometer', 4, 12, G => { G.rect(1, 0, 2, 9, '#f4f4f4'); G.rect(1, 4, 2, 9, '#e43b44'); G.ell(1, 10, 1, 1, '#e43b44'); });
+  mk('virus', 9, 9, G => { G.ell(4, 4, 3, 3, '#b13e53'); [[4, 0], [4, 8], [0, 4], [8, 4], [1, 1], [7, 7], [1, 7], [7, 1]].forEach(([x, y]) => G.px(x, y, '#ef7d57')); });
+  mk('perisai', 10, 12, G => { G.rect(1, 0, 8, 6, '#41a6f6'); G.ell(4.5, 7, 4, 4, '#41a6f6'); G.rect(4, 2, 5, 8, '#ffffff'); G.rect(2, 4, 7, 5, '#ffffff'); });
+  mk('tabung', 6, 14, G => { G.rect(1, 0, 4, 13, 'rgba(232,246,253,0.8)'); G.rect(1, 7, 4, 12, '#73eff7'); G.rect(0, 0, 5, 0, '#94b0c2'); });
+  mk('kaca_pembesar', 14, 14, G => { G.ell(5, 5, 4, 4, '#ffcd75'); G.ell(5, 5, 3, 3, 'rgba(200,240,255,0.45)'); G.line(8, 8, 13, 13, '#8b5a2b', 2); });
+  mk('poster_peta', 36, 22, G => { G.rect(0, 0, 35, 21, '#f4e4c1'); G.rect(0, 0, 35, 0, '#8b5a2b'); [[5, 9, 4, 2], [12, 12, 3, 2], [16, 8, 3, 3], [22, 12, 3, 1], [30, 11, 4, 3]].forEach(([x, y, rx, ry]) => G.ell(x, y, rx, ry, '#73c48f')); });
+  mk('titik_merah', 3, 3, G => { G.ell(1, 1, 1, 1, '#e43b44'); });
+  mk('buku_belanja', 12, 8, G => { G.rect(0, 0, 11, 7, '#ffffff'); G.rect(5, 0, 6, 7, '#94b0c2'); [2, 4, 6].forEach(y => { G.rect(1, y, 4, y, '#94b0c2'); G.rect(7, y, 10, y, '#94b0c2'); }); });
+  mk('ikon', 7, 5, G => { G.rect(1, 3, 4, 3, '#566c86'); G.ell(3, 1, 2, 1, '#c2e6f7'); G.px(5, 3, '#566c86'); G.px(6, 4, '#566c86'); });
+  mk('ikon_merah', 7, 5, G => { G.rect(1, 3, 4, 3, '#e43b44'); G.ell(3, 1, 2, 1, '#ffb0b0'); G.px(5, 3, '#e43b44'); G.px(6, 4, '#e43b44'); });
+  mk('sepatu', 12, 6, G => { G.rect(1, 2, 7, 4, '#29366f'); G.rect(5, 3, 11, 4, '#29366f'); G.rect(1, 5, 11, 5, '#ffffff'); G.px(3, 3, '#ffffff'); });
+  // peta tampak atas
+  mk('genangan', 10, 5, G => { G.ell(5, 2, 4, 2, '#5aa0d6'); G.px(3, 1, '#a8e4f0'); });
+  mk('teratai_top', 5, 4, G => { G.ell(2, 2, 2, 1, '#38b764'); G.px(2, 1, '#f4a6c8'); });
+  mk('rumput_top', 6, 6, G => { [[1, 5, 1, 1], [3, 5, 3, 0], [5, 5, 5, 2]].forEach(([a, b, x, y]) => G.line(a, b, x, y, '#257179')); });
+  mk('kolam_top', 20, 12, G => { G.rect(0, 0, 19, 11, '#8b8b8b'); G.rect(1, 1, 18, 10, '#3f8fd0'); G.px(5, 4, '#e43b44'); G.px(12, 7, '#ef7d57'); G.px(15, 3, '#5d3fa6'); });
+  mk('pos_top', 12, 10, G => { G.rect(0, 0, 11, 9, '#8b5a2b'); G.rect(1, 1, 10, 3, '#b86f50'); G.rect(5, 4, 6, 9, '#5d3a1a'); });
+  return P;
+}
+
 // ---------- Daftar semua tekstur ----------
 const NY_POSES = ['idle', 'walk0', 'walk1', 'walk2', 'run', 'sit'];
 const NY_FACES = ['senang', 'kaget', 'gatal', 'pusing'];
@@ -185,14 +248,25 @@ function nyPaint(ctx, G, ox, oy, px) {
   G.g.forEach((row, y) => row.forEach((c, x) => { if (c) { ctx.fillStyle = c; ctx.fillRect(ox + x * px, oy + y * px, px, px); } }));
 }
 function buildNyamukTextures(scene, px = 1) {
-  const all = nyAllGrids();
+  const all = Object.assign(nyAllGrids(), nyProps());
   Object.entries(all).forEach(([k, G]) => {
     if (scene.textures.exists(k)) return;
     const t = scene.textures.createCanvas(k, G.w * px, G.h * px); nyPaint(t.getContext(), G, 0, 0, px); t.refresh();
   });
+  // alias untuk mesin: <nama>_0/_1/_2 + <nama>_walk (side view: ny_<tokoh>; peta: nyt_<tokoh>; nyamuk terbang: ny_nyamuk_<jenis>)
+  const alias = (k, src) => { if (scene.textures.exists(k) || !scene.textures.exists(src)) return; const s = scene.textures.get(src).getSourceImage(), c = scene.textures.createCanvas(k, s.width, s.height); c.getContext().drawImage(s, 0, 0); c.refresh(); };
+  Object.keys(NY_CAST).forEach(k => {
+    alias(`ny_${k}_0`, `ny_${k}_idle`); alias(`ny_${k}_1`, `ny_${k}_walk0`); alias(`ny_${k}_2`, `ny_${k}_walk2`);
+    alias(`nyt_${k}_0`, `ny_${k}_top`); alias(`nyt_${k}_1`, `ny_${k}_top_1`); alias(`nyt_${k}_2`, `ny_${k}_top`);
+  });
+  ['betina', 'jantan', 'w'].forEach(k => alias(`ny_nyamuk_${k}_2`, `ny_nyamuk_${k}_0`));
   const anim = (key, frames, rate) => { if (!scene.anims.exists(key)) scene.anims.create({ key, frames: frames.map(f => ({ key: f })), frameRate: rate, repeat: -1 }); };
-  Object.keys(NY_CAST).forEach(k => { anim(`ny_${k}_walk`, ['walk0', 'walk1', 'walk2', 'walk1'].map(p => `ny_${k}_${p}`), 7); anim(`ny_${k}_topwalk`, [`ny_${k}_top`, `ny_${k}_top_1`], 4); });
-  ['betina', 'jantan', 'w'].forEach(k => anim(`ny_nyamuk_${k}`, [`ny_nyamuk_${k}_0`, `ny_nyamuk_${k}_1`], 18));
+  Object.keys(NY_CAST).forEach(k => {
+    anim(`ny_${k}_walk`, ['walk0', 'walk1', 'walk2', 'walk1'].map(p => `ny_${k}_${p}`), 7);
+    anim(`ny_${k}_lari`, ['run', 'walk1', 'run', 'walk0'].map(p => `ny_${k}_${p}`), 12);
+    anim(`ny_${k}_topwalk`, [`ny_${k}_top`, `ny_${k}_top_1`], 4); anim(`nyt_${k}_walk`, [`nyt_${k}_0`, `nyt_${k}_1`], 5);
+  });
+  ['betina', 'jantan', 'w'].forEach(k => { anim(`ny_nyamuk_${k}`, [`ny_nyamuk_${k}_0`, `ny_nyamuk_${k}_1`], 18); anim(`ny_nyamuk_${k}_walk`, [`ny_nyamuk_${k}_0`, `ny_nyamuk_${k}_1`], 18); });
   anim('ny_jentik', ['ny_jentik_0', 'ny_jentik_1'], 3);
 }
 if (typeof module !== 'undefined') module.exports = { NY_CAST, NY_PAL, nyAllGrids, buildNyamukTextures };

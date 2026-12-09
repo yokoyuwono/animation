@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:48:30+00:00",
+ "updated": "2026-12-09T09:12:17+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Cast sheet tanpa-nyamuk jadi",
+   "task": "Animasi tanpa-nyamuk 11 bab (draf, tanpa suara)",
    "video": "tanpa-nyamuk",
-   "progress": null,
-   "since": "2026-12-09T08:48:30+00:00"
+   "progress": 1,
+   "since": "2026-12-09T09:12:17+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
    "stage": "animasi",
-   "note": "Naskah lulus Gerbang A · berikutnya cast sheet lalu animasi",
-   "since": "2026-12-09T08:29:39+00:00"
+   "note": "11 bab animasi draf jadi, siap Gerbang B",
+   "since": "2026-12-09T09:12:17+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -178,36 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T09:09:44+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Menyusun 3 ide naskah baru (perintah dashboard)"
-  },
-  {
-   "t": "2026-12-08T09:09:56+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset 3 ide Andaikan baru"
-  },
-  {
-   "t": "2026-12-08T09:12:20+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Kaya Raya: suara — Animasi disetujui · suara: ±2.900 kredit ElevenLabs (sisa 57, reset 16 Des) atau Gemini gratis · cabang andaikan-semua-kaya"
-  },
-  {
-   "t": "2026-12-08T09:12:20+00:00",
-   "agent": "sutradara",
-   "msg": "Animasi Semua Kaya disetujui lewat dashboard; suara menunggu pilihan (ElevenLabs 16 Des / Gemini)"
-  },
-  {
-   "t": "2026-12-08T09:13:14+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Menulis 3 ide Andaikan (ide-2026-12-08.md)"
-  },
-  {
-   "t": "2026-12-08T09:14:02+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: 3 ide siap: stories/ide-2026-12-08.md"
-  },
   {
    "t": "2026-12-08T09:14:02+00:00",
    "agent": "riset-naskah",
@@ -377,6 +347,36 @@
    "t": "2026-12-09T08:48:30+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Cast sheet tanpa-nyamuk jadi"
+  },
+  {
+   "t": "2026-12-09T08:53:25+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Animasi tanpa-nyamuk (14 bab?)"
+  },
+  {
+   "t": "2026-12-09T08:53:25+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: animasi — Vino mulai animasi"
+  },
+  {
+   "t": "2026-12-09T09:07:01+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Animasi tanpa-nyamuk: cek pratinjau"
+  },
+  {
+   "t": "2026-12-09T09:12:17+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Animasi tanpa-nyamuk 11 bab (draf, tanpa suara)"
+  },
+  {
+   "t": "2026-12-09T09:12:17+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: animasi — 11 bab animasi draf jadi, siap Gerbang B"
+  },
+  {
+   "t": "2026-12-09T09:12:17+00:00",
+   "agent": "visual-animasi",
+   "msg": "tanpa-nyamuk: animasi 11 bab tanpa suara, contoh di renders/tanpa-nyamuk_bab*_contoh.png"
   }
  ]
 }
