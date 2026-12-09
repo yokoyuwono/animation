@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-09T08:28:35+00:00",
+ "updated": "2026-12-09T08:29:01+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "working",
-   "task": "tanpa-uang-tunai selesai; borobudur masih ditulis",
-   "video": "borobudur-hari-ini",
+   "state": "done",
+   "task": "Perbaikan Gerbang A tanpa-nyamuk selesai",
+   "video": "tanpa-nyamuk",
    "progress": null,
-   "since": "2026-12-08T14:59:52+00:00"
+   "since": "2026-12-09T08:29:01+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T08:09:03+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kamu Terbangun 100 Tahun Lagi: ok-animasi — Draf 16:9 (naskah draf 7) tanpa suara · menunggu review · cabang andaikan-2126"
-  },
   {
    "t": "2026-12-08T08:09:03+00:00",
    "agent": "sutradara",
@@ -377,6 +372,11 @@
    "t": "2026-12-09T08:28:35+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Gerbang A PERBAIKI: 2 temuan wajib"
+  },
+  {
+   "t": "2026-12-09T08:29:01+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Perbaikan Gerbang A tanpa-nyamuk selesai"
   }
  ]
 }

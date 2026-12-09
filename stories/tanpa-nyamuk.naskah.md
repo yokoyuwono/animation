@@ -87,7 +87,7 @@ Kanan: jendela dibuka, tirai bergoyang angin, Raka tidur telentang, jangkrik (`s
 10. Raka tidur pulas sampai azan subuh. **[TIDUR *PULAS*]**
 11. *(long only)* Andi malah tidur di teras. Tidak digigit sekali pun.
 12. Tidur nyenyak ternyata bisa sesederhana ini. **[Skor: TIDUR → *TANPA NYAMUK*]**
-*(short outro)* Kamu tim kelambu, atau tim obat nyamuk bakar? **[TIM *KELAMBU*?]**
+*(short outro)* Kamu tim kelambu, atau tim raket listrik? **[TIM *KELAMBU*?]**
 
 ---
 
@@ -100,10 +100,10 @@ Kanan: ranjang kosong & rapi, Bidan Yuli menimbang balita. Rantai (ikon nyamuk �
 *(short)* Bagaimana kalau demam berdarah hilang dari Indonesia? **[DBD *HILANG*?]**
 1. Puncak musim hujan tiba. **[BULAN *1*]**
 2. Inilah musim yang paling ditakuti Bidan Yuli.
-3. Januari sampai Oktober tahun ini saja… **[JAN–OKT *2026*]**
+3. Januari sampai Oktober dua ribu dua puluh enam saja… **[JAN–OKT *2026*]**
 4. …hampir sembilan puluh sembilan ribu orang kena de be de. **[*98.946* KASUS DBD]**
 5. Dua ratus enam puluh lima orang meninggal. **[*265* MENINGGAL]**
-6. Tahun lalu, enam dari sepuluh yang meninggal adalah anak. **[6 DARI 10 · *ANAK-ANAK*]**
+6. Di dua ribu dua puluh lima, enam dari sepuluh korban anak. **[6 DARI 10 · *ANAK-ANAK*]**
 7. Anak-anak seumur Raka. **[SEUMUR *RAKA*]**
 7s. *(short only)* Kiri, kampung dengan nyamuk. Kanan, tanpa nyamuk. **[*ADA* vs *TANPA*]**
 
@@ -133,8 +133,8 @@ tanpa warna mencolok yang menghakimi. Kartu 706.297, panah naik ±30%, catatan k
 1. *(long only)* "Nyamuk tidak cuma membawa de be de," katanya. **[BUKAN CUMA *DBD*]**
 1s. *(short only)* Nyamuk tidak cuma membawa demam berdarah. **[BUKAN CUMA *DBD*]**
 2. Ada malaria, dibawa nyamuk a-no-fe-les. **[*MALARIA* · ANOPHELES]**
-3. Tahun lalu, ada sekitar tujuh ratus ribu kasus malaria. **[*706.297* KASUS · 2025]**
-4. Naik sekitar tiga puluh persen dari tahun sebelumnya. **[NAIK *±30%*]**
+3. Di dua ribu dua puluh lima, ada tujuh ratus ribu kasus. **[*706.297* KASUS · 2025]**
+4. Kasus malaria itu naik sekitar tiga puluh persen. **[NAIK *±30%*]**
 5. Sebagian karena pencarian kasus makin gencar. **[PENCARIAN *MAKIN AKTIF*]**
 6. Sembilan puluh lima persennya ada di Tanah Papua. **[*95%* DI TANAH PAPUA]**
 7. Ada juga kaki gajah dan cikungunya. **[KAKI GAJAH · *CHIKUNGUNYA*]**
@@ -180,10 +180,10 @@ Kelelawar terbang dengan gelembung menu (ngengat besar, nyamuk kecil "<2%"). Sko
 9. Di rawa, ikan kecil liar kehilangan sebagian makanannya.
 10. Nimfa capung, si pemburu jentik, ikut kehilangan mangsa. **[NIMFA *CAPUNG*]**
 11. Tapi kebanyakan pemangsa bisa ganti menu. **[GANTI *MENU*]**
-12. Bagi kelelawar yang diteliti, nyamuk cuma camilan kecil. **[NYAMUK *< 2%* MENU KELELAWAR]**
-13. Alam mungkin terguncang, tapi tidak runtuh. **[TERGUNCANG, *TAK RUNTUH*]**
+12. Bagi kelelawar yang diteliti, nyamuk cuma camilan kecil. **[*<2%* (KELELAWAR YANG DITELITI)]**
+13. Banyak ahli menduga alam terguncang, tapi tak runtuh. **[TERGUNCANG, *TAK RUNTUH*]**
 14. *(long only)* Andi ikut membantu Pak Tarno memberi makan ikannya.
-15. Bagi Pak Tarno, jentik ternyata bukan hama, tapi rezeki. **[Skor: KOLAM → *ADA NYAMUK*]**
+15. Bagi Pak Tarno, jentik di parit ternyata rezeki. **[Skor: KOLAM → *ADA NYAMUK*]**
 *(short outro)* Ternyata jentik nyamuk punya penggemar setia. **[JENTIK *PUNYA FANS*]**
 
 ---
@@ -238,7 +238,7 @@ Papan skor besar sebentar: TANPA NYAMUK 4 : 2 ADA NYAMUK.*
 4. Semprotan, raket listrik, dan kelambu baru.
 5. Totalnya hampir sembilan ratus ribu rupiah setahun. **[±Rp900 RIBU/TAHUN]** *(ilustrasi)*
 6. Itu belum termasuk biaya kalau ada yang kena de be de.
-7. Beban dengue nasional ditaksir ratusan juta dolar setahun. **[RATUSAN JUTA *DOLAR*/TAHUN]**
+7. Beban dengue nasional ditaksir ratusan juta dolar setahun. **[RATUSAN JUTA *DOLAR*/TAHUN (studi 2015–2017)]**
 8. Untuk obat, rawat inap, dan hari kerja yang hilang.
 
 **TANPA NYAMUK**
@@ -265,9 +265,10 @@ Kaca pembesar ke dua jenis: AEDES (loreng putih) & ANOPHELES (posisi menungging)
 6. Dan yang menggigit hanya nyamuk betina. **[HANYA *BETINA*]**
 7. Jadi, musuh kita bukan semua nyamuk. **[BUKAN *SEMUA NYAMUK*]**
 8. Musuh kita segelintir, seperti a-é-des dan a-no-fe-les. **[*AEDES* · *ANOPHELES*]**
-9. Menghapus semuanya seperti membongkar rumah demi satu tikus. **[SALAH *SASARAN*]**
-10. *(long only)* Lagi pula, belum ada cara memusnahkan semuanya.
-*(short outro)* Ternyata nyamuk berbahaya cuma segelintir. Kamu baru tahu? **[BARU *TAHU*?]**
+9. Sayangnya, a-é-des justru betah di sekitar rumah kita. **[BETAH *DI RUMAH KITA*]**
+10. Menghapus semuanya seperti membongkar rumah demi satu tikus. **[SALAH *SASARAN*]**
+11. *(long only)* Lagi pula, belum ada cara memusnahkan semuanya.
+*(short outro)* Jenisnya sedikit, tapi tinggal di rumah kita. Tetap waspada! **[TETAP *WASPADA*]**
 
 ---
 
@@ -287,7 +288,7 @@ Pak Tarno mengangkat toples cupang (stiker PAHLAWAN). Kartu kutipan "BUKAN DIMUS
 5. Bukan rekayasa genetik. **[BUKAN *REKAYASA GENETIK*]**
 6. Wol-ba-ki-a menghambat virus dengue di tubuh nyamuk. **[VIRUS *TERHAMBAT*]**
 7. Nyamuknya tetap ada. Tapi sulit menularkan de be de. **[NYAMUK *ADA* · DBD *TURUN*]**
-8. Di Yogyakarta, kasus dengue turun tujuh puluh tujuh persen. **[KASUS *−77%*]**
+8. Di Yogyakarta, kasus dengue turun tujuh puluh tujuh persen. **[KASUS *−77%* (uji 2021)]**
 9. Pasien yang dirawat turun delapan puluh enam persen. **[RAWAT INAP *−86%*]**
 10. Kini dipakai di lima kota lagi, sekitar tujuh juta warga. **[5 KOTA · *±7 JUTA WARGA*]**
 11. *(long only)* Peneliti brin juga menguji nyamuk jantan yang dimandulkan. **[JANTAN *MANDUL*]**
@@ -313,7 +314,7 @@ Raka menutup tempayan, Andi menguras bak (`work`), Bu Ningsih mencentang kartu j
 4. Tapi kolam, rawa, dan bunga ikut membayar harganya. **[ALAM *IKUT MEMBAYAR*]**
 5. Ternyata yang kita butuhkan bukan dunia tanpa nyamuk. **[BUKAN *TANPA NYAMUK*]**
 6. Tapi dunia tanpa de be de dan malaria. **[TAPI *TANPA DBD & MALARIA*]**
-7. Dan itu bisa dimulai dari bak mandi di rumahmu. **[MULAI *DARI BAK MANDI*]**
+7. Untuk de be de, mulai dari bak mandi di rumahmu. **[MULAI *DARI BAK MANDI*]**
 8. Raka menutup tempayan. Andi menguras bak mandi.
 9. Kamu pilih dunia yang mana? Tulis di kolom komentar. **[PILIH *DUNIAMU*]**
 10. Andaikan… kita mulai malam ini. **[ANDAIKAN…]**
@@ -342,7 +343,8 @@ Raka menutup tempayan, Andi menguras bak (`work`), Bu Ningsih mencentang kartu j
 | −77% · −86% | "turun tujuh puluh tujuh persen" · "turun delapan puluh enam persen" |
 | ±7 juta | "sekitar tujuh juta" |
 | ±Rp900 ribu · Rp0 | "hampir sembilan ratus ribu rupiah" · "nol" |
-| 2026 (layar saja) · 2030 | (diucapkan "tahun ini") · "dua ribu tiga puluh" |
+| 2026 · 2025 · 2030 | "dua ribu dua puluh enam" · "dua ribu dua puluh lima" · "dua ribu tiga puluh" |
+| dengue | "deng-gi" |
 | 9 tahun · 3× | "sembilan tahun" · "tiga kali" |
 | Ngiiing… | bunyi dengung, ucapkan pelan dan panjang; boleh diganti SFX dengung + kata dipotong dari `speak` |
 | Des–Feb | "Desember sampai Februari" |
