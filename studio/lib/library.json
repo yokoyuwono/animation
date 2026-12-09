@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:33:08.247Z",
+ "updated": "2026-12-09T14:20:20.578Z",
  "player": "https://claude.ai/artifact/8rpomo7GzqcbnZqkKaTstX",
  "stories": [
   {
@@ -656,40 +656,99 @@
    "id": "tanpa-nasi",
    "title": "Andaikan Berhenti Makan Nasi Setahun",
    "stage": "render",
-   "note": "Suara + animasi jadi · belum dirender",
-   "long": [],
+   "note": "Suara + animasi jadi · render long + short berjalan",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nasi_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nasi_long_9x16.mp4",
+     "draf": false
+    }
+   ],
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Piring tanpa nasi"
+     "title": "Piring tanpa nasi",
+     "dur": 31,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-1.mp4",
+     "clip": "lib/tanpa-nasi/bab-1.mp4",
+     "preview": "lib/tanpa-nasi/bab-1.webp",
+     "still": "lib/tanpa-nasi/bab-1.jpg"
     },
     {
      "id": "bab-2",
-     "title": "Seberapa besar nasi?"
+     "title": "Seberapa besar nasi?",
+     "dur": 25,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-2.mp4",
+     "clip": "lib/tanpa-nasi/bab-2.mp4",
+     "preview": "lib/tanpa-nasi/bab-2.webp",
+     "still": "lib/tanpa-nasi/bab-2.jpg"
     },
     {
      "id": "bab-3",
-     "title": "Pak Wiryo, petani padi"
+     "title": "Pak Wiryo, petani padi",
+     "dur": 30,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-3.mp4",
+     "clip": "lib/tanpa-nasi/bab-3.mp4",
+     "preview": "lib/tanpa-nasi/bab-3.webp",
+     "still": "lib/tanpa-nasi/bab-3.jpg"
     },
     {
      "id": "bab-4",
-     "title": "Penggantinya dari mana?"
+     "title": "Penggantinya dari mana?",
+     "dur": 36,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-4.mp4",
+     "clip": "lib/tanpa-nasi/bab-4.mp4",
+     "preview": "lib/tanpa-nasi/bab-4.webp",
+     "still": "lib/tanpa-nasi/bab-4.jpg"
     },
     {
      "id": "bab-5",
-     "title": "Twist: pangan lokal bangkit"
+     "title": "Twist: pangan lokal bangkit",
+     "dur": 23,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-5.mp4",
+     "clip": "lib/tanpa-nasi/bab-5.mp4",
+     "preview": "lib/tanpa-nasi/bab-5.webp",
+     "still": "lib/tanpa-nasi/bab-5.jpg"
     },
     {
      "id": "bab-6",
-     "title": "Bu Endang dan warteg"
+     "title": "Bu Endang dan warteg",
+     "dur": 27,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-6.mp4",
+     "clip": "lib/tanpa-nasi/bab-6.mp4",
+     "preview": "lib/tanpa-nasi/bab-6.webp",
+     "still": "lib/tanpa-nasi/bab-6.jpg"
     },
     {
      "id": "bab-7",
-     "title": "Bulan ke-12"
+     "title": "Bulan ke-12",
+     "dur": 23,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-7.mp4",
+     "clip": "lib/tanpa-nasi/bab-7.mp4",
+     "preview": "lib/tanpa-nasi/bab-7.webp",
+     "still": "lib/tanpa-nasi/bab-7.jpg"
     },
     {
      "id": "bab-8",
-     "title": "Nasi dan piring kita"
+     "title": "Nasi dan piring kita",
+     "dur": 23,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-nasi_short_bab-8.mp4",
+     "clip": "lib/tanpa-nasi/bab-8.mp4",
+     "preview": "lib/tanpa-nasi/bab-8.webp",
+     "still": "lib/tanpa-nasi/bab-8.jpg"
     }
    ]
   },
@@ -697,40 +756,99 @@
    "id": "tanpa-koruptor",
    "title": "Andaikan Indonesia Tanpa Koruptor",
    "stage": "render",
-   "note": "Suara + animasi jadi · render dihentikan, belum diulang",
-   "long": [],
+   "note": "Suara + animasi jadi · antre render setelah Tanpa Nasi",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-koruptor_long_16x9.mp4",
+     "draf": false
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-koruptor_long_9x16.mp4",
+     "draf": false
+    }
+   ],
    "chapters": [
     {
      "id": "bab-1",
-     "title": "Kota yang tiba-tiba jujur"
+     "title": "Kota yang tiba-tiba jujur",
+     "dur": 27,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-1.mp4",
+     "clip": "lib/tanpa-koruptor/bab-1.mp4",
+     "preview": "lib/tanpa-koruptor/bab-1.webp",
+     "still": "lib/tanpa-koruptor/bab-1.jpg"
     },
     {
      "id": "bab-2",
-     "title": "Seberapa besar korupsi kita?"
+     "title": "Seberapa besar korupsi kita?",
+     "dur": 26,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-2.mp4",
+     "clip": "lib/tanpa-koruptor/bab-2.mp4",
+     "preview": "lib/tanpa-koruptor/bab-2.webp",
+     "still": "lib/tanpa-koruptor/bab-2.jpg"
     },
     {
      "id": "bab-3",
-     "title": "Jalan Pak Slamet"
+     "title": "Jalan Pak Slamet",
+     "dur": 35,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-3.mp4",
+     "clip": "lib/tanpa-koruptor/bab-3.mp4",
+     "preview": "lib/tanpa-koruptor/bab-3.webp",
+     "still": "lib/tanpa-koruptor/bab-3.jpg"
     },
     {
      "id": "bab-4",
-     "title": "Sekolah Dinda"
+     "title": "Sekolah Dinda",
+     "dur": 29,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-4.mp4",
+     "clip": "lib/tanpa-koruptor/bab-4.mp4",
+     "preview": "lib/tanpa-koruptor/bab-4.webp",
+     "still": "lib/tanpa-koruptor/bab-4.jpg"
     },
     {
      "id": "bab-5",
-     "title": "Bu Wati urus izin"
+     "title": "Bu Wati urus izin",
+     "dur": 32,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-5.mp4",
+     "clip": "lib/tanpa-koruptor/bab-5.mp4",
+     "preview": "lib/tanpa-koruptor/bab-5.webp",
+     "still": "lib/tanpa-koruptor/bab-5.jpg"
     },
     {
      "id": "bab-6",
-     "title": "Twist: yang justru rugi"
+     "title": "Twist: yang justru rugi",
+     "dur": 32,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-6.mp4",
+     "clip": "lib/tanpa-koruptor/bab-6.mp4",
+     "preview": "lib/tanpa-koruptor/bab-6.webp",
+     "still": "lib/tanpa-koruptor/bab-6.jpg"
     },
     {
      "id": "bab-7",
-     "title": "Tahun ke-5"
+     "title": "Tahun ke-5",
+     "dur": 27,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-7.mp4",
+     "clip": "lib/tanpa-koruptor/bab-7.mp4",
+     "preview": "lib/tanpa-koruptor/bab-7.webp",
+     "still": "lib/tanpa-koruptor/bab-7.jpg"
     },
     {
      "id": "bab-8",
-     "title": "Koruptor itu siapa?"
+     "title": "Koruptor itu siapa?",
+     "dur": 22,
+     "draf": false,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/shorts/tanpa-koruptor_short_bab-8.mp4",
+     "clip": "lib/tanpa-koruptor/bab-8.mp4",
+     "preview": "lib/tanpa-koruptor/bab-8.webp",
+     "still": "lib/tanpa-koruptor/bab-8.jpg"
     }
    ]
   },
@@ -877,8 +995,8 @@
   {
    "id": "rupiah-7000",
    "title": "Andaikan Rupiah Menjadi Rp7.000 Lagi",
-   "stage": "ok-animasi",
-   "note": "9 bab animasi jadi · menunggu review pemilik, belum ada suara",
+   "stage": "suara",
+   "note": "9 bab animasi jadi · persetujuan dilewati (perintah pemilik) · suara Fikri ±4.700 kredit, menunggu reset 16 Des",
    "long": [
     {
      "label": "16:9",
@@ -960,6 +1078,118 @@
      "clip": "lib/indonesia-2045/bab-3.mp4",
      "preview": "lib/indonesia-2045/bab-3.webp",
      "still": "lib/indonesia-2045/bab-3.jpg"
+    }
+   ]
+  },
+  {
+   "id": "tanpa-nyamuk",
+   "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
+   "stage": "ok-animasi",
+   "note": "11 bab animasi jadi (draf tanpa suara) · render draf berjalan",
+   "long": [
+    {
+     "label": "16:9",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_16x9.mp4",
+     "draf": true
+    },
+    {
+     "label": "9:16",
+     "url": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_9x16.mp4",
+     "draf": true
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bab-1",
+     "title": "Malam tanpa dengung"
+    },
+    {
+     "id": "bab-2",
+     "title": "Kampung Rawa Indah"
+    },
+    {
+     "id": "bab-3",
+     "title": "Malam pertama tanpa dengung",
+     "dur": 43,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-3.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-3.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-3.webp",
+     "still": "lib/tanpa-nyamuk/bab-3.jpg"
+    },
+    {
+     "id": "bab-4",
+     "title": "Ranjang DBD kosong",
+     "dur": 57,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-4.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-4.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-4.webp",
+     "still": "lib/tanpa-nyamuk/bab-4.jpg"
+    },
+    {
+     "id": "bab-5",
+     "title": "Hewan paling mematikan",
+     "dur": 62,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-5.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-5.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-5.webp",
+     "still": "lib/tanpa-nyamuk/bab-5.jpg"
+    },
+    {
+     "id": "bab-6",
+     "title": "Kolam Pak Tarno",
+     "dur": 56,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-6.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-6.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-6.webp",
+     "still": "lib/tanpa-nyamuk/bab-6.jpg"
+    },
+    {
+     "id": "bab-7",
+     "title": "Rawa dan bunga",
+     "dur": 62,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-7.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-7.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-7.webp",
+     "still": "lib/tanpa-nyamuk/bab-7.jpg"
+    },
+    {
+     "id": "bab-8",
+     "title": "Struk setahun",
+     "dur": 47,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-8.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-8.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-8.webp",
+     "still": "lib/tanpa-nyamuk/bab-8.jpg"
+    },
+    {
+     "id": "bab-9",
+     "title": "Twist: salah sasaran",
+     "dur": 42,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-9.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-9.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-9.webp",
+     "still": "lib/tanpa-nyamuk/bab-9.jpg"
+    },
+    {
+     "id": "bab-10",
+     "title": "Twist: dijinakkan, bukan dimusnahkan",
+     "dur": 63,
+     "draf": true,
+     "full": "https://github.com/yokoyuwono/animation/raw/ccr-0cfe3368-giuo4e/renders/tanpa-nyamuk_draf_short_bab-10.mp4",
+     "clip": "lib/tanpa-nyamuk/bab-10.mp4",
+     "preview": "lib/tanpa-nyamuk/bab-10.webp",
+     "still": "lib/tanpa-nyamuk/bab-10.jpg"
+    },
+    {
+     "id": "bab-11",
+     "title": "Penutup"
     }
    ]
   },
@@ -1082,8 +1312,8 @@
   {
    "id": "satu-pria",
    "title": "Andaikan Aku Satu-satunya Pria di Dunia",
-   "stage": "ok-animasi",
-   "note": "Draf 16:9 tanpa suara · menunggu review · cabang andaikan-satu-pria",
+   "stage": "suara",
+   "note": "Draf 16:9 · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-satu-pria",
    "long": [
     {
      "label": "16:9",
@@ -1171,8 +1401,8 @@
   {
    "id": "semua-kaya",
    "title": "Andaikan Semua Orang Kaya Raya",
-   "stage": "ok-animasi",
-   "note": "Draf 16:9 tanpa suara + thumbnail kasar · menunggu review · cabang andaikan-semua-kaya",
+   "stage": "suara",
+   "note": "Animasi disetujui · suara: ±2.900 kredit ElevenLabs (sisa 57, reset 16 Des) atau Gemini gratis · cabang andaikan-semua-kaya",
    "long": [
     {
      "label": "16:9",
@@ -1260,8 +1490,8 @@
   {
    "id": "bangun-2126",
    "title": "Andaikan Kamu Terbangun 100 Tahun Lagi",
-   "stage": "ok-animasi",
-   "note": "Draf 16:9 (naskah draf 7) tanpa suara · menunggu review · cabang andaikan-2126",
+   "stage": "suara",
+   "note": "Draf 16:9 (naskah draf 7) · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-2126",
    "long": [
     {
      "label": "16:9",
