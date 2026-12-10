@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T03:07:31+00:00",
+ "updated": "2026-12-10T03:11:28+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Gerbang B PERBAIKI: 3 temuan wajib (hook 8/10 · 7/10)",
+   "state": "done",
+   "task": "Gerbang B ulang LULUS: hook 9/10 · 8/10, 3 saran",
    "video": "tanpa-nyamuk",
    "progress": 1,
-   "since": "2026-12-10T02:58:18+00:00"
+   "since": "2026-12-10T03:11:28+00:00"
   },
   {
    "id": "visual-animasi",
@@ -178,21 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:58:22+00:00",
-   "agent": "riset-naskah",
-   "msg": "tanpa-nyamuk: riset+plan+naskah draf 1 selesai (11 bab, 8 short)"
-  },
-  {
-   "t": "2026-12-08T14:58:38+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: tanpa-nyamuk selesai; naskah lain masih ditulis"
-  },
-  {
-   "t": "2026-12-08T14:59:38+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang A naskah tanpa-nyamuk"
-  },
   {
    "t": "2026-12-08T14:59:42+00:00",
    "agent": "riset-naskah",
@@ -377,6 +362,21 @@
    "t": "2026-12-10T03:07:31+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Perbaikan Gerbang B hook Bab 1 tanpa-nyamuk selesai"
+  },
+  {
+   "t": "2026-12-10T03:08:27+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B ulang: hook Bab 1 tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-10T03:11:28+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Gerbang B ulang LULUS: hook 9/10 · 8/10, 3 saran"
+  },
+  {
+   "t": "2026-12-10T03:11:28+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Gerbang B ulang hook Tanpa Nyamuk: LULUS, skor 16:9 9/10, 9:16 8/10; 0 wajib, 3 saran; mesin aman (A/B paylater)"
   }
  ]
 }

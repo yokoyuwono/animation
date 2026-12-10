@@ -65,3 +65,23 @@ Lolos:
 - Bab 6–7 (sprite HD kelelawar & capung baru): rapi di 16:9 long & 9:16 short, tanpa error.
 - pace.js: bab-1 jeda terlama 1,2 dtk dg cue. clouds.js: tanpa awan di bab-1. Console/halaman: 0 error (rekaman bab-1 h/v, bab-2/6/7).
 Dicek: tools/record.js bab-1 h & v → ffmpeg fps=1 (lembar kontak 0–16 dtk) & fps=10 (deteksi layar gelap); preview-frames bab-2, bab-6--long/bab-6 (v), bab-7--long/bab-7 (v); cuplikan 9 dtk bab-2--long h & v; A/B mesin lama vs baru pada paylater; grep kunci langkah di stories/*.js; pace.js; clouds.js; vo-lines --changed (5 kalimat bab-1 = draf, wajar). Lembar kontak Vino `renders/tanpa-nyamuk_bab1_hook_{h,v}.png` cocok dengan rekaman sendiri.
+
+## Gerbang B (cek ulang 2: perbaikan hook Bab 1, commit 0c676e6) — 2026-12-10 — LULUS
+**Skor hook: 16:9 = 9/10 · 9:16 = 8/10. Uji 3 detik: LULUS** (kamar malam, kawanan nyamuk mengerubungi Raka, "NGIIING…", wajah PLAK Andi). Lembar kontak 1 frame/detik buatan sendiri (rekaman `tools/record.js`, 0–16 dtk).
+Temuan sebelumnya:
+- WAJIB 1 ✔ — Semua "?" utuh di kedua format. 16:9: "?" di sisi luar simpul capung & burung. 9:16: "?" di sudut bawah simpul. "?" besar ada di dalam simpul pusat.
+- WAJIB 2 ✔ — 9:16: Andi (x 90) tidak lagi bertumpuk dengan Bidan Yuli, dan stiker party ada di antara keduanya tanpa menutupi wajah.
+- WAJIB 3 ✔ — Bab 2 "<< KILAS BALIK" tampil ±3 dtk (cuplikan long 1,1–4,2 dtk, h & v), lalu ">> NOVEMBER". Kedip sawah sudah hilang.
+- SARAN 4 ✔ — Kamar 9:16: Andi utuh, jendela malam masuk bingkai.
+- SARAN 5 ✔ — Transisi 'hard': kamar → ruang rawat tanpa redup/hitam (luminans tiap 0,1 dtk tidak pernah turun di tengah hook).
+- SARAN 6 ✔ — Label "KOLAM PAK TARNO" ada, Pak Tarno 9:16 utuh, mug tidak menutupi simpul.
+- SARAN 7 ✔ — Emote keringat di samping Raka (tag RAKA bersih), emote hati di samping kepala Yuli.
+- SARAN 8 — tetap terbuka sampai VO masuk. Rekaman draf: hook 0,3–17,6 dtk termasuk redup akhir bab.
+1. [SARAN] bab-1 n1-1 (hookKamar `endPause: 60`) — hasil "Lenyap" (kamar bersih, Raka tidur Zzz, wajah senang) hanya ±0,5 dtk sebelum potong keras (h 4,7–5,0 dtk, v 5,0–5,3 dtk). → endPause ±300 ms supaya momen premis sempat terbaca.
+2. [SARAN] bab-1 n1-4 9:16 — kata kunci "MEREKA MAKAN APA?" menutupi badan Pak Tarno; kepalanya masih terlihat. → Pak Tarno sedikit lebih rendah/ke kanan, atau biarkan (singkat).
+3. [SARAN] bab-2 n2-1 (di luar hook) — cue `at: 'rawa'` cocok dengan "Kampung **Rawa** Indah", jadi kamera ke rawa sebelum "sawah" (urutan gambar rawa → sawah, ucapan sawah → rawa). → `at: ', rawa'`.
+Mesin tetap aman untuk video lama:
+- Transisi 'hard' hanya jalan bila `transition === 'hard'`. Grep: tidak ada di cerita lama.
+- Emote `dx/dy` default 0, jadi hitungannya sama persis. Grep: tidak ada emote ber-dx/dy di cerita lama.
+- A/B paylater 30 dtk, mesin lama 773fccb (port 8124) vs mesin baru (port 8123): selisih piksel ≤ 0,03 di semua frame kecuali saat muat/gerak kamera (beda waktu). Waktu adegan sama, 0 error.
+Dicek: record.js bab-1 h & v → ffmpeg fps=1 (lembar kontak) & fps=10 (luminans, momen poof, masuknya Andi, jaring); cuplikan 6 dtk bab-2--long h & v (tiap 0,3 dtk); A/B paylater; grep `'hard'`/emote dx dy di stories/*.js; pace.js (bab-1 jeda dg cue 1,2 dtk); clouds.js (tanpa awan di bab-1). Server & perekam dimatikan lewat PID sendiri.
