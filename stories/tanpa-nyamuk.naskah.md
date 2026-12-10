@@ -1,5 +1,5 @@
 # Andaikan Semua Nyamuk Hilang dari Indonesia
-*Naskah draf 1 · narator: Fikri · long ±7 menit (11 bab) · 8 short (Bab 3–10) · riset: `tanpa-nyamuk.riset.md` · skema: `tanpa-nyamuk.plan.md`*
+*Naskah draf 1 (Bab 1 direvisi 10 Des 2026: standar hook) · narator: Fikri · long ±7 menit (11 bab) · 8 short (Bab 3–10) · riset: `tanpa-nyamuk.riset.md` · skema: `tanpa-nyamuk.plan.md`*
 
 ## Instruksi Sistem / AI Parser (baca sebelum eksekusi)
 Naskah ini dipakai **satu kali jalan** untuk **1 video panjang (16:9 / 9:16)** dan **8 short (9:16)**.
@@ -23,14 +23,24 @@ Naskah ini dipakai **satu kali jalan** untuk **1 video panjang (16:9 / 9:16)** d
 ---
 
 ## Bab 1 — Hook: malam tanpa dengung `[META: JANGAN RENDER/UCAPKAN]` `[SHORT: SKIP BAB INI — trailer/long]`
-*Peta Kampung Rawa Indah malam hari, bulan & lampu rumah. `bigHook: 'ANDAIKAN TANPA NYAMUK'` bersama kalimat 1. Kilas maju ±2 dtk per potong:
-dengung hilang (stiker ngiiing dicoret) → ranjang puskesmas kosong → Raka tidur, jendela terbuka → ikan cupang berebut di kolam → rawa sepi
-(katak diam, capung jarang) → judul. Tanpa jeda hitam.*
+*Revisi 10 Des 2026 (standar hook). Kilas maju ±14 dtk, 4 tempat yang jelas: kamar Raka → ruang rawat DBD puskesmas (kosong, tanpa Raka) →
+kolam Pak Tarno (jaring makanan) → peta Kampung Rawa Indah terbelah. Judul `bigHook` hanya SEKALI, di kalimat 5 (bukan di kalimat 1:
+kalimat 1 = kejadian, bukan judul). Tanpa jeda hitam, tanpa pengulangan judul.*
 
-1. Malam ini, semua nyamuk di Indonesia lenyap. **[NYAMUK *LENYAP*]**
-2. Ranjang demam berdarah kosong. Raka tidur pulas. **[RANJANG DBD *KOSONG*]**
-3. Tapi ikan Pak Tarno bingung cari makan. **[IKAN *LAPAR?*]**
-4. Andaikan… ayo kita lihat! **[ANDAIKAN]**
+1. Ngiiing… nyamuk mengerubungi Raka. Pop! Lenyap. **[NYAMUK *LENYAP*]**
+2. Seratus enam puluh ribu kasus de be de setahun… jadi nol. **[*160 RIBU+* KASUS DBD → *0*]** *(±161 ribu = data 2025; nol = andaian)*
+3. Kabar baik? Tunggu dulu… **[*TUNGGU DULU…*]**
+4. Ikan, capung, burung, kelelawar… mereka makan apa? **[MEREKA *MAKAN APA?*]**
+5. Andaikan… ayo kita lihat! **[ANDAIKAN]**
+
+**Yang terlihat (per kalimat hook)**
+| # | ±Dtk | Tempat | Yang terlihat |
+|---|---|---|---|
+| 1 | 3 | **Kamar Raka sendiri**, malam (lampu tidur, jendela, lemari; Andi tidur di kasur lantai karena menginap) | Jam `MALAM 1`. Kawanan ±10 nyamuk berputar zig-zag di atas ranjang Raka; Raka gelisah menggaruk kaki, Andi menepuk pipi (stiker PLAK). Pada "Pop!" semua nyamuk meletus serentak jadi kepulan kecil (`sfx: pop` berantai), stiker NGIIING dicoret. Raka berhenti menggaruk, tersenyum, Zzz. |
+| 2 | 3,5 | **Ruang rawat DBD puskesmas** Bidan Yuli, siang (papan "RUANG DBD", tiang infus kosong) | Deretan ranjang rapi dan **kosong**: tanpa pasien, tanpa Raka. Bidan Yuli melipat selimut. Kartu angka Press Start 2P "160 RIBU+ KASUS DBD/TAHUN" (label kecil "2025 · Kemenkes") menghitung mundur cepat ke **0** tepat di kata "nol" (label kecil "andaian"); jam berputar `MALAM 1 → TAHUN 1` (`tick`). |
+| 3 | 2 | Masih di ruang rawat | Musik berhenti (`sfx: scratch`), layar sekejap hitam-putih; Andi melangkah ke depan, menoleh ke kamera, alis naik, stiker "?". (Tanpa gestur telunjuk ke atas.) |
+| 4 | 3,5 | **Kolam & parit Pak Tarno** (awan/zoom) | Jaring makanan sederhana: ikon nyamuk + jentik di tengah, garis ke 4 pemangsa yang menyala sinkron kata: ikan cupang di toples Pak Tarno (menyambar jentik), capung, burung kecil, kelelawar. Di "makan apa?" ikon nyamuk di tengah POP hilang, garis-garisnya putus, tiap hewan dapat gelembung "?", wajah Pak Tarno pusing (`mug`). |
+| 5 | 2 | **Peta Kampung Rawa Indah** pagi (tempat pusat) | Garis belah turun di tengah peta: kiri ADA NYAMUK, kanan TANPA NYAMUK; `bigHook: 'ANDAIKAN TANPA NYAMUK'` + chips (ADA NYAMUK · vs · TANPA?), satu kali saja. Andi melambai di tengah peta. |
 
 ---
 
@@ -328,6 +338,8 @@ Raka menutup tempayan, Andi menguras bak (`work`), Bu Ningsih mencentang kartu j
 | *Anopheles* | "a-no-fe-les" |
 | Wolbachia | "wol-ba-ki-a" |
 | chikungunya | "cikungunya" |
+| 160 RIBU+ (Bab 1) | "seratus enam puluh ribu" |
+| Pop! (Bab 1) | "pop", pendek & ringan; boleh ditimpa SFX pop berantai |
 | 98.946 kasus | "hampir sembilan puluh sembilan ribu" |
 | 265 | "dua ratus enam puluh lima" |
 | 706.297 | "sekitar tujuh ratus ribu" |
@@ -346,6 +358,9 @@ Raka menutup tempayan, Andi menguras bak (`work`), Bu Ningsih mencentang kartu j
 | Des–Feb | "Desember sampai Februari" |
 
 ### Catatan fakta (rujukan ke `tanpa-nyamuk.riset.md`)
+- **Bab 1 (hook):** ±161 ribu kasus DBD setahun (2025, Kemenkes) → **F02** ⚠ (dibulatkan "seratus enam puluh ribu"; "nol" = andaian, label kecil di layar).
+  Nyamuk (jentik & dewasa) dimakan ikan, capung, burung, dan kelelawar → **F33** (+ F25, F26, F23). Kalimat 4 berupa **pertanyaan**, bukan klaim
+  hewan-hewan itu kelaparan; jawabannya di Bab 6–7 (kebanyakan pemangsa bisa ganti menu, ilmuwan masih berdebat). Katak sengaja tidak disebut (bukti lemah).
 - Puncak musim hujan Des 2026–Feb 2027 (BMKG) → **F09**.
 - Jumantik, cek jentik seminggu sekali, 3M Plus + ikan pemakan jentik → **F31**.
 - Nyamuk melacak napas (CO₂), bau badan, panas tubuh → **F21**.

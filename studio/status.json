@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-10T02:12:17+00:00",
+ "updated": "2026-12-10T02:17:38+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "working",
-   "task": "Revisi hook Bab 1 tanpa-nyamuk",
+   "state": "done",
+   "task": "Hook Bab 1 direvisi (5 kalimat, ±14 dtk), siap Cakra",
    "video": "tanpa-nyamuk",
-   "progress": 0.1,
-   "since": "2026-12-10T02:12:17+00:00"
+   "progress": 1,
+   "since": "2026-12-10T02:17:37+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -178,16 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:46:44+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Rupiah Menjadi Rp7.000 Lagi: suara — 9 bab animasi jadi · persetujuan dilewati (perintah pemilik) · suara Fikri ±4.700 kredit, menunggu reset 16 Des"
-  },
-  {
-   "t": "2026-12-08T14:46:44+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Aku Satu-satunya Pria di Dunia: suara — Draf 16:9 · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-satu-pria"
-  },
   {
    "t": "2026-12-08T14:46:44+00:00",
    "agent": "sutradara",
@@ -377,6 +367,16 @@
    "t": "2026-12-10T02:12:17+00:00",
    "agent": "riset-naskah",
    "msg": "Mulai: Revisi hook Bab 1 tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-10T02:17:37+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Hook Bab 1 direvisi (5 kalimat, ±14 dtk), siap Cakra"
+  },
+  {
+   "t": "2026-12-10T02:17:38+00:00",
+   "agent": "riset-naskah",
+   "msg": "Tanpa Nyamuk: hook Bab 1 direvisi sesuai standar hook (angka DBD 2025 Kemenkes, open loop)"
   }
  ]
 }
