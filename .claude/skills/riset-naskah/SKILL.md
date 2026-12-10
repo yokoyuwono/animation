@@ -45,6 +45,14 @@ Aturan isi:
 - Tiap bab dibuka kalimat jembatan pendek lewat tokoh utama, dan berangkat dari tempat pusat yang sama.
 - Tandai bab yang bukan short (perkenalan, penutup).
 
+### Standar hook (WAJIB, Bab 1 dan 3 detik pertama tiap short)
+1. **Kalimat pertama = kejadian yang terlihat**, bukan pengantar atau judul (mis. "Nyamuk terakhir di Indonesia… lenyap.").
+2. **Taruhan jelas:** ada untung DAN ancaman. Twist harus lebih besar dari premis (rantai akibat, banyak orang terdampak), bukan hal kecil.
+3. **Satu angka nyata** bila ada (sumber resmi, tandai di riset) untuk menunjukkan skala.
+4. **Open loop:** tutup dengan pertanyaan/janji yang belum dijawab ("Kabar baik? Tunggu dulu…"), baru "Andaikan… ayo kita lihat!".
+5. **Logika adegan jelas:** tempat & tokoh langsung dipahami (jangan tokoh tidur di tempat yang membingungkan).
+6. Maksimal 5 kalimat, ±10–15 detik. Tulis di naskah kolom "yang terlihat" per kalimat hook.
+
 ## D. Naskah → `stories/<nama>.naskah.md`
 Ikuti format `stories/indonesia-2045.naskah.md`:
 - Baris bernomor = ucapan narator.

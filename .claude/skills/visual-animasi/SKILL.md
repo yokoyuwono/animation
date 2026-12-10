@@ -42,6 +42,15 @@ Status kerja dilaporkan lewat skill `studio-status` (id agen: `visual-animasi`; 
   - cuplikan 16:9 dan 9:16 (lihat Gerbang B di skill `checker-reviewer`)
   - tanpa error console
 - Simpan lembar kontak `renders/<nama>_bab<N>_contoh.png`.
+
+### Standar hook visual (WAJIB, Bab 1 dan 3 detik pertama tiap short)
+1. **Detik 0 sudah bergerak:** tokoh/benda beraksi sejak frame pertama. `bigHook` boleh tampil, tapi di bawahnya harus ada aksi.
+2. **Premis DITUNJUKKAN, bukan cuma diucapkan** (mis. kawanan nyamuk mengerubungi tokoh lalu lenyap "poof" + sfx).
+3. **Tanpa transisi awan / layar kosong di hook.** Pakai potong cepat, zoom, atau sapuan. Layar putih/hitam > 0,4 dtk dilarang.
+4. **Perubahan visual tiap ≤ 2 detik** di hook (lebih rapat dari aturan umum 2–4 dtk).
+5. **Tempat dikenali dalam 1 detik** (bentuk ruang khas, label tempat bila perlu).
+6. **Bingkai akhir hook tidak kosong:** wajah ekspresif atau benda kunci di tengah.
+7. Cek sendiri: lembar kontak hook per 1 detik (`ffmpeg … fps=1`) sebelum serah-terima.
 - Commit & push ke branch kerja, lalu terbitkan ulang halaman HP (artifact "Pixel Movie") dengan file yang berubah.
 
 ## 4. Suara (hanya setelah pemilik menyetujui animasi final)

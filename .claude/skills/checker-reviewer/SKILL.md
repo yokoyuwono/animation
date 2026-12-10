@@ -24,6 +24,7 @@ Bacaan wajib: `CLAUDE.md` (preferensi & etika), `STUDIO.md` (alur & file serah-t
 4. **Panjang kalimat:** hitung otomatis. Baris ucapan lebih dari 60 huruf = temuan.
 5. **Struktur:**
    - Bab 1 punya hook ±10 detik dan "Andaikan… ayo kita lihat!".
+   - Hook memenuhi "Standar hook" di skill `riset-naskah` (kejadian di kalimat 1, taruhan + twist besar, open loop, logika adegan). Satu poin gagal = temuan.
    - Tiap bab: hook → perbandingan → punchline.
    - Ada kalimat jembatan lewat tokoh.
    - Bab short punya *(short)* dan *(short outro)*.
@@ -52,7 +53,8 @@ Jalankan server dulu: `(python3 -m http.server 8123 >/dev/null 2>&1 &)`. Matikan
    - `cues` cocok dengan kata di `speak`
    - baris long/short ditandai `only` dengan benar
 6. Error di console/halaman = temuan WAJIB.
-7. Bila mesin (`src/engine.js`) diubah: cek cepat satu video lama yang sudah dirender, pastikan tidak berubah.
+7. **Skor hook (Bab 1 + 3 detik pertama tiap short):** buat lembar kontak 1 frame/detik untuk 0–15 dtk. Nilai 1–10 dengan "Standar hook visual" di skill `visual-animasi`. Uji 3 detik: dari frame detik 0–3 saja, apakah penonton tahu ada kejadian apa? Skor < 8 atau ada layar kosong/awan di hook = PERBAIKI. Tulis skornya di laporan.
+8. Bila mesin (`src/engine.js`) diubah: cek cepat satu video lama yang sudah dirender, pastikan tidak berubah.
 
 ## Gerbang C — Render (`renders/<nama>_long_*.mp4`, `renders/shorts/<nama>_short_*.mp4`)
 1. `ffprobe`:
