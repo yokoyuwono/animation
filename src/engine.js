@@ -283,11 +283,13 @@ class Movie extends Phaser.Scene {
       // awan berdekatan terasa berulang: jika < STORY.cloudGap (10 dtk) dari awan terakhir -> transisi 'zoom' (menyelam)
       let tr = sc.transition;
       if (tr === 'clouds' && i > 0 && this.lastCloudAt !== undefined && this.time.now - this.lastCloudAt < (STORY.cloudGap ?? 10000)) tr = 'zoom';
-      const quick = tr === 'cut' || tr === 'swipe';
+      // 'hard' (opsional, video baru): potong keras tanpa redup/hitam + sentakan kamera kecil
+      const quick = tr === 'cut' || tr === 'swipe' || tr === 'hard';
       if (i > 0) {
         if (tr === 'zoom' || tr === 'clouds') this.ctl.forEach(c => this.tweens.add({ targets: c, z: c.z * 2.5, duration: 600, ease: 'Quad.easeIn' }));
         if (tr === 'clouds') await this.cloudCover(true);
         else if (tr === 'swipe') await this.swipe(true);
+        else if (tr === 'hard') { /* tanpa redup */ }
         else await this.fade(true, quick ? 250 : (tr === 'zoom' ? 450 : 600));
       }
       this.buildScene(sc);
@@ -298,6 +300,9 @@ class Movie extends Phaser.Scene {
       else if (tr === 'swipe' && i > 0) {   // sapuan: panel menyapu keluar + kamera sedikit mundur (tanpa layar hitam)
         this.swipe(false);
         this.ctl.forEach(c => { const z = c.z; c.z = z * 1.18; this.tweens.add({ targets: c, z, duration: 700, ease: 'Quad.easeOut' }); });
+      }
+      else if (tr === 'hard' && i > 0) {
+        this.ctl.forEach(c => { const z = c.z; c.z = z * 1.1; this.tweens.add({ targets: c, z, duration: 450, ease: 'Quad.easeOut' }); });
       }
       else this.fade(false, i === 0 ? 250 : (quick ? 250 : 600));
       if (sc._chapter && STORY.chapters.length > 1) this.chapterCard(sc._chapter);
@@ -2045,8 +2050,9 @@ class Movie extends Phaser.Scene {
   async emote(st) {
     const a = this.actor(st.emote);
     // { size } (opsional, video baru): ikon lebih besar & diletakkan tepat di atas batas gambar (juga untuk prop center)
-    const top = st.size ? a.spr.getBounds().top - 1.5 * S : a.spr.y - a.spr.displayHeight - 3 * S;
-    const icon = this.wobj(this.add.image(a.spr.x, top, `emo_${st.icon || 'exclaim'}`).setOrigin(0.5, 1).setScale(0).setDepth(st.size ? 95 : 90));
+    // { dx, dy } (opsional): geser ikon (satuan piksel dunia), mis. ke samping simpul di tepi atas layar
+    const top = (st.size ? a.spr.getBounds().top - 1.5 * S : a.spr.y - a.spr.displayHeight - 3 * S) + (st.dy || 0) * S;
+    const icon = this.wobj(this.add.image(a.spr.x + (st.dx || 0) * S, top, `emo_${st.icon || 'exclaim'}`).setOrigin(0.5, 1).setScale(0).setDepth(st.size ? 95 : 90));
     await this.tween({ targets: icon, scale: S * (st.size || 1), duration: 250, ease: 'Back.out' });
     this.tweens.add({ targets: icon, y: top - 2 * S, yoyo: true, repeat: -1, duration: 300 });
     await this.wait(st.dur || 1100);

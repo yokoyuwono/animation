@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:59:30+00:00",
+ "updated": "2026-12-10T03:07:31+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Perbaikan Gerbang B hook Bab 1 tanpa-nyamuk",
+   "state": "done",
+   "task": "Perbaikan Gerbang B hook Bab 1 tanpa-nyamuk selesai",
    "video": "tanpa-nyamuk",
-   "progress": 0,
-   "since": "2026-12-10T02:59:30+00:00"
+   "progress": 1,
+   "since": "2026-12-10T03:07:31+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:58:22+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: naskah — Naskah draf 1 siap: 11 bab ±7,4 mnt, 8 short; menunggu Gerbang A"
-  },
   {
    "t": "2026-12-08T14:58:22+00:00",
    "agent": "riset-naskah",
@@ -377,6 +372,11 @@
    "t": "2026-12-10T02:59:30+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Perbaikan Gerbang B hook Bab 1 tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-10T03:07:31+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Perbaikan Gerbang B hook Bab 1 tanpa-nyamuk selesai"
   }
  ]
 }
