@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:17:38+00:00",
+ "updated": "2026-12-10T02:18:49+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Gerbang B PERBAIKI: 3 temuan wajib",
+   "state": "working",
+   "task": "Gerbang A ulang: hook Bab 1 tanpa-nyamuk",
    "video": "tanpa-nyamuk",
    "progress": null,
-   "since": "2026-12-09T09:13:49+00:00"
+   "since": "2026-12-10T02:18:49+00:00"
   },
   {
    "id": "visual-animasi",
@@ -178,11 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:46:44+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kamu Terbangun 100 Tahun Lagi: suara — Draf 16:9 (naskah draf 7) · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-2126"
-  },
   {
    "t": "2026-12-08T14:46:44+00:00",
    "agent": "sutradara",
@@ -377,6 +372,11 @@
    "t": "2026-12-10T02:17:38+00:00",
    "agent": "riset-naskah",
    "msg": "Tanpa Nyamuk: hook Bab 1 direvisi sesuai standar hook (angka DBD 2025 Kemenkes, open loop)"
+  },
+  {
+   "t": "2026-12-10T02:18:49+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang A ulang: hook Bab 1 tanpa-nyamuk"
   }
  ]
 }
