@@ -28,7 +28,7 @@ kolam Pak Tarno (jaring makanan) → peta Kampung Rawa Indah terbelah. Judul `bi
 kalimat 1 = kejadian, bukan judul). Tanpa jeda hitam, tanpa pengulangan judul.*
 
 1. Ngiiing… nyamuk mengerubungi Raka. Pop! Lenyap. **[NYAMUK *LENYAP*]**
-2. Seratus enam puluh ribu kasus de be de setahun… jadi nol. **[*160 RIBU+* KASUS DBD → *0*]** *(±161 ribu = data 2025; nol = andaian)*
+2. Seratus enam puluh ribu kasus de be de setahun… nyaris nol. **[*160 RIBU+* KASUS DBD → *0*]** *(±161 ribu = data 2025; nyaris nol = andaian, penularan lokal putus)*
 3. Kabar baik? Tunggu dulu… **[*TUNGGU DULU…*]**
 4. Ikan, capung, burung, kelelawar… mereka makan apa? **[MEREKA *MAKAN APA?*]**
 5. Andaikan… ayo kita lihat! **[ANDAIKAN]**
