@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:48:15+00:00",
+ "updated": "2026-12-10T02:58:18+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "working",
-   "task": "Gerbang B bab-1 hook tanpa-nyamuk",
+   "state": "blocked",
+   "task": "Gerbang B PERBAIKI: 3 temuan wajib (hook 8/10 · 7/10)",
    "video": "tanpa-nyamuk",
-   "progress": 0.1,
-   "since": "2026-12-10T02:48:15+00:00"
+   "progress": 1,
+   "since": "2026-12-10T02:58:18+00:00"
   },
   {
    "id": "visual-animasi",
@@ -178,16 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:55:03+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Menulis naskah tanpa-nyamuk (11 bab)"
-  },
-  {
-   "t": "2026-12-08T14:58:20+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Naskah draf 1 jadi, menulis skema plan.md"
-  },
   {
    "t": "2026-12-08T14:58:22+00:00",
    "agent": "riset-naskah",
@@ -377,6 +367,16 @@
    "t": "2026-12-10T02:48:15+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: gerbang-b — Cakra cek hook Bab 1"
+  },
+  {
+   "t": "2026-12-10T02:58:18+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang B PERBAIKI: 3 temuan wajib (hook 8/10 · 7/10)"
+  },
+  {
+   "t": "2026-12-10T02:58:18+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Gerbang B hook Tanpa Nyamuk: PERBAIKI, skor 16:9 8/10, 9:16 7/10; 3 wajib, 5 saran; mesin aman untuk video lama"
   }
  ]
 }
