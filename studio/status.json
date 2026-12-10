@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:18:49+00:00",
+ "updated": "2026-12-10T02:22:04+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "working",
-   "task": "Gerbang A ulang: hook Bab 1 tanpa-nyamuk",
+   "state": "done",
+   "task": "Gerbang A ulang hook Bab 1 LULUS (4 saran)",
    "video": "tanpa-nyamuk",
    "progress": null,
-   "since": "2026-12-10T02:18:49+00:00"
+   "since": "2026-12-10T02:22:04+00:00"
   },
   {
    "id": "visual-animasi",
@@ -178,16 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:46:44+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Berhenti Makan Nasi Setahun: render — Suara + animasi jadi · render long + short berjalan"
-  },
-  {
-   "t": "2026-12-08T14:46:44+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Indonesia Tanpa Koruptor: render — Suara + animasi jadi · antre render setelah Tanpa Nasi"
-  },
   {
    "t": "2026-12-08T14:46:44+00:00",
    "agent": "sutradara",
@@ -377,6 +367,16 @@
    "t": "2026-12-10T02:18:49+00:00",
    "agent": "checker-reviewer",
    "msg": "Mulai: Gerbang A ulang: hook Bab 1 tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-10T02:22:04+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Gerbang A ulang hook Bab 1 LULUS (4 saran)"
+  },
+  {
+   "t": "2026-12-10T02:22:04+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Tanpa Nyamuk: hook Bab 1 LULUS Gerbang A ulang, 0 wajib, 4 saran"
   }
  ]
 }
