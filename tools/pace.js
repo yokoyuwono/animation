@@ -19,21 +19,38 @@ function dur(st) {
   return st.dur ?? 300;
 }
 function isVis(st) { return st.together ? st.together.some(isVis) : VIS.some(k => k in st); }
+// cue di dalam kalimat (sinkron kata) juga perubahan visual: dipakai untuk kolom "dg cue" (standar hook ≤ 2 dtk)
+const CUE_VIS = [...VIS, 'mug', 'sticker', 'pop', 'poof', 'strike', 'counter', 'count', 'link', 'unlink', 'mono', 'show', 'hide', 'jump', 'tag', 'dialog', 'stamp', 'receipt', 'score', 'quote', 'bigHook', 'tint', 'kw', 'clock'];
+function cueTimes(st) {   // waktu (ms, relatif awal langkah) tiap cue visual
+  const caps = st.together ? st.together.filter(s => s.caption) : (st.caption ? [st] : []);
+  return caps.flatMap(c => {
+    const sp = (c.speak || c.caption).toLowerCase(), d = dur(c);
+    return (c.cues || []).filter(q => CUE_VIS.some(k => k in q && !(k === 'kw' && !q.kw))).map(q => {
+      const f = typeof q.at === 'number' ? q.at : (q.at ? Math.max(0, sp.indexOf(q.at.toLowerCase())) / Math.max(1, sp.length) : 0);
+      return f * d;
+    });
+  });
+}
 const chapters = [{ id: 'intro', scenes: STORY.intro || [] }, ...STORY.chapters, { id: 'outro', scenes: STORY.outro || [] }];
 let total = 0;
 for (const ch of chapters) {
   let t = 0, last = 0, maxGap = 0, gapAt = '', events = 0, caps = 0;
+  let lastC = 0, maxC = 0;   // versi dengan cue
+  const hitC = at => { maxC = Math.max(maxC, at - lastC); lastC = Math.max(lastC, at); };
   for (const sc of ch.scenes) {
     t += 700; last = t; events++; // ganti adegan = peristiwa visual
+    lastC = Math.max(lastC, t);
     for (const st of sc.steps) {
       const d = dur(st);
-      if (isVis(st)) { const g = t - last; if (g > maxGap) { maxGap = g; gapAt = JSON.stringify(st).slice(0, 60); } last = t; events++; }
+      if (isVis(st)) { const g = t - last; if (g > maxGap) { maxGap = g; gapAt = JSON.stringify(st).slice(0, 60); } last = t; events++; hitC(t); }
+      cueTimes(st).sort((a, b) => a - b).forEach(c => hitC(t + c));
       if (st.caption || (st.together && st.together.some(s => s.caption))) caps++;
       t += d;
     }
   }
   const g = t - last; if (g > maxGap) { maxGap = g; gapAt = '(akhir bab)'; }
+  hitC(t);
   total += t;
-  console.log(`${ch.id.padEnd(6)} ${(t/1000).toFixed(0).padStart(3)}s  peristiwa visual: ${String(events).padStart(2)} (tiap ${(t/1000/events).toFixed(1)}s)  narasi: ${caps}  jeda visual terlama: ${(maxGap/1000).toFixed(1)}s sebelum ${gapAt}`);
+  console.log(`${ch.id.padEnd(6)} ${(t/1000).toFixed(0).padStart(3)}s  peristiwa visual: ${String(events).padStart(2)} (tiap ${(t/1000/events).toFixed(1)}s)  narasi: ${caps}  jeda visual terlama: ${(maxGap/1000).toFixed(1)}s (dg cue: ${(maxC/1000).toFixed(1)}s) sebelum ${gapAt}`);
 }
 console.log('TOTAL ≈', Math.floor(total/60000) + 'm' + Math.round(total/1000 % 60) + 's');

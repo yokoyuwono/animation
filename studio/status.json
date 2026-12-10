@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:22:04+00:00",
+ "updated": "2026-12-10T02:46:17+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Sprite Tanpa Nyamuk diseragamkan ke gaya HD",
+   "task": "Bab 1 hook tanpa-nyamuk dianimasi ulang (draf, tanpa VO)",
    "video": "tanpa-nyamuk",
    "progress": 1,
-   "since": "2026-12-09T23:58:13+00:00"
+   "since": "2026-12-10T02:46:17+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -178,16 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:46:44+00:00",
-   "agent": "sutradara",
-   "msg": "Perintah pemilik: jalankan semua yang belum selesai tanpa persetujuan — render, animasi 2045 Bab 4–14, 3 naskah baru"
-  },
-  {
-   "t": "2026-12-08T14:52:21+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset fakta selesai, menulis riset.md"
-  },
   {
    "t": "2026-12-08T14:53:48+00:00",
    "agent": "riset-naskah",
@@ -377,6 +367,16 @@
    "t": "2026-12-10T02:22:04+00:00",
    "agent": "checker-reviewer",
    "msg": "Tanpa Nyamuk: hook Bab 1 LULUS Gerbang A ulang, 0 wajib, 4 saran"
+  },
+  {
+   "t": "2026-12-10T02:23:26+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Animasi ulang Bab 1 hook tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-10T02:46:17+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Bab 1 hook tanpa-nyamuk dianimasi ulang (draf, tanpa VO)"
   }
  ]
 }

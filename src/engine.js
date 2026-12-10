@@ -206,10 +206,10 @@ class Movie extends Phaser.Scene {
     if (!st.vo || this.voDur[st.vo] === undefined) return 0;
     if (this.cache.audio.exists(`vo-${st.vo}`)) this.sound.play(`vo-${st.vo}`);
     const ms = this.voDur[st.vo] * 1000;
-    if (this.music) {   // musik mengecil saat narasi
+    if (this.music && !this.musicOff) {   // musik mengecil saat narasi
       this.tweens.killTweensOf(this.music);
       this.tweens.add({ targets: this.music, volume: MUSIC_VOL * 0.45, duration: 150 });
-      this.time.delayedCall(ms, () => this.music && this.tweens.add({ targets: this.music, volume: MUSIC_VOL, duration: 500 }));
+      this.time.delayedCall(ms, () => this.music && !this.musicOff && this.tweens.add({ targets: this.music, volume: MUSIC_VOL, duration: 500 }));
     }
     return ms;
   }
@@ -270,7 +270,7 @@ class Movie extends Phaser.Scene {
 
   async playStory(run) {
     const scenes = this.sequence();
-    this.music = null;
+    this.music = null; this.musicOff = false;
     if (STORY.sfx && this.cache.audio.exists('sfx-music')) {
       this.music = this.sound.add('sfx-music', { loop: true, volume: 0 });
       this.music.play();
@@ -283,10 +283,11 @@ class Movie extends Phaser.Scene {
       // awan berdekatan terasa berulang: jika < STORY.cloudGap (10 dtk) dari awan terakhir -> transisi 'zoom' (menyelam)
       let tr = sc.transition;
       if (tr === 'clouds' && i > 0 && this.lastCloudAt !== undefined && this.time.now - this.lastCloudAt < (STORY.cloudGap ?? 10000)) tr = 'zoom';
-      const quick = tr === 'cut';
+      const quick = tr === 'cut' || tr === 'swipe';
       if (i > 0) {
         if (tr === 'zoom' || tr === 'clouds') this.ctl.forEach(c => this.tweens.add({ targets: c, z: c.z * 2.5, duration: 600, ease: 'Quad.easeIn' }));
         if (tr === 'clouds') await this.cloudCover(true);
+        else if (tr === 'swipe') await this.swipe(true);
         else await this.fade(true, quick ? 250 : (tr === 'zoom' ? 450 : 600));
       }
       this.buildScene(sc);
@@ -294,6 +295,10 @@ class Movie extends Phaser.Scene {
         this.ctl.forEach(c => { const z = c.z; c.z = z * 2.5; this.tweens.add({ targets: c, z, duration: 1000, ease: 'Quad.easeOut' }); });
       }
       if (tr === 'clouds' && i > 0) { this.cloudCover(false); this.lastCloudAt = this.time.now; }
+      else if (tr === 'swipe' && i > 0) {   // sapuan: panel menyapu keluar + kamera sedikit mundur (tanpa layar hitam)
+        this.swipe(false);
+        this.ctl.forEach(c => { const z = c.z; c.z = z * 1.18; this.tweens.add({ targets: c, z, duration: 700, ease: 'Quad.easeOut' }); });
+      }
       else this.fade(false, i === 0 ? 250 : (quick ? 250 : 600));
       if (sc._chapter && STORY.chapters.length > 1) this.chapterCard(sc._chapter);
       await this.wait(i === 0 || quick ? 100 : 300);
@@ -327,6 +332,23 @@ class Movie extends Phaser.Scene {
     // only: 'long' (kompilasi) | 'short' (satu bab saja, mis. #cerita--v--bab-3)
     if (st.only && st.only !== this.cut()) return;
     if ('quote' in st) return this.quoteCard(st);
+    // --- aksi hook (opsional, video baru) ---
+    // { poof: ['id', 'awalan*'], stagger } -> benda meletus serentak jadi kepulan (sfx pop berantai)
+    if ('poof' in st) return this.poof(st);
+    // { strike: true } -> coret label terakhir (garis merah)
+    if ('strike' in st) return this.strike(st);
+    // { counter: 'JUDUL', value: 160, unit: ' RIBU+', src: '2025 · SUMBER' } -> kartu angka besar; { count: 0, dur, unit, final, src, srcColor } -> hitung
+    if ('counter' in st) return this.counter(st);
+    if ('count' in st) return this.count(st);
+    // { link: ['idA', 'idB'], color } -> garis (jaring makanan) antar benda, ikut bergerak; { unlink: true } -> semua garis putus
+    if ('link' in st) return this.link(st);
+    if ('unlink' in st) return this.unlink(st);
+    // { music: false } -> musik berhenti; { music: true } -> musik kembali
+    if ('music' in st) {
+      this.musicOff = !st.music;
+      if (this.music) { this.tweens.killTweensOf(this.music); this.tweens.add({ targets: this.music, volume: st.music ? MUSIC_VOL : 0, duration: st.dur ?? (st.music ? 700 : 120) }); }
+      return this.wait(0);
+    }
     // { spin: id, dur } -> benda berputar terus (kincir); { spin: id, stop: true }
     if ('spin' in st) { const a = this.actor(st.spin); this.tweens.killTweensOf(a.spr); if (!a._spinOrigin) { a._spinOrigin = true; a.spr.y -= a.spr.displayHeight * (a.spr.originY - 0.5); a.spr.setOrigin(0.5, 0.5); } if (!st.stop) this.tweens.add({ targets: a.spr, angle: 360, duration: st.dur || 1400, repeat: -1 }); return this.wait(0); }
     // { rain: true|false, side? } -> hujan (garis biru jatuh di layar)
@@ -431,6 +453,7 @@ class Movie extends Phaser.Scene {
     this.routes = {};
     this.extras = [];
     this.stopRain();
+    this.buzzers = []; this.links = []; this.counterObj = null;
     this.props = [];
     this.trafficOn = true;
     this.ctl.forEach(c => c.cam.postFX && c.cam.postFX.clear());
@@ -674,6 +697,10 @@ class Movie extends Phaser.Scene {
     if (p.bob) this.tweens.add({ targets: img, angle: { from: -1.5, to: 1.5 }, y: img.y + S, yoyo: true, repeat: -1, duration: 1300 + (i % 3) * 200, ease: 'Sine.inOut' });
     if (p.blink) this.tweens.add({ targets: img, alpha: 0.35, yoyo: true, repeat: -1, duration: p.blink });
     if (p.smoke) this.smokers.push({ obj: img, dx: p.smoke.dx || 0, dy: p.smoke.dy || 0, big: !!p.smoke.big, dark: !!p.smoke.dark, every: p.smoke.every || 220, t: 0, on: p.smoke.on !== false });
+    if (p.buzz) {   // { buzz: [rx, ry] } -> terbang berputar zig-zag di sekitar titiknya (kawanan serangga)
+      const [rx, ry] = [].concat(p.buzz), R = Phaser.Math.FloatBetween;
+      (this.buzzers = this.buzzers || []).push({ img, hx: img.x, hy: img.y, rx: rx * S, ry: (ry ?? rx) * S, f1: R(1.6, 3.2), f2: R(2.4, 4.4), f3: R(9, 15), p: R(0, 6.28), lx: img.x });
+    }
     if (p.id) this.actors[p.id] = { spr: img, sprite: p.sprite, name: p.id, prop: true };
     if (this.life && /^(ayam|cat|chicken|kucing|bird)/.test(p.sprite || '')) {
       const c = p.id ? this.actors[p.id] : { spr: img, sprite: p.sprite, prop: true };
@@ -1267,6 +1294,8 @@ class Movie extends Phaser.Scene {
   // ---------- loop per frame ----------
   update(time, delta) {
     this.tickRain(delta);
+    this.tickBuzz(time);
+    this.tickLinks();
     this.lifeTick(time);
     this.tickWalkers(delta / 1000);
     this.tickWork(delta);
@@ -1426,7 +1455,7 @@ class Movie extends Phaser.Scene {
         fontFamily: FONT, fontSize: `${this.V ? 16 : 15}px`, color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 10, y: 8 },
       }).setDepth(165));
     }
-    const set = t => this.clockText.setText(`>> ${t}`);
+    const set = t => this.clockText.setText(`${st.prefix ?? '>> '}${t}`);
     if (st.from === undefined) {
       set(st.clock);
       if (!st.instant) { this.clockText.setScale(1.25); await this.tween({ targets: this.clockText, scale: 1, duration: 200 }); }
@@ -1588,13 +1617,130 @@ class Movie extends Phaser.Scene {
   scheduleCues(st, totalMs, run) {
     const spoken = (st.speak || st.caption || st.hook || '').toLowerCase();
     (st.cues || []).forEach(cue => {
-      const { at, at_, ...rest } = cue;
+      const { at, at_, until, ...rest } = cue;
       if (at_) rest.at = at_;   // posisi stiker (at dipakai untuk waktu)
-      let f = 0;
-      if (typeof at === 'number') f = at;
-      else if (at) { const i = spoken.indexOf(at.toLowerCase()); f = i < 0 ? 0 : i / Math.max(1, spoken.length); }
+      const frac = a => { if (typeof a === 'number') return a; if (!a) return 0; const i = spoken.indexOf(a.toLowerCase()); return i < 0 ? 0 : i / Math.max(1, spoken.length); };
+      const f = frac(at);
+      if (until !== undefined) rest.dur = Math.max(0, frac(until) - f) * totalMs;   // { until: 'kata' } -> selesai tepat saat kata itu diucapkan
       this.time.delayedCall(f * totalMs, () => { if (this.alive(run)) this.runStep(rest, run); });
     });
+  }
+
+  // ---------- aksi hook (opsional) ----------
+  // transisi sapuan: bingkai terakhir adegan lama difoto, lalu didorong keluar ke kiri (bertepi kuning) di atas adegan baru
+  // -> tidak pernah ada layar kosong/hitam. Cadangan bila foto gagal: tirai hitam singkat.
+  async swipe(cover) {
+    const { GW, GH } = this;
+    if (cover) {
+      this.swipeShot = false;
+      const img = await new Promise(res => { try { this.game.renderer.snapshot(im => res(im)); } catch (e) { res(null); } this.time.delayedCall(400, () => res(null)); });
+      if (img && img.width) {
+        if (this.textures.exists('__swipe')) this.textures.remove('__swipe');
+        this.textures.addImage('__swipe', img); this.swipeShot = true;
+      } else await this.fade(true, 200);
+      return;
+    }
+    if (!this.swipeShot) return this.fade(false, 200);
+    const shot = this.uobj(this.add.image(0, 0, '__swipe').setOrigin(0).setDisplaySize(GW, GH).setDepth(999), true);
+    const edge = this.uobj(this.add.rectangle(GW, 0, 14, GH, 0xffcd75).setOrigin(0).setDepth(999), true);
+    await this.tween({ targets: [shot, edge], x: `-=${GW + 14}`, duration: 340, ease: 'Cubic.easeInOut' });
+    shot.destroy(); edge.destroy();
+  }
+  tickBuzz(time) {
+    for (const b of this.buzzers || []) {
+      if (!b.img.active || b.img._poof) continue;
+      const t = time / 1000;
+      const x = b.hx + b.rx * Math.sin(t * b.f1 + b.p) + b.rx * 0.18 * Math.sin(t * b.f3 + b.p * 2);
+      const y = b.hy + b.ry * Math.sin(t * b.f2 + b.p * 1.7) + b.ry * 0.25 * Math.cos(t * b.f3 * 1.3 + b.p);
+      if (Math.abs(x - b.lx) > 0.5) b.img.setFlipX(x < b.lx);
+      b.lx = x; b.img.setPosition(x, y);
+    }
+  }
+  async poof(st) {
+    const ids = [].concat(st.poof).flatMap(id => id.endsWith('*') ? Object.keys(this.actors).filter(k => k.startsWith(id.slice(0, -1))) : [id]);
+    const live = ids.map(id => this.actors[id]).filter(a => a && a.spr.active && a.spr.visible);
+    live.forEach((a, k) => this.time.delayedCall(k * (st.stagger ?? 45), () => {
+      const spr = a.spr; if (!spr.active) return;
+      spr._poof = true; this.tweens.killTweensOf(spr);
+      const c = spr.getCenter();
+      if (k % 2 === 0 || live.length < 5) this.sfx('pop', Math.max(0.35, 0.8 - k * 0.04));
+      const sp = this.wobj(this.add.image(c.x, c.y, 'spark').setScale(0).setDepth(spr.depth + 1));
+      this.tweens.add({ targets: sp, scale: S * 1.2, alpha: { from: 1, to: 0 }, duration: 320, onComplete: () => sp.destroy() });
+      this.puff(c.x, c.y, { dir: k % 2 ? 1 : -1, depth: spr.depth + 0.5 });
+      this.tweens.add({ targets: spr, scale: 0, duration: 120, onComplete: () => { spr.setVisible(false); spr.setScale(spr.baseScale || S); } });
+    }));
+    await this.wait(st.dur ?? 0);
+  }
+  async strike(st) {
+    const t = [...this.labels].reverse().find(o => o.active && o.type === 'Text');
+    if (!t) return;
+    const b = t.getBounds();
+    const r = this.wobj(this.add.rectangle(b.centerX, b.centerY, b.width * 1.12, Math.max(S * 0.5, b.height * 0.16), 0xe43b44).setStrokeStyle(S * 0.15, INK).setDepth(t.depth + 1).setAngle(-9).setScale(0, 1));
+    this.labels.push(r);
+    await this.tween({ targets: r, scaleX: 1, duration: st.dur ?? 160, ease: 'Quad.out' });
+  }
+  async counter(st) {
+    const { GW, GH, V } = this;
+    if (this.counterObj) this.counterObj.parts.forEach(o => o.active && o.destroy());
+    const [fx, fy] = st.at || [0.5, V ? 0.25 : 0.27];
+    const cx = GW * fx, pad = 18;
+    const ttl = this.add.text(0, 0, st.counter, { fontFamily: FONT, fontSize: `${V ? 16 : 16}px`, color: '#f4f4f4' }).setOrigin(0.5, 0);
+    const num = this.add.text(0, 0, `${st.value}${st.unit || ''}`, { fontFamily: FONT, fontSize: `${V ? 38 : 42}px`, color: '#ffcd75', stroke: '#1a1c2c', strokeThickness: 8 }).setOrigin(0.5, 0);
+    const src = this.add.text(0, 0, st.src || '', { fontFamily: FONT, fontSize: `${V ? 17 : 16}px`, color: '#ffffff', backgroundColor: st.srcColor || '#29366f', padding: { x: 10, y: 7 } }).setOrigin(0.5, 0);
+    const w = Math.max(ttl.width, num.width, src.width) + pad * 2;
+    let y = pad; ttl.y = y; y += ttl.height + 10; num.y = y; y += num.height + 10; src.y = y; y += src.height + pad;
+    const box = this.add.rectangle(0, 0, w, y, INK, 0.9).setOrigin(0.5, 0).setStrokeStyle(4, 0xffcd75);
+    const c = this.uobj(this.add.container(cx, GH * fy - y / 2, [box, ttl, num, src]).setDepth(168).setScale(0));
+    this.counterObj = { c, box, num, src, value: st.value, unit: st.unit || '', parts: [c] };
+    this.extras.push(c);
+    this.sfx('pop', 0.6);
+    await this.tween({ targets: c, scale: 1, duration: 240, ease: 'Back.out' });
+    await this.wait(st.dur ?? 0);
+  }
+  async count(st) {
+    const k = this.counterObj; if (!k || !k.c.active) return;
+    const from = k.value, to = st.count, unit = st.unit ?? k.unit, o = { v: from };
+    this.sfx('tick', 0.6);
+    await this.tween({ targets: o, v: to, duration: Math.max(1, st.dur ?? 1200), ease: st.ease || 'Sine.easeIn', onUpdate: () => k.num.setText(`${Math.round(o.v)}${unit}`) });
+    k.value = to; k.num.setText(st.final ?? `${to}${unit}`);
+    if (st.color) k.num.setColor(st.color);
+    if (st.src !== undefined) k.src.setText(st.src);
+    if (st.srcColor) k.src.setBackgroundColor(st.srcColor);
+    const w = Math.max(...k.c.list.filter(o => o.type === 'Text').map(o => o.width)) + 36;
+    if (w > k.box.width) k.box.setSize(w, k.box.height);
+    this.sfx(st.sfx || 'success', 0.6);
+    k.c.setScale(1.18);
+    await this.tween({ targets: k.c, scale: 1, duration: 260, ease: 'Back.out' });
+  }
+  async link(st) {
+    const [a, b] = st.link.map(id => this.actor(id));
+    const L = { a: a.spr, b: b.spr, color: Phaser.Display.Color.HexStringToColor(st.color || '#ffcd75').color, p: 0, cut: 0, g: this.wobj(this.add.graphics().setDepth(st.depth ?? 27)) };
+    (this.links = this.links || []).push(L);
+    await this.tween({ targets: L, p: 1, duration: st.dur ?? 260, ease: 'Quad.out' });
+  }
+  async unlink(st) {
+    const ls = (this.links || []).filter(L => L.g.active);
+    if (!ls.length) return;
+    this.sfx(st.sfx || 'scratch', 0.5);
+    await this.tween({ targets: ls, cut: 1, duration: st.dur ?? 380, ease: 'Quad.out' });
+  }
+  tickLinks() {
+    for (const L of this.links || []) {
+      if (!L.g.active) continue;
+      L.g.clear();
+      if (!L.a.active || !L.b.active) continue;
+      const A = L.a.getCenter(), B = L.b.getCenter(), w = S * 0.8;
+      const pt = f => [A.x + (B.x - A.x) * f, A.y + (B.y - A.y) * f];
+      const seg = (f0, f1, dy, col, alpha) => {
+        const [x0, y0] = pt(f0), [x1, y1] = pt(f1);
+        L.g.lineStyle(w + S * 0.6, INK, alpha).lineBetween(x0, y0 + dy, x1, y1 + dy);
+        L.g.lineStyle(w, col, alpha).lineBetween(x0, y0 + dy, x1, y1 + dy);
+      };
+      if (!L.cut) { seg(0, L.p, 0, L.color, 1); continue; }
+      const gap = 0.03 + 0.07 * L.cut, grey = 0x94b0c2, drop = L.cut * 3 * S, al = 1 - 0.25 * L.cut;
+      seg(0, 0.5 - gap, drop * 0.4, L.cut > 0.3 ? grey : L.color, al);
+      seg(0.5 + gap, 1, drop, L.cut > 0.3 ? grey : L.color, al);
+    }
   }
 
   // kartu bab (hanya di long form)
@@ -1898,9 +2044,10 @@ class Movie extends Phaser.Scene {
 
   async emote(st) {
     const a = this.actor(st.emote);
-    const top = a.spr.y - a.spr.displayHeight - 3 * S;
-    const icon = this.wobj(this.add.image(a.spr.x, top, `emo_${st.icon || 'exclaim'}`).setOrigin(0.5, 1).setScale(0).setDepth(90));
-    await this.tween({ targets: icon, scale: S, duration: 250, ease: 'Back.out' });
+    // { size } (opsional, video baru): ikon lebih besar & diletakkan tepat di atas batas gambar (juga untuk prop center)
+    const top = st.size ? a.spr.getBounds().top - 1.5 * S : a.spr.y - a.spr.displayHeight - 3 * S;
+    const icon = this.wobj(this.add.image(a.spr.x, top, `emo_${st.icon || 'exclaim'}`).setOrigin(0.5, 1).setScale(0).setDepth(st.size ? 95 : 90));
+    await this.tween({ targets: icon, scale: S * (st.size || 1), duration: 250, ease: 'Back.out' });
     this.tweens.add({ targets: icon, y: top - 2 * S, yoyo: true, repeat: -1, duration: 300 });
     await this.wait(st.dur || 1100);
     await this.tween({ targets: icon, alpha: 0, duration: 200 });

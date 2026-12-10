@@ -123,6 +123,16 @@ Antar adegan otomatis ada transisi fade hitam.
 | Lalu lintas berhenti/jalan | `{ traffic: 'stop' }` / `{ traffic: 'go' }` |
 | Sorot kedip | `{ glow: 'motor' }`, untuk prop/aktor yang punya `id` |
 | **Bersamaan** | `{ together: [ {...}, {...} ] }` — semua aksi di dalamnya berjalan serentak |
+| Transisi sapuan (hook) | adegan `transition: 'swipe'`: bingkai lama tergeser ke kiri, tanpa layar kosong |
+| Kawanan berdengung | prop dengan `buzz: [rx, ry]`: terbang zig-zag di sekitar posisinya |
+| Lenyap "poof" | `{ poof: ['nyA', 'ny*'] }`: prop/aktor meletus serentak (asap + pop); `*` = semua id berawalan itu |
+| Coret label | `{ strike: true }`: garis merah di label terakhir |
+| Kartu angka + hitung | `{ counter: 'KASUS SETAHUN', value: 160, unit: ' RIBU+', src: '2025 · SUMBER' }` lalu `{ count: 0, dur, final: '0', src: 'ANDAIAN', srcColor, color }` |
+| Jaring/garis antar-tokoh | `{ link: ['a', 'b'], color }` (garis tumbuh) / `{ unlink: true }` (semua garis putus, sfx scratch) |
+| Musik latar | `{ music: false }` / `{ music: true }`: hentikan/lanjutkan musik |
+| Cue sampai kata | cue `{ at: 'kata1', until: 'kata2', ... }`: `dur` = jarak kedua kata |
+| Jam berawalan | `{ clock: 'KILAS BALIK', prefix: '<< ' }` |
+| Emosi besar | `{ emote: 'id', icon: 'question', size: 2 }` |
 
 ### Sprite yang tersedia
 

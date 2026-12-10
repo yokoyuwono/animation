@@ -144,10 +144,13 @@ function makeSticker(kind) {
     case 'party': px(6, 8, 'K'); px(11, 8, 'K'); line(6, 11, 11, 'K'); line(7, 10, 12, 'x'); px(8, 1, 'x'); line(7, 9, 2, 'x'); line(6, 10, 3, 'P'); px(3, 3, 'm'); px(14, 4, 'G'); break;
     case 'shock': px(6, 7, 'K'); px(11, 7, 'K'); px(6, 6, 'K'); px(11, 6, 'K'); line(8, 9, 11, 'K'); line(8, 9, 13, 'K'); px(7, 12, 'K'); px(10, 12, 'K'); break;
     case 'money': px(6, 7, 'G'); px(11, 7, 'G'); line(5, 7, 6, 'G'); line(10, 12, 6, 'G'); line(6, 11, 12, 'K'); px(5, 11, 'K'); px(12, 11, 'K'); break;
+    case 'tanya':   // tanda tanya besar (bukan wajah)
+      line(7, 10, 3, 'K'); line(6, 11, 4, 'K'); line(6, 7, 5, 'K'); line(10, 11, 5, 'K'); line(10, 11, 6, 'K'); line(9, 10, 7, 'K');
+      line(8, 9, 8, 'K'); line(8, 9, 9, 'K'); line(8, 9, 11, 'K'); line(8, 9, 12, 'K'); break;
   }
   return g.map(r => r.join(''));
 }
-['smirk', 'cool', 'sus', 'dizzy', 'sweat', 'party', 'shock', 'money'].forEach(k => { MONEY_PROPS[`stk_${k}`] = makeSticker(k); });
+['smirk', 'cool', 'sus', 'dizzy', 'sweat', 'party', 'shock', 'money', 'tanya'].forEach(k => { MONEY_PROPS[`stk_${k}`] = makeSticker(k); });
 
 
 

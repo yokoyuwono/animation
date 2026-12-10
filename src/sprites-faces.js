@@ -101,6 +101,14 @@ function makePortrait(o) {
       for (let x = 15; x <= 28; x++) px(x, 33 + (x % 4 < 2 ? 0 : 1), 'K');
       rect(36, 18, 37, 21, 'c'); rect(35, 20, 38, 23, 'c'); rect(6, 24, 7, 26, 'c');
       break;
+    case 'sus':      // curiga/heran: satu alis naik tinggi, alis lain turun, mata melirik, mulut miring
+      rect(12, 22, 16, 25, 'W'); rect(27, 21, 31, 25, 'W'); rect(15, 23, 16, 25, 'K'); rect(30, 22, 31, 24, 'K');
+      [[12, 22, 16, 22], [27, 21, 31, 21]].forEach(([a, b, c, d]) => rect(a, b, c, d, 'K'));
+      rect(11, 19, 17, 20, 'K');                                   // alis kiri datar menurun
+      for (let i = 0; i < 7; i++) px(26 + i, 17 - Math.round(Math.sin(i / 6 * Math.PI) * 2), 'K');   // alis kanan melengkung naik
+      for (let i = 0; i < 7; i++) px(26 + i, 18 - Math.round(Math.sin(i / 6 * Math.PI) * 2), 'K');
+      for (let x = 16; x <= 27; x++) px(x, 34 - Math.round((x - 16) * 0.18), 'K');                 // mulut miring
+      break;
     case 'shock':
       rect(12, 20, 17, 26, 'W'); rect(27, 20, 32, 26, 'W'); rect(14, 22, 15, 24, 'K'); rect(29, 22, 30, 24, 'K');
       [[12, 20, 17, 20], [12, 26, 17, 26], [27, 20, 32, 20], [27, 26, 32, 26]].forEach(([a, b, c, d]) => rect(a, b, c, d, 'K'));

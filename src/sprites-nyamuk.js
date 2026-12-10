@@ -101,7 +101,7 @@ function nyHDPose(key, pose) {
 }
 
 // ---------- Wajah besar (makePortrait, sama dengan wajah andi_* di sprites-faces.js) ----------
-const NY_FACE_MAP = { senang: 'happy', kaget: 'shock', gatal: 'cry', pusing: 'panic' };
+const NY_FACE_MAP = { senang: 'happy', kaget: 'shock', gatal: 'cry', pusing: 'panic', curiga: 'sus' };
 const NY_FACE_LOOK = {
   andi:    { hair: '#1a1c2c', shirt: '#7a3b8f', style: 'spiky', acc: ['goggles'], accColor: '#73eff7', accColor2: '#5d3a1a' },
   raka:    { hair: '#1a1c2c', shirt: '#7cc6f2', style: 'neat' },
@@ -154,6 +154,7 @@ function nyProps() {
     else { G.rect(9, 6, 26, 7, '#73eff7'); G.rect(9, 6, 26, 6, '#a7f0f7'); }
   };
   mk('ranjang', 30, 14, G => bed(G, false)); mk('ranjang_isi', 30, 14, G => bed(G, true));
+  mk('infus_kosong', 8, 24, G => { G.rect(3, 2, 3, 23, '#94b0c2'); G.rect(1, 23, 6, 23, '#566c86'); G.rect(2, 1, 5, 1, '#94b0c2'); G.px(5, 2, '#94b0c2'); });
   mk('infus', 8, 24, G => { G.rect(3, 2, 3, 23, '#94b0c2'); G.rect(1, 23, 6, 23, '#566c86'); G.rect(4, 3, 7, 8, '#e8f6fd'); G.rect(5, 6, 6, 8, '#ffcd75'); G.line(6, 9, 6, 14, '#e8f6fd'); });
   mk('dipan', 30, 10, G => { G.rect(0, 0, 1, 9, '#8b5a2b'); G.rect(28, 2, 29, 9, '#8b5a2b'); G.rect(1, 4, 28, 6, '#b86f50'); G.rect(2, 2, 27, 3, '#e8f6fd'); G.rect(3, 1, 8, 2, '#ffffff'); });
   mk('kelambu', 34, 26, G => { for (let y = 1; y < 26; y++) for (let x = 1; x < 33; x++) { const edge = x === 1 || x === 32 || y === 1; if (edge) G.px(x, y, 'rgba(232,246,253,0.7)'); else if (x % 4 === 0 || y % 4 === 0) G.px(x, y, 'rgba(232,246,253,0.22)'); } G.rect(15, 0, 18, 1, '#e8f6fd'); }, true);
@@ -195,6 +196,11 @@ function nyProps() {
   mk('buku_belanja', 12, 8, G => { G.rect(0, 0, 11, 7, '#ffffff'); G.rect(5, 0, 6, 7, '#94b0c2'); [2, 4, 6].forEach(y => { G.rect(1, y, 4, y, '#94b0c2'); G.rect(7, y, 10, y, '#94b0c2'); }); });
   mk('ikon', 7, 5, G => { G.rect(1, 3, 4, 3, '#566c86'); G.ell(3, 1, 2, 1, '#c2e6f7'); G.px(5, 3, '#566c86'); G.px(6, 4, '#566c86'); });
   mk('ikon_merah', 7, 5, G => { G.rect(1, 3, 4, 3, '#e43b44'); G.ell(3, 1, 2, 1, '#ffb0b0'); G.px(5, 3, '#e43b44'); G.px(6, 4, '#e43b44'); });
+  // hook Bab 1: jaring makanan + ruang rawat (versi HD buatan tangan di NY_HOOK_HD)
+  mk('cupang', 14, 9, G => { G.ell(8, 4, 4, 2, '#e43b44'); G.ell(3, 4, 2, 3, '#7a3bd0'); G.px(11, 3, '#ffffff'); });
+  mk('burung', 10, 10, G => { G.ell(5, 5, 3, 2, '#8b5a2b'); G.ell(3, 3, 2, 2, '#5d3a1a'); G.px(1, 3, '#ffcd75'); G.rect(4, 8, 6, 8, '#6b4a32'); });
+  mk('simpul', 20, 20, G => { G.ell(10, 10, 9, 9, '#f4e4c1'); });
+  mk('selimut', 14, 5, G => { G.rect(0, 1, 13, 4, '#73eff7'); G.rect(0, 1, 13, 1, '#a7f0f7'); G.rect(1, 3, 12, 3, '#41a6f6'); G.rect(4, 1, 4, 4, '#ffffff'); G.rect(9, 1, 9, 4, '#ffffff'); });
   mk('sepatu', 12, 6, G => { G.rect(1, 2, 7, 4, '#29366f'); G.rect(5, 3, 11, 4, '#29366f'); G.rect(1, 5, 11, 5, '#ffffff'); G.px(3, 3, '#ffffff'); });
   mk('tirai', 64, 56, G => {                                            // tirai jendela (ukuran = jendela_buka 64x56, dipasang tepat di atasnya)
     G.rect(0, 0, 63, 2, '#8b5a2b'); G.rect(0, 0, 63, 0, '#b07a42'); G.ell(1, 1, 1, 1, '#5d3a1a'); G.ell(62, 1, 1, 1, '#5d3a1a');
@@ -249,6 +255,53 @@ const NY_PETA_HD = {
   }],
 };
 
+// ---------- Hook Bab 1: hewan jaring makanan + simpul, versi HD buatan tangan (×2,5; kunci `${lama}_hd`) ----------
+// nyp_capung & nyp_kelelawar juga dipakai Bab 6–7: versi HD ini menggantikan hasil HD otomatis yang buram.
+const NY_HOOK_HD = {
+  nyp_capung: [12, 6, P => {                                     // capung: ekor biru beruas, mata hijau besar, 4 sayap bening
+    const wing = 'rgba(205,240,255,0.72)', vein = '#9fd4ee';
+    P.ell(15, 3, 7, 2, wing); P.ell(14, 11, 7, 2, wing); P.ell(20, 3, 5, 2, wing); P.ell(20, 11, 5, 2, wing);
+    P.line(9, 3, 21, 4, vein); P.line(9, 11, 21, 10, vein);
+    for (let x = 2; x <= 19; x++) P.rect(x, 7, 1, 2, x % 3 === 0 ? '#29366f' : (x < 5 ? '#3b5dc9' : '#41a6f6'));
+    P.rect(2, 7, 18, 1, '#7cc6f2');
+    P.ell(22, 7, 2, 2, '#257a4a'); P.px(21, 6, '#38b764');
+    P.ell(26, 7, 2, 2, '#38b764'); P.ell(27, 6, 1, 1, '#a7f070'); P.px(27, 6, '#ffffff');
+  }],
+  nyp_kelelawar: [14, 7, P => {                                  // kelelawar terbang tampak depan: sayap bergerigi, telinga runcing
+    const wingC = '#3b3450', bone = '#6b6080';
+    for (let x = 0; x <= 15; x++) {
+      const top = Math.round(7 - (15 - x) * 0.33), bot = 12 + Math.round(Math.abs(Math.sin((15 - x) / 15 * Math.PI * 2.5)) * 3) - (x < 2 ? 2 : 0);
+      for (let y = top; y <= bot; y++) { P.px(x, y, wingC); P.px(34 - x, y, wingC); }
+    }
+    [[15, 8, 2, 3], [15, 8, 6, 12], [15, 8, 11, 13]].forEach(([a, b, c, d]) => { P.line(a, b, c, d, bone); P.line(34 - a, b, 34 - c, d, bone); });
+    P.ell(17, 9, 3, 5, '#4a3f5c'); P.ell(17, 10, 2, 3, '#5d4a6e');
+    P.ell(17, 5, 3, 3, '#5d4a6e'); P.line(15, 3, 14, 0, '#5d4a6e', 2); P.line(19, 3, 20, 0, '#5d4a6e', 2); P.px(14, 1, '#b07a9a'); P.px(20, 1, '#b07a9a');
+    P.px(16, 5, '#ffcd75'); P.px(18, 5, '#ffcd75'); P.px(17, 7, '#b13e53');
+  }],
+  nyp_cupang: [14, 9, P => {                                     // ikan cupang: badan merah, sirip ekor kipas biru-ungu menghadap kanan
+    for (let x = 0; x <= 12; x++) { const r = Math.round(3 + (12 - x) * 0.62); for (let y = 11 - r; y <= 11 + r; y++) P.px(x, y, (x + Math.abs(y - 11)) % 4 === 0 ? '#5d3fa6' : (x < 6 ? '#7a3bd0' : '#b13e53')); }
+    for (let x = 12; x <= 22; x++) { const h = Math.round(3 + Math.sin((x - 12) / 10 * Math.PI) * 4); for (let y = 8 - h; y <= 8; y++) P.px(x, y, (x + y) % 3 ? '#c8452f' : '#e86a50'); }
+    for (let x = 13; x <= 24; x++) { const h = Math.round(2 + Math.sin((x - 13) / 11 * Math.PI) * 5); for (let y = 14; y <= 14 + h; y++) P.px(x, y, (x + y) % 3 ? '#7a3bd0' : '#c4a6f7'); }
+    P.ell(21, 11, 9, 4, '#e43b44'); P.ell(21, 10, 8, 2, '#ef7d57'); P.rect(15, 9, 12, 1, '#ffb08a');
+    P.ell(29, 11, 3, 3, '#e43b44'); P.ell(30, 10, 1, 1, '#ffffff'); P.px(31, 10, '#1a1c2c'); P.px(33, 12, '#8a2030');
+    P.line(23, 13, 26, 17, '#b13e53');
+  }],
+  nyp_burung: [10, 10, P => {                                    // burung kecil (kutilang) hinggap di ranting, menghadap kiri
+    P.rect(2, 21, 22, 2, '#6b4a32'); P.rect(2, 21, 22, 1, '#8b6a4a'); P.px(20, 20, '#38b764'); P.px(21, 19, '#38b764');
+    P.line(17, 13, 23, 18, '#4a3a2a', 3);
+    P.ell(13, 14, 7, 5, '#8b6a4a'); P.ell(11, 16, 5, 3, '#f4e4c1'); P.px(16, 18, '#ffcd75'); P.px(17, 18, '#ffcd75');
+    P.ell(15, 12, 5, 3, '#6b4a32'); P.line(12, 12, 19, 14, '#4a3a2a');
+    P.ell(8, 8, 4, 4, '#8b6a4a'); P.ell(8, 6, 4, 2, '#1a1c2c'); P.px(9, 3, '#1a1c2c'); P.px(10, 2, '#1a1c2c');
+    P.px(6, 8, '#ffffff'); P.px(6, 9, '#1a1c2c'); P.px(7, 9, '#1a1c2c');
+    P.rect(1, 9, 3, 1, '#ffcd75'); P.px(2, 10, '#e0a030');
+    P.line(11, 19, 11, 21, '#ef7d57'); P.line(14, 19, 14, 21, '#ef7d57');
+  }],
+  nyp_simpul: [20, 20, P => {                                    // simpul jaring makanan: lingkaran krem bertepi
+    P.shadowEll(26, 27, 23, 23, 0.25);
+    P.ell(25, 25, 23, 23, '#e8d4a8'); P.ell(25, 25, 21, 21, '#fff6dc'); P.ell(23, 22, 15, 14, '#fffbef');
+  }],
+};
+
 // ---------- Daftar semua tekstur ----------
 function nyGridToCanvas(g, px = 1) {
   const H = g.length, W = g[0].length, cv = document.createElement('canvas'); cv.width = W * px; cv.height = H * px;
@@ -288,7 +341,7 @@ function buildNyamukTextures(scene, px = 1) {
   if (typeof makePortrait === 'function' && typeof pxTexture === 'function')
     Object.keys(NY_CAST).forEach(k => Object.keys(NY_FACE_MAP).forEach(ex => { const f = nyFaceData(k, ex); pxTexture(scene, `ny_${k}_face_${ex}`, f.rows, { ...PALETTE, ...f.colors }); }));
   if (typeof hdPainter === 'function')
-    Object.entries(NY_PETA_HD).forEach(([k, [w, h, draw, outline]]) => {
+    Object.entries({ ...NY_PETA_HD, ...NY_HOOK_HD }).forEach(([k, [w, h, draw, outline]]) => {
       if (scene.textures.exists(`${k}_hd`)) return;
       const P = hdPainter(HDK(w), HDK(h)); draw(P); if (outline !== false) P.outline(); P.toTexture(scene, `${k}_hd`);
     });

@@ -7,11 +7,12 @@
 // ============================================================
 // id → [teks layar, teks ucapan, kata kunci, only]
 const SP = {
-  // bab 1
-  "n1-1": ["Malam ini, semua nyamuk di Indonesia lenyap.", "Malam ini, semua nyamuk di Indonesia lenyap.", "NYAMUK *LENYAP*"],
-  "n1-2": ["Ranjang demam berdarah kosong. Raka tidur pulas.", "Ranjang demam berdarah kosong. Raka tidur pulas.", "RANJANG DBD *KOSONG*"],
-  "n1-3": ["Tapi ikan Pak Tarno bingung cari makan.", "Tapi ikan Pak Tarno bingung cari makan.", "IKAN *LAPAR?*"],
-  "n1-4": ["Andaikan… ayo kita lihat!", "Andaikan... ayo kita lihat!", "ANDAIKAN"],
+  // bab 1 (hook, revisi 10 Des 2026: standar hook) — VO lama n1-* dihapus; semua kalimat draf
+  "n1-1": ["Ngiiing… nyamuk mengerubungi Raka. Pop! Lenyap.", "Ngiiing... nyamuk mengerubungi Raka. Pop! Lenyap.", "NYAMUK *LENYAP*"],
+  "n1-2": ["160 ribu kasus DBD setahun… nyaris nol.", "Seratus enam puluh ribu kasus de be de setahun... nyaris nol.", "*160 RIBU+* KASUS DBD → *0*"],
+  "n1-3": ["Kabar baik? Tunggu dulu…", "Kabar baik? Tunggu dulu...", "*TUNGGU DULU…*"],
+  "n1-4": ["Ikan, capung, burung, kelelawar… mereka makan apa?", "Ikan, capung, burung, kelelawar... mereka makan apa?", "MEREKA *MAKAN APA?*"],
+  "n1-5": ["Andaikan… ayo kita lihat!", "Andaikan... ayo kita lihat!", "ANDAIKAN"],
   // bab 2
   "n2-j": ["Semuanya berawal dari satu kampung di tepi rawa.", "Semuanya berawal dari satu kampung di tepi rawa.", "", "long"],
   "n2-1": ["Ini Kampung Rawa Indah. Ada sawah, rawa, dan selokan.", "Ini Kampung Rawa Indah. Ada sawah, rawa, dan selokan.", "KAMPUNG *RAWA INDAH*"],
@@ -266,7 +267,7 @@ const petaBelah = (steps, o = {}) => ({
   clock: o.clock, note: NOTE,
   camera: o.camera || { x: 96, y: 60, zoom: 1.1 }, cameraB: o.cameraB || { x: R(96), y: 60, zoom: 1.1 },
   props: [...petaProps(0, 'A'), ...petaProps(192, 'B'), ...(o.props || [])], actors: o.actors || [],
-  walkers: { n: [8, 8], sprites: WARGA, scale: 0.45 }, only: o.only, steps,
+  walkers: { n: [8, 8], sprites: WARGA, scale: 0.45 }, only: o.only, endPause: o.endPause, steps,
 });
 const genangan = (s, at = 0) => [0, 1, 2, 3, 4, 5, 6].map(i => ({ at, pop: `${s}g${i}` }));
 
@@ -409,6 +410,73 @@ const makan = (steps, o = {}) => ({
 // label nama tokoh di adegan dekat (short berdiri sendiri: tiap tokoh diperkenalkan)
 const nama = (id, text, color = NAVY) => ({ tag: id, text, color });
 
+// ---------- HOOK BAB 1 (standar hook: bergerak sejak detik 0, premis ditunjukkan, tanpa awan/layar kosong) ----------
+// 4 tempat: kamar Raka (malam) → ruang rawat DBD puskesmas (kosong) → kolam Pak Tarno (jaring makanan) → peta terbelah.
+// Pindah tempat: potong cepat ('cut') / sapuan ('swipe'). Judul bigHook hanya sekali, di kalimat 5. Tanpa jam MALAM 1.
+const HK = VERT ? { andi: 125, cam: [111, 82, 1.6] } : { andi: 148, cam: [116, 80, 1.55] };
+// kawanan nyamuk: tiap ekor berputar zig-zag di sekitar titiknya (prop `buzz`), meletus serentak lewat { poof }
+const kawanan = (cx, cy, n, s, rx = 12, ry = 7) => Array.from({ length: n }, (_, i) => ({
+  id: `${s}${i}`, anim: 'ny_nyamuk_betina', sprite: 'ny_nyamuk_betina', center: true, scale: 0.3, depth: 42,
+  x: cx + ((i * 7) % 11 - 5) * 1.5, y: cy + ((i * 5) % 7 - 3) * 1.3, buzz: [rx * (0.45 + (i % 3) * 0.22), ry * (0.55 + (i % 2) * 0.4)],
+}));
+const hookKamar = steps => ({
+  transition: null, sky: 'rumah', note: NOTE, endPause: 150,
+  camera: { x: HK.cam[0], y: HK.cam[1], zoom: HK.cam[2] },
+  props: [
+    { sprite: 'jendela_malam', x: 70, y: 74, depth: 2 },
+    { sprite: 'lampu_gantung', x: 116, y: 40, depth: 3, scale: 0.8 },
+    { sprite: 'jam_dinding', x: 160, y: 58, depth: 2 },
+    { sprite: 'nyp_dipan', x: 100, y: 101, depth: 6 },
+    { id: 'hRaka', sprite: 'ny_raka_sit', x: 101, y: 96, scale: TK, depth: 7, tag: 'RAKA', tagColor: '#3b5dc9' },
+    { id: 'hRakaTidur', sprite: 'ny_raka_tidur', x: 102, y: 94, scale: TK, angle: -90, depth: 7, hidden: true },
+    { sprite: 'kasur', x: HK.andi + 1, y: 101, depth: 6 },
+    { id: 'hAndi', sprite: 'ny_andi_sit', x: HK.andi, y: 99, scale: TS, depth: 7, flip: true },
+    ...kawanan(101, 86, 8, 'hNy', 12, 6), ...kawanan(HK.andi - 2, 84, 3, 'hNz', 7, 5),
+  ],
+  actors: [], steps,
+});
+const RR = VERT ? { yuli: 116, andi: 104, cam: [100, 82, 1.3] } : { yuli: 140, andi: 158, cam: [96, 78, 1.4] };
+const hookRawat = steps => ({
+  transition: 'cut', sky: 'rumah', note: NOTE, endPause: 150,
+  camera: { x: RR.cam[0], y: RR.cam[1], zoom: RR.cam[2] },
+  props: [
+    ...puskProps(0, 'h', false),
+    ...[56, 94, 132].map((x, i) => ({ id: `hInf${i}`, sprite: 'nyp_infus_kosong', x: x - 2, y: 101, depth: 5 })),
+    { id: 'hSelimut', sprite: 'nyp_selimut', x: 118, y: 95.5, depth: 7, hidden: true },
+  ],
+  actors: [
+    { id: 'yuli', sprite: 'ny_yuli', x: RR.yuli, y: 101, scale: TS, face: 'left' },
+    { id: 'andi', sprite: 'andi', x: 214, y: 101, scale: TS, face: 'left', hidden: true },
+  ],
+  steps,
+});
+// jaring makanan: nyamuk + jentik di tengah, 4 pemangsa di sudut (simpul krem + garis yang putus)
+const JW = VERT ? { c: [106, 54], d: [15, 20], ns: 0.85, tarno: 84, cam: [106, 56, 1.1] } : { c: [108, 56], d: [32, 17], ns: 1, tarno: 54, cam: [106, 64, 1.25] };
+const simpul = (id, dx, dy, sprite, sc) => {
+  const x = JW.c[0] + dx * JW.d[0], y = JW.c[1] + dy * JW.d[1];
+  return [{ id: `s_${id}`, sprite: 'nyp_simpul', x, y, center: true, scale: JW.ns, depth: 28, hidden: true },
+    { id, sprite, x, y, center: true, scale: sc * JW.ns, depth: 30, hidden: true }];
+};
+const hookJaring = steps => ({
+  transition: 'swipe', sky: 'sunset', note: NOTE, endPause: 150,
+  camera: { x: JW.cam[0], y: JW.cam[1], zoom: JW.cam[2] },
+  props: [
+    { sprite: 'house', x: 18, y: 101, scale: 1.6, depth: 1 }, { sprite: 'tree', x: 178, depth: 1 }, { sprite: 'bush', x: 160, depth: 2 },
+    { sprite: 'table', x: 70, y: 101, depth: 3 }, { sprite: 'nyp_rak_toples', x: 70, y: 95, depth: 4 },
+    ...[58, 66, 74, 82].map((x, i) => ({ sprite: i % 2 ? 'nyp_toples_b' : 'nyp_toples', x, y: 93.5, depth: 5 })),
+    { sprite: 'nyp_kolam', x: 124, y: 101, depth: 4 }, { sprite: 'nyp_parit', x: 150, y: 107, depth: 20 },
+    { id: 'jPusat', sprite: 'nyp_simpul', x: JW.c[0], y: JW.c[1], center: true, scale: 1.35 * JW.ns, depth: 28 },
+    { id: 'jNy', anim: 'ny_nyamuk_betina', sprite: 'ny_nyamuk_betina', x: JW.c[0] - 3, y: JW.c[1] - 3, center: true, scale: 0.62 * JW.ns, depth: 31, buzz: [1.2, 0.8] },
+    { id: 'jJt', anim: 'ny_jentik', sprite: 'ny_jentik', x: JW.c[0] + 6, y: JW.c[1] + 4, center: true, scale: 0.55 * JW.ns, depth: 31 },
+    ...simpul('jCapung', -1, -1, 'nyp_capung', 1.3), ...simpul('jBurung', 1, -1, 'nyp_burung', 1.35),
+    ...simpul('jIkan', -1, 1, 'nyp_cupang', 1.15), ...simpul('jKelelawar', 1, 1, 'nyp_kelelawar', 1.15),
+  ],
+  actors: [{ id: 'tarno', sprite: 'ny_tarno', x: JW.tarno, y: 101, scale: TS }],
+  steps,
+});
+// satu pemangsa "menyala" pada katanya: simpul + hewan muncul, garis tumbuh dari pusat
+const nyala = (word, id) => [{ at: word, show: `s_${id}`, dur: 150 }, { at: word, pop: id }, { at: word, link: ['jPusat', `s_${id}`], color: '#ffcd75' }];
+
 // pembuka bab: peta pusat (sisipan) — long: kalimat jembatan; short: pembuka khusus
 const STORY = {
   title: 'Andaikan Semua Nyamuk Hilang dari Indonesia',
@@ -421,24 +489,59 @@ const STORY = {
   sfx: true,
   captionStyle: 'keyword',
   chapters: [
-    // ================= BAB 1 — HOOK (khusus long) =================
+    // ================= BAB 1 — HOOK (khusus long; standar hook) =================
     {
       id: 'bab-1', title: 'Malam tanpa dengung', short: false,
       scenes: [
-        peta([
-          { tint: 0.5, color: MALAM, dur: 0 },
-          L('n1-1', [{ bigHook: 'ANDAIKAN TANPA NYAMUK', chips: [['ADA NYAMUK', ADA], ['vs'], ['TANPA?', TANPA]], dur: 2000 }, camL(104, 62, 1.8, 1.6, 2400)],
-            [{ at: 'lenyap', sticker: 'cool', at_: [0.78, 0.3] }]),
-        ], { transition: null, clock: 'MALAM 1', actors: [topTokoh('raka', 112, 70), topTokoh('andi', 104, 70)], walkers: 4 }),
-        puskesmas([
-          { tint: 0.18, color: MALAM, side: 'right', dur: 0 },
-          L('n1-2', [camR(78, 84, 2.2, 1.9, 900)], [{ at: 'kosong', glow: 'Br1', times: 1 }, { at: 'Raka', show: 'rakaB', dur: 200 },
-            { at: 'pulas', emote: 'rakaB', icon: 'zzz', dur: 900 }]),
-        ], { focus: 'right', clock: 'MALAM 1', actors: [{ id: 'rakaB', sprite: 'ny_raka', x: R(100), y: 101, scale: TK, hidden: true }] }),
-        kolam([
-          L('n1-3', [kanan, camR(112, 84, 2.4, 2, 900)], [{ at: 'ikan', glow: 'Bkolam', times: 1 }, { at: 'bingung', mug: 'ny_tarno_face_pusing', name: 'PAK TARNO', color: TANPA, life: 1400 }]),
-          L('n1-4', [{ bigHook: 'ANDAIKAN…', chips: [['AYO KITA LIHAT!', TANPA]], dur: 1500 }, dua, cam(110, 84, 1.2, 1200)]),
-        ], { clock: 'BULAN 3' }),
+        // 1. Kamar Raka, malam: kawanan nyamuk mengerubungi Raka → "Pop!" meletus serentak
+        hookKamar([
+          { tint: 0.3, color: MALAM, dur: 0 },
+          L('n1-1', [cam(HK.cam[0] - 8, HK.cam[1] + 1, HK.cam[2] * 1.2, 3000), { label: 'NGIIING…', x: VERT ? 104 : 100, y: VERT ? 72 : 66, bg: ADA, size: 13, dur: 0 },
+            { jump: 'hRaka', height: 1.2, times: 2 }],
+          [{ at: 'nyamuk', emote: 'hRaka', icon: 'sweat', dur: 900 }, { at: 'nyamuk', jump: 'hRaka', height: 1.2, times: 3 },
+            { at: 'mengerubungi', mug: 'ny_andi_face_kaget', name: 'PLAK!', color: '#ffcd75', life: 1200, at_: VERT ? [0.78, 0.2] : [0.86, 0.3] },
+            { at: 'mengerubungi', shake: 160 }, { at: 'mengerubungi', jump: 'hAndi', height: 1.5 },
+            { at: 'pop', poof: ['hNy*', 'hNz*'] }, { at: 'pop', strike: true }, { at: 'pop', kw: 'NYAMUK *LENYAP*' },
+            { at: 'lenyap', untag: 'hRaka' }, { at: 'lenyap', hide: 'hRaka', dur: 120 }, { at: 'lenyap', show: 'hRakaTidur', dur: 160 },
+            { at: 'lenyap', emote: 'hRakaTidur', icon: 'zzz', dur: 1100 },
+            { at: 'lenyap', mug: 'ny_raka_face_senang', name: 'RAKA', color: TANPA, life: 1300, at_: VERT ? [0.22, 0.2] : [0.14, 0.3] }]),
+        ]),
+        // 2. Ruang rawat DBD puskesmas, siang: ranjang kosong, kartu 160 RIBU+ menghitung mundur ke 0 tepat di "nol"
+        hookRawat([
+          L('n1-2', [{ label: 'RUANG DBD', x: VERT ? 112 : 47, y: VERT ? 61 : 47, bg: '#257179', size: 16, dur: 0 },
+            { counter: 'KASUS DBD SETAHUN', value: 160, unit: ' RIBU+', src: '2025 · KEMENKES' },
+            cam(RR.cam[0] + 2, RR.cam[1] + 2, RR.cam[2] * 1.1, 3600)],
+          [{ at: 0, kw: '' }, { at: 'puluh', glow: 'hr0', times: 1 }, { at: 'ribu', glow: 'hr1', times: 1 }, { at: 'kasus', glow: 'hr2', times: 1 },
+            { at: 'kasus', jump: 'yuli', height: 1.2, times: 2 }, { at: 'kasus', pop: 'hSelimut' },
+            { at: 'de be', count: 0, until: 'nol', unit: ' RIBU', final: '0', src: 'ANDAIAN', srcColor: TANPA, color: '#a7f070' },
+            { at: 'de be', clock: 'BULAN', from: 1, to: 12, until: 'nyaris' }, { at: 'nol', clock: 'TAHUN 1' },
+            { at: 'nol', emote: 'yuli', icon: 'heart', dur: 900 }]),
+          // 3. Masih di ruang rawat: musik berhenti, hitam-putih sekejap, Andi menoleh ke kamera + stiker "?"
+          L('n1-3', [{ enter: 'andi', from: 'right', to: RR.andi, dur: 520 }, cam(RR.andi - (VERT ? 4 : 18), 84, RR.cam[2] * 1.45, 700),
+            { sticker: 'party', at: VERT ? [0.72, 0.36] : [0.74, 0.34], life: 750 }],
+          [{ at: 'tunggu', music: false }, { at: 'tunggu', clear: true }, { at: 'tunggu', mono: true },
+            { at: 'tunggu', mug: 'ny_andi_face_curiga', name: 'ANDI', color: '#c4a6f7', life: 1500, at_: VERT ? [0.24, 0.2] : [0.78, 0.32] },
+            { at: 'tunggu', sticker: 'tanya', at_: VERT ? [0.8, 0.2] : [0.6, 0.3], life: 1400 }, { at: 'dulu', emote: 'andi', icon: 'question', size: 1.5, dur: 900 }]),
+        ]),
+        // 4. Kolam Pak Tarno: jaring makanan menyala sinkron kata → nyamuk hilang, garis putus, "?" tiap hewan
+        hookJaring([
+          L('n1-4', [cam(JW.cam[0], JW.cam[1], JW.cam[2] * 1.08, 3400)],
+            [...nyala('ikan', 'jIkan'), { at: 0.08, jump: 'jIkan', height: 2.5 },
+              ...nyala('capung', 'jCapung'), ...nyala('burung', 'jBurung'), ...nyala('kelelawar', 'jKelelawar'),
+              { at: 'mereka', poof: ['jNy', 'jJt'] }, { at: 'mereka', emote: 'jPusat', icon: 'question', size: VERT ? 1.8 : 2.4, dur: 1300 },
+              { at: 'makan', unlink: true, sfx: 'buzz' },
+              ...['jIkan', 'jCapung', 'jBurung', 'jKelelawar'].map(id => ({ at: 'makan', emote: id, icon: 'question', size: VERT ? 1.3 : 1.6, dur: 1100 })),
+              { at: 'makan', mug: 'ny_tarno_face_pusing', name: 'PAK TARNO', color: '#a7f070', life: 1500, at_: VERT ? [0.15, 0.37] : [0.09, 0.44] },
+              { at: 'apa', jump: 'tarno', height: 2 }]),
+        ]),
+        // 5. Peta Kampung Rawa Indah, pagi: garis belah turun, judul sekali, Andi melambai (tanpa jam)
+        petaBelah([
+          L('n1-5', [{ music: true }, { focus: 'both', dur: 600 }, cam(96, 62, VERT ? 1.5 : 1.3, 1800), camR(96, 62, VERT ? 1.5 : 1.3, VERT ? 1.5 : 1.3, 1800),
+            { bigHook: 'ANDAIKAN TANPA NYAMUK', chips: [['ADA NYAMUK', ADA], ['vs'], ['TANPA?', TANPA]], chipSize: VERT ? 20 : undefined, dur: 1300, keep: true, dim: 0.3 }],
+          [{ at: 0, kw: '' }, { at: 'ayo', jump: 'andiA', height: 4, times: 2 }, { at: 'ayo', jump: 'andiB', height: 4, times: 2 },
+            { at: 'ayo', mug: 'ny_andi_face_senang', name: 'ANDI', color: '#c4a6f7', life: 2400, at_: VERT ? [0.5, 0.74] : [0.86, 0.74] },
+            VERT ? { at: 'lihat', focus: 'right', dur: 420 } : { at: 'lihat', emote: 'andiB', icon: 'exclaim', dur: 900 }]),
+        ], { transition: 'swipe', focus: 'left', endPause: 600, actors: [{ ...topTokoh('andi', 108, 72), id: 'andiA' }, { ...topTokoh('andi', R(108), 72), id: 'andiB' }] }),
       ],
     },
     // ================= BAB 2 — KAMPUNG RAWA INDAH (khusus long) =================
@@ -446,7 +549,8 @@ const STORY = {
       id: 'bab-2', title: 'Kampung Rawa Indah', short: false,
       scenes: [
         peta([
-          L('n2-j', [camL(96, 60, 1.2, 1.1, 1800)], [{ at: 'rawa', glow: 'Asw4', times: 1 }]),
+          // tanda kilas balik (hook = kilas maju): jam "<< KILAS BALIK" lalu kembali ke awal cerita (NOVEMBER)
+          L('n2-j', [camL(96, 60, 1.2, 1.1, 1800), { clock: 'KILAS BALIK', prefix: '<< ' }], [{ at: 0.05, sfx: 'tick', vol: 0.6 }, { at: 'rawa', glow: 'Asw4', times: 1 }, { at: 'rawa', clock: 'NOVEMBER' }]),
           L('n2-1', [camL(40, 88, 2.2, 1.8, 900)], [{ at: 'sawah', camera: { x: 160, y: 96, zoom: VERT ? 1.8 : 2.2 }, dur: 900 },
             { at: 'rawa', camera: { x: 34, y: 92, zoom: VERT ? 1.8 : 2.2 }, dur: 900 }, { at: 'selokan', camera: { x: 96, y: 48, zoom: VERT ? 2 : 2.4 }, dur: 900 },
             { at: 'selokan', label: 'SELOKAN', x: 96, y: 40, bg: NAVY, size: 13, dur: 0 }]),
@@ -466,7 +570,7 @@ const STORY = {
           L('n2-11', [{ untag: 'tarno' }, camL(26, 46, 2.4, 2, 1100)], [{ at: 'Yuli', tag: 'yuli', text: 'BIDAN YULI', color: '#38b764' }, { at: 'puskesmas', glow: 'Apusk', times: 2 }]),
           L('n2-12', [{ untag: 'yuli' }, camL(104, 56, 2.4, 2, 1000), { tint: 0.5, color: MALAM, dur: 1400 }], [{ at: 0, move: 'andi', to: 108, toY: 70, dur: 2600, follow: true },
             { at: 'Andi', tag: 'andi', text: 'ANDI', color: '#5d3fa6' }, { at: 'menginap', clock: 'MALAM' }]),
-        ], { clock: 'NOVEMBER', walkers: 12, actors: [topTokoh('raka', 110, 70), topTokoh('ningsih', 100, 70), topTokoh('tarno', 140, 68),
+        ], { walkers: 12, actors: [topTokoh('raka', 110, 70), topTokoh('ningsih', 100, 70), topTokoh('tarno', 140, 68),
           topTokoh('yuli', 26, 50), topTokoh('andi', 96, 30), { id: 'rakaD', sprite: 'ny_raka', x: -40, y: 50, scale: 0.42, hidden: true }] }),
         kamar([
           { tint: 0.45, color: MALAM, dur: 0 },
