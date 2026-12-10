@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:46:17+00:00",
+ "updated": "2026-12-10T02:48:15+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Gerbang A ulang hook Bab 1 LULUS (4 saran)",
+   "state": "working",
+   "task": "Gerbang B bab-1 hook tanpa-nyamuk",
    "video": "tanpa-nyamuk",
-   "progress": null,
-   "since": "2026-12-10T02:22:04+00:00"
+   "progress": 0.1,
+   "since": "2026-12-10T02:48:15+00:00"
   },
   {
    "id": "visual-animasi",
@@ -46,9 +46,9 @@
   {
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
-   "stage": "ok-animasi",
-   "note": "11 bab animasi jadi (draf tanpa suara) · render draf berjalan",
-   "since": "2026-12-09T13:23:53+00:00"
+   "stage": "gerbang-b",
+   "note": "Cakra cek hook Bab 1",
+   "since": "2026-12-10T02:48:15+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -178,16 +178,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:53:48+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset fakta selesai, menulis riset.md"
-  },
-  {
-   "t": "2026-12-08T14:54:47+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset fakta Borobudur selesai, menulis skema"
-  },
   {
    "t": "2026-12-08T14:55:03+00:00",
    "agent": "riset-naskah",
@@ -377,6 +367,16 @@
    "t": "2026-12-10T02:46:17+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Bab 1 hook tanpa-nyamuk dianimasi ulang (draf, tanpa VO)"
+  },
+  {
+   "t": "2026-12-10T02:48:15+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B bab-1 hook tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-10T02:48:15+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: gerbang-b — Cakra cek hook Bab 1"
   }
  ]
 }
