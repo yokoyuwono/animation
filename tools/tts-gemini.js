@@ -22,7 +22,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function synth(voice, text) {
   for (let i = 0; i < 6; i++) {
-    const r = await fetch(`${API}/models/${MODEL}:generateContent`, { method: 'POST', headers, body: JSON.stringify({
+    const r = await fetch(`${API}/models/${MODEL}:generateContent`, { method: 'POST', headers, signal: AbortSignal.timeout(60000), body: JSON.stringify({
       contents: [{ parts: [{ text: STYLE ? `${STYLE}\n${text}` : text }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
     }) });
