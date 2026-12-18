@@ -28,7 +28,7 @@ async function synth(voice, text) {
     }) });
     if (r.ok) {
       const part = (await r.json()).candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-      if (part) return Buffer.from(part.inlineData.data, 'base64');
+      if (part) return { buf: Buffer.from(part.inlineData.data, 'base64'), wav: /wav/i.test(part.inlineData.mimeType || '') };
     } else if (r.status !== 429 && r.status < 500) {
       throw new Error(`${r.status} ${await r.text()}`);
     } else {
@@ -53,10 +53,13 @@ async function synth(voice, text) {
   }
   const lines = JSON.parse(fs.readFileSync(linesFile, 'utf8'));
   fs.mkdirSync(outDir, { recursive: true });
-  const tmp = path.join(os.tmpdir(), `gemini-tts-${process.pid}.pcm`);
+  const tmp = path.join(os.tmpdir(), `gemini-tts-${process.pid}.bin`);
   for (const [id, text] of lines) {
-    fs.writeFileSync(tmp, await synth(a, text));
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', tmp, '-ar', '44100', '-b:a', '128k', path.join(outDir, `${id}.mp3`)]);
+    const { buf, wav } = await synth(a, text);
+    fs.writeFileSync(tmp, buf);
+    // Gemini kadang mengirim WAV (berheader), kadang PCM mentah 24 kHz. Salah baca = bunyi kresek.
+    const input = wav ? ['-i', tmp] : ['-f', 's16le', '-ar', '24000', '-ac', '1', '-i', tmp];
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...input, '-ar', '44100', '-b:a', '128k', path.join(outDir, `${id}.mp3`)]);
     console.log('->', id);
   }
   fs.rmSync(tmp, { force: true });
