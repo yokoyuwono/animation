@@ -49,6 +49,9 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
   angka cerita diberi label ilustrasi; fakta harus dicek ke sumber resmi sebelum publikasi.
 
 ## Alur membuat video baru
+0. **Setelah ide disetujui pemilik: buat SEMUA aset art dulu** (tokoh/cast sheet, peta, adegan dekat, prop, ikon; HD) → lembar `renders/aset_<nama>.png`
+   → minta persetujuan pemilik (revisi/lanjut). Tiap tahap selesai selalu minta persetujuan pemilik sebelum lanjut.
+   Suara: Gemini TTS pay-as-you-go (`NODE_USE_ENV_PROXY=1 node tools/tts-gemini.js Charon audio/<nama>/raw <lines.json>`, tanpa `--style`) bila kredit ElevenLabs habis.
 1. Riset fakta terbaru (web search) → tulis narasi & skema per bab → minta persetujuan pemilik.
 2. Tulis `stories/<nama>.js` (salin pola `paylater.js`), daftarkan di `index.html` (STORIES + `<option>`).
 3. **Animasi dulu, suara belakangan (hemat kredit):** kalimat tanpa VO otomatis memakai tempo perkiraan Fikri (±60 ms/huruf `speak`)

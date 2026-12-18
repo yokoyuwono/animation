@@ -16,7 +16,10 @@ Status kerja dilaporkan lewat skill `studio-status` (id agen: `visual-animasi`; 
 - Naskah `stories/<nama>.naskah.md`, skema `.plan.md`, dan laporan `.review.md` (temuan yang harus diperbaiki).
 - Pola terbaru: `stories/indonesia-2045.js` (HD, vSwap, vLow, only long/short). Pola klasik: `stories/paylater.js`.
 
-## 0. Cast sheet (wajib, setelah naskah lulus Gerbang A, sebelum animasi)
+## 0. Lembar aset & cast sheet (wajib, LANGSUNG setelah pemilik menyetujui IDE, sebelum naskah/animasi)
+- Buat SEMUA aset art yang diperlukan ide itu sekaligus: tokoh (cast sheet), tempat pusat/peta, adegan dekat (ruang/latar), benda & prop kunci, ikon/stiker, kartu angka. Semua versi HD (gaya `src/sprites-hd*.js`), Andi pakai sprite `andi` tetap.
+- Lembar aset `tools/aset-<nama>.html` → `renders/aset_<nama>.png` (+ `renders/cast_<nama>.png`). Cakra cek, lalu Sutradara minta persetujuan pemilik. Revisi sampai disetujui.
+- Animasi hanya memakai aset yang sudah disetujui; aset baru di tengah jalan wajib ditunjukkan ke pemilik dulu.
 - Gaya gabungan: **gaya peta** (tampak atas, tokoh kecil) + **side view** (adegan dekat tampak samping, tokoh besar, porsi utama).
 - Sprite tokoh di `src/sprites-<nama>.js` (kunci berawalan unik), lembar di `tools/cast-<nama>.html` → `renders/cast_<nama>.png` (1920 lebar).
 - Isi per tokoh: diam, jalan 2–3 frame, lari, duduk; 3–4 ekspresi wajah; versi tampak atas; palet judul (A vs B); perbandingan tinggi.

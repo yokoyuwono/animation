@@ -23,16 +23,19 @@ menjaga urutan gerbang, dan melapor singkat ke pemilik.
 ## Alur & gerbang
 
 ```
-Rina: ide → riset → skema → naskah
+Rina: ide                           → PEMILIK setuju ide
+  → Vino: SEMUA aset art (lembar aset) → Cakra cek → PEMILIK setuju aset / revisi
+  → Rina: riset → skema → naskah
   → Cakra: Gerbang A (naskah)        → PEMILIK setuju naskah
-  → Vino: animasi per bab (tanpa suara)
+  → Vino: animasi per bab (tanpa suara, hanya pakai aset yang sudah disetujui)
   → Cakra: Gerbang B (animasi)       → PEMILIK review animasi
-  → Vino: suara ElevenLabs → render long + short
+  → Vino: suara (Gemini TTS `tools/tts-gemini.js`, suara Charon; ElevenLabs bila kredit ada) → render long + short
   → Cakra: Gerbang C (render)
   → Kara: thumbnail + teks unggahan + paket
   → Cakra: Gerbang D (cover & copy)  → PEMILIK pilih & unggah
 ```
 - Hasil PERBAIKI dikembalikan ke agen pembuatnya, lalu dicek ulang di gerbang yang sama.
+- **Tiap tahap selesai → minta persetujuan pemilik dulu** (revisi atau lanjut). Tidak lanjut ke tahap berikutnya tanpa jawaban pemilik.
 - Kredit ElevenLabs (suara/gambar) hanya dipakai setelah pemilik setuju.
 - Agen tidak bicara langsung dengan pemilik. Sutradara meringkas dalam gaya jawab singkat (lihat `CLAUDE.md`).
 
