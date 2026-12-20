@@ -6,6 +6,7 @@
            el-v4      -> fal-ai/elevenlabs/tts/eleven-v4 (suara: voice_id, mis. Fikri uzkxbhFCx9Ni2LANf1zB)
            el-v3      -> fal-ai/elevenlabs/tts/eleven-v3
            el-turbo   -> fal-ai/elevenlabs/tts/turbo-v2.5
+           gemini     -> fal-ai/gemini-tts (suara Gemini: Charon, Orus, Iapetus, ...)
     lines.json = [["n1-1", "teks ucapan"], ...]  -> <out-dir>/<id>.mp3 per kalimat
 """
 import json, os, subprocess, sys, time, urllib.request
@@ -15,6 +16,7 @@ ENDPOINT = {
     'el-v4': 'fal-ai/elevenlabs/tts/eleven-v4',
     'el-v3': 'fal-ai/elevenlabs/tts/eleven-v3',
     'el-turbo': 'fal-ai/elevenlabs/tts/turbo-v2.5',
+    'gemini': 'fal-ai/gemini-tts',
 }
 
 args = sys.argv[1:]
@@ -27,7 +29,7 @@ lines = json.load(open(lines_file))
 
 
 def call(text):
-    body = {'text': text, 'voice': voice}
+    body = {'prompt': text, 'voice': voice} if model == 'gemini' else {'text': text, 'voice': voice}
     if model == 'xai':
         body['language'] = lang
     req = urllib.request.Request(f'https://fal.run/{ENDPOINT[model]}', data=json.dumps(body).encode(),
