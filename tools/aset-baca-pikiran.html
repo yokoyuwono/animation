@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Aset: Andaikan Semua Orang Bisa Baca Pikiran</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#1a1c2c}canvas{display:block}</style>
 <script src="../lib/phaser.min.js"></script>
 <script src="../src/sprites.js"></script><script src="../src/sprites-map.js"></script><script src="../src/sprites-faces.js"></script>
@@ -12,8 +12,8 @@
 //   node tools/thumbnail.js tools/aset-baca-pikiran.html aset renders/aset_baca-pikiran.png 1920 1080
 //   node tools/thumbnail.js tools/aset-baca-pikiran.html cast renders/cast_baca-pikiran.png 1920 1080
 (async () => {
-  try { await document.fonts.load('700 20px "Pixelify Sans"'); await document.fonts.load('500 20px "Pixelify Sans"'); await document.fonts.load('16px "Press Start 2P"'); } catch (e) {}
-  const cast = location.hash === '#cast', TOTAL = cast ? 3080 : 4560;
+  try { await document.fonts.load('20px VT323'); await document.fonts.load('16px "Press Start 2P"'); } catch (e) {}
+  const cast = location.hash === '#cast', TOTAL = cast ? 3460 : 4560;
   const cv = document.getElementById('c'); cv.height = TOTAL; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
   const T = {}, scene = { textures: { exists: k => !!T[k],
     createCanvas: (k, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; T[k] = { cv: c, getContext: () => c.getContext('2d'), refresh() {}, getSourceImage: () => c }; return T[k]; }, get: k => T[k] },
@@ -21,22 +21,24 @@
   buildPetaHDTextures(scene); buildDekatHDTextures(scene); buildNyamukTextures(scene); buildPikiranTextures(scene);
   [0, 1, 2].forEach(f => { const c = nyGridToCanvas(makeTokohHD('andi', f)); T[`andi_hd_${f}`] = { cv: c, getSourceImage: () => c }; });
   const src = k => { const t = T[`${k}_hd`] || T[k.replace(/_([012])$/, '_hd_$1')] || T[k]; if (!t) throw new Error('sprite kosong: ' + k); return t.getSourceImage(); };
-  const F = (s, w = 500) => `${w} ${s}px "Pixelify Sans", monospace`;
+  const F = (s, w = 500) => w > 600 ? `${Math.round(s * 0.66)}px "Press Start 2P"` : `${Math.round(s * 1.22)}px VT323, monospace`;   // huruf B/G & 5/S jelas beda
   const txt = (t, X, Y, s, col = '#f4f4f4', w, al = 'left') => { x.font = F(s, w); x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y); x.textAlign = 'left'; };
   const img = (k, X, Y, s, flip) => { const c = src(k); if (flip) { x.save(); x.translate(X + c.width * s, Y); x.scale(-1, 1); x.drawImage(c, 0, 0, c.width * s, c.height * s); x.restore(); } else x.drawImage(c, X, Y, c.width * s, c.height * s); return c; };
   const kaki = (k, X, Y, s, flip) => { const c = src(k); img(k, Math.round(X - c.width * s / 2), Y - c.height * s, s, flip); };         // X tengah, Y telapak
   const kotak = (X, Y, w, h, c = 'rgba(0,0,0,.22)') => { x.fillStyle = c; x.fillRect(X, Y, w, h); };
-  const judul = (t, sub, Y) => { txt(t, 40, Y, 38, '#ffcd75', 700); x.font = F(38, 700); const w = x.measureText(t).width; if (sub) txt(sub, 60 + w, Y, 22, '#b8c4dc'); };
+  const judul = (t, sub, Y) => { txt(t, 40, Y, 38, '#ffcd75', 700); x.font = F(38, 700); const w = x.measureText(t).width; if (sub) txt(sub, 64 + w, Y, 22, '#b8c4dc'); };
   const label = (t, X, Y, bg, s = 24) => { x.font = `${s}px "Press Start 2P"`; const w = x.measureText(t).width; x.fillStyle = bg; x.fillRect(X, Y, w + 24, s + 20); x.fillStyle = '#fff'; x.fillText(t, X + 12, Y + s + 12); return w + 24; };
   // balon berteks: (X,Y) = titik ujung gelembung (di atas kepala), s = piksel per sel
   const balon = (t, X, Y, s, o = {}) => {
-    const [w, h] = o.isi ? [30, 24] : bpUkuranTeks(t), P = bpBalon(w, h, o), key = '_b' + Math.random(); P.toTexture(scene, key);
+    const [w, h] = o.kosong || (o.isi) ? o.kosong || [30, 24] : bpUkuranTeks(t), P = bpBalon(w, h, o), key = '_b' + Math.random(); P.toTexture(scene, key);
     const c = T[key].cv, dir = o.ekor ?? -1, tip = Math.round(P.W / 2) + dir * (Math.min(10, w / 4) + 9), bx = X - tip * s, by = Y - P.H * s; x.drawImage(c, bx, by, P.W * s, P.H * s);
     if (t) { x.font = `${8 * s}px "Press Start 2P"`; x.fillStyle = o.warna || '#3a2570'; x.textAlign = 'center'; t.split('\n').forEach((b, i) => x.fillText(b, bx + (P.W * s) / 2 + s / 2, by + (9 + 8 + i * 11) * s)); x.textAlign = 'left'; }
     return [bx, by, P.W * s, P.H * s];
   };
   // ucapan: kotak krem bersudut (gaya kotak dialog mesin) + ekor segitiga
-  const ucap = (t, X, Y, s, tx) => { const b = t.split('\n'), fs = 8 * s; x.font = `${fs}px "Press Start 2P"`; const w = Math.max(...b.map(v => x.measureText(v).width)) + 32, h = b.length * (fs + 8) + 22; x.fillStyle = '#8b5a2b'; x.fillRect(X - 5, Y - 5, w + 10, h + 10); for (let i = 0; i < 5; i++) x.fillRect(tx - 14 + i * 4, Y + h + 5 + i * 4, 28 - i * 8 + 4, 4); x.fillStyle = '#f4e4c1'; x.fillRect(X, Y, w, h); x.fillRect(tx - 9, Y + h, 22, 6); x.fillStyle = '#1a1c2c'; b.forEach((v, i) => x.fillText(v, X + 16, Y + 16 + fs + i * (fs + 8) - 2)); };
+  const ucap = (t, X, Y, s, tx, ty) => { const b = t.split('\n'), fs = 8 * s; x.font = `${fs}px "Press Start 2P"`; const w = Math.max(...b.map(v => x.measureText(v).width)) + 32, h = b.length * (fs + 8) + 22, ax = Math.min(X + w - 34, Math.max(X + 24, tx - 50)), ay = Y + h; // ekor menunjuk (tx,ty)
+    x.fillStyle = '#8b5a2b'; x.fillRect(X - 5, Y - 5, w + 10, h + 10); const ekor = (c, d) => { x.fillStyle = c; for (let y = ay; y < ty - d; y += 4) { const k = (y - ay) / (ty - ay), l = 26 * (1 - k); x.fillRect(Math.round((ax + (tx - ax) * k - l / 2 + d / 2) / 4) * 4, y, Math.max(4, Math.round((l - d) / 4) * 4), 4); } }; ekor('#8b5a2b', 0);
+    x.fillStyle = '#f4e4c1'; x.fillRect(X, Y, w, h); ekor('#f4e4c1', 10); x.fillStyle = '#1a1c2c'; b.forEach((v, i) => x.fillText(v, X + 16, Y + 16 + fs + i * (fs + 8) - 2)); };
   const gr = x.createLinearGradient(0, 0, 1920, 0); gr.addColorStop(0, '#2b1d48'); gr.addColorStop(1, '#14363d'); x.fillStyle = gr; x.fillRect(0, 0, 1920, TOTAL);
   const kepala = (a, b) => { txt(a, 40, 70, 56, '#ffcd75', 700); txt(b, 40, 112, 24, '#dfe6f4'); x.fillStyle = '#ef7d57'; x.fillRect(1180, 36, 340, 56); x.fillStyle = '#7a4fd0'; x.fillRect(1540, 36, 340, 56); x.fillStyle = '#73eff7'; x.fillRect(1540, 84, 340, 8); x.fillStyle = '#b13e53'; x.fillRect(1180, 84, 340, 8); x.font = '17px "Press Start 2P"'; x.textAlign = 'center'; x.fillStyle = '#1a1c2c'; x.fillText('PIKIRAN RAHASIA', 1350, 70); x.fillStyle = '#fff'; x.fillText('PIKIRAN TERBUKA', 1710, 70); x.textAlign = 'left'; };
   const adegan = (latar, X, Y, ox, oy, s, w, h, gambar) => { x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.drawImage(src(latar), X - ox * s, Y - oy * s, 320 * s, 180 * s); gambar((a) => X + (a - ox) * s, (b) => Y + (b - oy) * s, s); x.restore(); x.strokeStyle = '#f4f4f4'; x.lineWidth = 4; x.strokeRect(X, Y, w, h); };
@@ -51,8 +53,8 @@
       [[`${d}_0`, 'diam'], [`${d}_1`, 'jalan A'], [`${d}_2`, 'jalan B'], [`${n}_lari_1`, 'lari A'], [`${n}_lari_2`, 'lari B'], [`${n}_duduk`, 'duduk']].forEach(([key, lab], i) => { const X = 370 + i * 148; if (lab === 'duduk') kaki('bp_kursi_plastik', X, y + 170, 4); kaki(key, X, y + 170, 4); txt(lab, X, y + 194, 18, '#b8c4dc', 500, 'center'); });
       BP_EKSPRESI.forEach((ex, i) => { const X = 370 + i * 148; kaki(`${n}_${ex}`, X, y + 356, 3); txt(ex === 'tenang' ? 'sok tenang' : ex === 'panik' ? 'panik/malu' : ex, X, y + 376, 18, '#b8c4dc', 500, 'center'); });
       x.fillStyle = '#4a9a4a'; x.fillRect(910, y + 214, 262, 142); x.fillStyle = '#d6c79a'; x.fillRect(910, y + 310, 262, 26); kaki(k === 'wati' ? 'warung_top' : 'rumah_top_' + r % 4, 965, y + 312, 2); kaki('pohon_top', 1050, y + 306, 2); kaki(`${d}_0`, 1090, y + 334, 1); kaki(`${d}_1`, 1128, y + 334, 1); txt('versi peta', 1041, y + 376, 18, '#b8c4dc', 500, 'center');
-      BP_EKSPRESI.forEach((ex, i) => { const X = 1206 + (i % 4) * 172; kotak(X, y + 60, 164, 212, ['#8a4030', '#5a2f8a', '#2f6a78', '#3a5a9a'][i]); x.drawImage(src(`${n}_face_${ex}`), X + 5, y + 74, 154, 196); txt(ex === 'tenang' ? 'sok tenang' : ex === 'panik' ? 'panik / malu' : ex, X + 82, y + 300, 22, '#f4f4f4', 700, 'center'); });
-      txt(k === 'andi' ? 'wajah besar: andi yang sudah ada' : 'wajah besar 4 ekspresi', 1206, y + 44, 20, '#b8c4dc');
+      BP_EKSPRESI.forEach((ex, i) => { const X = 1206 + (i % 4) * 172; kotak(X, y + 60, 164, 212, ['#8a4030', '#5a2f8a', '#2f6a78', '#3a5a9a'][i]); x.drawImage(src(`${n}_face_${ex}`), X + 5, y + 74, 154, 196); txt(ex === 'tenang' ? 'sok tenang' : ex === 'panik' ? 'panik / malu' : ex, X + 82, y + 300, 22, '#f4f4f4', 500, 'center'); });
+      txt(k === 'andi' ? 'wajah besar khusus cerita ini: kulit = sprite, syal oranye' : 'wajah besar 4 ekspresi', 1206, y + 44, 20, '#b8c4dc');
       y += RH;
     });
     kotak(20, y, 1880, 262, 'rgba(255,255,255,.05)'); txt('Oyen', 40, y + 42, 34, '#ffcd75', 700); txt('kucing kampung gembul', 40, y + 70, 20, '#73eff7'); ['Satu-satunya yang', 'tidak berubah', 'Isi balonnya: ikan'].forEach((l, i) => txt(l, 40, y + 104 + i * 25, 18, '#dfe6f4'));
@@ -66,6 +68,10 @@
     kotak(1110, y, 790, 290, 'rgba(255,255,255,.05)'); txt('Figuran tambahan', 1130, y + 40, 30, '#ffcd75', 700);
     [['bp_ibu', 'Ibu Dimas'], ['bp_siswa', 'Siswa'], ['bp_siswi', 'Siswi'], ['bp_siswa_panik', 'baca balon'], ['bp_siswi_curiga', 'baca balon']].forEach(([k, l], i) => { kaki(/_(panik|curiga)$/.test(k) ? k : `${k}_0`, 1200 + i * 150, y + 252, 4); txt(l, 1200 + i * 150, y + 278, 18, '#dfe6f4', 500, 'center'); });
     y += 300;
+    kotak(20, y, 1880, 330, 'rgba(0,0,0,.2)'); txt('Momen hangat: Ibu Dimas', 40, y + 40, 30, '#ffcd75', 700); txt('"Sudah makan?" padahal pikirannya: Ibu kangen ngobrol', 40, y + 72, 20, '#dfe6f4');
+    [['bp_ibu_haru', 'Ibu haru'], ['bp_ibu_duduk_haru', 'duduk'], ['bp_dimas_haru', 'Dimas haru'], ['bp_dimas_duduk_haru', 'duduk']].forEach(([k, l], i) => { kaki(k, 110 + i * 150, y + 280, 4); txt(l, 110 + i * 150, y + 310, 18, '#dfe6f4', 500, 'center'); });
+    [...['haru', ...BP_EKSPRESI].map(e => ['ibu', e]), ['dimas', 'haru']].forEach(([k, e], i) => { const X = 690 + i * 200; kotak(X, y + 60, 186, 226, ['#a8584a', '#8a4030', '#5a2f8a', '#2f6a78', '#3a5a9a', '#a8584a'][i]); x.drawImage(src(`bp_${k}_face_${e}`), X + 5, y + 62, 176, 224); txt((k === 'ibu' ? 'Ibu ' : 'Dimas ') + (e === 'tenang' ? 'sok tenang' : e), X + 93, y + 312, 20, '#f4f4f4', 500, 'center'); });
+    y += 340;
     cv.dataset.h = y;
   } else {
     // ================= LEMBAR ASET =================
@@ -74,20 +80,20 @@
     const w = 912, h = 560;
     // (a) kelas
     adegan('bp_latar_kelas', 40, y, 60, 26, 4, w, h, (X, Y, s) => {
-      kaki('bp_siswi_curiga', X(90), Y(146), s); kaki('bp_siswa_senang', X(264), Y(146), s); kaki('bp_salsa_tenang', X(212), Y(154), s); kaki('bp_dimas_panik', X(142), Y(154), s);
+      kaki('bp_siswi_curiga', X(90), Y(146), s); kaki('bp_siswa_senang', X(264), Y(146), s); kaki('bp_salsa_panik', X(212), Y(154), s); kaki('bp_dimas_tenang', X(142), Y(154), s);
       kaki('bp_meja_siswa', X(90), Y(164), s); kaki('bp_meja_siswa', X(264), Y(164), s);
-      ucap('Hai, biasa\naja kok.', X(63), Y(74), 2.5, X(116)); balon('JANTUNG\nTOLONG DIAM', X(158), Y(112), 4, { ekor: -1 });
+      ucap('Hai, biasa\naja kok.', X(63), Y(72), 2.5, X(135), Y(114)); balon('JANTUNG\nTOLONG DIAM', X(158), Y(112), 4, { ekor: -1 });
     });
     // (b) warung
     adegan('bp_latar_warung', 968, y, 62, 22, 4, w, h, (X, Y, s) => {
       kaki('bp_wati_curiga', X(240), Y(116), s); kaki('bp_konter', X(196), Y(162), s); kaki('bp_toples', X(268), Y(113), s); kaki('bp_toples', X(284), Y(113), s);
       kaki('bp_dimas_tenang', X(140), Y(158), s);
-      ucap('Bayar besok\nya, Bu.', X(64), Y(76), 2.5, X(120)); balon('BESOK ITU\nKONSEP', X(158), Y(116), 4, { ekor: -1 });
+      ucap('Bayar besok\nya, Bu.', X(64), Y(74), 2.5, X(132), Y(119)); balon('BESOK ITU\nKONSEP', X(158), Y(116), 4, { ekor: -1 });
     });
     ['a. Dimas menyapa Salsa, satu kelas ikut membaca', 'b. Ngutang di warung, Bu Wati sudah tahu'].forEach((t, i) => txt(t, 40 + i * 928, y + h + 32, 24, '#dfe6f4')); y += h + 56;
     // (c) Oyen
     adegan('bp_latar_gang', 40, y, 46, 62, 4, w, 460, (X, Y, s) => {
-      kaki('bp_gito_foil', X(80), Y(168), s); kaki('bp_salsa_foil', X(136), Y(168), s); kaki('bp_oyen_duduk', X(232), Y(171), 3);
+      kaki('bp_gito_foil_panik', X(74), Y(170), s); kaki('bp_salsa_foil_panik', X(140), Y(170), s); balon('', X(74), Y(116), 4, { gaya: 'kosong', kosong: [24, 9], ekor: 0 }); kaki('bp_oyen_duduk', X(232), Y(171), 3);
       balon('ikan', X(236), Y(140), 4, { ekor: 1 });
     });
     txt('c. Semua orang takut berpikir. Oyen tetap: ikan.', 40, y + 492, 24, '#dfe6f4');
@@ -107,7 +113,7 @@
     // tren menutup balon
     kotak(20, y, 1880, 330); txt('Tren baru di kampung: menutup pikiran', 40, y + 40, 28, '#ffcd75', 700);
     [['bp_siswa_panik', 'kresek'], ['bp_wati_tenang', 'kresek']].forEach(([k], i) => { const X = 150 + i * 220; kaki(k, X, y + 296, 3); kaki('bp_balon_kresek', X + 20, y + 178, 2.0); }); txt('balon ditutup kresek', 270, y + 322, 20, '#dfe6f4', 500, 'center');
-    ['dimas', 'salsa', 'gito', 'guru', 'andi'].forEach((k, i) => { kaki(`bp_${k}_foil`, 580 + i * 130, y + 296, 4); }); txt('helm foil dipakai', 840, y + 322, 20, '#dfe6f4', 500, 'center');
+    ['dimas_foil_panik', 'salsa_foil_panik', 'wati_foil_panik', 'gito_foil_tegang', 'guru_foil_panik', 'andi_foil_tegang'].forEach((k, i) => { kaki(`bp_${k}`, 545 + i * 124, y + 296, 4); }); txt('helm foil: panik dan tegang', 840, y + 322, 20, '#dfe6f4', 500, 'center');
     [['bp_guru_tenang', 1330], ['bp_dimas_panik', 1560], ['bp_salsa_senang', 1770]].forEach(([k, X], i) => { kaki(k, X, y + 296, 3); kaki(['bp_balon_kosong', 'bp_balon_tanya', 'bp_balon_hati'][i], X + 24, y + 176, 2); }); txt('kosong', 1330, y + 322, 20, '#dfe6f4', 500, 'center'); txt('bingung', 1560, y + 322, 20, '#dfe6f4', 500, 'center'); txt('ketahuan naksir', 1770, y + 322, 20, '#dfe6f4', 500, 'center');
     y += 390;
     // ---- peta
@@ -115,7 +121,7 @@
     const pc = document.createElement('canvas'); pc.width = 960; pc.height = 540; const px = pc.getContext('2d', { willReadFrequently: true }); px.imageSmoothingEnabled = false; px.setTransform(5, 0, 0, 5, 0, 0);
     Movie.prototype.drawMap.call({}, px, BP_PETA.map, 0, 192); px.setTransform(1, 0, 0, 1, 0, 0); Movie.prototype.hdTexture.call({}, px, 960, 540);
     const tp = (k, X, Y, s = 2) => { const c = src(k); px.drawImage(c, Math.round(X * 5 - c.width * s / 2), Y * 5 - c.height * s, c.width * s, c.height * s); };
-    const ORG = [['andi_0', 80, 61], ['bp_dimas_1', 108, 61], ['bp_salsa_2', 121, 61], ['bp_wati_0', 50, 92], ['bp_gito_1', 112, 92], ['bp_guru_0', 48, 44], ['bp_siswa_1', 82, 34], ['bp_siswi_2', 24, 46], ['bp_ibu_0', 158, 62], ['bp_oyen_duduk', 62, 74], ['bp_siswa_2', 134, 74]];
+    const ORG = [['andi_0', 80, 61], ['bp_dimas_1', 108, 61], ['bp_salsa_2', 121, 61], ['bp_wati_0', 49, 92], ['bp_gito_1', 112, 92], ['bp_guru_0', 48, 44], ['bp_siswa_1', 82, 34], ['bp_siswi_2', 24, 46], ['bp_ibu_0', 158, 62], ['bp_oyen_duduk', 62, 74], ['bp_siswa_2', 134, 74]];
     [...BP_PETA.benda.map(b => [...b, 2]), ...ORG.map(b => [...b, 1])].sort((a, b) => a[2] - b[2]).forEach(b => tp(...b));
     [['hati', 110, 52], ['ikan', 63, 66], ['nasi', 114, 83]].forEach(([k, X, Y]) => tp(`bp_balon_${k}`, X + 1, Y, 1));
     x.imageSmoothingEnabled = false; x.drawImage(pc, 40, y, 1200, 675); x.strokeStyle = '#f4f4f4'; x.strokeRect(40, y, 1200, 675);
@@ -128,7 +134,7 @@
     ruang('bp_latar_kelas', 'Kelas', 0, (X, Y, s) => { kaki('bp_guru_curiga', X(262), Y(118), s); kaki('bp_meja_guru', X(268), Y(142), s); [['bp_siswi_curiga', 46], ['bp_dimas_panik', 112], ['bp_salsa_tenang', 178]].forEach(([k, a]) => { kaki(k, X(a), Y(158), s); kaki('bp_meja_siswa', X(a), Y(168), s); }); });
     ruang('bp_latar_warung', 'Warung Bu Wati', 1, (X, Y, s) => { kaki('bp_wati_senang', X(196), Y(117), s); kaki('bp_konter', X(180), Y(158), s); kaki('bp_etalase', X(118), Y(109), s); kaki('bp_toples', X(238), Y(109), s); kaki('bp_toples', X(256), Y(109), s); kaki('bp_andi_duduk', X(50), Y(166), s); });
     ruang('bp_latar_balai', 'Balai rapat RT', 2, (X, Y, s) => { kaki('bp_kipas', X(290), Y(146), s); kaki('bp_gito_senang', X(208), Y(118), s); kaki('bp_meja_rapat', X(160), Y(150), s); [['bp_wati_duduk', 60], ['bp_guru_duduk', 110], ['andi', 210], ['bp_ibu_duduk', 256]].forEach(([k, a]) => { kaki('bp_kursi_plastik', X(a), Y(168), s); kaki(k === 'andi' ? 'bp_andi_duduk' : k, X(a), Y(168), s); }); });
-    ruang('bp_latar_rumah', 'Ruang makan rumah Dimas', 3, (X, Y, s) => { kaki('bp_ibu_senang', X(110), Y(127), s); kaki('bp_dimas_curiga', X(176), Y(127), s); kaki('meja_makan', X(142), Y(168), s); kaki('bp_piring_nasi', X(78), Y(126), s); kaki('teko', X(144), Y(125), s); kaki('bp_piring_nasi', X(210), Y(126), s); });
+    ruang('bp_latar_rumah', 'Ruang makan rumah Dimas', 3, (X, Y, s) => { kaki('bp_ibu_haru', X(110), Y(127), s); kaki('bp_dimas_haru', X(176), Y(127), s); kaki('meja_makan', X(142), Y(168), s); kaki('bp_piring_nasi', X(78), Y(126), s); kaki('teko', X(144), Y(125), s); kaki('bp_piring_nasi', X(210), Y(126), s); });
     ruang('bp_latar_gang', 'Gang kampung', 4, (X, Y, s) => { kaki('bp_dimas_lari_1', X(120), Y(162), s); kaki('bp_oyen_lari_1', X(180), Y(168), s * 0.75); kaki('bp_salsa_curiga', X(236), Y(156), s); });
     { const X = 1280, Y = y + 390; kotak(X, Y, 600, rh, 'rgba(0,0,0,.22)'); txt('Perabot adegan', X + 20, Y + 40, 26, '#ffcd75', 700); [['bp_meja_siswa', 'meja siswa', 100, 150, 2], ['bp_kursi_plastik', 'kursi plastik', 250, 150, 2], ['bp_toples', 'toples', 370, 150, 2], ['bp_etalase', 'etalase', 500, 150, 2], ['bp_meja_guru', 'meja guru', 110, 280, 2], ['bp_meja_rapat', 'meja rapat', 310, 280, 1], ['bp_bangku', 'bangku', 515, 280, 1]].forEach(([k, t, a, b, s]) => { kaki(k, X + a, Y + b, s === 1 ? 1.5 : s); txt(t, X + a, Y + b + 28, 18, '#dfe6f4', 500, 'center'); }); }
     y += 830;

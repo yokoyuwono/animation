@@ -60,11 +60,30 @@ function bpTepi(g, ink = HD_INK) {
 const bpGadis = key => ['skirt', 'dress'].includes((HD_LOOK[key] || {}).legs);
 const bpKulit = key => { const c = (CHARACTERS[key].colors || {}).S; return c && c !== PALETTE.S ? c : HD_SKIN[HD_LOOK[key].skin] || HD_SKIN.light; };
 
+const bpHatiKecil = (G, x, y) => ['.#.#.', '#####', '#####', '.###.', '..#..'].forEach((r, j) => [...r].forEach((v, i) => { if (v === '#') G.px(x + i, y + j, '#7a4fd0'); }));
+// lepas lengan yang menggantung, lalu gambar ulang sesuai pose
+function bpTangan(g, key, pose) {
+  const G = bpAlat(g), c = CHARACTERS[key].colors || {}, L = HD_LOOK[key], TP = c.R, SK = bpKulit(key), gadis = bpGadis(key), hj = L.hair === 'hijab', pj = L.top === 'hoodie', y0 = hj ? 27 : 23;
+  for (let y = y0; y <= 32; y++) for (const x of [2, 3, 4, 5, 6, 7, 21, 22, 23, 24, 25]) if (!(L.hair === 'long' && y < 25) && !(L.hair === 'kuncir' && x > 23)) G.px(x, y, null);
+  if (gadis) for (let y = 28; y <= 33; y++) { const k = Math.floor((y - 28) / 3), BT = L.legs === 'dress' ? TP : c.B; G.rect(8 - k, y, 8, y, BT); G.rect(20, y, 20 + k, y, hdDark(BT, 0.2)); }
+  if (pose === 'lipat') {
+    const y = hj ? 25 : 24, T = hdDark(TP, 0.12), S = pj ? T : SK;
+    G.rect(5, y - 1, 7, y + 2, TP); G.rect(21, y - 1, 23, y + 2, hdDark(TP, 0.22));
+    G.rect(6, y + 1, 22, y + 5, HD_INK); G.rect(7, y + 2, 21, y + 2, S); G.rect(7, y + 3, 14, y + 4, S); G.rect(15, y + 3, 21, y + 4, hdDark(S, 0.16)); G.rect(18, y + 1, 21, y + 2, SK); G.rect(7, y + 3, 9, y + 4, SK); G.line(14, y + 2, 15, y + 4, HD_INK);
+  } else {
+    const T = hdDark(TP, 0.12);
+    for (const [x, a] of [[4, T], [22, hdDark(TP, 0.25)]]) { G.rect(x - 1, 19, x + 3, 26, HD_INK); G.rect(x, 21, x + 2, 25, a); G.rect(x, pj ? 20 : 19, x + 2, 21, pj ? a : SK); }
+    G.rect(4, 14, 8, 20, HD_INK); G.rect(20, 14, 24, 20, HD_INK); G.rect(5, 15, 7, 19, SK); G.rect(21, 15, 23, 19, hdDark(SK, 0.12)); G.rect(5, 15, 7, 15, hdLite(SK, 0.2)); G.px(6, 17, hdDark(SK, 0.2)); G.px(22, 17, hdDark(SK, 0.3));
+  }
+}
+
 // ---------- tokoh: sprite dasar HD + ciri khas ----------
-function bpBadan(key, frame = 0, tas = true) {
+function bpBadan(key, frame = 0, tas = true, pose) {           // pose: 'pipi' (tangan menutup pipi) | 'lipat' (tangan bersedekap)
   const g = makeTokohHD(key, frame).map(r => r.map(v => v === '.' ? null : v)), G = bpAlat(g);
   const isi = (x, y, c) => { const v = G.get(x, y); if (v && v !== HD_INK) G.px(x, y, c); };
-  if (key === 'andi') return g;
+  if (pose) bpTangan(g, key, pose);
+  if (bpGadis(key)) { const SK = bpKulit(key), kulit = [SK, hdDark(SK, 0.12), hdDark(SK, 0.16), hdDark(SK, 0.18), hdDark(SK, 0.2), hdDark(SK, 0.22), hdDark(SK, 0.25)]; for (let y = 35; y < g.length; y++) g[y].forEach((v, x) => { if (kulit.includes(v)) g[y][x] = '#2b2a36'; }); }   // langkah: sepatu, bukan betis
+  if (key === 'andi') return bpTepi(g);
   if (bpGadis(key)) {                                         // rok/daster panjang (sopan): diteruskan sampai mata kaki
     const col = CHARACTERS[key].colors, SK = HD_LOOK[key].legs === 'dress' ? col.R : col.B;
     for (let y = 34; y <= 36; y++) for (let x = 5; x <= 23; x++) G.px(x, y, x >= 22 ? hdDark(SK, 0.2) : x === 5 ? hdLite(SK, 0.15) : [10, 14, 18].includes(x) ? hdDark(SK, 0.14) : SK);
@@ -75,14 +94,17 @@ function bpBadan(key, frame = 0, tas = true) {
     [[12, 24], [11, 25], [17, 26], [18, 27], [11, 28], [16, 29]].forEach(([x, y]) => isi(x, y, '#c9ced8'));      // kemeja kusut
     G.line(14, 23, 16, 28, '#5d667c'); G.line(15, 24, 17, 28, '#4a5266'); G.rect(13, 22, 15, 23, '#4a5266');     // dasi miring
     G.rect(8, 31, 12, 31, '#f4f4f4'); G.rect(8, 32, 11, 32, '#d9dde6'); G.rect(17, 31, 20, 31, '#d9dde6'); G.rect(18, 32, 19, 32, '#c9ced8'); // ujung kemeja keluar
-    [[11, 2], [12, 1], [13, 0], [14, 0], [15, 0], [16, 0], [17, 1], [18, 1], [18, 2], [17, 2]].forEach(([x, y]) => G.rect(x - 1, y, x, y + 2, CHARACTERS.bp_dimas.colors.H)); // jambul
-    [[13, 1], [14, 1], [15, 1]].forEach(([x, y]) => G.px(x, y, '#8a5c38')); G.px(19, 2, '#33200f'); G.px(18, 3, '#33200f');
+    const H = CHARACTERS.bp_dimas.colors.H, SK = bpKulit(key);                                                    // jambul miring naik ke kanan (sama dengan wajah besar)
+    for (let y = 0; y <= 9; y++) for (let x = 3; x <= 25; x++) G.px(x, y, null);
+    G.rect(8, 7, 20, 9, SK); G.rect(6, 9, 21, 9, SK); G.rect(6, 7, 7, 11, H); G.rect(21, 7, 22, 11, '#33200f');
+    for (let x = 5; x <= 24; x++) { const a = Math.max(1, 6 - Math.round((x - 5) * 0.29)); G.rect(x, a, x, x > 22 ? 5 : 7, x > 21 ? '#3b2415' : H); if (x > 7 && x < 22) G.px(x, a + 1, '#7d5434'); }
+    for (const x of [9, 13, 17, 21]) { G.line(x, 6, x + 2, 3, '#2f1c10'); G.px(x - 1, 8, H); G.px(x - 2, 8, H); }
     if (tas) { G.line(18, 21, 8, 30, '#b13e53'); G.line(19, 21, 9, 30, '#ef7d57'); G.rect(2, 29, 9, 35, '#ef7d57'); G.rect(2, 29, 9, 31, '#c8553a'); G.rect(5, 31, 6, 32, '#ffcd75'); G.rect(9, 32, 9, 35, '#c8553a'); }
   }
   if (key === 'bp_salsa') {
     dasi(true); G.rect(23, 8, 23, 9, '#73eff7'); G.rect(24, 8, 25, 8, '#73eff7');                                   // pita
     G.px(9, 12, HD_INK); G.px(19, 12, HD_INK);                                                                    // bulu mata
-    if (tas) { G.line(21, 22, 22, 28, '#5d3fa6'); G.rect(20, 28, 27, 36, '#73eff7'); G.rect(27, 28, 27, 36, '#41a6c8'); G.rect(20, 28, 27, 28, '#c8f8fc'); G.rect(22, 31, 25, 33, '#7a4fd0'); G.px(23, 30, '#7a4fd0'); G.px(25, 30, '#7a4fd0'); G.px(23, 34, '#7a4fd0'); }
+    if (tas) { G.line(21, 22, 22, 28, '#5d3fa6'); G.rect(20, 28, 27, 36, '#73eff7'); G.rect(27, 28, 27, 36, '#41a6c8'); G.rect(20, 28, 27, 28, '#c8f8fc'); bpHatiKecil(G, 21, 30); }
   }
   if (key === 'bp_siswa' || key === 'bp_siswi') { if (key === 'bp_siswa') dasi(true); else G.rect(10, 27, 10, 27, '#c9ced8'); }
   if (key === 'bp_wati') {
@@ -111,20 +133,28 @@ function bpMuka(src, key, ex, dx = 0, dy = 0) {
   r(9, 12, 12, 14, SK); r(17, 12, 19, 14, SK); r(9, 15, 19, 15, SK); r(11, 16, 17, 17, SK);
   const merah = hdMix(SK, '#e43b44', 0.55), alis = L.hair === 'hijab' ? hdDark(SK, 0.55) : HR, kum = L.kumis;
   if (kum) { r(11, 16, 17, 16, '#5d606b'); p(14, 16, hdDark(SK, 0.2)); }
+  const keringat = (x, y, besar) => { const B = '#41a6f6'; p(x + 1, y - 1, B); r(x, y, x + 2, y + (besar ? 4 : 2), B); p(x + 1, y + (besar ? 5 : 3), B); r(x, y + 1, x, y + 2, '#e0fbff'); };
   if (ex === 'panik') {
     r(8, 11, 11, 14, K); r(17, 11, 20, 14, K); r(9, 11, 11, 14, '#ffffff'); r(17, 11, 19, 14, '#ffffff'); p(10, 13, K); p(18, 13, K);
     p(9, 9, alis); p(10, 8, alis); p(11, 8, alis); p(19, 9, alis); p(18, 8, alis); p(17, 8, alis);
     r(7, 15, 10, 16, merah); r(18, 15, 21, 16, merah);
     r(12, 17, 16, 19, K); r(13, 18, 15, 19, '#e43b44'); r(13, 17, 15, 17, '#ffffff');
-    r(23, 6, 24, 8, '#41a6f6'); p(23, 5, '#41a6f6'); p(23, 7, '#c8f0ff'); r(3, 9, 4, 10, '#41a6f6');
+    keringat(2, 5); if (L.hair !== 'kuncir') keringat(24, 5);
   } else if (ex === 'tenang') {
-    r(9, 12, 12, 12, K); r(17, 12, 20, 12, K); r(9, 13, 12, 13, '#ffffff'); r(17, 13, 20, 13, '#ffffff'); r(11, 13, 12, 13, K); r(19, 13, 20, 13, K);
-    r(9, 10, 12, 10, alis); r(17, 8, 20, 8, alis); r(8, 15, 9, 15, merah); r(19, 15, 20, 15, merah);
-    r(12, 18, 16, 18, '#8a3048'); p(17, 17, '#8a3048'); p(23, 7, '#41a6f6'); r(23, 8, 24, 9, '#41a6f6');
+    for (const x of [8, 17]) { r(x, 11, x + 4, 14, K); r(x + 1, 12, x + 3, 13, '#ffffff'); r(x + 3, 12, x + 3, 13, K); }           // mata terbuka, melirik ke samping
+    r(8, 9, 11, 9, alis); p(12, 10, alis); r(17, 9, 20, 9, alis); p(16, 10, alis);
+    r(10, 16 + (kum ? 1 : 0), 18, 19, K); r(11, 17, 17, 18, '#ffffff'); p(13, 18, '#b8c2d2'); p(15, 18, '#b8c2d2'); p(9, 16, K); p(19, 16, K);   // cengir dipaksakan
+    if (kum) r(11, 16, 17, 16, '#5d606b');
+    r(8, 15, 9, 15, merah); r(19, 15, 20, 15, merah); keringat(2, 6, true);
   } else if (ex === 'curiga') {
-    r(8, 12, 12, 12, K); r(16, 12, 20, 12, K); r(9, 13, 12, 13, '#ffffff'); r(17, 13, 20, 13, '#ffffff'); p(9, 13, K); p(10, 13, K); p(17, 13, K); p(18, 13, K); r(9, 14, 12, 14, hdDark(SK, 0.25)); r(17, 14, 20, 14, hdDark(SK, 0.25));
-    r(9, 11, 12, 11, alis); p(17, 9, alis); r(18, 8, 20, 8, alis);
-    r(12, 18, 14, 18, '#8a3048'); r(15, 17, 17, 17, '#8a3048');
+    r(8, 13, 12, 13, K); r(9, 14, 11, 14, hdDark(SK, 0.3)); r(8, 11, 10, 11, alis); r(10, 12, 13, 12, alis);                       // mata kiri menyipit, alis menekan
+    r(16, 11, 20, 14, K); r(17, 12, 19, 13, '#ffffff'); r(17, 12, 17, 13, K); r(16, 8, 18, 8, alis); r(18, 7, 20, 7, alis); p(21, 8, alis);       // mata kanan melotot, alis naik
+    r(12, 17, 16, 17, '#6a2038'); p(11, 18, '#6a2038'); p(17, 18, '#6a2038'); p(10, 19, '#6a2038');                                 // mulut melengkung turun
+  } else if (ex === 'haru') {
+    for (const x of [9, 17]) { r(x, 11, x + 2, 14, K); r(x, 11, x + 1, 12, '#ffffff'); p(x + 2, 14, '#73eff7'); p(x + 1, 14, '#73eff7'); }
+    p(8, 10, alis); p(9, 9, alis); r(10, 8, 11, 8, alis); p(20, 10, alis); p(19, 9, alis); r(17, 8, 18, 8, alis);
+    r(7, 15, 9, 16, merah); r(19, 15, 21, 16, merah); r(8, 15, 8, 18, '#73d0ff'); p(8, 15, '#ffffff');
+    r(12, 17, 16, 17, '#8a3048'); p(11, 16, '#8a3048'); p(17, 16, '#8a3048');
   } else {
     for (const x of [9, 17]) { p(x, 13, K); p(x + 1, 12, K); p(x + 2, 12, K); p(x + 3, 13, K); }
     r(9, 9, 11, 9, alis); r(18, 9, 20, 9, alis); r(7, 15, 9, 15, merah); r(19, 15, 21, 15, merah);
@@ -133,6 +163,9 @@ function bpMuka(src, key, ex, dx = 0, dy = 0) {
   if (L.kacamata) { for (const x of [8, 16]) { r(x, 11, x + 4, 11, '#333c57'); r(x, 15, x + 4, 15, '#333c57'); r(x, 11, x, 15, '#333c57'); r(x + 4, 11, x + 4, 15, '#333c57'); } r(12, 12, 16, 12, '#333c57'); }
   return bpTepi(g);
 }
+
+const bpPose = ex => ({ panik: 'pipi', curiga: 'lipat' })[ex];
+const bpTokoh = (key, ex) => bpMuka(bpBadan(key, 0, true, bpPose(ex)), key, ex);        // badan utuh berekspresi + pose tangan
 
 // ---------- duduk di kursi (tampak depan) ----------
 function bpDuduk(key, ex) {
@@ -150,21 +183,26 @@ function bpDuduk(key, ex) {
 function bpLari(key, frame = 0, ex) {
   const src = bpMuka(bpBadan(key, 0, false), key, ex), g = Array.from({ length: 40 }, () => Array(35).fill(null)), G = bpAlat(g);
   const c = CHARACTERS[key].colors || {}, L = HD_LOOK[key], BT = L.legs === 'dress' ? c.R : c.B || '#3b5dc9', SK = bpKulit(key), TP = c.R || '#b13e53';
-  const up = frame === 0 ? 0 : 1, girl = bpGadis(key), panjang = ['hoodie', 'jaket'].includes(L.top), hj = L.hair === 'hijab';
+  const up = frame === 0 || key === 'bp_gito' ? 0 : 1, girl = bpGadis(key), panjang = ['hoodie', 'jaket'].includes(L.top), hj = L.hair === 'hijab';
   const kaki = (pts, col, sepatu) => { for (let i = 0; i < pts.length - 1; i++) G.line(pts[i][0], pts[i][1] - up, pts[i + 1][0], pts[i + 1][1] - up, col, 4); const [x, y] = pts[pts.length - 1]; if (sepatu === 'belakang') G.rect(x - 2, y - 1 - up, x, y + 4 - up, '#2b2a36'); else { G.rect(x, y + 3 - up, x + 5, y + 4 - up, '#2b2a36'); G.rect(x + 2, y + 3 - up, x + 4, y + 3 - up, '#5d5c70'); } };
   const tangan = (pts, gelap) => { const T = gelap ? hdDark(TP, 0.22) : TP, S = gelap ? hdDark(SK, 0.18) : SK; G.line(pts[0][0], pts[0][1] - up, pts[1][0], pts[1][1] - up, T, 3); G.line(pts[1][0], pts[1][1] - up, pts[2][0], pts[2][1] - up, panjang ? T : S, 3); G.rect(pts[2][0], pts[2][1] - up, pts[2][0] + 2, pts[2][1] + 2 - up, S); };
   const D = hdDark(BT, 0.22), K0 = girl ? SK : BT, K1 = girl ? hdDark(SK, 0.2) : D;
-  if (frame === 1) { tangan([[8, 22], [4, 25], [6, 29]], true); kaki([[13, 30], [10, 33], [5, 33]], K1, 'belakang'); kaki([[18, 30], [24, 32], [25, 35]], K0); }
+  if (girl) {                                                                                                     // rok/daster panjang: hanya sepatu yang terlihat
+    tangan(...[[[[8, 22], [6, 26], [9, 29]]], [[[8, 22], [4, 25], [6, 29]]], [[[8, 22], [3, 23], [1, 27]]]][frame], true);
+    const [d, b] = [[[17, 37], [9, 36]], [[26, 37], [1, 34]], [[21, 37], [2, 32]]][frame];
+    G.rect(b[0], b[1] - up, b[0] + 3, b[1] + 4 - up, '#2b2a36'); G.rect(b[0], b[1] - up, b[0], b[1] + 2 - up, '#5d5c70'); G.rect(d[0], d[1] - up, d[0] + 6, d[1] + 2 - up, '#2b2a36'); G.rect(d[0] + 3, d[1] - up, d[0] + 5, d[1] - up, '#5d5c70');
+  } else if (frame === 1) { tangan([[8, 22], [4, 25], [6, 29]], true); kaki([[13, 30], [10, 33], [5, 33]], K1, 'belakang'); kaki([[18, 30], [24, 32], [25, 35]], K0); }
   else if (frame === 2) { tangan([[8, 22], [3, 23], [1, 27]], true); kaki([[17, 30], [23, 31], [21, 35]], K1); kaki([[13, 30], [9, 33], [4, 31]], K0, 'belakang'); }
   else { tangan([[8, 22], [6, 26], [9, 29]], true); kaki([[14, 30], [12, 33], [8, 34]], K1, 'belakang'); kaki([[16, 30], [18, 33], [17, 35]], K0); }
   const batas = girl ? 27 : 31;                                                                                  // badan atas, condong ke depan
   for (let y = batas; y >= 0; y--) { const o = 2 + Math.round((30 - y) / 11); for (let x = 0; x < 29; x++) { const v = src[y][x]; if (!v) continue; if (y >= (hj ? 27 : 22) && (x <= 7 || x >= 21) && !(L.hair === 'long' && y < 24)) continue; if (y - up >= 0) G.px(x + o, y - up, v); } }
-  if (girl) for (let y = 28; y <= 34; y++) { const k = y - 28; for (let x = 10 - Math.round(k * 0.7); x <= 22 + Math.round(k * 0.55); x++) G.px(x, y - up, y === 34 ? hdDark(BT, 0.3) : (x + k) % 5 === 0 ? hdDark(BT, 0.14) : x > 20 + k * 0.5 ? D : BT); }
-  if (key === 'bp_wati') [[12, 31], [19, 30], [9, 33], [22, 33]].forEach(([x, y]) => { G.rect(x - 1, y - up, x + 1, y - up, '#f7a8c4'); G.px(x, y - up, '#ffcd75'); });
+  if (girl) for (let y = 28; y <= 37; y++) { const k = y - 28, kn = [0.35, 0.95, 0.4][frame], kr = [0.8, 0.9, 1][frame], x0 = 10 - Math.round(k * kr * (k > 6 ? 0.92 : 1)), x1 = 22 + Math.round(k * kn);
+    for (let x = x0; x <= x1; x++) { if (y > 35 && x < x0 + (y - 35) * 3) continue; G.px(x, y - up, y === 37 ? hdDark(BT, 0.3) : Math.round(x - (x - 16) * k * 0.05) % 5 === 0 ? hdDark(BT, 0.14) : x > x1 - 2 ? D : x < x0 + 1 ? hdLite(BT, 0.15) : BT); } }
+  if (key === 'bp_wati') [[12, 31], [19, 30], [8, 34], [23, 34], [15, 34]].forEach(([x, y]) => { G.rect(x - 1, y - up, x + 1, y - up, '#f7a8c4'); G.px(x, y - up, '#ffcd75'); });
   if (frame === 1) tangan([[21, 22], [25, 26], [28, 22]]); else if (frame === 2) tangan([[21, 22], [22, 27], [18, 29]]); else tangan([[21, 22], [24, 26], [24, 23]]);
   if (key === 'andi') { G.line(11, 20 - up, 5, 19 - up + frame % 2, '#ef7d57', 3); G.line(5, 19 - up + frame % 2, 1, 21 - up - frame, '#ef7d57', 2); G.px(6, 20 - up, '#b13e53'); G.px(3, 20 - up, '#b13e53'); }   // ujung syal berkibar
   if (key === 'bp_dimas') { G.line(20, 21, 10, 29, '#ef7d57', 1); G.rect(3, 27 - frame, 9, 32 - frame, '#ef7d57'); G.rect(3, 27 - frame, 9, 28 - frame, '#c8553a'); G.px(6, 29 - frame, '#ffcd75'); }
-  if (key === 'bp_salsa') { G.rect(1, 25 + frame, 7, 32 + frame, '#73eff7'); G.rect(1, 25 + frame, 7, 25 + frame, '#c8f8fc'); G.rect(3, 28 + frame, 5, 30 + frame, '#7a4fd0'); G.line(9, 22, 5, 25 + frame, '#5d3fa6'); }
+  if (key === 'bp_salsa') { G.rect(1, 25 + frame, 7, 32 + frame, '#73eff7'); G.rect(1, 25 + frame, 7, 25 + frame, '#c8f8fc'); bpHatiKecil(G, 2, 27 + frame); G.line(9, 22, 5, 25 + frame, '#5d3fa6'); }
   return bpTepi(g);
 }
 
@@ -177,10 +215,12 @@ function bpHelm(G, cx, y0) {                                  // kerucut foil ku
   [[-2, 3, -6, 13], [3, 4, 1, 12], [5, 8, 8, 13]].forEach(([a, b, d, e]) => { G.line(cx + a, y0 + b, cx + d, y0 + e, '#7d8aa0'); G.line(cx + a + 1, y0 + b, cx + d + 1, y0 + e, '#ffffff'); });
 }
 function bpFoil(key, ex) {
-  const src = bpMuka(bpBadan(key), key, ex), g = Array.from({ length: 53 }, () => Array(29).fill(null));
+  const src = bpMuka(bpBadan(key, 0, true, bpPose(ex)), key, ex), g = Array.from({ length: 53 }, () => Array(29).fill(null));
   src.forEach((r, y) => r.forEach((v, x) => { if (v && !(y < 4)) g[y + 13][x] = v; }));
   const h = Array.from({ length: 53 }, () => Array(29).fill(null)); bpHelm(bpAlat(h), 14, 6); bpTepi(h);
-  h.forEach((r, y) => r.forEach((v, x) => { if (v) g[y][x] = v; })); return bpTepi(g);
+  h.forEach((r, y) => r.forEach((v, x) => { if (v) g[y][x] = v; }));
+  if (ex) { const G = bpAlat(g), B = '#41a6f6'; for (const x of [1, 26]) { G.px(x, 24, B); G.rect(x - 1, 25, x + 1, 27, B); G.px(x - 1, 25, '#e0fbff'); } }              // keringat di bawah helm
+  return bpTepi(g);
 }
 
 // ---------- wajah besar 44x56 ----------
@@ -193,8 +233,11 @@ const BP_ANDI_WAJAH = { tenang: 'grin', panik: 'panic', curiga: 'sus', senang: '
 function bpWajah(k, ex) {
   const andi = k === 'andi', o = andi ? { hair: '#1a1c2c', shirt: '#7a3b8f', style: 'spiky', acc: ['goggles'], accColor: '#73eff7', accColor2: '#5d3a1a', face: BP_ANDI_WAJAH[ex] } : { ...BP_WAJAH[k], face: 'kosong' };
   const f = makePortrait(o), pal = { ...PALETTE, x: '#e43b44', ...f.colors };
-  if (!andi) pal.S = bpKulit(`bp_${k}`);
-  const g = f.rows.map(r => [...r].map(ch => ch === '.' ? null : pal[ch] || null)); if (andi) return g;
+  pal.S = bpKulit(andi ? 'andi' : `bp_${k}`);                                                                     // kulit sama dengan sprite kecil
+  const g = f.rows.map(r => [...r].map(ch => ch === '.' ? null : pal[ch] || null));
+  if (andi) {                                                // syal oranye khas Andi (aset andi_* lama tidak diubah)
+    const A = bpAlat(g); A.rect(11, 41, 32, 47, '#1a1c2c'); A.rect(12, 42, 31, 46, '#ef7d57'); A.rect(12, 44, 31, 44, '#b13e53'); A.rect(12, 47, 18, 55, '#1a1c2c'); A.rect(13, 46, 17, 55, '#ef7d57'); A.rect(13, 49, 17, 49, '#b13e53'); A.rect(13, 53, 17, 53, '#b13e53'); return g;
+  }
   const G = bpAlat(g), K = '#1a1c2c', S = pal.S, H = pal.H, W = '#ffffff', { rect: r, px: p, line: l } = G;
   // ciri tokoh
   if (k === 'dimas') { for (let x = 9; x <= 33; x++) { const a = Math.max(1, 8 - Math.round((x - 9) * 0.32)) + (x > 31 ? 2 : 0); r(x, a, x, 10, H); if (x > 13 && x < 31) p(x, a + 1, '#7d5434'); } for (const x of [15, 20, 25, 30]) l(x, 9, x + 3, 5, '#2f1c10'); r(33, 4, 34, 8, H); l(20, 45, 24, 54, '#5d667c', 3); r(18, 44, 22, 46, '#4a5266'); l(33, 46, 25, 55, '#ef7d57', 3); }
@@ -202,15 +245,17 @@ function bpWajah(k, ex) {
   if (k === 'ibu') { r(4, 14, 8, 42, H); r(35, 14, 38, 42, H); r(11, 6, 18, 6, '#6a4a38'); r(18, 47, 25, 47, '#fff0dc'); }
   if (k === 'wati') { r(12, 5, 18, 5, '#ee8ab4'); [[10, 51], [21, 53], [32, 50]].forEach(([x, y]) => { G.ell(x, y, 2, 1, '#f7a8c4'); p(x, y, '#ffcd75'); }); G.ell(21, 48, 1, 1, '#ffcd75'); }
   if (k === 'gito') for (let y = 46; y < 55; y++) for (let x = 6; x < 38; x++) if (g[y][x] === pal.R && (x + y) % 5 === 0) p(x, y, (x - y) % 3 ? '#ffcd75' : '#5d2f18');
-  if (k === 'guru') { r(18, 43, 25, 45, '#a9cdf0'); r(20, 45, 23, 48, '#c8324a'); r(21, 48, 22, 54, '#c8324a'); r(11, 7, 17, 7, '#5d5a70'); }
+  if (k === 'guru') { for (let x = 7; x <= 36; x++) r(x, 8, x, 12 + (x % 6 < 3 ? 2 : 0) - (x > 24 && x < 29 ? 2 : 0), H); r(5, 12, 8, 22, H); r(35, 12, 38, 22, H); r(18, 43, 25, 45, '#a9cdf0'); r(20, 45, 23, 48, '#c8324a'); r(21, 48, 22, 54, '#c8324a'); r(11, 7, 17, 7, '#5d5a70'); }
   const bibir = '#7a2038', merah = hdMix(S, '#e43b44', 0.5), alis = k === 'gito' ? '#5d606b' : k === 'wati' ? '#5d3a2a' : hdDark(H, 0.25), GEL = '#41a6f6';
   const tetes = (x, y) => { p(x + 1, y, GEL); r(x, y + 1, x + 2, y + 3, GEL); p(x, y + 1, '#bfe9ff'); };
-  r(9, 30, 12, 31, hdMix(S, '#ff77a8', 0.6)); r(31, 30, 34, 31, hdMix(S, '#ff77a8', 0.6));
+  if (ex !== 'curiga') r(9, 30, 12, 31, hdMix(S, '#ff77a8', 0.6)), r(31, 30, 34, 31, hdMix(S, '#ff77a8', 0.6));
   const dasar = bpSalin(g);
   if (ex === 'tenang') {                                     // sok tenang: kelopak berat, lirikan ke samping, senyum miring, keringat
-    for (const x of [11, 26]) { r(x, 21, x + 7, 22, K); r(x + 1, 23, x + 6, 25, W); r(x + 5, 23, x + 6, 25, K); r(x + 1, 26, x + 6, 26, K); }
-    r(11, 17, 18, 18, alis); l(26, 15, 29, 13, alis, 2); r(29, 13, 33, 14, alis);
-    r(15, 35, 27, 36, K); r(27, 34, 29, 35, K); r(29, 32, 30, 34, K); r(17, 38, 24, 38, hdDark(S, 0.2)); tetes(36, 15); tetes(37, 22);
+    for (const x of [10, 26]) { r(x, 19, x + 8, 27, K); r(x + 1, 20, x + 7, 26, W); r(x + 5, 21, x + 7, 25, K); p(x + 5, 21, W); }   // melirik menghindar
+    for (const x of [10, 26]) { r(x + 1, 13, x + 7, 14, alis); r(x - 1, 14, x, 15, alis); r(x + 8, 14, x + 9, 15, alis); }
+    for (let y = 31; y <= 38; y++) { const h = y < 36 ? 10 : 10 - (y - 35) * 2; r(21 - h, y, 22 + h, y, K); if (y > 31 && y < 38) r(22 - h, y, 21 + h, y, y === 34 ? '#94a0b4' : W); } for (let x = 14; x < 32; x += 4) r(x, 32, x, 36, '#b8c2d2');   // cengir dipaksakan
+    r(9, 29, 10, 30, K); r(33, 29, 34, 30, K);
+    p(3, 6, GEL); r(2, 7, 4, 8, GEL); r(1, 9, 5, 14, GEL); r(2, 15, 4, 15, GEL); r(2, 9, 2, 12, '#e0fbff'); tetes(39, 18);
   } else if (ex === 'panik') {                               // panik/malu: mata melotot, muka merah, mulut bergetar, keringat bercucuran
     for (const x of [7, 30]) { r(x, 29, x + 6, 32, merah); for (let i = 0; i < 3; i++) l(x + 2 + i * 2, 29, x + i * 2, 32, '#e43b44'); }
     for (const x of [14, 29]) { G.ell(x, 22, 6, 6, K); G.ell(x, 22, 5, 5, W); r(x, 22, x + 1, 23, K); }
@@ -218,9 +263,14 @@ function bpWajah(k, ex) {
     for (let x = 14; x <= 29; x++) { const o = x % 6 < 3 ? 0 : 1, e = x === 14 || x === 29; r(x, 34 + o, x, 39 + o, K); if (!e) { r(x, 35 + o, x, 38 + o, W); if (x % 3 === 0) r(x, 35 + o, x, 38 + o, '#b8c2d2'); p(x, 37 + o, '#94a0b4'); } }                         // gigi terkatup, gemetar
     tetes(1, 9); tetes(0, 18); tetes(40, 10); tetes(41, 20); tetes(37, 3);
   } else if (ex === 'curiga') {                              // curiga: mata sipit melirik, satu alis naik tinggi, bibir menceng
-    for (const x of [10, 26]) { r(x, 22, x + 8, 22, K); r(x, 23, x + 8, 24, W); r(x + 1, 23, x + 3, 24, K); r(x, 25, x + 8, 25, K); r(x + 1, 27, x + 7, 27, hdDark(S, 0.22)); }
-    l(9, 18, 18, 21, alis, 2); l(26, 16, 29, 12, alis, 2); l(29, 12, 34, 13, alis, 2);
-    r(16, 36, 20, 37, K); r(20, 35, 24, 36, K); r(24, 34, 28, 35, K); r(17, 38, 22, 38, hdDark(S, 0.2));
+    r(9, 23, 18, 24, K); r(11, 25, 17, 25, hdDark(S, 0.3)); r(10, 27, 17, 27, hdDark(S, 0.2)); r(8, 18, 12, 20, alis); r(12, 19, 16, 21, alis); r(16, 20, 19, 22, alis);   // satu mata menyipit
+    r(25, 18, 35, 27, K); r(26, 19, 34, 26, W); r(26, 20, 29, 25, K); r(27, 21, 27, 21, W); r(25, 13, 28, 14, alis); r(28, 10, 33, 12, alis); r(33, 12, 35, 14, alis);        // satu mata melotot, alis naik
+    r(17, 34, 26, 35, K); r(15, 35, 17, 37, K); r(26, 35, 28, 37, K); r(13, 37, 15, 39, K); r(28, 37, 29, 38, K); r(18, 38, 25, 38, hdDark(S, 0.2));                            // mulut melengkung turun
+  } else if (ex === 'haru') {                                // haru: mata berkaca-kaca, alis lembut, senyum kecil, setitik air mata
+    for (const x of [14, 29]) { G.ell(x, 23, 5, 5, K); G.ell(x - 2, 21, 2, 2, W); r(x + 1, 25, x + 2, 26, W); r(x - 2, 27, x + 2, 27, '#73d0ff'); }
+    l(9, 17, 12, 15, alis, 2); r(13, 14, 17, 15, alis); l(33, 17, 30, 15, alis, 2); r(26, 14, 30, 15, alis);
+    r(7, 29, 12, 32, merah); r(31, 29, 36, 32, merah); r(10, 28, 11, 33, '#73d0ff'); r(9, 33, 12, 35, '#73d0ff'); r(9, 33, 9, 34, W);
+    r(17, 35, 26, 36, K); r(15, 33, 17, 35, K); r(26, 33, 28, 35, K);
   } else {                                                   // senang: mata melengkung, mulut lebar terbuka, kilau
     for (const x of [10, 26]) for (let i = 0; i < 9; i++) r(x + i, 24 - Math.round(Math.sin(i / 8 * Math.PI) * 4), x + i, 25 - Math.round(Math.sin(i / 8 * Math.PI) * 4), K);
     r(11, 15, 17, 16, alis); r(27, 15, 33, 16, alis); r(8, 28, 12, 30, merah); r(32, 28, 35, 30, merah);
@@ -228,7 +278,7 @@ function bpWajah(k, ex) {
   }
   if (k === 'wati') dasar.forEach((b, y) => { if (y < 19) b.forEach((v, x) => { if (v === H && g[y][x] !== K) g[y][x] = v; }); });       // alis tidak menimpa kerudung
   if (k === 'gito') { r(13, 29, 30, 30, '#5d606b'); r(11, 30, 14, 31, '#5d606b'); r(29, 30, 32, 31, '#5d606b'); r(21, 29, 22, 29, S); }
-  if (k === 'salsa' || k === 'wati' || k === 'ibu') if (ex !== 'panik') { p(9, 20, K); p(10, 21, K); p(35, 20, K); p(34, 21, K); }
+  if (k === 'salsa' || k === 'wati' || k === 'ibu') if (ex === 'senang') { p(9, 20, K); p(10, 21, K); p(35, 20, K); p(34, 21, K); }
   if (k === 'guru') for (const x of [14, 29]) for (let a = 0; a < 48; a++) { const t = a / 48 * 6.283; p(x + 0.5 + Math.cos(t) * 7.4, 23 + Math.sin(t) * 6.6, '#29366f'); }
   if (k === 'guru') r(21, 21, 22, 22, '#29366f');
   return bpTepi(g);
@@ -308,7 +358,7 @@ function bpBalon(w, h, o = {}) {
   [[0, 2, 4, 3], [5, 8, 3, 2], [9, 13, 1, 1]].forEach(([a, b, rx, ry], i) => { const X = cx + dir * (Math.min(10, w / 4) + a), Y = by + b; P.ell(X, Y, rx, ry, A); P.rect(X - rx + 1, Y + ry, rx * 2 - 1, 1, B); });
   if (gaya === 'kosong') for (let i = 0; i < w; i += 6) { P.rect(m + i, m, 3, 1, '#d8ccf8'); P.rect(m + i, m + h - 1, 3, 1, '#d8ccf8'); }
   if (gaya === 'bocor') {                                                                                         // retak, plester, tetesan pikiran
-    const X = m + w - 3, Y = m + h + 1; P.line(X, Y - 11, X - 3, Y - 7, '#5d3fa6'); P.line(X - 3, Y - 7, X + 1, Y - 4, '#5d3fa6'); P.line(X + 1, Y - 4, X - 2, Y + 5, '#5d3fa6', 2); P.line(X - 3, Y - 7, X - 7, Y - 5, '#5d3fa6');
+    const X = m + w + 3, Y = m + h + 1; P.line(X, Y - 11, X - 3, Y - 7, '#5d3fa6'); P.line(X - 3, Y - 7, X + 1, Y - 4, '#5d3fa6'); P.line(X + 1, Y - 4, X - 2, Y + 5, '#5d3fa6', 2); P.line(X - 3, Y - 7, X - 7, Y - 5, '#5d3fa6');
     [[X - 2, by + 1], [X + 4, by + 5], [X - 5, by + 8], [X + 1, by + 11]].forEach(([x, y], i) => { y += f; P.ell(x, y, 1, 2, '#41c8e8'); P.px(x, y - 3, '#41c8e8'); P.px(x - 1, y, '#e0fbff'); });
     P.rect(m - 4, m - 3, 12, 5, '#f0b98a'); P.rect(m, m - 3, 4, 5, '#d99868'); P.px(m - 3, m - 1, '#c98a5a'); P.px(m + 6, m - 1, '#c98a5a');
   }
@@ -381,7 +431,7 @@ function P2A(P) { return { px: P.px, rect: (a, b, c, d, col) => P.rect(a, b, c -
 // ---------- STIKER REAKSI (tepi putih, buatan sendiri) ----------
 const BP_STIKER = {};
 function bpStiker(nama) {
-  const P = hdPainter(46, 46), K = '#2b1d48', c = 22; const G = P2A(P), warna = { malu: '#ff9ab0', panik: '#ffcd75', curiga: '#ffcd75', ngakak: '#ffcd75', bengong: '#c4b5f5', meleleh: '#ef7d57' }[nama];
+  const P = hdPainter(nama === 'ketahuan' ? 66 : 46, 46), K = '#2b1d48', c = 22; const G = P2A(P), warna = { malu: '#ff9ab0', panik: '#ffcd75', curiga: '#ffcd75', ngakak: '#ffcd75', bengong: '#c4b5f5', meleleh: '#ef7d57' }[nama];
   if (warna) {
     P.ell(c, c, 21, 21, '#ffffff'); P.ell(c, c, 18, 18, hdDark(warna, 0.25)); P.ell(c, c - 1, 18, 17, warna); P.ell(c - 6, c - 10, 6, 3, hdLite(warna, 0.5));
     if (nama === 'malu') { for (const x of [13, 31]) { P.line(x - 4, 17, x + 1, 20, K, 2); P.line(x + 1, 20, x - 4, 23, K, 2); if (x > 20) { P.rect(x - 5, 16, 8, 9, warna); P.line(x + 3, 17, x - 2, 20, K, 2); P.line(x - 2, 20, x + 3, 23, K, 2); } } P.rect(7, 26, 7, 4, '#e43b44'); P.rect(31, 26, 7, 4, '#e43b44'); for (let x = 16; x < 29; x++) P.rect(x, 31 + (x % 4 < 2 ? 0 : 1), 1, 2, K); }
@@ -393,7 +443,8 @@ function bpStiker(nama) {
   } else if (nama === 'hati_bocor') {
     const hati = (r, col) => { P.ell(c - 8, 16, r, r, col); P.ell(c + 8, 16, r, r, col); for (let i = 0; i < 24; i++) { const h = Math.round((r + 8) * (1 - i / 24)); P.rect(c - h, 17 + i, h * 2 + 1, 1, col); } }; hati(12, '#ffffff'); hati(9, '#e43b44'); P.ell(c - 10, 12, 3, 2, '#ffb0b8'); P.line(c, 10, c - 4, 17, K, 2); P.line(c - 4, 17, c + 3, 22, K, 2); P.line(c + 3, 22, c - 1, 29, K, 2);
   } else {                                                    // ketahuan
-    P.rect(0, 9, 46, 27, '#ffffff'); P.rect(2, 11, 42, 23, '#e43b44'); P.rect(4, 13, 38, 19, '#b13e53'); bpTulis(P, 'KETA', 23, 15, '#ffffff', 1); bpTulis(P, 'HUAN!', 23, 23, '#ffcd75', 1); P.rect(22, 34, 6, 1, '#ffffff');
+    const Q = hdPainter(62, 21); Q.rect(0, 0, 62, 21, '#ffffff'); Q.rect(2, 2, 58, 17, '#e43b44'); Q.rect(4, 4, 54, 13, '#b13e53'); bpTulis(Q, 'KETAHUAN!', 31, 8, '#ffffff', 1, '#5d1a30');
+    Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.px(x + 2, y + 19 - Math.floor(x / 5), v); }));               // miring
   }
   P.outline(K); return P;
 }
@@ -404,7 +455,7 @@ const BP_PETA = {
   map: { roads: [[0, 57, 192, 57], [58, 57, 58, 108], [132, 0, 132, 57], [132, 57, 132, 108], [30, 28, 30, 57]], dirt: [] },
   // [kunci, x tengah, y bawah] — kunci lama yang punya padanan HD dipakai ulang
   benda: [['sekolah_top', 33, 32], ['bp_lapangan_top', 90, 38], ['bp_gapura_top', 132, 20], ['nyp_pos_top', 146, 52], ['bp_rumah_dimas_top', 172, 50], ['warung_top', 34, 88], ['balai_top', 95, 90], ['rumah_top_1', 153, 86], ['rumah_top_2', 175, 88], ['rumah_top_3', 10, 104], ['rumah_top_0', 162, 22], ['rumah_top_2', 181, 21], ['rumah_top_1', 153, 105], ['rumah_top_3', 176, 107],
-    ['pohon_top', 6, 24], ['pohon_top', 62, 26], ['pohon_top', 112, 16], ['pohon_top', 123, 40], ['pohon_top', 9, 78], ['pohon_top', 68, 104], ['pohon_top', 122, 104], ['pohon_top', 188, 65], ['pohon_top', 50, 100], ['pohon_top', 60, 47]],
+    ['pohon_top', 6, 24], ['pohon_top', 62, 26], ['pohon_top', 112, 16], ['pohon_top', 123, 40], ['pohon_top', 9, 78], ['pohon_top', 68, 104], ['pohon_top', 122, 104], ['pohon_top', 188, 65], ['pohon_top', 60, 47]],
   tempat: [['SMA SUKAJUJUR', 33, 35], ['LAPANGAN', 90, 41], ['POS RONDA', 145, 53], ['RUMAH DIMAS', 174, 51], ['WARUNG BU WATI', 32, 91], ['BALAI RT', 95, 93]],
 };
 function bpPetaTekstur(scene) {
@@ -452,7 +503,7 @@ const BP_LATAR = {
   gang: P => {
     for (let y = 0; y < 90; y++) P.rect(0, y, 320, 1, hdMix('#6cc8e8', '#d8f4f8', y / 90)); [[70, 20, 16, 5], [84, 16, 10, 6], [230, 28, 18, 5], [218, 24, 9, 5]].forEach(([x, y, a, b]) => P.ell(x, y, a, b, '#ffffff'));
     for (const [x, w, c] of [[92, 60, '#c8553a'], [160, 70, '#b13e53']]) { for (let y = 0; y < 26; y++) for (let i = -y * 1.4; i < w + y * 0.2; i++) P.px(x + i, 40 + y, y % 4 === 3 ? hdDark(c, 0.25) : (Math.round(i) + y) % 7 ? c : hdDark(c, 0.12)); P.rect(x - 14, 66, w + 6, 20, '#e8dcc0'); hdWindow(P, x + 12, 70, 14, 12, { curtain: '#ffcd75' }); }
-    P.rect(60, 86, 200, 46, '#d8c49a'); P.rect(70, 82, 180, 50, '#f4e4c1'); P.noise(70, 82, 180, 50, '#f4e4c1', '#e4d2a8', 0.12, 9); P.rect(70, 80, 180, 4, '#8a8f99'); bpTulis(P, 'KAMPUNG', 142, 90, '#ef7d57', 2); bpTulis(P, 'SUKAJUJUR', 142, 104, '#7a4fd0', 2); P.ell(84, 103, 7, 7, '#73eff7'); P.rect(81, 101, 2, 2, '#2b1d48'); P.rect(86, 101, 2, 2, '#2b1d48'); P.rect(82, 106, 5, 1, '#2b1d48');
+    P.rect(60, 86, 200, 46, '#d8c49a'); P.rect(70, 82, 180, 50, '#f4e4c1'); P.noise(70, 82, 180, 50, '#f4e4c1', '#e4d2a8', 0.12, 9); P.rect(70, 80, 180, 4, '#8a8f99'); bpTulis(P, 'KAMPUNG', 142, 90, '#ef7d57', 2); bpTulis(P, 'SUKAJUJUR', 142, 104, '#7a4fd0', 2);
     const rumah = (x0, dir, c, at) => { for (let y = 30; y < 132; y++) P.rect(dir > 0 ? 0 : x0, y, dir > 0 ? x0 : 320 - x0, 1, c); P.noise(dir > 0 ? 0 : x0, 30, dir > 0 ? x0 : 320 - x0, 102, c, hdDark(c, 0.07), 0.1, x0); for (let y = 0; y < 30; y++) { const e = Math.round(y * 0.5); P.rect(dir > 0 ? 0 : x0 - e, y, dir > 0 ? x0 + e : 320 - x0 + e, 1, y % 5 === 4 ? hdDark(at, 0.3) : at); if (y % 5 < 4) for (let x = (Math.floor(y / 5) % 2) * 4; x < 90; x += 8) { const X = dir > 0 ? x : x0 - e + x; if (dir < 0 ? X < 320 : X < x0 + e) P.px(X, y, hdDark(at, 0.25)); } } P.rect(dir > 0 ? 0 : x0, 30, dir > 0 ? x0 : 320 - x0, 3, hdDark(c, 0.35)); P.rect(dir > 0 ? 0 : x0, 122, dir > 0 ? x0 : 320 - x0, 10, '#8a8f99'); };
     rumah(66, 1, '#8cc4d8', '#c8553a'); rumah(254, -1, '#f0b8a0', '#5d6a9a'); hdWindow(P, 10, 56, 26, 28, { curtain: '#ff77a8' }); hdDoor(P, 278, 58, 28, 72, '#7a4fd0');
     for (const [x, c] of [[12, '#5ccf7a'], [32, '#ff77a8'], [264, '#5ccf7a']]) { P.rect(x - 5, 124, 11, 9, '#c8553a'); P.rect(x - 6, 122, 13, 3, '#ef7d57'); for (let k = -2; k < 3; k++) P.line(x, 121, x + k * 4, 111 - (k ? 0 : 5), '#2f8a55', 2); P.ell(x, 108, 3, 2, c); }
@@ -485,8 +536,9 @@ function buildPikiranTextures(scene) {
   const F = [0, 1, 2];
   Object.entries(BP_CAST).forEach(([k, c]) => {
     const n = `bp_${k}`; if (k !== 'andi') jalan(n, F.map(f => bpBadan(c.key, f)));
-    pasang(`${n}_duduk`, bpDuduk(c.key)); BP_EKSPRESI.forEach(ex => { pasang(`${n}_${ex}`, bpMuka(bpBadan(c.key), c.key, ex)); pasang(`${n}_duduk_${ex}`, bpDuduk(c.key, ex)); });
-    if (!c.extra) { jalan(`${n}_lari`, F.map(f => bpLari(c.key, f))); pasang(`${n}_foil`, bpFoil(c.key)); }
+    pasang(`${n}_duduk`, bpDuduk(c.key)); BP_EKSPRESI.forEach(ex => { pasang(`${n}_${ex}`, bpTokoh(c.key, ex)); pasang(`${n}_duduk_${ex}`, bpDuduk(c.key, ex)); });
+    if (k === 'ibu' || k === 'dimas') { pasang(`${n}_haru`, bpTokoh(c.key, 'haru')); pasang(`${n}_duduk_haru`, bpDuduk(c.key, 'haru')); add(`${n}_face_haru`, kanvas(bpWajah(k, 'haru'))); }
+    if (!c.extra) { jalan(`${n}_lari`, F.map(f => bpLari(c.key, f))); pasang(`${n}_foil`, bpFoil(c.key)); pasang(`${n}_foil_panik`, bpFoil(c.key, 'panik')); pasang(`${n}_foil_tegang`, bpFoil(c.key, 'tenang')); }
     if (k === 'andi' || BP_WAJAH[k]) BP_EKSPRESI.forEach(ex => add(`${n}_face_${ex}`, kanvas(bpWajah(k, ex))));
   });
   jalan('bp_oyen', F.map(f => bpOyen('jalan', f))); jalan('bp_oyen_lari', F.map(f => bpOyen('lari', f)));
