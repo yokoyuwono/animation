@@ -57,6 +57,7 @@ class Movie extends Phaser.Scene {
     if (typeof buildFaceTextures === 'function') buildFaceTextures(this);
     if (typeof build2045Textures === 'function') build2045Textures(this);
     if (typeof buildNyamukTextures === 'function') buildNyamukTextures(this);   // tanpa-nyamuk: cast ny_* (sudah detail, tidak di-HD otomatis) + properti nyp_*
+    if (STORY.pikiran && typeof buildPikiranTextures === 'function') buildPikiranTextures(this);   // baca-pikiran: hanya cerita ber-`pikiran: true`
     if (STORY.hd || /[?&]hd=1/.test(location.search)) this.applyHD();     // ?hd=1: pratinjau HD untuk cerita lama
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
@@ -134,7 +135,7 @@ class Movie extends Phaser.Scene {
     });
     // sisanya (belum ada versi buatan tangan): HD otomatis 5x (src/sprites-hd-auto.js) — kecuali wajah/potret besar
     if (typeof autoHDCanvas !== 'function') return;
-    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_/.test(k) || done.has(k) || this.hdMap[k];
+    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_|^bp_/.test(k) || done.has(k) || this.hdMap[k];
     const swapped = new Set();
     for (const k of this.textures.getTextureKeys()) {
       if (skip(k)) continue;

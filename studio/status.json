@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:13:57+00:00",
+ "updated": "2026-12-21T23:26:15+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Perbaikan Gerbang B hook Bab 1 tanpa-nyamuk selesai",
-   "video": "tanpa-nyamuk",
+   "task": "Aset art Baca Pikiran selesai, siap dicek Cakra",
+   "video": "baca-pikiran",
    "progress": 1,
-   "since": "2026-12-10T03:07:31+00:00"
+   "since": "2026-12-21T23:26:15+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-08T14:59:42+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Uang Tunai Dihapus Besok Pagi: naskah — Riset+skema+naskah draf 1 jadi (11 bab, ±7,6 mnt, 8 short), siap Gerbang A"
-  },
-  {
-   "t": "2026-12-08T14:59:42+00:00",
-   "agent": "riset-naskah",
-   "msg": "tanpa-uang-tunai: riset, plan, naskah draf 1 selesai"
-  },
   {
    "t": "2026-12-08T14:59:52+00:00",
    "agent": "riset-naskah",
@@ -384,6 +374,16 @@
    "t": "2026-12-21T23:13:57+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: ide — Ide disetujui pemilik; Vino membuat semua aset art"
+  },
+  {
+   "t": "2026-12-21T23:14:08+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Aset art Baca Pikiran"
+  },
+  {
+   "t": "2026-12-21T23:26:15+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Aset art Baca Pikiran selesai, siap dicek Cakra"
   }
  ]
 }
