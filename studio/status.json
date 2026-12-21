@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:38:39+00:00",
+ "updated": "2026-12-21T23:43:30+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Revisi aset Baca Pikiran selesai, siap dicek ulang Cakra",
+   "task": "Revisi kedua aset Baca Pikiran selesai, siap dicek Cakra",
    "video": "baca-pikiran",
    "progress": 1,
-   "since": "2026-12-21T23:36:44+00:00"
+   "since": "2026-12-21T23:43:30+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-09T08:48:30+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Cast sheet tanpa-nyamuk jadi"
-  },
-  {
-   "t": "2026-12-09T08:53:25+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Animasi tanpa-nyamuk (14 bab?)"
-  },
   {
    "t": "2026-12-09T08:53:25+00:00",
    "agent": "sutradara",
@@ -384,6 +374,16 @@
    "t": "2026-12-21T23:38:39+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Cek ulang aset Baca Pikiran: 2 wajib baru"
+  },
+  {
+   "t": "2026-12-21T23:39:18+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Revisi kedua aset Baca Pikiran"
+  },
+  {
+   "t": "2026-12-21T23:43:30+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Revisi kedua aset Baca Pikiran selesai, siap dicek Cakra"
   }
  ]
 }

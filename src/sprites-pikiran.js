@@ -62,10 +62,13 @@ const bpKulit = key => { const c = (CHARACTERS[key].colors || {}).S; return c &&
 
 const bpHatiKecil = (G, x, y) => ['.#.#.', '#####', '#####', '.###.', '..#..'].forEach((r, j) => [...r].forEach((v, i) => { if (v === '#') G.px(x + i, y + j, '#7a4fd0'); }));
 // lepas lengan yang menggantung, lalu gambar ulang sesuai pose
-function bpTangan(g, key, pose) {
-  const G = bpAlat(g), c = CHARACTERS[key].colors || {}, L = HD_LOOK[key], TP = c.R, SK = bpKulit(key), gadis = bpGadis(key), hj = L.hair === 'hijab', pj = L.top === 'hoodie', y0 = hj ? 27 : 23;
+function bpTangan(g, key, pose, tahap) {                      // tahap: 'lepas' (hapus lengan lama) | 'gambar' (lengan pose, paling atas)
+  const G = bpAlat(g), c = CHARACTERS[key].colors || {}, L = HD_LOOK[key], TP = c.R, SK = bpKulit(key), gadis = bpGadis(key), hj = L.hair === 'hijab', pj = L.top === 'hoodie' || hj, y0 = hj ? 27 : 23;
+  if (tahap === 'lepas') {
   for (let y = y0; y <= 32; y++) for (const x of [2, 3, 4, 5, 6, 7, 21, 22, 23, 24, 25]) if (!(L.hair === 'long' && y < 25) && !(L.hair === 'kuncir' && x > 23)) G.px(x, y, null);
   if (gadis) for (let y = 28; y <= 33; y++) { const k = Math.floor((y - 28) / 3), BT = L.legs === 'dress' ? TP : c.B; G.rect(8 - k, y, 8, y, BT); G.rect(20, y, 20 + k, y, hdDark(BT, 0.2)); }
+    return;
+  }
   if (pose === 'lipat') {
     const y = hj ? 25 : 24, T = hdDark(TP, 0.12), S = pj ? T : SK;
     G.rect(5, y - 1, 7, y + 2, TP); G.rect(21, y - 1, 23, y + 2, hdDark(TP, 0.22));
@@ -80,10 +83,11 @@ function bpTangan(g, key, pose) {
 // ---------- tokoh: sprite dasar HD + ciri khas ----------
 function bpBadan(key, frame = 0, tas = true, pose) {           // pose: 'pipi' (tangan menutup pipi) | 'lipat' (tangan bersedekap)
   const g = makeTokohHD(key, frame).map(r => r.map(v => v === '.' ? null : v)), G = bpAlat(g);
-  const isi = (x, y, c) => { const v = G.get(x, y); if (v && v !== HD_INK) G.px(x, y, c); };
-  if (pose) bpTangan(g, key, pose);
+  const isi = (x, y, c) => { const v = G.get(x, y); if (v && v !== HD_INK && !(key === 'bp_wati' && y > 27 && (x < 8 || x > 20) && y < 33)) G.px(x, y, c); };
+  if (pose) { bpTangan(g, key, pose, 'lepas'); if (key === 'bp_gito') tas = false; }                              // kedua tangan terpakai: map ditaruh
+  else if (HD_LOOK[key].hair === 'hijab') { const SK = bpKulit(key), TP = CHARACTERS[key].colors.R; for (let y = 22; y <= 28; y++) for (const x of [4, 5, 6, 7, 21, 22, 23, 24]) { const v = G.get(x, y); if (v && v !== HD_INK && [SK, ...[0.1, 0.12, 0.14, 0.15, 0.16, 0.18, 0.2, 0.22, 0.25, 0.3].map(k => hdDark(SK, k)), ...[0.1, 0.12, 0.15, 0.2, 0.25].map(k => hdLite(SK, k))].includes(v)) G.px(x, y, x > 20 ? hdDark(TP, 0.22) : hdDark(TP, 0.08)); } }   // lengan panjang
   if (bpGadis(key)) { const SK = bpKulit(key), kulit = [SK, hdDark(SK, 0.12), hdDark(SK, 0.16), hdDark(SK, 0.18), hdDark(SK, 0.2), hdDark(SK, 0.22), hdDark(SK, 0.25)]; for (let y = 35; y < g.length; y++) g[y].forEach((v, x) => { if (kulit.includes(v)) g[y][x] = '#2b2a36'; }); }   // langkah: sepatu, bukan betis
-  if (key === 'andi') return bpTepi(g);
+  if (key === 'andi') { if (pose) bpTangan(g, key, pose, 'gambar'); return bpTepi(g); }
   if (bpGadis(key)) {                                         // rok/daster panjang (sopan): diteruskan sampai mata kaki
     const col = CHARACTERS[key].colors, SK = HD_LOOK[key].legs === 'dress' ? col.R : col.B;
     for (let y = 34; y <= 36; y++) for (let x = 5; x <= 23; x++) G.px(x, y, x >= 22 ? hdDark(SK, 0.2) : x === 5 ? hdLite(SK, 0.15) : [10, 14, 18].includes(x) ? hdDark(SK, 0.14) : SK);
@@ -120,11 +124,12 @@ function bpBadan(key, frame = 0, tas = true, pose) {           // pose: 'pipi' (
     G.rect(8, 30, 20, 30, '#36604a');
   }
   if (key === 'bp_ibu') { G.rect(11, 22, 17, 22, '#fff0dc'); [[10, 25], [16, 26], [12, 28], [19, 24]].forEach(([x, y]) => isi(x, y, '#fff0dc')); }
+  if (pose) bpTangan(g, key, pose, 'gambar');
   return bpTepi(g);
 }
 
 // ---------- ekspresi di badan utuh ----------
-function bpMuka(src, key, ex, dx = 0, dy = 0) {
+function bpMuka(src, key, ex, dx = 0, dy = 0, kering) {
   if (!ex) return src;
   const g = bpSalin(src), G = bpAlat(g), SK = bpKulit(key), L = HD_LOOK[key], K = HD_INK, HR = hdDark((CHARACTERS[key].colors || {}).H || K, 0.3);
   const p = (x, y, c) => G.px(x + dx, y + dy, c), r = (a, b, c, d, col) => G.rect(a + dx, b + dy, c + dx, d + dy, col);
@@ -133,7 +138,7 @@ function bpMuka(src, key, ex, dx = 0, dy = 0) {
   r(9, 12, 12, 14, SK); r(17, 12, 19, 14, SK); r(9, 15, 19, 15, SK); r(11, 16, 17, 17, SK);
   const merah = hdMix(SK, '#e43b44', 0.55), alis = L.hair === 'hijab' ? hdDark(SK, 0.55) : HR, kum = L.kumis;
   if (kum) { r(11, 16, 17, 16, '#5d606b'); p(14, 16, hdDark(SK, 0.2)); }
-  const keringat = (x, y, besar) => { const B = '#41a6f6'; p(x + 1, y - 1, B); r(x, y, x + 2, y + (besar ? 4 : 2), B); p(x + 1, y + (besar ? 5 : 3), B); r(x, y + 1, x, y + 2, '#e0fbff'); };
+  const keringat = (x, y, besar) => { if (kering) return; const B = '#41a6f6'; p(x + 1, y - 1, B); r(x, y, x + 2, y + (besar ? 4 : 2), B); p(x + 1, y + (besar ? 5 : 3), B); r(x, y + 1, x, y + 2, '#e0fbff'); };
   if (ex === 'panik') {
     r(8, 11, 11, 14, K); r(17, 11, 20, 14, K); r(9, 11, 11, 14, '#ffffff'); r(17, 11, 19, 14, '#ffffff'); p(10, 13, K); p(18, 13, K);
     p(9, 9, alis); p(10, 8, alis); p(11, 8, alis); p(19, 9, alis); p(18, 8, alis); p(17, 8, alis);
@@ -141,14 +146,14 @@ function bpMuka(src, key, ex, dx = 0, dy = 0) {
     r(12, 17, 16, 19, K); r(13, 18, 15, 19, '#e43b44'); r(13, 17, 15, 17, '#ffffff');
     keringat(2, 5); if (L.hair !== 'kuncir') keringat(24, 5);
   } else if (ex === 'tenang') {
-    for (const x of [8, 17]) { r(x, 11, x + 4, 14, K); r(x + 1, 12, x + 3, 13, '#ffffff'); r(x + 3, 12, x + 3, 13, K); }           // mata terbuka, melirik ke samping
+    for (const x of [8, 16]) { r(x, 11, x + 4, 11, K); r(x, 12, x + 4, 14, '#ffffff'); r(x + 3, 12, x + (L.kacamata ? 3 : 4), 13, K); r(x + 1, 15, x + 3, 15, hdDark(SK, 0.3)); }           // mata terbuka, melirik ke samping
     r(8, 9, 11, 9, alis); p(12, 10, alis); r(17, 9, 20, 9, alis); p(16, 10, alis);
     r(10, 16 + (kum ? 1 : 0), 18, 19, K); r(11, 17, 17, 18, '#ffffff'); p(13, 18, '#b8c2d2'); p(15, 18, '#b8c2d2'); p(9, 16, K); p(19, 16, K);   // cengir dipaksakan
     if (kum) r(11, 16, 17, 16, '#5d606b');
     r(8, 15, 9, 15, merah); r(19, 15, 20, 15, merah); keringat(2, 6, true);
   } else if (ex === 'curiga') {
-    r(8, 13, 12, 13, K); r(9, 14, 11, 14, hdDark(SK, 0.3)); r(8, 11, 10, 11, alis); r(10, 12, 13, 12, alis);                       // mata kiri menyipit, alis menekan
-    r(16, 11, 20, 14, K); r(17, 12, 19, 13, '#ffffff'); r(17, 12, 17, 13, K); r(16, 8, 18, 8, alis); r(18, 7, 20, 7, alis); p(21, 8, alis);       // mata kanan melotot, alis naik
+    r(8, 13, 12, 13, K); r(9, 14, 11, 14, hdDark(SK, 0.3)); r(8, 10, 10, 10, alis); r(10, 11, 13, 11, alis);                       // mata kiri menyipit, alis menekan
+    r(16, 11, 20, 11, K); r(16, 12, 20, 14, '#ffffff'); r(L.kacamata ? 17 : 16, 12, 17, 13, K); r(17, 15, 19, 15, hdDark(SK, 0.3)); { const t = L.hair === 'hijab' ? 1 : 0; r(16, 8 + t, 18, 8 + t, alis); r(18, 7 + t, 20, 7 + t, alis); if (!t) p(21, 8, alis); }       // mata kanan melotot, alis naik
     r(12, 17, 16, 17, '#6a2038'); p(11, 18, '#6a2038'); p(17, 18, '#6a2038'); p(10, 19, '#6a2038');                                 // mulut melengkung turun
   } else if (ex === 'haru') {
     for (const x of [9, 17]) { r(x, 11, x + 2, 14, K); r(x, 11, x + 1, 12, '#ffffff'); p(x + 2, 14, '#73eff7'); p(x + 1, 14, '#73eff7'); }
@@ -183,7 +188,7 @@ function bpDuduk(key, ex) {
 function bpLari(key, frame = 0, ex) {
   const src = bpMuka(bpBadan(key, 0, false), key, ex), g = Array.from({ length: 40 }, () => Array(35).fill(null)), G = bpAlat(g);
   const c = CHARACTERS[key].colors || {}, L = HD_LOOK[key], BT = L.legs === 'dress' ? c.R : c.B || '#3b5dc9', SK = bpKulit(key), TP = c.R || '#b13e53';
-  const up = frame === 0 || key === 'bp_gito' ? 0 : 1, girl = bpGadis(key), panjang = ['hoodie', 'jaket'].includes(L.top), hj = L.hair === 'hijab';
+  const up = frame === 0 || key === 'bp_gito' ? 0 : 1, girl = bpGadis(key), hj = L.hair === 'hijab', panjang = hj || ['hoodie', 'jaket'].includes(L.top);
   const kaki = (pts, col, sepatu) => { for (let i = 0; i < pts.length - 1; i++) G.line(pts[i][0], pts[i][1] - up, pts[i + 1][0], pts[i + 1][1] - up, col, 4); const [x, y] = pts[pts.length - 1]; if (sepatu === 'belakang') G.rect(x - 2, y - 1 - up, x, y + 4 - up, '#2b2a36'); else { G.rect(x, y + 3 - up, x + 5, y + 4 - up, '#2b2a36'); G.rect(x + 2, y + 3 - up, x + 4, y + 3 - up, '#5d5c70'); } };
   const tangan = (pts, gelap) => { const T = gelap ? hdDark(TP, 0.22) : TP, S = gelap ? hdDark(SK, 0.18) : SK; G.line(pts[0][0], pts[0][1] - up, pts[1][0], pts[1][1] - up, T, 3); G.line(pts[1][0], pts[1][1] - up, pts[2][0], pts[2][1] - up, panjang ? T : S, 3); G.rect(pts[2][0], pts[2][1] - up, pts[2][0] + 2, pts[2][1] + 2 - up, S); };
   const D = hdDark(BT, 0.22), K0 = girl ? SK : BT, K1 = girl ? hdDark(SK, 0.2) : D;
@@ -215,7 +220,7 @@ function bpHelm(G, cx, y0) {                                  // kerucut foil ku
   [[-2, 3, -6, 13], [3, 4, 1, 12], [5, 8, 8, 13]].forEach(([a, b, d, e]) => { G.line(cx + a, y0 + b, cx + d, y0 + e, '#7d8aa0'); G.line(cx + a + 1, y0 + b, cx + d + 1, y0 + e, '#ffffff'); });
 }
 function bpFoil(key, ex) {
-  const src = bpMuka(bpBadan(key, 0, true, bpPose(ex)), key, ex), g = Array.from({ length: 53 }, () => Array(29).fill(null));
+  const src = bpMuka(bpBadan(key, 0, true, bpPose(ex)), key, ex, 0, 0, true), g = Array.from({ length: 53 }, () => Array(29).fill(null));
   src.forEach((r, y) => r.forEach((v, x) => { if (v && !(y < 4)) g[y + 13][x] = v; }));
   const h = Array.from({ length: 53 }, () => Array(29).fill(null)); bpHelm(bpAlat(h), 14, 6); bpTepi(h);
   h.forEach((r, y) => r.forEach((v, x) => { if (v) g[y][x] = v; }));
@@ -242,7 +247,7 @@ function bpWajah(k, ex) {
   // ciri tokoh
   if (k === 'dimas') { for (let x = 9; x <= 33; x++) { const a = Math.max(1, 8 - Math.round((x - 9) * 0.32)) + (x > 31 ? 2 : 0); r(x, a, x, 10, H); if (x > 13 && x < 31) p(x, a + 1, '#7d5434'); } for (const x of [15, 20, 25, 30]) l(x, 9, x + 3, 5, '#2f1c10'); r(33, 4, 34, 8, H); l(20, 45, 24, 54, '#5d667c', 3); r(18, 44, 22, 46, '#4a5266'); l(33, 46, 25, 55, '#ef7d57', 3); }
   if (k === 'salsa') { r(38, 12, 41, 16, H); r(40, 15, 43, 34, H); r(41, 34, 43, 38, H); r(37, 12, 38, 17, '#73eff7'); r(5, 12, 8, 24, H); r(35, 12, 38, 21, H); for (let x = 8; x < 35; x++) r(x, 9, x, 12 + (x % 5 < 2 ? 2 : 0), H); r(12, 7, 19, 7, '#57507a'); r(20, 44, 23, 47, '#4a5266'); r(21, 47, 22, 55, '#5d667c'); }
-  if (k === 'ibu') { r(4, 14, 8, 42, H); r(35, 14, 38, 42, H); r(11, 6, 18, 6, '#6a4a38'); r(18, 47, 25, 47, '#fff0dc'); }
+  if (k === 'ibu') { r(4, 14, 8, 42, H); r(35, 14, 38, 42, H); r(12, 10, 18, 10, '#6a4a38'); r(18, 47, 25, 47, '#fff0dc'); }
   if (k === 'wati') { r(12, 5, 18, 5, '#ee8ab4'); [[10, 51], [21, 53], [32, 50]].forEach(([x, y]) => { G.ell(x, y, 2, 1, '#f7a8c4'); p(x, y, '#ffcd75'); }); G.ell(21, 48, 1, 1, '#ffcd75'); }
   if (k === 'gito') for (let y = 46; y < 55; y++) for (let x = 6; x < 38; x++) if (g[y][x] === pal.R && (x + y) % 5 === 0) p(x, y, (x - y) % 3 ? '#ffcd75' : '#5d2f18');
   if (k === 'guru') { for (let x = 7; x <= 36; x++) r(x, 8, x, 12 + (x % 6 < 3 ? 2 : 0) - (x > 24 && x < 29 ? 2 : 0), H); r(5, 12, 8, 22, H); r(35, 12, 38, 22, H); r(18, 43, 25, 45, '#a9cdf0'); r(20, 45, 23, 48, '#c8324a'); r(21, 48, 22, 54, '#c8324a'); r(11, 7, 17, 7, '#5d5a70'); }
@@ -277,6 +282,7 @@ function bpWajah(k, ex) {
     for (let y = 30; y <= 39; y++) { const h = y < 33 ? 10 : 10 - Math.round((y - 32) * 0.95); r(21 - h, y, 22 + h, y, K); if (y > 30 && y < 39 && h > 1) r(22 - h, y, 21 + h, y, y < 34 ? W : y > 35 && Math.abs(h) > 1 ? '#ff8fa0' : bibir); }
   }
   if (k === 'wati') dasar.forEach((b, y) => { if (y < 19) b.forEach((v, x) => { if (v === H && g[y][x] !== K) g[y][x] = v; }); });       // alis tidak menimpa kerudung
+  if (k === 'ibu') dasar.forEach((b, y) => { if (y >= 12 && y <= 42) b.forEach((v, x) => { if (v === H && (x <= 8 || x >= 35)) g[y][x] = v; }); });       // mata & pipi tidak menimpa rambut
   if (k === 'gito') { r(13, 29, 30, 30, '#5d606b'); r(11, 30, 14, 31, '#5d606b'); r(29, 30, 32, 31, '#5d606b'); r(21, 29, 22, 29, S); }
   if (k === 'salsa' || k === 'wati' || k === 'ibu') if (ex === 'senang') { p(9, 20, K); p(10, 21, K); p(35, 20, K); p(34, 21, K); }
   if (k === 'guru') for (const x of [14, 29]) for (let a = 0; a < 48; a++) { const t = a / 48 * 6.283; p(x + 0.5 + Math.cos(t) * 7.4, 23 + Math.sin(t) * 6.6, '#29366f'); }
