@@ -24,3 +24,21 @@ Lolos:
 - 404 di `indonesia-2045`: `audio/indonesia-2045/manifest.json` belum ada karena video itu belum punya suara. Sudah terjadi di commit sebelumnya (d16eb96~1), bukan akibat perubahan ini.
 
 Dicek: potongan penuh kedua lembar + perbesaran 1,7–3x, simulasi lebar HP 390 px, playwright bab-1 tiga cerita pada d16eb96~1 vs d16eb96, banding isi tekstur. Yang belum dicek: video lama selain tiga itu, dan putaran penuh sampai akhir.
+
+## Cek ulang lembar aset (commit 59b3e76) — 2026-12-21 — PERBAIKI
+Temuan WAJIB lama: kelimanya selesai.
+- 1 ✔ "Sok tenang" (cengir + keringat) dan "curiga" (satu mata sipit, mulut turun, tangan bersedekap) langsung beda di 390 px.
+- 2 ✔ Helm foil: mata melotot, mulut terbuka, tangan di pipi, keringat, balon kosong. Rasa takut terbaca di 390 px.
+- 3 ✔ Rok Salsa & Bu Wati panjang sampai sepatu saat lari. 4 ✔ Jambul Dimas sama di badan, peta, dan wajah besar. 5 ✔ Bu Wati utuh di samping warung.
+- SARAN 6–13 ✔ dikerjakan semua: ekor ucapan, wajah Dimas di adegan a, haru + wajah Ibu, rambut Pak Guru, keringat/hati Salsa, retakan & stiker, Andi, font. Sisa kecil di butir 3–5.
+
+Cacat baru:
+1. [WAJIB] Bu Wati "curiga" (`src/sprites-pikiran.js`, `bpTangan` pose 'lipat' lalu motif bunga di `bpBadan`) — bunga daster digambar di atas kulit lengan, jadi lengan bersedekap terbaca seperti perut terbuka. Muncul di contoh adegan b dan tidak pantas untuk tokoh berkerudung. → Jangan gambar bunga di area lengan; pakai lengan daster panjang sampai pergelangan, hanya telapak yang berwarna kulit.
+2. [WAJIB] Pak RT "panik", "curiga", dan helm foil panik — tangan pemegang map biru tetap digambar, jadi tangannya tiga (dua di pipi/bersedekap + satu di map). Muncul di contoh adegan c. → Hilangkan map dan tangannya pada kedua pose itu, atau kepit map di bawah lengan tanpa tangan tambahan.
+3. [SARAN] Mata "sok tenang" & "curiga" di badan utuh — garis tepi hitam menyatu dengan pupil, jadi terlihat seperti mata lebam/kacamata hitam di 390 px (paling terasa di siswi & Bu Wati). → Tipiskan tepi atau perlebar putih mata.
+4. [SARAN] Helm foil ber-ekspresi — sisa tetes keringat wajah terpotong di tepi helm (titik biru kecil di atas tetes utama). → Hapus keringat `bpMuka` pada varian foil.
+5. [SARAN] Wajah besar Ibu — kilau rambut melayang di atas garis kepala, dan pipi/mata kanan menimpa rambut. → Turunkan kilau ke dalam rambut, potong mata/pipi di batas wajah.
+
+Font: Press Start 2P (judul) + VT323 (keterangan) terbaca jelas pada ukuran penuh, huruf B tidak lagi mirip G. Bila seluruh lembar dilihat di HP, keterangan perlu diperbesar; tidak masalah karena bukan bagian video.
+Mesin: `src/engine.js` tidak berubah sejak cek sebelumnya. Banding ulang bab-1 tiga cerita vs mesin lama: 0 tekstur berbeda, 0 error. Uji `pikiran: true`: 628 tekstur bp_, 0 kosong, 0 error.
+Dicek: potongan penuh kedua lembar, perbesaran 1,8–3,7x, adegan a–c di 390 px, playwright tiga cerita. Belum dicek: pose dan ekspresi yang tidak tampil di lembar.

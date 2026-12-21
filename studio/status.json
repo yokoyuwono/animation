@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:36:44+00:00",
+ "updated": "2026-12-21T23:38:39+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -16,10 +16,10 @@
    "name": "Cakra",
    "role": "Checker & Reviewer",
    "state": "blocked",
-   "task": "Aset Baca Pikiran PERBAIKI: 5 temuan wajib",
+   "task": "Cek ulang aset Baca Pikiran: 2 wajib baru",
    "video": "baca-pikiran",
    "progress": null,
-   "since": "2026-12-21T23:31:25+00:00"
+   "since": "2026-12-21T23:38:39+00:00"
   },
   {
    "id": "visual-animasi",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-09T08:29:39+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: animasi — Naskah lulus Gerbang A · berikutnya cast sheet lalu animasi"
-  },
-  {
-   "t": "2026-12-09T08:46:39+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Cast sheet tanpa-nyamuk"
-  },
   {
    "t": "2026-12-09T08:48:30+00:00",
    "agent": "visual-animasi",
@@ -384,6 +374,16 @@
    "t": "2026-12-21T23:36:44+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Revisi aset Baca Pikiran selesai, siap dicek ulang Cakra"
+  },
+  {
+   "t": "2026-12-21T23:37:06+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek ulang aset Baca Pikiran"
+  },
+  {
+   "t": "2026-12-21T23:38:39+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Cek ulang aset Baca Pikiran: 2 wajib baru"
   }
  ]
 }
