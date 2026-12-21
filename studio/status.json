@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:43:30+00:00",
+ "updated": "2026-12-21T23:43:52+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "done",
-   "task": "Revisi kedua aset Baca Pikiran selesai, siap dicek Cakra",
+   "state": "waiting",
+   "task": "Aset Baca Pikiran menunggu persetujuan pemilik",
    "video": "baca-pikiran",
-   "progress": 1,
-   "since": "2026-12-21T23:43:30+00:00"
+   "progress": null,
+   "since": "2026-12-21T23:43:52+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
    "stage": "ide",
-   "note": "Ide disetujui pemilik; Vino membuat semua aset art",
-   "since": "2026-12-21T23:13:57+00:00"
+   "note": "Aset art jadi, menunggu persetujuan pemilik",
+   "since": "2026-12-21T23:43:52+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-09T08:53:25+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: animasi — Vino mulai animasi"
-  },
-  {
-   "t": "2026-12-09T09:07:01+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Animasi tanpa-nyamuk: cek pratinjau"
-  },
   {
    "t": "2026-12-09T09:12:17+00:00",
    "agent": "visual-animasi",
@@ -384,6 +374,16 @@
    "t": "2026-12-21T23:43:30+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Revisi kedua aset Baca Pikiran selesai, siap dicek Cakra"
+  },
+  {
+   "t": "2026-12-21T23:43:52+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Aset Baca Pikiran menunggu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-21T23:43:52+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: ide — Aset art jadi, menunggu persetujuan pemilik"
   }
  ]
 }
