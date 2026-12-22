@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:56:46+00:00",
+ "updated": "2026-12-22T23:02:05+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "suara",
-   "note": "Naskah disetujui; VO Gemini Charon (fal) 79 kalimat jadi, menunggu pendapat pemilik",
-   "since": "2026-12-22T22:56:46+00:00"
+   "stage": "animasi",
+   "note": "Suara disetujui pemilik; Vino mengerjakan animasi Bab 1",
+   "since": "2026-12-22T23:02:05+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,11 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T11:13:57+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Bab 1-12 penuh siap, menunggu cek ulang Gerbang B"
-  },
   {
    "t": "2026-12-22T11:14:50+00:00",
    "agent": "checker-reviewer",
@@ -391,6 +386,11 @@
    "t": "2026-12-22T22:56:46+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: suara — Naskah disetujui; VO Gemini Charon (fal) 79 kalimat jadi, menunggu pendapat pemilik"
+  },
+  {
+   "t": "2026-12-22T23:02:05+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: animasi — Suara disetujui pemilik; Vino mengerjakan animasi Bab 1"
   }
  ]
 }

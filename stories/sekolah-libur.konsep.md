@@ -1,5 +1,5 @@
 # Konsep: Andaikan Sekolah Libur Setahun
-Status: ide, aset, dan naskah draf 2 disetujui pemilik (22 Des 2026). Suara Gemini Charon lewat fal.ai dibuat, menunggu pendapat pemilik.
+Status: ide, aset, naskah draf 2, dan suara Gemini Charon (fal.ai) disetujui pemilik (22 Des 2026). Tahap sekarang: animasi Bab 1.
 
 **Penonton:** 13–24 tahun (SMP–kuliah). Aset dan narasi harus lucu dan dekat dengan usia ini.
 
