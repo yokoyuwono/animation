@@ -29,7 +29,7 @@ Naskah: `baca-pikiran.naskah.md` · riset: `baca-pikiran.riset.md` · konsep: `b
 | 10 Sudah makan belum | Dua minggu Dimas menjawab tanpa menoleh; malam itu terlalu sepi, dia menoleh: "Ibu kangen ngobrol"; bohong demi menemani | Peta malam → ruang makan | wajah haru, SUDAH DUA PIRING, BESOK LAGI, YA, tanpa stiker | 47 dtk |
 | 11 Selembar foil | Dimas bicara duluan; liking gap (F3); balon Salsa tumpah | Peta pagi → gang | PINDAH PLANET, PENGHAPUSNYA KOK EMPAT?, stempel DIUCAPKAN | 42 dtk |
 | 12 Penutup *(bukan short)* | Helm dilepas, balon hilang, jawaban hook, CTA, Oyen berubah | Peta ramai → warung → balai → gang | skor seri, kartu BUKAN DIBACA. DIUCAPKAN., IKAN GORENG | 49 dtk |
-| | | | **Total long** | **±8,1 menit** (66 kalimat, 8.406 huruf) |
+| | | | **Total long** | **±8,1 menit** (66 kalimat, 8.418 huruf) |
 
 **Short (±dtk):** Bab 3 (52) · 4 (47) · 5 (54) · 6 (52) · 7 (53) · 8 (44) · 9 (46) · 10 (55) · 11 (51). Short Bab 11 menanam soal penghapus dan "pikiran bisa dibaca" di pembukanya sendiri.
 

@@ -195,8 +195,8 @@
    LAYAR: «pohon» peta, kilas balik HARI 8, Pak Guru `foil` di depan pohon, balonnya bocor | «sudah tua» BALON Pak Guru: SUDAH TUA, YA | «lewat» Pak RT berhenti di tengahnya, `curiga` | «penjelasannya» KOTAK Pak Guru: Pohonnya, Pak. Pohonnya!, langit berubah jingga (`tick`)
 2. Sejak itu orang memilih sembunyi, lapangan dan pos ronda kosong, dan pembeli warung menaruh uang lalu kabur sebelum sempat berpikir.
    LAYAR: «sembunyi» pintu-pintu tertutup, jam kembali ke HARI 14 | «lapangan» peta geser ke lapangan | «pos ronda» geser ke pos ronda | «warung» latar warung, Pak RT `foil_tegang` menaruh koin (`coin`) lalu `lari`, Bu Wati menatap kosong
-3. Di kelas, Salsa pindah ke bangku pojok, dan Dimas makin yakin dia dibenci, sebab dua kali dua pun sekarang tidak terlihat lagi.
-   LAYAR: «pindah» latar kelas, Salsa `foil` berjalan ke meja pojok | «dibenci» Dimas `foil`, BALON Dimas (bocor): PASTI DIBENCI | «dua kali dua» zoom helm Salsa, bayangan BALON Salsa: 2 x 2 = 4 memudar jadi balon kosong
+3. Di kelas, Salsa pindah ke bangku pojok, dan Dimas makin yakin dia dibenci, sebab di atas kepala Salsa sekarang tidak ada tulisan apa-apa.
+   LAYAR: «pindah» latar kelas, Salsa `foil` berjalan ke meja pojok | «dibenci» Dimas `foil`, BALON Dimas (bocor): PASTI DIBENCI | «kepala» zoom helm Salsa, bayangan BALON Salsa: 2 x 2 = 4 memudar jadi balon kosong
 4. Yang masih jalan-jalan santai cuma Oyen, melewati gang yang kosong itu, dengan balon yang tidak berubah sejak hari pertama.
    LAYAR: «Oyen» gang kosong, Oyen berjalan dari kiri ke kanan | «kosong» Andi duduk sendirian di bangku, BALON Andi: TERNYATA SEPI | «balon» BALON Oyen: IKAN, Oyen duduk di sebelah Andi, skor pojok
 *(short outro)* Lebih enak mana, kampung yang penuh basa-basi, atau kampung yang jujur tapi sembunyi semua? Oyen sendiri memilih yang ada ikannya.
@@ -209,7 +209,7 @@
 
 *(short)* Di kampung ini pikiran semua orang bisa dibaca, tapi ada satu balon yang dua minggu tidak dilihat siapa-siapa, yaitu balon ibunya Dimas.
    LAYAR: «pikiran» peta malam, balon ikon di atas rumah-rumah | «satu balon» zoom ke jendela rumah Dimas yang menyala | «ibunya» latar ruang makan, Ibu duduk sendirian, balon masih di luar bingkai
-*(jembatan)* Malam itu tinggal satu ruang makan yang lampunya masih menyala, yaitu di rumah Dimas, dan di sanalah balon paling penting muncul.
+*(jembatan)* Malam itu tinggal satu ruang makan yang lampunya masih menyala, yaitu di rumah Dimas, dan di sanalah balon paling penting menunggu.
    LAYAR: «Malam» peta malam gelap | «menyala» jendela rumah Dimas menyala kuning | «rumah Dimas» zoom ke latar ruang makan, dua piring nasi, Ibu duduk
 1. Setiap malam Ibu bertanya "sudah makan belum", dan Dimas menjawab "sudah" sambil lurus ke kamar, tanpa pernah menoleh, sebab dia kira itu soal nasi.
    LAYAR: «bertanya» KOTAK Ibu: Sudah makan belum? | «menjawab» KOTAK Dimas: Sudah. | «kamar» adegan yang sama berulang 3x dengan cepat, tanggal kalender berganti | «nasi» kamera hanya sampai dagu Ibu, ujung balon mengintip di tepi atas
@@ -291,8 +291,8 @@ Naskah bisa dianimasikan penuh dengan aset yang sudah disetujui. Tambahan kecil 
 | Ikon balon beruang putih | Bab 8 baris 2 | balon teks BERUANG PUTIH |
 
 ## Statistik ucapan (dihitung skrip, "RT" dihitung "er te")
-- Seluruh ucapan (long + short): 84 kalimat, rata-rata 128, terpendek 89, terpanjang 169 huruf; total 10748 huruf.
-- Long saja: 66 kalimat, rata-rata 127, terpendek 89, terpanjang 169 huruf; total **8406 huruf ucapan**.
+- Seluruh ucapan (long + short): 84 kalimat, rata-rata 128, terpendek 89, terpanjang 169 huruf; total 10760 huruf.
+- Long saja: 66 kalimat, rata-rata 128, terpendek 89, terpanjang 169 huruf; total **8418 huruf ucapan**.
 - Tempo ±57 ms/huruf (terukur dari 179 kalimat Leo di `tanpa-nyamuk`: rata-rata 56, dengan kalimat yang lebih pendek) + 0,5 dtk per bab → **long ±8,1 menit**.
 
 | Bab | Kalimat (long) | Huruf | Long ±dtk | Short ±dtk |
@@ -305,7 +305,7 @@ Naskah bisa dianimasikan penuh dengan aset yang sudah disetujui. Tambahan kecil 
 | 6 | 6 | 764 | 44 | 52 |
 | 7 | 6 | 779 | 45 | 53 |
 | 8 | 5 | 644 | 37 | 44 |
-| 9 | 5 | 650 | 38 | 46 |
-| 10 | 6 | 815 | 47 | 55 |
+| 9 | 5 | 660 | 38 | 46 |
+| 10 | 6 | 817 | 47 | 55 |
 | 11 | 6 | 725 | 42 | 51 |
 | 12 | 7 | 844 | 49 | - |
