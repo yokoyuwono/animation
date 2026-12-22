@@ -27,13 +27,13 @@
 ---
 
 ## Bab 1 — Hook `[SHORT: SKIP BAB INI]`
-*Kilas maju ±17 dtk, 3 kalimat. Balon pikiran sudah terbaca di ±2 dtk; tidak ada pengantar. Kelas → gang → peta. Judul `bigHook` sekali saja, di kalimat 3.*
+*Kilas maju ±20 dtk (terukur, Gemini Charon 1,2×), 3 baris. Balon pikiran sudah terbaca di ±2 dtk; tidak ada pengantar. Kelas → gang → peta. Judul `bigHook` sekali saja, di kalimat 3.*
 
-1. Mulut Dimas bilang "biasa aja", tapi balon di kepalanya menulis "jantung tolong diam", dan satu kelas membacanya.
+1. Mulut Dimas bilang "biasa aja", tapi balon di kepalanya? "Jantung, tolong diam." Dan satu kelas membacanya.
    LAYAR: «Mulut» langsung close-up Dimas `tenang` di kelas, KOTAK Dimas: Hai, biasa aja kok., balon kosong sudah bergetar di atas kepala | «balon» BALON Dimas: JANTUNG TOLONG DIAM (utuh di ±2 dtk) | «satu kelas» kamera mundur, siswa dan siswi menengok ke atas, Dimas `panik`
-2. Hari itu semua bohong tamat, tapi seminggu kemudian satu kampung malah memakai helm foil.
+2. Hari itu semua bohong tamat, tapi seminggu kemudian, satu kampung malah kompak pakai... helm foil.
    LAYAR: «bohong» stiker KETAHUAN menghantam layar (`stamp`), TEKS: BOHONG TAMAT | «seminggu» jam HARI 1 → HARI 7 (`tick`) | «helm foil» gang, Pak RT, Salsa, Bu Wati `foil_panik`, balon kosong; BALON Oyen: IKAN
-3. Andaikan semua orang bisa baca pikiran, bohong atau sayang yang ketahuan duluan? Ayo kita lihat!
+3. Andaikan semua orang bisa baca pikiran, mana yang ketahuan duluan? Bohong, atau sayang? Ayo kita lihat!
    LAYAR: «Andaikan» awan → peta Sukajujur, `bigHook` ANDAIKAN BISA BACA PIKIRAN | «bohong» chip BOHONG (oranye) lalu chip SAYANG? (cyan) | «Ayo» Andi melambai, KOTAK Andi: Ayo kita lihat!, BALON Andi: AKU DEG-DEGAN
 
 **Yang terlihat (hook):** (1) balon pikiran memalukan Dimas di depan kelas; (2) untung lalu ancaman: bohong tamat, tapi satu kampung takut berpikir; (3) pertanyaan terbuka yang baru dijawab di Bab 12.

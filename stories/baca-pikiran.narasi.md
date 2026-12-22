@@ -7,11 +7,11 @@ Narasi saja, tanpa catatan visual. 12 bab, ±8 menit, 9 short (Bab 3–11). Suar
 
 ## Bab 1 — Hook
 
-Mulut Dimas bilang "biasa aja", tapi balon di kepalanya menulis "jantung tolong diam", dan satu kelas membacanya.
+Mulut Dimas bilang "biasa aja", tapi balon di kepalanya? "Jantung, tolong diam." Dan satu kelas membacanya.
 
-Hari itu semua bohong tamat, tapi seminggu kemudian satu kampung malah memakai helm foil.
+Hari itu semua bohong tamat, tapi seminggu kemudian, satu kampung malah kompak pakai... helm foil.
 
-Andaikan semua orang bisa baca pikiran, bohong atau sayang yang ketahuan duluan? Ayo kita lihat!
+Andaikan semua orang bisa baca pikiran, mana yang ketahuan duluan? Bohong, atau sayang? Ayo kita lihat!
 
 
 ## Bab 2 — Kampung Sukajujur
