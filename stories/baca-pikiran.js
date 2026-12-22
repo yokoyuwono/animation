@@ -368,7 +368,7 @@ const STORY = {
               pada(2700, { kw: '' }, cam(R(120), [66, 66], 1.9, 1.35, 600, 'right')),
               pada(3550, U('siswaB', 'Pak, saya-')),
               pada(4750, B('siswaB', 'SAYA NYONTEK', { gaya: 'getar', kejut: true })),
-              pada(5150, { stiker: 'ketahuan', at: VERT ? [0.5, 0.68] : [0.2, 0.3], size: 1.7, life: 1900, cap: true }))] },
+              pada(5150, { stiker: 'ketahuan', at: VERT ? [0.5, 0.68] : [0.15, 0.3], size: VERT ? 1.7 : 1.4, life: 1900, cap: true }))] },
           { skorMini: [1, 1], naik: 1 }, napas(1100),
         ], { clock: SIANG, skorMini: [1, 0], mejaDimas: true, note: 'nilai & angka = ilustrasi', camera: { x: 96, y: VERT ? 74 : 64, zoom: VERT ? 0.8 : 1.4 }, cameraB: { x: R(90), y: VERT ? 74 : 64, zoom: VERT ? 0.8 : 1.4 } }),
         { only: 'short', ...kelas([

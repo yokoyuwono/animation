@@ -134,6 +134,14 @@ Antar adegan otomatis ada transisi fade hitam.
 | Jam berawalan | `{ clock: 'KILAS BALIK', prefix: '<< ' }` |
 | Emosi besar | `{ emote: 'id', icon: 'question', size: 2 }` |
 
+### Balon pikiran & waktu audio asli (`STORY.pikiran = true`, contoh `stories/baca-pikiran.js`)
+- `{ pikir: 'dimas', text | ikon, gaya: 'normal'|'getar'|'bocor'|'kosong'|'kresek', ukuran: 2|3|4, dari: 'salsa', kejut, life }` — balon awan di atas kepala, ikut tokoh, tidak keluar layar. `{ pikir: [ids], hapus: true }`.
+- `{ ucap: 'dimas', text, lebar, life }` — kotak ucapan krem bersudut (selalu beda dari awan). `{ ucap: [ids], hapus: true }`.
+- `{ stiker: 'ngakak', at: [fx, fy], size, life, cap }`, `{ dongak: [ids], ke, lama }`, `{ hadap: ids, ke }`, `{ siluet: ids, on }`, `{ kilat: ms }`, `{ hujanKertas: n, key }`, `{ sisi: 'A'|'B' }`, `{ skorMini: [a, b], naik }`.
+- Cue `{ ms: 2150, ... }` = waktu persis dari awal suara (ganti `at` yang proporsional huruf).
+- Kalimat menyeberang adegan: `{ caption, vo, potong: 2560, cues }` → adegan baru → `{ lanjut: true, cues }` (`ms` tetap dari awal suara).
+- Adegan `awal: [langkah]` = kostum/siluet terpasang sejak bingkai pertama. `node tools/pace.js` memakai durasi `manifest.json` untuk cerita ini.
+
 ### Sprite yang tersedia
 
 - Tokoh: `boy`, `girl`, `grandpa`, `kid`, `cat`

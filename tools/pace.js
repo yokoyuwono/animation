@@ -31,6 +31,30 @@ function cueTimes(st) {   // waktu (ms, relatif awal langkah) tiap cue visual
     });
   });
 }
+// Cerita bersuara asli dengan cue `ms` (STORY.pikiran): durasi dari manifest.json, kalimat boleh menyeberang adegan (potong/lanjut).
+if (STORY.pikiran) {
+  const man = JSON.parse(fs.readFileSync(`${STORY.audioDir}/manifest.json`, 'utf8'));
+  const V = [...CUE_VIS, 'pikir', 'ucap', 'stiker', 'dongak', 'sisi', 'skorMini', 'hujanKertas', 'kilat', 'siluet', 'hadap'].filter(k => k !== 'hadap');
+  const vis = q => V.some(k => k in q) && !q.hapus && !('kw' in q && !q.kw);
+  for (const ch of STORY.chapters) for (const mode of (ch.scenes.some(s => s.only === 'short') || ch.scenes.some(s => (s.steps || []).some(x => x.only === 'short')) ? ['long', 'short'] : ['long'])) {
+    const ev = []; let t = 0, vo = 0, lama = 0, n = 0;
+    const cues = (st, off) => (st.cues || []).filter(vis).forEach(q => ev.push([t + Math.max(0, (q.ms ?? 0) - off), Object.keys(q).find(k => V.includes(k))]));
+    const jalan = st => {   // -> lama langkah (ms)
+      if (st.only && st.only !== mode) return 0;
+      if (st.together) return Math.max(0, ...st.together.map(jalan));
+      if (st.caption) { n++; vo = t; lama = man[st.vo] * 1000 + 120; cues(st, 0); return st.potong ?? lama; }
+      if (st.lanjut) { const off = t - vo; cues(st, off); return Math.max(0, (st.potong ?? lama) - off); }
+      if (vis(st)) ev.push([t, Object.keys(st).find(k => V.includes(k))]);
+      return st.wait ?? (st.camera || st.bigHook ? st.dur ?? 700 : 0);
+    };
+    for (const sc of ch.scenes) { if (sc.only && sc.only !== mode) continue; ev.push([t, 'adegan']); for (const st of sc.steps) t += jalan(st); t += sc.endPause ?? STORY.endPause ?? 500; }
+    ev.push([t, 'akhir']); ev.sort((a, b) => a[0] - b[0]);
+    let g = 0, di = ''; ev.forEach((e, i) => { if (i && e[0] - ev[i - 1][0] > g) { g = e[0] - ev[i - 1][0]; di = `${(ev[i - 1][0] / 1000).toFixed(1)}s ${ev[i - 1][1]} -> ${e[1]}`; } });
+    const w = new Set(ev.map(e => Math.round(e[0] / 150))).size;
+    console.log(`${ch.id.padEnd(6)} ${mode.padEnd(5)} ${(t / 1000).toFixed(1)}s  narasi: ${n}  perubahan visual: ${w} (tiap ${(t / 1000 / w).toFixed(1)}s)  jeda terlama: ${(g / 1000).toFixed(1)}s (${di})`);
+  }
+  process.exit(0);
+}
 const chapters = [{ id: 'intro', scenes: STORY.intro || [] }, ...STORY.chapters, { id: 'outro', scenes: STORY.outro || [] }];
 let total = 0;
 for (const ch of chapters) {

@@ -426,6 +426,7 @@ class Movie extends Phaser.Scene {
     }
     if ('swap' in st) {   // tokoh: ganti kostum (mis. darman_pikul -> darman), animasi jalan ikut berganti
       const a = this.actor(st.swap);
+      if (STORY.pikiran && !a.busy) this.calm(a);   // langkah kecil yang masih berjalan akan mengembalikan kostum lama
       if (!a.prop && this.textures.exists(`${st.to}_0`)) { a.sprite = st.to; a.spr.setTexture(`${st.to}_0`); } else a.spr.setTexture(st.to);
       return this.wait(st.dur ?? 100);
     }
