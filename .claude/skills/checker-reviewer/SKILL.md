@@ -36,6 +36,7 @@ Bacaan wajib: `CLAUDE.md` (preferensi & etika), `STUDIO.md` (alur & file serah-t
 Jalankan server dulu: `(python3 -m http.server 8123 >/dev/null 2>&1 &)`. Matikan setelah selesai: `pkill -f "http.server 8123"`.
 1. `node tools/pace.js stories/<nama>.js`: jeda visual lebih dari 4 detik = temuan. Langkah label/chart/kartu juga dihitung sebagai perubahan.
 2. `node tools/clouds.js stories/<nama>.js`: transisi awan terlalu rapat.
+   Cek juga "Resep gerak hidup" di SOP visual-animasi: tokoh kunci diam >1 detik, gerak serempak, atau benda lenyap mendadak = temuan (WAJIB bila terjadi di punchline).
 3. Cuplikan tiap bab di kedua format:
    - perintah: `node tools/preview-frames.js <dir> <nama>--h--<bab> 1000 600 2000` dan `… <nama>--v--<bab> 450 800 2000`
    - versi long untuk bab yang punya baris khusus long: hash `<nama>--h--<bab>--long`

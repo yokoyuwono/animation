@@ -56,6 +56,16 @@ Status kerja dilaporkan lewat skill `studio-status` (id agen: `visual-animasi`; 
 7. Cek sendiri: lembar kontak hook per 1 detik (`ffmpeg … fps=1`) sebelum serah-terima.
 - Commit & push ke branch kerja, lalu terbitkan ulang halaman HP (artifact "Pixel Movie") dengan file yang berubah.
 
+### Resep gerak hidup (WAJIB tiap bab; patokan: Sekolah Libur Bab 1, disukai pemilik)
+1. **Irama sendiri-sendiri:** saat ramai, tiap tokoh punya tinggi, kecepatan, dan jeda gerak berbeda. Jangan serempak.
+2. **Tokoh kunci tidak pernah jadi foto:** bila tampil >1 detik, beri 2–3 gerak kecil berurutan (melirik, mendekap, bahu turun, air mata), tiap gerak jatuh tepat di kata yang sesuai.
+3. **Emosi berubah di layar:** mulai dari satu ekspresi, berganti di kata punchline (gengsi → berkaca-kaca).
+4. **Figuran tetap hidup:** tokoh latar bernapas, sesenggukan, atau menoleh, juga di belakang judul dan kartu.
+5. **Pindah = melangkah:** tokoh yang bergeser memakai pose jalan. Benda masuk dan keluar dengan gerak atau pudar ±150 ms, tidak lenyap dalam satu bingkai.
+6. **Efek menguatkan, bukan menutupi:** konfeti, stiker, dan sfx hanya di puncak adegan. Adegan sepi atau haru: gerak pelan, tanpa stiker lucu.
+7. **Kontras lewat sudut kamera yang sama** bila membandingkan dua waktu atau dua dunia.
+8. **Sinkron diukur, bukan dikira:** punchline maksimal 0,05 dtk setelah kata, tidak mendahului. Rekam dengan `tools/record-frames.js` supaya gambar awal tidak macet.
+
 ## 4. Suara (hanya setelah pemilik menyetujui animasi final)
 1. `node tools/vo-lines.js stories/<nama>.js --changed`: hanya kalimat baru/berubah.
 2. Catat kredit dengan `account_get_usage` sebelum dan sesudah.
