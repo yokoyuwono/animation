@@ -149,6 +149,13 @@ Antar adegan otomatis ada transisi fade hitam.
 - `{ latar: kunci }` = ganti gambar latar di tengah adegan (tulisan muncul di papan).
 - Adegan `awal: [langkah]` = kostum/siluet terpasang sejak bingkai pertama. `node tools/pace.js` memakai durasi `manifest.json` untuk cerita ini.
 
+### Kerumunan & hook (`STORY.sekolah = true`, contoh `stories/sekolah-libur.js`)
+- `{ sorak: ids, tinggi, lama }` lompat-lompat terus (pose `_senang`/`_sorak`/`_demo` otomatis) · `{ sorak: id, sekali: true, tinggi: 28, lama, gantung }` satu lompatan besar · `{ sorak: ids, henti: true }`.
+- `{ konfeti: 40, tengah: true }` (tengah = sudah memenuhi layar sejak bingkai pertama) · stiker `sl_stiker_*` lewat `{ stiker: 'kangen', ... }`.
+- Adegan: `transition: 'swipe', sapu: 620` (sapuan pelan tanpa gerak kamera: dua waktu di sudut yang sama terbanding), `langit: 24` (9:16: langit diperpanjang ke atas). Adegan pembuka `transition: 'hard'` langsung terang.
+- Aktor `tenang: true` = hanya bernapas. `{ tag: id, text, kaki: 6 }` = label menempel di badan, bukan di atas kepala.
+- Rekam 30 fps penuh tanpa gambar macet di awal: `PEREKAM=tools/record-frames.js tools/render.sh <cerita> <bab> h|v` (bingkai demi bingkai; suara disusun ulang dari catatan bunyi mesin).
+
 ### Sprite yang tersedia
 
 - Tokoh: `boy`, `girl`, `grandpa`, `kid`, `cat`

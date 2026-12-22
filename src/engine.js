@@ -38,6 +38,7 @@ const SKIES = {
 const MOVIE_OPTS = { format: 'h', chapter: null };
 const SFX_NAMES = ['pop', 'tick', 'notif', 'kaching', 'stamp', 'coin', 'buzz', 'scratch', 'success', 'gunting', 'tetes', 'jangkrik', 'ombak'];
 const MUSIC_VOL = 0.22, SFX_VOL = 0.55;
+const ceritaBaru = () => !!(STORY.pikiran || STORY.sekolah);   // aturan tata layar cerita bersuara asli (baca-pikiran, sekolah-libur); cerita lama tidak berubah
 
 class Movie extends Phaser.Scene {
   constructor() { super('movie'); }
@@ -300,17 +301,18 @@ class Movie extends Phaser.Scene {
       }
       if (tr === 'clouds' && i > 0) { this.cloudCover(false); this.lastCloudAt = this.time.now; }
       else if (tr === 'swipe' && i > 0) {   // sapuan: panel menyapu keluar + kamera sedikit mundur (tanpa layar hitam)
-        this.swipe(false);
-        this.ctl.forEach(c => { const z = c.z; c.z = z * 1.18; this.tweens.add({ targets: c, z, duration: 700, ease: 'Quad.easeOut' }); });
+        this.swipe(false, sc.sapu);
+        if (!sc.sapu) this.ctl.forEach(c => { const z = c.z; c.z = z * 1.18; this.tweens.add({ targets: c, z, duration: 700, ease: 'Quad.easeOut' }); });
       }
       else if (tr === 'hard' && i > 0) {
         this.ctl.forEach(c => { const z = c.z; c.z = z * 1.1; this.tweens.add({ targets: c, z, duration: 450, ease: 'Quad.easeOut' }); });
       }
+      else if (STORY.sekolah && tr === 'hard') this.curtain.setAlpha(0);   // adegan pembuka langsung terang (tanpa redup dari hitam)
       else this.fade(false, i === 0 ? 250 : (quick ? 250 : 600));
       if (sc._chapter && STORY.chapters.length > 1) this.chapterCard(sc._chapter);
-      if (STORY.pikiran && i === 0) for (let f = 0; f < (document.body.classList.contains('recording') ? 40 : 6); f++) await this.wait(30);   // tunggu gambar tampil (dan perekam siap) dulu, baru suara; awalnya dipangkas tools/render.sh
+      if (ceritaBaru() && i === 0) for (let f = 0; f < (document.body.classList.contains('recording') ? 40 : 6); f++) await this.wait(30);   // tunggu gambar tampil (dan perekam siap) dulu, baru suara; awalnya dipangkas tools/render.sh
       else if (tr === 'clouds' && STORY.awanCepat) { /* suara jembatan mulai saat awan membuka */ }
-      else if (!STORY.pikiran || !quick) await this.wait(i === 0 || quick ? 100 : 300);
+      else if (!ceritaBaru() || !quick) await this.wait(i === 0 || quick ? 100 : 300);
       for (const step of sc.steps || []) {
         if (!this.alive(run)) return;
         await this.runStep(step, run);
@@ -391,6 +393,8 @@ class Movie extends Phaser.Scene {
     if ('latar' in st) { if (this.latarObj && this.latarObj.active) this.latarObj.setTexture(st.latar); return; }   // ganti gambar latar (mis. tulisan muncul di papan)
     if ('skorMini' in st) return this.skorMini(st);
     if ('hujanKertas' in st) return this.hujanKertas(st);
+    if ('sorak' in st) return this.sorak(st);
+    if ('konfeti' in st) return this.konfeti(st);
     // { nyala: [[x, y, w, h], ...], dur } -> jendela menyala kuning di atas tint malam (satuan dunia)
     if ('nyala' in st) {
       const b = st.nyala.flatMap(([x, y, w, h]) => [...[[7, 0.1], [4.6, 0.14], [2.8, 0.2]].map(([k, al]) => [this.add.ellipse(x * S, y * S, w * k * S, h * k * S, 0xffcd75), al]), [this.add.rectangle(x * S, y * S, w * S, h * S, 0xffe08a), 1]]);
@@ -437,7 +441,7 @@ class Movie extends Phaser.Scene {
     }
     if ('swap' in st) {   // tokoh: ganti kostum (mis. darman_pikul -> darman), animasi jalan ikut berganti
       const a = this.actor(st.swap);
-      if ((STORY.pikiran || STORY.sekolah) && !a.busy) this.calm(a);   // langkah kecil yang masih berjalan akan mengembalikan kostum lama
+      if (ceritaBaru() && !a.busy) this.calm(a);   // langkah kecil yang masih berjalan akan mengembalikan kostum lama
       if (!a.prop && this.textures.exists(`${st.to}_0`)) { a.sprite = st.to; a.spr.setTexture(`${st.to}_0`); } else a.spr.setTexture(st.to);
       return this.wait(st.dur ?? 100);
     }
@@ -525,6 +529,7 @@ class Movie extends Phaser.Scene {
     const vps = this.viewports(this.mode);
     // 9:16 (STORY.vLow): kamera boleh turun di bawah dunia; tanah/lantai diulang ke bawah -> tokoh tidak tertutup teks bawah
     this.extY = (this.V && STORY.vLow && !this.fitWidth && !sc.map && !sc.noExt) ? 40 : 0;
+    this.extTop = (this.extY && sc.bgImage && sc.langit) || 0;   // { langit: 24 } (opsional, 9:16): langit/dinding diperpanjang ke atas -> adegan lebar tanpa lantai kosong yang luas
     this.ctl.forEach((c, i) => {
       c.region = regions[i];
       Object.assign(c.vp, vps[i]);
@@ -534,7 +539,7 @@ class Movie extends Phaser.Scene {
       c.z = init.zoom ?? 1;
       // peta/bumi (fit width): tanpa batas agar gambar tetap di tengah layar tinggi
       if (this.fitWidth) c.cam.removeBounds();
-      else c.cam.setBounds(c.region[0] * S, 0, (c.region[1] - c.region[0]) * S, (H + this.extY) * S);
+      else c.cam.setBounds(c.region[0] * S, -this.extTop * S, (c.region[1] - c.region[0]) * S, (H + this.extY + this.extTop) * S);
     });
 
     // langit
@@ -578,6 +583,11 @@ class Movie extends Phaser.Scene {
       if (!k || !this.textures.exists(k)) return;
       const im = this.wobj(this.add.image((i ? W : 0) * S, 0, k).setOrigin(0).setDisplaySize((this.split ? W : SW) * S, H * S).setDepth(0.5));
       if (!i) this.latarObj = im;
+      if (!i && this.extTop) {   // langit tambahan: baris piksel teratas gambar latar diteruskan ke atas
+        const k0 = `${k}_atas`, im0 = this.textures.get(k).getSourceImage();
+        if (!this.textures.exists(k0)) { const t0 = this.textures.createCanvas(k0, im0.width, 1); t0.getContext().drawImage(im0, 0, 0, im0.width, 1, 0, 0, im0.width, 1); t0.refresh(); }
+        this.wobj(this.add.image(0, 0.4 * S, k0).setOrigin(0, 1).setDisplaySize(SW * S, (this.extTop + 0.4) * S).setDepth(0.4));
+      }
     });
     if (sky.bubbles) {
       for (let i = 0; i < 18; i++) {
@@ -694,7 +704,7 @@ class Movie extends Phaser.Scene {
 
     this.clockText = null; this.kwObj = null;
     if (sc.clock) this.clock({ clock: sc.clock, instant: true });
-    if (sc.note) this.uobj(this.add.text(12, STORY.pikiran ? (this.V ? this.GH * 0.8 : 50) : this.V ? 118 : this.GH - 22, sc.note, STORY.pikiran ? { fontFamily: FONT, fontSize: this.V ? '16px' : '12px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 6, y: 5 } } : { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
+    if (sc.note) this.uobj(this.add.text(12, ceritaBaru() ? (this.V ? this.GH * 0.8 : 50) : this.V ? 118 : this.GH - 22, sc.note, ceritaBaru() ? { fontFamily: FONT, fontSize: this.V ? '16px' : '12px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 6, y: 5 } } : { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
 
     (sc.awal || []).forEach(st => this.runStep(st, this.run));            // keadaan awal (kostum, siluet) sudah benar sejak bingkai pertama
     if (sc.sisi) this.labelSisi(sc.sisi, true);
@@ -1234,7 +1244,7 @@ class Movie extends Phaser.Scene {
 
   canFidget(a) {
     const s = a.spr;
-    return s.active && s.visible && s.alpha > 0.95 && !a.busy && !this.tweens.isTweening(s);
+    return s.active && s.visible && s.alpha > 0.95 && !a.busy && !a.tenang && !this.tweens.isTweening(s);   // aktor { tenang: true } hanya bernapas (tidak menoleh/bergeser sendiri)
   }
 
   fidget(a, now) {
@@ -1253,7 +1263,7 @@ class Movie extends Phaser.Scene {
     const r = Math.random();
     if (r < 0.32 && idle) {          // melangkah kecil lalu kembali menghadap semula
       const away = s.x - a.homeX;
-      const dx = Math.abs(away) > 2 * S1 ? -away : (Math.random() < 0.5 ? -1 : 1) * (STORY.pikiran ? Phaser.Math.Between(1, 2) : Phaser.Math.Between(3, 6)) * S1;   // duduk berjajar rapat: geser kecil saja
+      const dx = Math.abs(away) > 2 * S1 ? -away : (Math.random() < 0.5 ? -1 : 1) * (ceritaBaru() ? Phaser.Math.Between(1, 2) : Phaser.Math.Between(3, 6)) * S1;   // duduk berjajar rapat: geser kecil saja
       const face = s.flipX, tok = ++a.look;
       s.setFlipX(dx < 0); s.play(`${a.sprite}_walk`);
       this.ftween(a, { targets: s, x: s.x + dx, duration: Math.abs(dx / S1) * 90, onComplete: () => {
@@ -1335,6 +1345,7 @@ class Movie extends Phaser.Scene {
     this.tickRain(delta);
     this.tickBuzz(time);
     this.tickLinks();
+    this.tickSorak(time);
     this.tickGelembung(time);
     this.lifeTick(time);
     this.tickWalkers(delta / 1000);
@@ -1378,7 +1389,7 @@ class Movie extends Phaser.Scene {
       let y = (this.V && i === 1 && vp.y > 10) ? vp.y + vp.h - 170 - stackH : vp.y + (i === 0 || vp.y < 10 ? top : 14);
       // jam (pojok kiri atas) tidak boleh menutupi label sisi: label turun ke bawah jam
       const ck = this.clockText && this.clockText.active && this.clockText.visible ? this.clockText : null;
-      if (ck && (STORY.pikiran ? vp.x + vp.w / 2 - t.width / 2 : vp.x) < ck.x + ck.width && Math.abs(y - ck.y) < ck.height) y = ck.y + ck.height + 6;
+      if (ck && (ceritaBaru() ? vp.x + vp.w / 2 - t.width / 2 : vp.x) < ck.x + ck.width && Math.abs(y - ck.y) < ck.height) y = ck.y + ck.height + 6;
       if (STORY.bigTags) t.setVisible(vis).setPosition(vp.x + vp.w / 2 - t.width / 2, y);     // label sisi besar di tengah atas
       else t.setVisible(vis).setPosition(vp.x + 14, y);
       y += t.height + 8;
@@ -1398,7 +1409,7 @@ class Movie extends Phaser.Scene {
     });
 
     // label di atas kepala (saldo / nama)
-    Object.values(this.actors).forEach(a => { if (a.tagText && a.tagText.active) a.tagText.setPosition(a.spr.x, a.spr.y - a.spr.height * Math.abs(a.spr.scaleX) - 2 * S).setVisible(a.spr.visible); });
+    Object.values(this.actors).forEach(a => { if (a.tagText && a.tagText.active) a.tagText.setPosition(a.spr.x, a.tagKaki !== undefined ? a.spr.y - a.tagKaki * S : a.spr.y - a.spr.height * Math.abs(a.spr.scaleX) - 2 * S).setVisible(a.spr.visible); });
     if (this.hdMap) {                                                         // video baru: label nama tidak membesar berlebihan saat kamera zoom tinggi
       const base = S / 2.5;
       Object.values(this.actors).forEach(a => {
@@ -1466,7 +1477,7 @@ class Movie extends Phaser.Scene {
     const spr = this.wobj(this.add.sprite(a.x * S, (a.y ?? GROUND) * S, `${a.sprite}_0`).setOrigin(0.5, 1).setScale(S * (a.scale || 1)).setDepth(a.depth ?? 10));
     spr.setFlipX(a.face === 'left');
     if (a.hidden) spr.setVisible(false);
-    this.actors[a.id] = { spr, sprite: a.sprite, name: a.name || a.id, homeX: spr.x, phase: Math.random() * 6.28,
+    this.actors[a.id] = { spr, sprite: a.sprite, tenang: !!a.tenang, name: a.name || a.id, homeX: spr.x, phase: Math.random() * 6.28,
       nextFidget: this.time.now + Phaser.Math.Between(1200, 3500), look: 0, call: a.call || (a.tag ? a.tag.toLowerCase().split(' ').pop() : null) };
     if (a.tag) this.makeTag(this.actors[a.id], a.tag, a.tagColor);
     return this.actors[a.id];
@@ -1584,6 +1595,7 @@ class Movie extends Phaser.Scene {
     const a = this.actor(st.tag);
     if (!a.tagText) this.makeTag(a, st.text, st.color);
     a.tagText.setText(st.text);
+    if (st.kaki !== undefined) a.tagKaki = st.kaki;   // { kaki: 4 } (opsional): label menempel di badan, 4 piksel dunia di atas telapak (bukan di atas kepala)
     if (st.color) a.tagText.setBackgroundColor(st.color);
     const base = S / 2.5;
     a.tagText.setScale(base * 1.5);
@@ -1639,7 +1651,7 @@ class Movie extends Phaser.Scene {
     if (!text) { this.kwObj = null; return; }
     const size = this.V ? 36 : 32;
     const parts = text.split('*');
-    const box = this.uobj(this.add.container(this.GW / 2, this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (STORY.pikiran ? 0.93 : 0.84)).setDepth(160));
+    const box = this.uobj(this.add.container(this.GW / 2, this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (ceritaBaru() ? 0.93 : 0.84)).setDepth(160));
     let x = 0;
     const texts = parts.map((p, i) => [p, i % 2 === 1]).filter(([p]) => p !== '').map(([p, hi]) => {
       const t = this.add.text(x, 0, p, { fontFamily: FONT, fontSize: `${size}px`, color: hi ? '#ffcd75' : '#ffffff', stroke: '#1a1c2c', strokeThickness: 10 }).setOrigin(0, 0.5);
@@ -1775,9 +1787,9 @@ class Movie extends Phaser.Scene {
   }
   // { stiker: 'ngakak', at: [fx, fy], size, life, cap: true } -> stiker reaksi buatan sendiri; cap = menghantam layar seperti stempel
   async stiker(st) {
-    const [fx, fy] = st.at || [0.8, 0.3], sc = (st.size || 1) * (this.V ? 3 : 3), miring = st.angle ?? Phaser.Math.Between(-10, 10);
-    const img = this.uobj(this.add.image(this.GW * fx, this.GH * fy, `bp_stiker_${st.stiker}`).setDepth(178).setScale(st.cap ? sc * 2.6 : 0).setAlpha(st.cap ? 0 : 1).setAngle(miring));
-    const hdKey = `bp_stiker_${st.stiker}_hd`; if (this.textures.exists(hdKey)) img.setTexture(hdKey);
+    const [fx, fy] = st.at || [0.8, 0.3], sc = (st.size || 1) * (this.V ? 3 : 3), miring = st.angle ?? Phaser.Math.Between(-10, 10), pre = this.textures.exists(`bp_stiker_${st.stiker}`) ? 'bp' : 'sl';   // stiker baca-pikiran atau sekolah-libur
+    const img = this.uobj(this.add.image(this.GW * fx, this.GH * fy, `${pre}_stiker_${st.stiker}`).setDepth(178).setScale(st.cap ? sc * 2.6 : 0).setAlpha(st.cap ? 0 : 1).setAngle(miring));
+    const hdKey = `${pre}_stiker_${st.stiker}_hd`; if (this.textures.exists(hdKey)) img.setTexture(hdKey);
     const s1 = sc * 46 / Math.max(1, img.frame.realHeight);
     if (st.cap) { this.sfx('stamp'); this.ctl.forEach(c => c.cam.shake(200, 0.01)); }
     this.tweens.add({ targets: img, scale: s1, alpha: 1, duration: st.cap ? 130 : 240, ease: st.cap ? 'Quad.easeIn' : 'Back.out' });
@@ -1848,10 +1860,68 @@ class Movie extends Phaser.Scene {
     await this.wait(st.dur ?? 0);
   }
 
+  // { sorak: ['id', ...], tinggi: 7, lama: 430 } -> melompat-lompat terus, irama tiap tokoh berbeda, ada bayangan di tanah.
+  //   Pose otomatis: di tanah <nama>_senang, di udara <nama>_sorak (atau <nama>_senang); kostum *_demo memakai tiga bingkainya.
+  // { sorak: id, sekali: true, tinggi: 20, lama: 1300, gantung: 4 } -> satu lompatan besar (gantung > 2 = lama di puncak), lalu kembali ke irama semula
+  // { sorak: ids, henti: true } -> mendarat dan berhenti (pose di tanah dipertahankan)
+  async sorak(st) {
+    const now = this.time.now;
+    [].concat(st.sorak).forEach((id, i) => {
+      const a = this.actor(id), s = a.spr;
+      if (st.henti) return this.sorakHenti(a);
+      if (!a.srk) {
+        this.calm(a); a.busy = true;
+        const n = a.sprite, ada = k => (this.textures.exists(k) ? k : null), demo = /_demo$/.test(n);
+        a.srk = { y0: s.y, s: Math.abs(s.scaleX), ph: st.sekali ? 0 : (i * 0.37 + Math.random() * 0.2) % 1, t0: now, H: 0, T: 430, demo,
+          darat: ada(`${n}_senang`) || `${n}_0`, udara: ada(`${n}_sorak_0`) || ada(`${n}_senang`) || `${n}_0`, angkat: ada(`${n}_sorak_0`) ? 4 * 0.4 * Math.abs(s.scaleX) : 0,   // gambar sorak sudah terangkat 4 sel
+          bay: this.wobj(this.add.ellipse(s.x, s.y, 15 * Math.abs(s.scaleX), 3.4 * Math.abs(s.scaleX), 0x101430, 0.3).setDepth(s.depth - 0.4)) };
+        s.setVisible(true); if (demo) s.setFlipX(false);   // tulisan papan demo tidak boleh tercermin
+      }
+      const k = a.srk;
+      if (st.sekali) k.besar = { t0: now, T: st.lama || 900, H: (st.tinggi || 16) * S, g: st.gantung || 2 };
+      else { k.H = (st.tinggi ?? 7) * S * (0.85 + ((i * 7) % 5) * 0.075); k.T = (st.lama || 430) * (0.92 + ((i * 3) % 4) * 0.055); }
+    });
+    this.tickSorak(now);
+    await this.wait(st.dur ?? 0);
+  }
+  sorakHenti(a) {
+    const k = a.srk; if (!k) return;
+    a.srk = null; k.bay.destroy(); a.busy = false; a.nextFidget = this.time.now + 1200;
+    if (!a.spr.active) return;
+    a.spr.y = k.y0; a.spr.setScale(k.s); if (!k.demo) a.spr.setTexture(k.darat);
+  }
+  tickSorak(time) {
+    Object.values(this.actors).forEach(a => {
+      const k = a.srk, s = a.spr; if (!k) return; if (!s.active) { a.srk = null; return; }
+      const b = k.besar; let u, H, g = 2;
+      if (b) { u = (time - b.t0) / b.T; H = b.H; g = b.g; if (u >= 1) { k.besar = null; k.t0 = time; k.ph = 0; u = 0; } }
+      if (!k.besar) { u = ((time - k.t0) / k.T + k.ph) % 1; H = k.H; g = 2; }
+      const T0 = k.besar ? Math.min(0.2, 130 / k.besar.T) : 0.2, tanah = u < T0, v = tanah ? 0 : (u - T0) / (1 - T0);
+      const h = tanah || !H ? 0 : H * (1 - Math.abs(2 * v - 1) ** g), kaku = k.demo || !H, pes = tanah && !kaku ? Math.sin(u / T0 * Math.PI) * 0.13 : 0, reg = tanah || kaku ? 0 : 0.07 * Math.abs(2 * v - 1);   // papan demo tidak ikut melar
+      s.setScale(k.s * (1 + pes - reg * 0.6), k.s * (1 - pes + reg));
+      const udara = h > H * 0.12 && H > 0;
+      if (k.demo) s.setTexture(`${a.sprite}_${[1, 0, 2, 0][Math.floor(time / 150) % 4]}`); else s.setTexture(udara ? k.udara : k.darat);
+      s.y = k.y0 - h + (udara ? k.angkat : 0);
+      const r = 1 - 0.45 * Math.min(1, h / (20 * S)); k.bay.setPosition(s.x, k.y0).setScale(r).setAlpha(s.visible ? 0.9 * r : 0);
+    });
+  }
+  // { konfeti: 40, warna: ['#ffd23f', ...], lama: 2200, tengah: true } -> potongan kertas warna berjatuhan di layar (tengah: sudah memenuhi layar sejak bingkai pertama)
+  async konfeti(st) {
+    const R = Phaser.Math.Between, W0 = st.warna || ['#ffd23f', '#ff6b57', '#4f7fd0', '#ffffff', '#5fcde4'], z = this.V ? 11 : 9;
+    for (let i = 0; i < st.konfeti; i++) {
+      const y = st.tengah ? R(-this.GH * 0.3, this.GH * 0.7) : -R(10, this.GH * 0.4), lama = (st.lama || 2400) * (0.75 + Math.random() * 0.5);
+      const o = this.uobj(this.add.rectangle(this.GW * Math.random(), y, z, z * (i % 3 ? 1 : 1.7), Phaser.Display.Color.HexStringToColor(W0[i % W0.length]).color).setDepth(120).setAngle(R(0, 90)));
+      this.tweens.add({ targets: o, y: this.GH + 30, x: o.x + R(-90, 90), angle: o.angle + R(-260, 260), duration: lama * (this.GH + 30 - y) / this.GH, onComplete: () => o.destroy() });
+      this.tweens.add({ targets: o, scaleX: 0.15, yoyo: true, repeat: -1, duration: R(160, 320) });
+    }
+    await this.wait(st.dur ?? 0);
+  }
+
   // ---------- aksi hook (opsional) ----------
   // transisi sapuan: bingkai terakhir adegan lama difoto, lalu didorong keluar ke kiri (bertepi kuning) di atas adegan baru
   // -> tidak pernah ada layar kosong/hitam. Cadangan bila foto gagal: tirai hitam singkat.
-  async swipe(cover) {
+  // sapu (opsional, adegan { sapu: ms }): sapuan lebih pelan tanpa gerak kamera -> dua waktu di tempat & sudut yang sama langsung terbanding
+  async swipe(cover, sapu) {
     const { GW, GH } = this;
     if (cover) {
       this.swipeShot = false;
@@ -1865,7 +1935,7 @@ class Movie extends Phaser.Scene {
     if (!this.swipeShot) return this.fade(false, 200);
     const shot = this.uobj(this.add.image(0, 0, '__swipe').setOrigin(0).setDisplaySize(GW, GH).setDepth(999), true);
     const edge = this.uobj(this.add.rectangle(GW, 0, 14, GH, 0xffcd75).setOrigin(0).setDepth(999), true);
-    await this.tween({ targets: [shot, edge], x: `-=${GW + 14}`, duration: 340, ease: 'Cubic.easeInOut' });
+    await this.tween({ targets: [shot, edge], x: `-=${GW + 14}`, duration: sapu || 340, ease: 'Cubic.easeInOut' });
     shot.destroy(); edge.destroy();
   }
   tickBuzz(time) {

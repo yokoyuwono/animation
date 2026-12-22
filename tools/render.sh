@@ -7,6 +7,7 @@
 #
 # Contoh: tools/render.sh paylater long
 # Rekaman berjalan real-time (video 4 menit = ±4 menit render).
+# PEREKAM=tools/record-frames.js tools/render.sh ... -> rekam bingkai demi bingkai (30 fps penuh, tanpa gambar macet di awal; durasi render mirip).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 story="${1:?nama cerita, mis. paylater}"
@@ -24,11 +25,11 @@ else
   trap 'rm -rf "$TMP"' EXIT
 fi
 
-# cerita STORY.pikiran: perekam butuh ±1 detik untuk siap; pangkas awal sampai 0,2 dtk sebelum suara pertama
+# cerita STORY.pikiran / STORY.sekolah: perekam butuh ±1 detik untuk siap; pangkas awal sampai 0,2 dtk sebelum suara pertama
 # (akhir hening pembuka). Cerita lain, tanpa jalur suara, atau tanpa hening pembuka -> 0 (tidak dipangkas).
 adasuara() { [ -n "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$1")" ]; }
 awal() {
-  if ! grep -q "pikiran: true" "stories/$story.js" || ! adasuara "$1"; then echo 0; return; fi
+  if ! grep -qE "(pikiran|sekolah): true" "stories/$story.js" || ! adasuara "$1"; then echo 0; return; fi
   ffmpeg -hide_banner -nostats -i "$1" -t 6 -vn -af "silencedetect=noise=-45dB:d=0.1" -f null - 2>&1 |
     awk '/silence_start:/ { sub(/.*silence_start: */, ""); a = $1 }      # sisa bunyi <0,5 dtk sebelum hening diabaikan
          /silence_end:/ && !n { sub(/.*silence_end: */, ""); n = 1; if (a < 0.5 && $1 - a > 0.4) t = $1 - 0.2 }
@@ -47,7 +48,7 @@ mp4() {
   echo "-> $2 ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$2") detik, awal dipangkas $ss)"
 }
 rec() { # hash out.mp4 w h
-  node tools/record.js "$1" "$TMP/rec.webm" "$3" "$4" | grep -v '^audio'
+  node "${PEREKAM:-tools/record.js}" "$1" "$TMP/rec.webm" "$3" "$4" | grep -v '^audio'
   mp4 "$TMP/rec.webm" "$2"
 }
 
