@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:46:16+00:00",
+ "updated": "2026-12-22T04:07:13+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "gerbang-a",
-   "note": "Naskah draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik",
-   "since": "2026-12-22T02:46:16+00:00"
+   "stage": "naskah",
+   "note": "Draf 3: pola cerita panjang + punchline pendek (Gemini Charon)",
+   "since": "2026-12-22T04:07:13+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,11 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-10T02:23:26+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Animasi ulang Bab 1 hook tanpa-nyamuk"
-  },
   {
    "t": "2026-12-10T02:46:17+00:00",
    "agent": "visual-animasi",
@@ -384,6 +379,11 @@
    "t": "2026-12-22T02:46:16+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-22T04:07:13+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: naskah — Draf 3: pola cerita panjang + punchline pendek (Gemini Charon)"
   }
  ]
 }

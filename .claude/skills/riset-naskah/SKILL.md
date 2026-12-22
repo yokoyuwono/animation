@@ -63,6 +63,10 @@ Ikuti format `stories/indonesia-2045.naskah.md`:
   - **xAI Leo** (permintaan pemilik 22 Des 2026): kalimat utuh yang mengalir, ±90–180 huruf ucapan, sambung dengan koma/"tapi"/"karena"/"sampai".
     Hindari potongan 1–4 kata yang berdiri sendiri; baris pendek hanya sesekali untuk punchline. Tetap harus enak diucapkan satu napas (maks ±200 huruf).
     Tiap kalimat panjang wajib punya 2–4 titik perubahan visual (`cues`) agar layar tetap berubah tiap 2–4 detik.
+  - **Gemini Charon** (pola disetujui pemilik 22 Des 2026): **cerita = kalimat panjang mengalir, punchline & isi balon/kutipan = kalimat pendek berdiri sendiri**.
+    Contoh: `Mulut Dimas bilang "biasa aja", tapi balon di kepalanya? "Jantung, tolong diam." Dan satu kelas membacanya.`
+    Maks 1–2 patahan pendek per baris, jangan 3+ potongan beruntun, dan jangan semua baris berpola "…? '…'". Baris cerita boleh tanpa patahan.
+    Jeda dibuat dengan titik atau tanda tanya; titik-titik (…) terbukti hampir tidak memberi jeda. Satu baris maks ±180 huruf.
   - Suara lain (Fikri, dll.): kalimat pendek, maksimal ±60 huruf.
 - Satu gagasan utuh per kalimat. Tanpa ruang hening. Tulis suara yang dipakai di kepala naskah.
 - Tulis catatan visual singkat per bab dalam *miring* (apa yang terlihat/berubah tiap 2–4 detik).

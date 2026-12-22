@@ -40,7 +40,7 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
   Sprite peta di `src/sprites-map.js`. Contoh: `stories/tanpa-gunung-api.js`. "Gerak hidup" (napas, menoleh, melangkah) otomatis.
 - **Alur antar-bab (WAJIB):** satu tempat pusat (peta yang sama) jadi titik awal tiap bab; tiap bab dibuka kalimat
   jembatan pendek yang menyambung lewat tokoh utama; papan skor A vs B berjalan (`score`) di akhir bab.
-- **Tempo:** kalimat pendek (≤ ±60 huruf), kecuali suara **xAI Leo**: kalimat panjang utuh (±90–180 huruf); ada perubahan visual tiap 2–4 detik (cek dengan `tools/pace.js`).
+- **Tempo:** kalimat pendek (≤ ±60 huruf), kecuali suara **xAI Leo**: kalimat panjang utuh (±90–180 huruf), dan **Gemini Charon**: cerita panjang + punchline/isi balon pendek; ada perubahan visual tiap 2–4 detik (cek dengan `tools/pace.js`).
 - **Thumbnail (formula trending, `tools/thumbnail-<topik>.html`):** 2 label sejajar di atas ("TIM X / TIM Y",
   satu kata berwarna), wajah besar ekspresif (`src/sprites-faces.js`), barisan benda, label hasil di bawah
   (sebaiknya ada twist), penanda VS. Identitas sendiri: latar ungu/teal, VS belah ketupat oranye,
