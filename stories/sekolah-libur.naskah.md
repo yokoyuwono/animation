@@ -71,7 +71,7 @@
 *HARI 2. Peta → kamar Raka. Nada: nyaman. Skor pojok: 0 : 2 (tidur siang).*
 
 *(short)* Pagi pertama libur setahun, baru jam lima sudah ada yang demo di depan jendela kamar ini. Sendirian, dan pakai paruh.
-   LAYAR: «Pagi pertama» kamar Raka remang, label LIBUR 1 TAHUN, siluet gelap di balik jendela (belum kelihatan siapa) | «jam lima» weker menunjuk jam lima | «demo» siluet bergerak-gerak, TEKS: TIDAK SETUJU! (`stamp`) | «Sendirian» Raka `tidur`, label RAKA, 16, satu mata terbuka | «pakai paruh» siluet jadi terang: wajah besar Jago `kokok`, layar bergetar
+   LAYAR: «Pagi pertama» kamar Raka remang, label LIBUR 1 TAHUN, gorden tertutup, di baliknya hanya bayangan samar (jengger dan ekor tidak terlihat) | «jam lima» weker menunjuk jam lima | «demo» bayangan bergerak-gerak, TEKS: TIDAK SETUJU! (`stamp`) | «Sendirian» Raka `tidur`, label RAKA, 16, satu mata terbuka | «pakai paruh» gorden tersibak: wajah besar Jago `kokok`, layar bergetar
 *(jembatan)* Besoknya pagi pertama tanpa sekolah datang, dan cita-cita Raka cuma satu, bangun jam dua belas siang.
    LAYAR: «Besoknya» peta pagi, jam HARI 2, jendela rumah-rumah masih gelap | «Raka» zoom ke rumah Raka | «Bangun» kamar, Raka `tidur`, TEKS: TARGET: JAM 12
 1. Raka membanting weker yang tiap pagi bunyi lima kali, lalu menikmati kamarnya yang tenang. Selama tiga detik.
@@ -116,8 +116,8 @@
    LAYAR: «sebulan» peta, jam BULAN 1, warga berjalan lambat (`roam`) | «bosan» Raka `rebahan_bosan`, jam dinding berputar | «kalender» kamera naik ke dinding kamar | «rusak» zoom kalender, semua kotak bertulis MINGGU (`scratch`)
 1. Dulu Senin rasanya berat dan Sabtu malam rasanya enak, sekarang Raka bertanya ini hari apa, dan temannya menatap langit sebelum menjawab. "Siang."
    LAYAR: «Dulu Senin» sisi SEKOLAH, gerbang buka, Raka seragam `lelah` | «Sabtu» kamar, Raka `rebahan`, TEKS: BESOK MINGGU! | «sekarang» sapuan ke sisi LIBUR, peta depan rumah Raka, Raka dan teman baju main duduk, KOTAK Raka: Ini hari apa? | «menatap langit» teman menengadah, awan lewat pelan, hening | «Siang» KOTAK Teman: Siang.
-2. Scroll ha pe pun sudah mentok, sampai Raka hafal cara pasang genteng, padahal atap rumahnya tidak bocor.
-   LAYAR: «Scroll» kamar, Raka `rebahan` memegang ponsel, layar ponsel berkedip cepat (`tick`) | «mentok» TEKS: VIDEO SUDAH HABIS (`buzz`) | «genteng» TEKS: CARA PASANG GENTENG, BAGIAN 12 | «padahal» kamera naik ke atap rumah Raka di peta, utuh rapi, stiker gabut
+2. Skrol ha pe pun sudah mentok, sampai Raka hafal cara pasang genteng, padahal atap rumahnya tidak bocor.
+   LAYAR: «Skrol» kamar, Raka `rebahan` memegang ponsel, layar ponsel berkedip cepat (`tick`) | «mentok» TEKS: VIDEO SUDAH HABIS (`buzz`) | «genteng» TEKS: CARA PASANG GENTENG, BAGIAN 12 | «padahal» kamera naik ke atap rumah Raka di peta, utuh rapi, stiker gabut
 3. Di lapangan semua permainan sudah habis, jadi mereka lomba diam, dan lombanya masih berjalan sejak Selasa. Atau Kamis.
    LAYAR: «Di lapangan» peta lapangan, bola diam di tengah | «lomba diam» empat anak duduk melingkar `bosan`, TEKS: LOMBA DIAM | «Selasa» jam maju cepat (`tick`), tidak ada yang bergerak | «Atau Kamis» TEKS: SELASA? KAMIS?, stiker gabut
 4. Malamnya Raka menatap kalender yang isinya Minggu semua, dan untuk pertama kali dalam hidupnya, dia mencari hari Senin.
@@ -176,8 +176,8 @@
    LAYAR: «Demo itu» peta, jam BULAN 5, papan demo tergeletak di depan gerbang | «digembok» zoom gembok | «seberangnya» kamera menyeberang ke KANTIN MANG UJANG | «Mang Ujang» label MANG UJANG, `bosan`
 1. Mang Ujang hafal semua pesanan, Raka pedas, Naya tanpa saus, Bimo kuahnya dobel, jadi tiap pagi dia tetap merebus cilok. Siapa tahu.
    LAYAR: «hafal» sisi SEKOLAH, kantin ramai, murid seragam mengantre, KOTAK Mang Ujang: Yang biasa, ya? | «Raka pedas» Raka lalu Naya disorot, plastik cilok berpindah tangan (`coin`) | «Bimo» Bimo disorot, label BIMO | «merebus» sapuan ke LIBUR, kantin sepi, Mang Ujang menata cilok sendirian | «Siapa tahu» Mang Ujang menengok ke pintu
-2. Di pangkalan, penumpang angkot tinggal Jago, padahal menurut data be pe es, hampir tiga perempat pengeluaran sekolah anak biasanya habis untuk uang saku dan ongkos.
-   LAYAR: «Di pangkalan» angkot KOSONG, sopir `tunggu` | «Jago» Jago tidur di bangku pangkalan, TEKS: TIDAK BAYAR | «be pe es» kilas sisi SEKOLAH, angkot PENUH, kartu PENGELUARAN SEKOLAH ANAK, SD–SMA (label kecil: BPS 2024, diolah Katadata) | «tiga perempat» batang terisi 74% (`kaching`) | «uang saku» koin mengalir ke gerobak cilok, lalu ke angkot (`coin`), label UANG SAKU + ONGKOS
+2. Menurut data be pe es, hampir tiga perempat pengeluaran sekolah anak itu uang saku dan ongkos, jadi waktu sekolah libur, penumpang angkot tinggal seekor ayam. Tidak bayar.
+   LAYAR: «be pe es» kilas sisi SEKOLAH, angkot PENUH, kartu PENGELUARAN SEKOLAH ANAK, SD–SMA (label kecil: BPS 2024, diolah Katadata) | «tiga perempat» batang terisi 74% (`kaching`) | «uang saku» koin mengalir ke gerobak cilok, lalu ke angkot (`coin`), label UANG SAKU + ONGKOS | «waktu sekolah libur» sapuan ke LIBUR, angkot KOSONG, sopir `tunggu` | «seekor ayam» Jago tidur di bangku pangkalan | «Tidak bayar» sopir menoleh ke Jago `bosan`, stiker gabut
 3. Ciloknya terus menumpuk dan mulai menatap balik, sampai Andi memborong sepuluh bungkus karena tidak tahan ditatap.
    LAYAR: «menumpuk» kantin, tumpukan cilok bermata makin tinggi (`pop`) | «menatap balik» zoom mata cilok, hening setengah detik | «Andi» Andi masuk, `panik`, KOTAK Andi: Sepuluh, Mang. | «tidak tahan» sepuluh plastik cilok, Mang Ujang `haru` tersenyum, skor pojok
 *(short outro)* Siapa nama penjual jajanan paling legendaris di sekolahmu? Sebut di sini, siapa tahu dia masih hafal pesananmu.
@@ -186,7 +186,7 @@
 ---
 
 ## Bab 9 — Cuma nyoba
-*BULAN 7. Peta → kamar Raka → kelas berdebu → depan warnet di peta. Nada: paling sepi, musik tipis, tanpa stiker. Bimo ditampilkan dengan hormat, bukan bahan lucu. Skor pojok: 5 : 3.*
+*BULAN 7. Peta → kamar Raka → kelas berdebu → depan warnet di peta. Nada: paling sepi, musik tipis, tanpa stiker, kecuali di penutup short. Bimo ditampilkan dengan hormat, bukan bahan lucu. Skor pojok: 5 : 3.*
 
 *(short)* Anak paling susah bangun sekampung ketahuan memakai seragam lengkap. Padahal sekolahnya masih libur lima bulan lagi.
    LAYAR: «susah bangun» kamar Raka, Raka `tidur` di kasur, label RAKA, 16 | «ketahuan» pintu lemari terbuka, gantungan baju kosong bergoyang, Dodo `panik` di pintu | «seragam lengkap» Raka seragam terlihat utuh, `panik` (`stamp`) | «Padahal» label LIBUR 1 TAHUN | «lima bulan» jam BULAN 7, TEKS: MASIH 5 BULAN
@@ -272,7 +272,7 @@
 ## Catatan ucapan (Gemini Charon, tanpa `--style`, dipercepat 1,2×)
 - **Pola:** cerita = kalimat panjang mengalir; punchline dan ucapan tokoh = kalimat pendek yang berdiri sendiri, maksimal 1–2 patahan per baris. Bab 9–11 sengaja paling lembut.
 - Kirim ke TTS hanya teks ucapan, tanpa nomor, penanda, dan baris LAYAR. Tanda kutip, titik, dan tanda tanya **dipertahankan**, karena dari situ jedanya. Jangan memakai titik-titik (…).
-- Sudah ditulis seperti diucapkan: "pe er" = PR, "es em a" = SMA, "es de" = SD, "er te" = RT, "ha pe" = HP, "be pe es" = BPS, "eks" = X, "Unisef" = UNICEF. Di layar tetap ditulis PR, SMA, SD, BPS, X, UNICEF.
+- Sudah ditulis seperti diucapkan: "pe er" = PR, "es em a" = SMA, "es de" = SD, "er te" = RT, "ha pe" = HP, "skrol" = scroll, "be pe es" = BPS, "eks" = X, "Unisef" = UNICEF. Di layar tetap ditulis PR, SMA, SD, BPS, X, UNICEF.
 - "Teng." (Bab 11 jembatan dan pembuka short) dan "Pe er." (Bab 2 jembatan) harus terdengar terpisah. Bila menempel, buat ulang baris itu saja.
 - "Kalau berhenti, saya takut kalian tidak kembali." dibaca pelan, jangan didramatisir.
 

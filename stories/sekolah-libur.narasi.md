@@ -69,7 +69,7 @@ Genap sebulan libur, main sudah bosan, tidur sudah bosan, dan kalender di kamar 
 
 Dulu Senin rasanya berat dan Sabtu malam rasanya enak, sekarang Raka bertanya ini hari apa, dan temannya menatap langit sebelum menjawab. "Siang."
 
-Scroll ha pe pun sudah mentok, sampai Raka hafal cara pasang genteng, padahal atap rumahnya tidak bocor.
+Skrol ha pe pun sudah mentok, sampai Raka hafal cara pasang genteng, padahal atap rumahnya tidak bocor.
 
 Di lapangan semua permainan sudah habis, jadi mereka lomba diam, dan lombanya masih berjalan sejak Selasa. Atau Kamis.
 
@@ -120,7 +120,7 @@ Demo itu gagal, sekolah tetap digembok, dan di seberangnya ada Mang Ujang, yang 
 
 Mang Ujang hafal semua pesanan, Raka pedas, Naya tanpa saus, Bimo kuahnya dobel, jadi tiap pagi dia tetap merebus cilok. Siapa tahu.
 
-Di pangkalan, penumpang angkot tinggal Jago, padahal menurut data be pe es, hampir tiga perempat pengeluaran sekolah anak biasanya habis untuk uang saku dan ongkos.
+Menurut data be pe es, hampir tiga perempat pengeluaran sekolah anak itu uang saku dan ongkos, jadi waktu sekolah libur, penumpang angkot tinggal seekor ayam. Tidak bayar.
 
 Ciloknya terus menumpuk dan mulai menatap balik, sampai Andi memborong sepuluh bungkus karena tidak tahan ditatap.
 

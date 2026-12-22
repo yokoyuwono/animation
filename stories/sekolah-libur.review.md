@@ -154,3 +154,5 @@ Lolos: naskah = narasi (79 dari 79 baris), semua pemicu ada dan urut, tidak ada 
 Aset yang masih harus dibuat: wajah besar Pak Jaya dengan peluit di bibir (Bab 11), SFX kokok dan bel.
 Masih terbuka: sumber F3 dan F5 perlu dibuka sekali sebelum publikasi (situsnya diblokir di sesi ini).
 Dicek: diff draf 1 → draf 2 untuk naskah, narasi, skema, dan riset; skrip hitung ulang. Bagian yang sudah lolos di draf 1 tidak diulang. Bunyi TTS belum bisa dinilai.
+
+**Sutradara (2026-12-22):** keempat SARAN draf 2 diterapkan (Bab 8 baris 2, LAYAR short Bab 3, "Skrol", kepala Bab 9); 79 baris narasi = naskah, semua pemicu cocok.
