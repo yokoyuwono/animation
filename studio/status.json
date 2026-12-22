@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:23:42+00:00",
+ "updated": "2026-12-22T16:06:17+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "Bab 1-12 penuh siap, menunggu cek ulang Gerbang B",
-   "video": "baca-pikiran",
+   "state": "done",
+   "task": "Aset Sekolah Libur jadi: lembar aset + cast sheet",
+   "video": "sekolah-libur",
    "progress": 1,
-   "since": "2026-12-22T11:13:57+00:00"
+   "since": "2026-12-22T16:06:17+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -43,6 +43,13 @@
   }
  ],
  "videos": [
+  {
+   "id": "sekolah-libur",
+   "title": "Andaikan Sekolah Libur Setahun",
+   "stage": "ide",
+   "note": "Lembar aset jadi, menunggu cek Cakra lalu persetujuan pemilik",
+   "since": "2026-12-22T16:06:17+00:00"
+  },
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
@@ -185,36 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T02:44:17+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 2 menunggu cek ulang Cakra"
-  },
-  {
-   "t": "2026-12-22T02:44:46+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek ulang Gerbang A naskah Baca Pikiran"
-  },
-  {
-   "t": "2026-12-22T02:45:13+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang A LULUS: hook 8/10, 5 saran"
-  },
-  {
-   "t": "2026-12-22T02:46:16+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
-  },
-  {
-   "t": "2026-12-22T04:07:13+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: naskah — Draf 3: pola cerita panjang + punchline pendek (Gemini Charon)"
-  },
-  {
-   "t": "2026-12-22T04:07:20+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Draf 3 Baca Pikiran: pola lisan Gemini Charon"
-  },
   {
    "t": "2026-12-22T04:10:43+00:00",
    "agent": "riset-naskah",
@@ -384,6 +361,36 @@
    "t": "2026-12-22T11:23:42+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-b — Bab 1-12 LULUS Gerbang B, menunggu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-22T15:38:46+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Aset art Sekolah Libur Setahun: tokoh, peta, adegan"
+  },
+  {
+   "t": "2026-12-22T15:38:51+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: ide — Ide disetujui · aset art sedang dibuat"
+  },
+  {
+   "t": "2026-12-22T15:54:29+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Aset Sekolah Libur: tokoh, prop, latar jadi; menyusun lembar"
+  },
+  {
+   "t": "2026-12-22T16:06:17+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Aset Sekolah Libur jadi: lembar aset + cast sheet"
+  },
+  {
+   "t": "2026-12-22T16:06:17+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: ide — Lembar aset jadi, menunggu cek Cakra lalu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-22T16:06:17+00:00",
+   "agent": "visual-animasi",
+   "msg": "Lembar aset & cast Sekolah Libur Setahun selesai, siap dicek Cakra"
   }
  ]
 }

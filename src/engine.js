@@ -58,6 +58,7 @@ class Movie extends Phaser.Scene {
     if (typeof build2045Textures === 'function') build2045Textures(this);
     if (typeof buildNyamukTextures === 'function') buildNyamukTextures(this);   // tanpa-nyamuk: cast ny_* (sudah detail, tidak di-HD otomatis) + properti nyp_*
     if (STORY.pikiran && typeof buildPikiranTextures === 'function') buildPikiranTextures(this);   // baca-pikiran: hanya cerita ber-`pikiran: true`
+    if (STORY.sekolah && typeof buildSekolahTextures === 'function') buildSekolahTextures(this);   // sekolah-libur: hanya cerita ber-`sekolah: true`
     if (STORY.hd || /[?&]hd=1/.test(location.search)) this.applyHD();     // ?hd=1: pratinjau HD untuk cerita lama
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
@@ -135,7 +136,7 @@ class Movie extends Phaser.Scene {
     });
     // sisanya (belum ada versi buatan tangan): HD otomatis 5x (src/sprites-hd-auto.js) — kecuali wajah/potret besar
     if (typeof autoHDCanvas !== 'function') return;
-    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_|^bpb?_/.test(k) || done.has(k) || this.hdMap[k];
+    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_|^bpb?_|^sl_/.test(k) || done.has(k) || this.hdMap[k];
     const swapped = new Set();
     for (const k of this.textures.getTextureKeys()) {
       if (skip(k)) continue;
@@ -436,7 +437,7 @@ class Movie extends Phaser.Scene {
     }
     if ('swap' in st) {   // tokoh: ganti kostum (mis. darman_pikul -> darman), animasi jalan ikut berganti
       const a = this.actor(st.swap);
-      if (STORY.pikiran && !a.busy) this.calm(a);   // langkah kecil yang masih berjalan akan mengembalikan kostum lama
+      if ((STORY.pikiran || STORY.sekolah) && !a.busy) this.calm(a);   // langkah kecil yang masih berjalan akan mengembalikan kostum lama
       if (!a.prop && this.textures.exists(`${st.to}_0`)) { a.sprite = st.to; a.spr.setTexture(`${st.to}_0`); } else a.spr.setTexture(st.to);
       return this.wait(st.dur ?? 100);
     }
