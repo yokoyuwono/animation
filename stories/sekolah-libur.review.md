@@ -49,3 +49,66 @@ Sisa, tidak menahan persetujuan:
 4. [SARAN] Dodo bosan/haru — ujung jubah kanan tersisa sebagai duri kecil di siku. → Potong atau lebarkan seperti sisi kiri.
 
 Dicek: potongan kedua PNG baru (contoh b–d, peta, 12 adegan dekat, prop, tokoh yang berubah, panjat, figuran, murid_c), simulasi 390 px untuk contoh b dan adegan baru, dan seluruh pose murid_c, murid_d, Dodo, Raka, Mang Ujang. Uji mesin `sekolah: true`: 2.140 tekstur sl_, 0 kosong, 0 galat; `src/engine.js` tidak berubah sejak cek pertama. Belum dicek: pose sopir yang tidak tampil di lembar, gerak di video, dan bingkai 9:16.
+
+## Gerbang A (naskah draf 1, commit a756b94) — 2026-12-22 — PERBAIKI
+**Skor hook Bab 1: 8/10**, setara patokan Baca Pikiran draf 3. Kejadian langsung terlihat, untung dan ancamannya jelas, twist-nya lebih besar dari premis. Kurangnya: ±17 dtk (standar ±10–15) dan "orang tuanya" di baris 1 rancu.
+
+| Pembuka short | Skor | Catatan |
+|---|---|---|
+| 3 Pakai paruh | 7 | Teka-tekinya bagus, tetapi gambarnya membocorkan jawaban (WAJIB 3) |
+| 4 Mumpung libur | 8 | Dekat dengan penonton |
+| 5 Hari Minggu | 6,5 | Paling lemah: "kabar buruk" menjelaskan, belum memancing (SARAN 4) |
+| 6 Muridnya tiga | 8,5 | |
+| 7 Ambil anak kami | 9 | Paling kuat |
+| 8 Cilok menatap | 8,5 | |
+| 9 Seragam di kamar | 7,5 | Lihat SARAN 4 |
+| 10 Mereka mau masuk | 8,5 | |
+| 11 Bel | 7 | Pertanyaannya "siapa", habis terjawab di detik ke-8 (SARAN 4) |
+
+**WAJIB**
+1. [WAJIB] Bab 10 baris 3 + kartu 51% — arti angka 51% tidak bisa dipastikan. Di slide UNICEF kolomnya bercampur, basis respondennya tertulis dua versi (4.016 dan 1.016), dan "kangen teman" tidak muncul di cuplikan siaran persnya. Angka yang disebut siaran pers UNICEF 16 Juni 2020 adalah **87% ingin segera kembali ke sekolah**. → **"Waktu sekolah ditutup saat pandemi, hampir sembilan dari sepuluh murid dalam jajak pendapat Unisef ingin cepat balik ke sekolah. Bukan karena kangen ulangan."** LAYAR: kartu **87% INGIN SEGERA KEMBALI** (label: U-Report UNICEF Indonesia, Juni 2020), pemicu «sembilan dari sepuluh». Perbarui F5 di riset. Pilihan lain: potong baris ini, sebab Bab 9 sudah punya fakta pandemi dan baris 2 menyambung mulus ke baris 4.
+2. [WAJIB] Bab 12 baris 2 — Bimo berhenti sekolah karena membantu ibunya (Bab 9), lalu di Bab 12 bangkunya "terisi lagi" tanpa sebab. Masalah paling serius di cerita ini jadi terkesan selesai hanya karena bel dan cilok. → **"Yang paling dulu sampai di gerbang malah Raka, lalu Bimo, yang sekarang jaga warnetnya sore saja, dan cilok Mang Ujang habis sebelum sempat menatap siapa-siapa."** TEKS "MULAI DARI AWAL, PELAN-PELAN" tetap.
+3. [WAJIB] Bab 3 pembuka short, LAYAR — wajah besar Jago sudah memenuhi layar di kata pertama, jadi "Pakai paruh" tidak mengejutkan lagi. Ini melanggar aturan naskah sendiri ("supaya leluconnya tidak bocor"). Ucapannya tidak perlu diubah. → LAYAR: **«Satu warga» siluet gelap di balik gorden kamar Raka, label WARGA KAMPUNG, spanduk LIBUR 1 TAHUN | «tidak setuju» TEKS: TIDAK SETUJU (`stamp`) | «jam lima» weker menunjuk jam lima | «Pakai paruh» gorden tersibak, wajah besar Jago `kokok`, layar bergetar.**
+
+**SARAN**, urut dari yang paling berpengaruh:
+1. [SARAN, utama] Bayaran hook — jawabannya bocor di Bab 5 baris 4 ("Minggu itu enak karena ada hari Senin"), lalu Bab 12 mengulang gagasan yang sama secara abstrak tanpa menyentuh seragamnya. Bab 5 baris 4 → **"Malamnya Raka menatap kalender yang isinya Minggu semua, dan untuk pertama kali dalam hidupnya, dia mencari hari Senin."** Bab 12 baris 4 → **"Jadi kenapa si juara rebahan memeluk seragamnya? Karena di situ ada hari Senin, ada bel istirahat, dan ada Bimo. Libur cuma enak kalau ada tempat untuk kembali."** (sekaligus membayar Bab 5, 9, dan 11)
+2. [SARAN, utama] Tidak ada ha pe sama sekali. Penonton 13–24 tahun pasti bertanya, setahun libur kok tidak scroll? Bab 5 jembatan → **"Genap sebulan libur, tidur sudah bosan, video di ha pe sudah habis sampai cara pasang genteng, dan kalender di kamar Raka ikut-ikutan rusak."** LAYAR: TEKS **VIDEO TERAKHIR: CARA PASANG GENTENG**; sprite `phone` lama tersedia.
+3. [SARAN] Bab 5 baris 2 — "Hari libur." mudah ditebak. → **"… temannya menjawab mantap. "Siang.""**
+4. [SARAN] Pembuka short — kesembilannya memakai pola yang sama (penjelasan panjang, lalu potongan pendek). Tiga ini juga di bawah 8, ambang lulus hook short di Gerbang B, jadi lebih murah diganti sekarang:
+   - Bab 5 → **"Kalender di kamar ini isinya hari Minggu semua. Kedengarannya seperti surga, sampai kamu tinggal di dalamnya sebulan penuh."**
+   - Bab 9 → **"Anak paling susah bangun sekampung ketahuan memakai seragam lengkap. Padahal sekolahnya masih libur lima bulan lagi."** Bila kalimat lama dipakai, jangan tampilkan kamar sebelum "Di kamarnya sendiri".
+   - Bab 11 → **"Sekolah ini kosong sembilan bulan, tapi belnya tetap berbunyi setiap jam. Hari ini ada yang berani bertanya kenapa."** (terbayar tepat di baris 5)
+5. [SARAN] Bab 2 baris 3 — liburnya satu sekolah atau se-Indonesia? Hook dan spanduk hanya satu gerbang, tiba-tiba 40 juta murid. → **"Ternyata satu Indonesia ikut libur, jadi sekitar empat puluh juta murid tidur lagi, kecuali Naya si ranking satu, yang baru selesai menyusun jadwal setahun."** Kartu: ±40 JUTA MURID **TERCATAT DI DAPODIK**.
+6. [SARAN] Bab 9 baris 4 — bila hanya didengar, kutipannya bisa dikira ucapan Raka; "bukan sekolahnya, tapi" juga memanjangkan. → **"Yang bikin Raka kangen ternyata Bimo, teman sebangkunya, yang sekarang jaga warnet demi membantu ibunya. Kata Bimo pelan, "kayaknya aku tidak balik sekolah lagi.""**
+7. [SARAN] Bab 8 baris 3 — "biaya sekolah" bisa dikira SPP. Yang dihitung BPS adalah pengeluaran keluarga, termasuk uang saku. → **"Uang jajan kelihatannya receh, padahal menurut data be pe es, hampir tiga perempat pengeluaran sekolah anak habis untuk uang saku dan ongkos."** Kartu: **PENGELUARAN SEKOLAH ANAK, SD–SMA**.
+8. [SARAN] Bab 9 baris 3 dan Bab 10 baris 3, LAYAR — papan "HARI SENIN" dicoret "TAHUN DEPAN" adalah lelucon, dan Bab 10 memakai stiker gabut, padahal keduanya bicara pandemi sungguhan. → Kamera di meja berdebu, papan tidak masuk bingkai, tanpa stiker.
+9. [SARAN] Bab 1 baris 1 — "orang tuanya" milik siapa? → **"Satu sekolah sorak "libur setahun!", dan yang loncat paling tinggi malah para orang tua."** Di Bab 2 baris 2 LAYAR hanya murid yang sorak, jadi janji ini tidak terlihat lagi: tambah Bu Lastri `sorak`.
+10. [SARAN] Bab 7 baris 1 — "nilai eks" bisa terdengar seperti mantan. → **"Awalnya Bu Lastri cuma menemani anaknya belajar matematika, lalu …"**
+11. [SARAN] Bab 7 baris 4 — di short, lima dari enam baris berakhir potongan pendek. → **"… dan di barisan belakang Raka memeluk seragamnya, katanya kedinginan."**
+12. [SARAN] Bab 9 jembatan — "lemari yang lama tidak dia sentuh" bertabrakan dengan Bulan 3, saat seragamnya dipeluk. → **"Bulan ketujuh, rebahan sudah tidak ada rasanya, dan Raka membuka lemari yang tidak dia sentuh sejak hari demo itu."**
+13. [SARAN] Bab 11 baris 2 — urutan kata janggal. → **"Waktu menoleh, dia melihat lima kepala di jendela kelas, dan untuk pemanjat pagar tugasnya sudah jelas. Tiup peluit."**
+14. [SARAN] Bab 11 baris 3 — belum ada gambar peluit di bibir. LAYAR sudah menyiasati lewat wajah murid, tetapi ini titik balik cerita. → Minta Vino satu wajah besar Pak Jaya dengan peluit di bibir.
+15. [SARAN, untuk Vino] Bab 6: foto keluarga Raka tergantung di latar `ruang` yang dipakai sebagai rumah Naya, tutupi dengan papan SEKOLAH NAYA. Bab 6 pembuka short: Dodo, beruang, dan Jago baru terlihat di «manusia». Bab 10 baris 4: `kelas_debu` tidak punya pintu, Bimo masuk dari tepi layar. Bab 11–12: `sl_pagar_buka_top` tidak berspanduk, tempelkan spanduk karena lelucon Pak Jaya bergantung padanya. Tiap short perlu label nama saat tokoh pertama muncul (Raka di Bab 3, 5, 9).
+
+**Fakta**
+| Klaim | Hasil |
+|---|---|
+| F1 ±40 juta murid (Dapodik) | Cocok dengan siaran pers Kemendikdasmen 3 Feb 2026. Sebut "tercatat di Dapodik" di kartu, karena cakupan madrasah belum jelas |
+| F2 jam tubuh ayam jago | Kuat (Shimmura & Yoshimura 2013, Universitas Nagoya) |
+| F3 74,4% uang saku + ongkos | Boleh dipakai dengan kata "pengeluaran" (SARAN 7). Katadata (SD–SMA 74,4%) sejalan dengan Suara Surabaya yang mengutip BPS (SMA 50,98% + 22,11% = 73,1%). Tabel BPS belum terlihat |
+| F4 ±11 bulan, kelas 4 SD | Kuat. Abstrak Bank Dunia 2024: 10,6 bulan bahasa, 11 bulan matematika; "kelas 4" dari paparan Bank Dunia Juni 2023 |
+| F5 51% kangen teman | **Buang**, ganti 87% (WAJIB 1) |
+
+Semua dicek dari cuplikan pencarian. Situs UNICEF, BPS, Katadata, Bank Dunia, dan Kemendikdasmen diblokir jaringan sesi ini, jadi dokumennya belum pernah dibuka. Buka F3 dan F5 sekali sebelum publikasi.
+
+**Jawaban fokus**
+- Lucu: paling kuat "Selama tiga detik.", "Atau Kamis.", "Dia membalik kertasnya.", "Dua puluh satu kokok.", "Sepuluh menit kemudian dia kangen.", dan "Kapan libur?". "Cuma lewat" tiga kali di Bab 10 tetap jalan karena tiap kali orangnya berganti dan yang terakhir Bimo.
+- Taruhan naik tiap bab: nyaman → repot → bosan → sepi → kacau → nafkah orang → Bimo berhenti → kembali. Haru Bab 11 terasa; "saya takut kalian tidak kembali" adalah kalimat terbaik naskah ini, jangan diubah.
+- Bab 9 menyampaikan pandemi dan Bimo dengan hormat: tanpa ejekan, tanpa menyalahkan. Yang kurang hanya penyelesaiannya (WAJIB 2) dan papan lelucon (SARAN 8).
+
+Bila perlu lebih pendek, potong berurutan: Bab 10 baris 3 (±8 dtk, sekaligus menutup WAJIB 1), Bab 8 baris 3 (±10 dtk), Bab 3 baris 3 (±8 dtk) → total ±26 dtk, jadi ±7,5 menit. Jangan potong Bab 9 baris 2, karena "Ini pernah terjadi sungguhan" bergantung padanya.
+
+Lolos: struktur 12 bab dan 9 short, jembatan, label ilustrasi, skor pojok 0:1 → 5:4 → 5:5 utuh, jam HARI 0 → SENIN runtut, pose tokoh di LAYAR ada di kode, weker rusak dan mata cilok konsisten, tanpa merek atau meme.
+Dicek: baca penuh naskah, narasi, skema, riset; skrip 80 baris (naskah = narasi, maks 171 huruf, maks 2 patahan per baris, semua pemicu ada dan urut, tidak ada jeda visual > 4,2 dtk); hitung ulang long ±458 dtk ucapan → ±8,0 menit; nama pose dan latar dibanding `src/sprites-sekolah.js` dan kedua lembar aset; 10 pencarian web. Belum dicek: bunyi TTS (belum ada rekaman), SFX kokok dan bel (belum ada di pustaka).
+
+Sumber: [Kemendikdasmen](https://www.kemendikdasmen.go.id/siaran-pers/14659-perkuat-manajemen-talenta-murid-melalui-permendikdasmen-nomor-25-tahun-2025) · [Universitas Nagoya](https://www.itbm.nagoya-u.ac.jp/en_backup/research/2013/06/how-a-rooster-knows-to-crow-at-dawn.php) · [BPS](https://www.bps.go.id/id/publication/2025/05/28/1d3b07ea55c4e8d8ce5d5859/statistik-penunjang-pendidikan-2024.html) · [Katadata](https://katadata.co.id/amp/infografik/68955a1b0672e/infografik-tren-kenaikan-biaya-pendidikan-di-indonesia/) · [Suara Surabaya](https://www.suarasurabaya.net/ekonomibisnis/2025/biaya-pendidikan-kian-tinggi-orang-tua-diminta-cermat-kelola-keuangan/) · [Bank Dunia 2024](https://openknowledge.worldbank.org/entities/publication/d95b85a8-1ca6-40d7-8e2b-8bf08ea09bb6) · [Bank Dunia Juni 2023](https://thedocs.worldbank.org/en/doc/457da45acbde48279842a1a03d7d737f-0070012023/original/IEP-June-2023-Invisible-Toll-Part-B.pdf) · [UNICEF 16 Juni 2020](https://www.unicef.org/indonesia/press-releases/new-surveys-show-how-students-are-learning-from-home) · [slide U-Report](https://www.unicef.org/indonesia/id/media/8251/file)

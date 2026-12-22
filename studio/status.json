@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:24:50+00:00",
+ "updated": "2026-12-22T22:32:25+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Aset Sekolah Libur LULUS, 4 saran kecil",
+   "state": "blocked",
+   "task": "Gerbang A Sekolah Libur PERBAIKI: 3 temuan wajib",
    "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-22T16:25:30+00:00"
+   "since": "2026-12-22T22:32:25+00:00"
   },
   {
    "id": "visual-animasi",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "naskah",
-   "note": "Riset + skema + naskah draf 1 jadi (12 bab, ±8 mnt, 9 short), siap Gerbang A",
-   "since": "2026-12-22T22:24:50+00:00"
+   "stage": "gerbang-a",
+   "note": "PERBAIKI: fakta Unisef, kembalinya Bimo, pembuka short Bab 3. Menunggu Rina",
+   "since": "2026-12-22T22:32:11+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,31 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T08:20:02+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-b — Bab 1-4 LULUS (hook 8/10); perbaiki pangkas awal render"
-  },
-  {
-   "t": "2026-12-22T08:21:13+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Merapikan jeda, komposisi 9:16, dan render"
-  },
-  {
-   "t": "2026-12-22T08:32:55+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Rapikan Bab 1-4 selesai, menunggu pemilik"
-  },
-  {
-   "t": "2026-12-22T09:21:31+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: animasi — Bab 1-4 disetujui pemilik; Vino mengerjakan Bab 5-12"
-  },
-  {
-   "t": "2026-12-22T09:21:37+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Animasi Bab 5-6"
-  },
   {
    "t": "2026-12-22T09:35:15+00:00",
    "agent": "visual-animasi",
@@ -391,6 +366,31 @@
    "t": "2026-12-22T22:24:50+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: naskah — Riset + skema + naskah draf 1 jadi (12 bab, ±8 mnt, 9 short), siap Gerbang A"
+  },
+  {
+   "t": "2026-12-22T22:25:57+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang A naskah Sekolah Libur draf 1"
+  },
+  {
+   "t": "2026-12-22T22:25:57+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — Cakra memeriksa naskah draf 1"
+  },
+  {
+   "t": "2026-12-22T22:32:11+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Gerbang A Sekolah Libur: PERBAIKI (3 WAJIB, 15 SARAN)"
+  },
+  {
+   "t": "2026-12-22T22:32:11+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — PERBAIKI: fakta Unisef, kembalinya Bimo, pembuka short Bab 3. Menunggu Rina"
+  },
+  {
+   "t": "2026-12-22T22:32:25+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang A Sekolah Libur PERBAIKI: 3 temuan wajib"
   }
  ]
 }
