@@ -132,3 +132,31 @@ Beruang putih (Bab 8) dipertahankan sebagai satu-satunya fakta karena menopang l
 Masih terbuka sebelum VO penuh: tautan F1–F3 belum pernah dibuka langsung (diblokir jaringan sesi). Bila baris 1 dan 2 di atas dipotong, tinggal F2 yang perlu dicek.
 
 Dicek: skrip banding naskah vs narasi, panjang baris, cue, pola akhir baris; baca penuh 12 bab; diff Bab 1 terhadap versi yang direkam (54e461d); durasi berkas VO Bab 1.
+
+## Gerbang B (animasi Bab 1–4, commit bf9ad7c) — 2026-12-22 — PERBAIKI
+Skor hook: **Bab 1 6/10** (8/10 setelah butir 1) · **short Bab 3 8/10** · **short Bab 4 7/10**. Detik = dari awal bab.
+
+1. [WAJIB] Balon rusak setelah pemutaran diulang: `src/engine.js:138`. Kunci tekstur balon `bpb_…` tidak dilewati HD otomatis (`skip` hanya mengenal `^bp_`), jadi balon yang sudah pernah dibuat berubah menjadi serpihan hitam-putih saat adegan dimulai ulang. `tools/record.js` selalu memulai ulang, jadi **cacat ini masuk ke MP4**: Bab 1 dtk 0,2–2,2 (kedua format, terbukti pada rekaman) dan Bab 4 long dtk 0,3–1,8 dan 4,0–5,2 (ikon tanda tanya). Tombol "Ulang" merusak semua balon yang sudah tampil. Muat pertama terlihat normal. → ganti `|^bp_/` menjadi `|^bpb?_/` (sudah dicoba tanpa mengubah berkas: balon Bab 1 pulih), lalu periksa dengan `record.js`, bukan hanya muat pertama.
+2. [WAJIB] Papan "ULANGAN DADAKAN / 2X + 5 = 15" sudah terbaca di Bab 1 (dtk 6–8) dan Bab 3 (long dtk 15–17 di KEDUA sisi layar, 23–24, 41–43; short 22–23, 41–43). Padahal Bab 4 menyebutnya "masalah baru" sesudah bel. Kejutannya bocor dan rumus itu bersaing dengan "3 x 3". → latar kelas varian tanpa tulisan ulangan (cukup JANGAN DIPIKIRIN) untuk Bab 1–3 dan bab kelas berikutnya; papan ulangan hanya di Bab 4.
+3. [WAJIB] Bab 4 long dtk 3,3–6,5: judul "ULANGAN DADAKAN" tidak pernah terbaca utuh. Label sisi menutupinya di 16:9, jam dan skor di 9:16, dan tepat saat diucapkan (5,53 dtk rekaman) kamera sudah di Pak Guru. → tahan kamera di papan sampai kata itu diucapkan, judul di bawah barisan label, lalu geser ke Pak Guru di jeda sesudahnya. Pembuka short Bab 4 punya masalah sama (jam menutupi "U").
+4. [WAJIB] Short Bab 4 dtk 0–3 (skor 7): sampai 2,8 dtk hanya empat anak duduk dan TANPA MENOLEH, belum ada kejadian andaian. Lalu stiker panik (dtk 5,3–6,9, `at: [0.5, 0.3]`) menutupi balon X = 7. → balon X = 5 tampil sejak ±0,3 dtk dan Dimas mendongak ke sana, X = 7 dan X = ? menyusul di «jawaban»; stiker pindah ke lantai (mis. y 0,62).
+5. [WAJIB] Bab 2 16:9 dtk 20,8–22,7: teks RAHASIA BESAR? menutupi muka Oyen, padahal muka datarnya adalah leluconnya. → turunkan zoom atau naikkan pandangan supaya Oyen di atas teks, atau teks dipindah ke dinding.
+6. [SARAN, utama] Salsa memakai muka `tenang` (gigi terkatup, dua keringat) sejak HARI 0. Kartunya bertuliskan KALEM dan ekspresinya kembar dengan Dimas. → pakai `bp_salsa` biasa di Bab 1, Bab 2, dan awal Bab 3; muka `tenang` baru saat balon kosongnya bergetar (Bab 3 baris 4). "KOK DIA SENYUM?!" jadi lebih mengejutkan.
+7. [SARAN] Bab 2 dtk 21,8–24,1: hening 2,3 dtk antar-kalimat, termasuk ±1 dtk layar awan putih penuh. → `transition: 'swipe'` atau hapus `napas(350)`; target jeda ≤1,2 dtk.
+8. [SARAN] Bab 2 9:16 dtk 19–22 dan 34–38: Pak RT dan siswi terpotong separuh, jadi "dicurigai semua orang" kurang terbaca. → dekatkan mereka ke Oyen (x ±80 dan ±113) khusus 9:16.
+9. [SARAN] Short Bab 3 dtk 3,5–4,5: balon ADUH menindih kotak "Hai." → buang kotak "Hai." saat ADUH muncul.
+10. [SARAN] 9:16: sekitar 45% bawah layar hanya lantai, dan teks `skorMini`/label ilustrasi hanya ±9 px di lebar 390. → zoom kelas berempat sedikit lebih besar, teks skor dan ilustrasi 16 px.
+
+**Jawaban fokus**
+- "JANTUNG…": bukan bocoran. Muncul bersama pertanyaan "tapi balon di kepalanya?", sedangkan leluconnya ("tolong diam") tetap tertahan. Hook memenuhi batas balon terbaca ≤3 dtk. Pertahankan.
+- Sinkron: di rekaman MP4 Bab 1, kata "Jantung" mulai ±3,70 dtk dan balon lengkap tampil 3,70–3,75. Selisih cue terhadap akhir jeda suara: SALSA −1…+13 ms, KOK DIA SENYUM +2…+28, KAPAN ISTIRAHAT −11…+57 (penutup short −54), INI CARANYA GIMANA −30…+65, IKAN −57…−16. Semuanya di bawah 0,1 dtk. Cue baris PERTAMA bab tercatat 0,12–0,18 dtk lebih awal di log pemutar, tetapi pada rekaman Bab 1 suara dan gambar tetap pas.
+- Terpotong/tertutup di 9:16: yang mengganggu cerita hanya butir 3 dan 8. Tokoh pinggir lain, poster JUJUR ITU HEBAT, dan tembok SUKAJUJUR yang tertutup tidak mengganggu.
+- Balon awan dan kotak krem jelas berbeda dan terbaca di 390 px. Tidak saling menutup kecuali butir 9.
+- Lucu dan pas untuk 13–24: "3 x 3 = SALSA", X = 7 keliling, OH BENAR TUJUH, KAPAN ISTIRAHAT?, Pak Guru panik. Tempo aman: jeda visual terlama 3,5 dtk. Tokoh peta dan adegan dekat konsisten; tidak ditemukan tokoh di luar aset yang disetujui.
+- Tanpa error console di 10 pemutaran. Cerita lama aman: `tanpa-gunung-api` Bab 1 (16:9) dan `indonesia-2045` Bab 3 (9:16) dibandingkan dengan mesin sebelum perubahan; urutan aksi yang dicatat sama dan tampilannya setara (beda kecil dari warga acak dan waktu ambil gambar).
+
+**Standar Bab 5–12:** periksa lewat hasil `record.js`; kejutan bab berikutnya tidak boleh terlihat di latar; benda yang disebut suara harus utuh di layar saat kata itu diucapkan dan bebas dari label/skor/jam; teks kata kunci dan stiker tidak menutupi wajah atau balon; andaian terlihat dalam 1 detik pertama short; muka `tenang` hanya saat tokoh menyembunyikan sesuatu; jeda antar-kalimat ≤1,2 dtk.
+
+Tidak bisa dipastikan (tidak bisa mendengar): intonasi, keras musik terhadap suara, dan letak kata yang tidak didahului jeda (X = 5, X = 7, PASTI DIBENCI, SAYA NYONTEK). Awal ucapan diperkirakan dari jeda, bukan dari mendengar kata.
+
+Dicek: `pace.js`, `clouds.js`; tangkapan tiap ±0,25 dtk untuk Bab 1–2 (16:9, 9:16), Bab 3–4 long (16:9, 9:16), dan short 3–4 (9:16) dengan catatan waktu tiap cue; `silencedetect` 23 kalimat; satu rekaman `record.js` (Bab 1 16:9); perbandingan mesin lama/baru 2 cerita. Bab 2–4 tidak direkam ke MP4.
