@@ -22,14 +22,14 @@ Bukannya membuka buku, dia memohon ke langit-langit kamar supaya besok sekolah l
 
 Senin paginya gerbang es em a digembok, dan di atasnya tergantung jawaban yang agak kebanyakan. "Libur satu tahun."
 
-Sekitar empat puluh juta murid di Indonesia tidur lagi, kecuali Naya si ranking satu, yang baru selesai menyusun jadwal setahun.
+Ternyata satu Indonesia ikut libur, jadi sekitar empat puluh juta murid tidur lagi, kecuali Naya si ranking satu, yang sudah menyusun jadwal setahun.
 
 Di balik gerbang, Pak Jaya si penjaga sekolah melirik jam, lalu memukul bel masuk seperti biasa. Tidak ada yang masuk.
 
 
 ## Bab 3 — Jago tidak ikut libur
 
-**Pembuka short:** Satu warga kampung ini tidak setuju sekolah libur setahun, dan dia protes setiap jam lima pagi. Pakai paruh.
+**Pembuka short:** Pagi pertama libur setahun, baru jam lima sudah ada yang demo di depan jendela kamar ini. Sendirian, dan pakai paruh.
 
 Besoknya pagi pertama tanpa sekolah datang, dan cita-cita Raka cuma satu, bangun jam dua belas siang.
 
@@ -52,7 +52,7 @@ Minggu kedua, Bu Lastri sadar anaknya di rumah terus dan punya dua tangan yang m
 
 Daftar tugas dari Bu Lastri, ibunya Raka, menggelinding sampai ke lantai, dan cuci piring saja muncul tiga kali.
 
-Nomor tujuh paling berat, yaitu menjaga Dodo, adiknya yang delapan tahun, yang tenaganya tidak habis-habis sampai Raka tumbang duluan.
+Nomor tujuh paling berat, menjaga Dodo, adiknya yang delapan tahun, yang tenaganya tidak habis-habis sampai Raka tumbang duluan.
 
 Nomor sembilan malah untuk Andi, yang datang ke kampung ini buat liburan, dan kelihatannya gampang. Cari tutup teko.
 
@@ -63,17 +63,17 @@ Raka protes, sebab pe er saja ada nomor terakhirnya, dan Bu Lastri menjawab deng
 
 ## Bab 5 — Hari apa sekarang
 
-**Pembuka short:** Di kampung ini setiap hari adalah hari Minggu, dan ternyata itu kabar buruk. Coba tanya mereka ini hari apa.
+**Pembuka short:** Kalender di kamar ini isinya hari Minggu semua. Kedengarannya seperti surga, sampai kamu tinggal di dalamnya sebulan penuh.
 
 Genap sebulan libur, main sudah bosan, tidur sudah bosan, dan kalender di kamar Raka ikut-ikutan rusak.
 
-Dulu Senin rasanya berat, Jumat rasanya lega, dan Sabtu malam paling enak, karena besoknya tidak ke mana-mana.
+Dulu Senin rasanya berat dan Sabtu malam rasanya enak, sekarang Raka bertanya ini hari apa, dan temannya menatap langit sebelum menjawab. "Siang."
 
-Sekarang semua hari rasanya sama, sampai waktu Raka bertanya ini hari apa, temannya menjawab mantap. "Hari libur."
+Scroll ha pe pun sudah mentok, sampai Raka hafal cara pasang genteng, padahal atap rumahnya tidak bocor.
 
 Di lapangan semua permainan sudah habis, jadi mereka lomba diam, dan lombanya masih berjalan sejak Selasa. Atau Kamis.
 
-Malamnya Raka menatap kalender yang isinya Minggu semua, dan baru paham, Minggu itu enak karena ada hari Senin.
+Malamnya Raka menatap kalender yang isinya Minggu semua, dan untuk pertama kali dalam hidupnya, dia mencari hari Senin.
 
 **Penutup short:** Jawab tanpa melihat ha pe, sekarang tanggal berapa? Yang mengintip dulu, selamat datang di kampung ini.
 
@@ -99,15 +99,15 @@ Malamnya Naya menghapus papan tulis sendirian, dan baru terasa, jadi ranking sat
 
 **Pembuka short:** Orang tua di kampung ini demo di depan sekolah, dan yang mereka tuntut bukan uang. "Ambil anak kami!"
 
-Kabar sekolah Naya sampai ke Bu Lastri, jadi di bulan ketiga dia ikut mengajar di rumah, dan dia pikir cuma sebentar.
+Bulan ketiga, Bu Lastri tidak mau kalah dari Naya, jadi dia ikut mengajar di rumah, rencananya sebentar saja.
 
-Awalnya Bu Lastri cuma menemani anaknya belajar, lalu satu er te ikut mencari nilai eks sampai magrib. Tidak ketemu.
+Awalnya Bu Lastri cuma menemani anaknya belajar matematika, lalu satu er te ikut mencari nilai eks sampai magrib. Tidak ketemu.
 
 Di tengah itu Dodo bertanya kenapa langit biru, dan Bu Lastri baru sadar, guru di sekolah menghadapi tiga puluh Dodo sekaligus setiap hari.
 
 Besoknya gerbang sekolah penuh papan, dari yang sopan, "buka sekolah", sampai yang paling jujur. "Ambil anak kami."
 
-Pak Jaya si penjaga sekolah menunjuk spanduknya, setahun ya setahun, dan di barisan belakang Raka memeluk seragamnya. Katanya kedinginan.
+Pak Jaya si penjaga sekolah menunjuk spanduknya, setahun ya setahun, dan di barisan belakang Raka memeluk seragamnya, katanya kedinginan.
 
 **Penutup short:** Bantu Bu Lastri di komentar, eks tambah tujuh sama dengan dua belas. Eksnya berapa? Jelaskan pelan-pelan saja.
 
@@ -118,11 +118,9 @@ Pak Jaya si penjaga sekolah menunjuk spanduknya, setahun ya setahun, dan di bari
 
 Demo itu gagal, sekolah tetap digembok, dan di seberangnya ada Mang Ujang, yang tidak pernah minta libur.
 
-Mang Ujang masih hafal semua pesanan, Raka pedas, Naya tanpa saus, Bimo kuahnya dobel, jadi tiap pagi dia tetap merebus cilok, siapa tahu ada yang datang.
+Mang Ujang hafal semua pesanan, Raka pedas, Naya tanpa saus, Bimo kuahnya dobel, jadi tiap pagi dia tetap merebus cilok. Siapa tahu.
 
-Di pangkalan, sopir angkot menunggu penumpang berseragam sampai sore, dan yang naik cuma Jago. Tidak bayar.
-
-Uang jajan kelihatannya receh, padahal menurut data be pe es, uang saku dan ongkos memakan hampir tiga perempat biaya sekolah dari es de sampai es em a.
+Di pangkalan, penumpang angkot tinggal Jago, padahal menurut data be pe es, hampir tiga perempat pengeluaran sekolah anak biasanya habis untuk uang saku dan ongkos.
 
 Ciloknya terus menumpuk dan mulai menatap balik, sampai Andi memborong sepuluh bungkus karena tidak tahan ditatap.
 
@@ -131,17 +129,17 @@ Ciloknya terus menumpuk dan mulai menatap balik, sampai Andi memborong sepuluh b
 
 ## Bab 9 — Cuma nyoba
 
-**Pembuka short:** Sekolahnya masih libur, tapi anak yang paling susah bangun ini ketahuan pakai seragam lengkap. Di kamarnya sendiri.
+**Pembuka short:** Anak paling susah bangun sekampung ketahuan memakai seragam lengkap. Padahal sekolahnya masih libur lima bulan lagi.
 
-Bulan ketujuh, rebahan sudah tidak ada rasanya, dan Raka membuka lemari yang lama tidak dia sentuh.
+Bulan ketujuh, rebahan sudah tidak ada rasanya, dan Raka membuka lemari yang tidak dia sentuh sejak hari demo itu.
 
 Raka memakai seragamnya pelan-pelan, sampai adiknya muncul di pintu dan bertanya kenapa. "Cuma nyoba."
 
 Sekalian dia membuka buku pe er, dan soal yang dulu gampang sekarang terasa seperti bahasa planet lain.
 
-Ini pernah terjadi sungguhan. Setelah sekolah ditutup berbulan-bulan waktu pandemi, Bank Dunia mencatat murid kelas empat es de tertinggal pelajaran sekitar sebelas bulan.
+Ini pernah terjadi sungguhan. Setelah sekolah ditutup saat pandemi, Bank Dunia mencatat murid kelas empat es de tertinggal pelajaran sekitar sebelas bulan.
 
-Yang bikin Raka kangen ternyata bukan sekolahnya, tapi Bimo, teman sebangkunya, yang sekarang jaga warnet demi membantu ibunya. "Kayaknya aku tidak balik sekolah lagi."
+Yang bikin Raka kangen ternyata Bimo, teman sebangkunya, yang sekarang jaga warnet demi membantu ibunya. Kata Bimo pelan, "kayaknya aku tidak balik sekolah lagi."
 
 **Penutup short:** Kirim satu kata malam ini ke teman sebangku pertamamu, apalagi kalau sudah lama tidak mengobrol. "Oi."
 
@@ -156,7 +154,7 @@ Dulu pagar itu dipanjat untuk bolos, sekarang yang di atasnya Naya, si ranking s
 
 Dua teman lagi muncul, sama-sama berseragam, sama-sama cuma lewat, lalu mereka mengobrol di bangku masing-masing sampai serak.
 
-Waktu sekolah ditutup saat pandemi, sekitar separuh murid dalam jajak pendapat Unisef mengaku kangen teman. Bukan kangen ulangan.
+Waktu sekolah ditutup saat pandemi, hampir sembilan dari sepuluh murid dalam jajak pendapat Unisef ingin segera masuk lagi. Bukan karena kangen ulangan.
 
 Tinggal satu bangku yang kosong, punya Bimo, yang sekarang jaga warnet. Lalu terdengar orang jatuh dari pagar. "Aku cuma lewat."
 
@@ -165,13 +163,13 @@ Tinggal satu bangku yang kosong, punya Bimo, yang sekarang jaga warnet. Lalu ter
 
 ## Bab 11 — Bel Pak Jaya
 
-**Pembuka short:** Sekolah ini kosong sembilan bulan, tapi belnya tetap berbunyi setiap jam. Hari ini ketahuan siapa yang membunyikannya.
+**Pembuka short:** Teng. Bel sekolah ini bunyi tiap jam, padahal sekolahnya sudah kosong sembilan bulan. Hari ini ada yang berani bertanya kenapa.
 
 Baru saja Bimo duduk, dari lapangan terdengar bunyi yang membuat seisi kelas berhenti bernapas. Teng.
 
 Di lapangan yang penuh rumput, Pak Jaya si penjaga sekolah memukul bel untuk sekolah yang kosong, tiap jam, sejak hari pertama.
 
-Waktu menoleh, dia melihat lima kepala di jendela kelas, dan tugasnya untuk pemanjat pagar sudah jelas. Tiup peluit.
+Waktu menoleh, dia melihat lima kepala di jendela kelas, dan untuk pemanjat pagar tugasnya sudah jelas. Tiup peluit.
 
 Peluit itu sudah di bibirnya, lalu pelan-pelan dia turunkan, dan yang dia bunyikan malah bel istirahat.
 
@@ -184,18 +182,18 @@ Raka bertanya kenapa belnya tidak pernah berhenti, dan Pak Jaya menjawab pelan. 
 
 ## Bab 12 — Senin pertama
 
-Sejak itu sekolahnya tetap libur, tapi istirahatnya buka tiap hari, sebab kata Pak Jaya, spanduknya tidak melarang istirahat.
+Sejak itu sekolahnya tetap libur, tapi istirahatnya buka tiap hari, sebab kata Pak Jaya, spanduknya tidak melarang.
 
 Senin pertama pun tiba, semua menunggu kokok jam lima, dan Jago memilih libur. Naya terlambat untuk pertama kalinya.
 
-Yang paling dulu sampai di gerbang malah Raka, bangku Bimo terisi lagi, dan cilok Mang Ujang habis sebelum sempat menatap siapa-siapa.
+Yang paling dulu sampai di gerbang malah Raka, lalu Bimo, yang sekarang jaga warnetnya sore saja, gantian sama Raka.
 
-Di rumah, Bu Lastri menikmati ketenangan yang dia tuntut berbulan-bulan. Sepuluh menit kemudian dia kangen.
+Cilok Mang Ujang habis sebelum sempat menatap siapa-siapa, dan di rumah, Bu Lastri akhirnya dapat ketenangan. Sepuluh menit kemudian dia kangen.
 
-Jadi kenapa si juara rebahan memeluk seragamnya? Karena libur baru terasa libur kalau ada tempat untuk kembali.
+Jadi kenapa si juara rebahan memeluk seragamnya? Karena di seragam itu ada hari Senin, ada bel istirahat, dan ada Bimo. Libur cuma enak kalau ada tempat untuk kembali.
 
 Andi pulang paling lelah, sebab tutup teko yang dia cari setahun ternyata ada di atas tekonya.
 
 Kalau kamu, kuat libur berapa lama sebelum kangen sekolah? Tulis angkanya di komentar.
 
-Raka sendiri baru masuk dua jam pelajaran, lalu mengangkat tangan dengan wajah serius. "Kapan libur?"
+Raka sendiri, baru dua jam pelajaran, sudah mengangkat tangan dengan wajah serius. "Kapan libur?"

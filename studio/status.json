@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22T22:32:25+00:00",
+ "updated": "2026-12-22T22:37:28+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
    "state": "done",
-   "task": "Naskah Sekolah Libur draf 1 siap Gerbang A",
+   "task": "Draf 2 Sekolah Libur siap cek ulang",
    "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-22T22:24:50+00:00"
+   "since": "2026-12-22T22:37:28+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "gerbang-a",
-   "note": "PERBAIKI: fakta Unisef, kembalinya Bimo, pembuka short Bab 3. Menunggu Rina",
-   "since": "2026-12-22T22:32:11+00:00"
+   "stage": "naskah",
+   "note": "Draf 2 (±8,0 mnt, 9 short) siap cek ulang Gerbang A",
+   "since": "2026-12-22T22:37:28+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,21 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T09:35:15+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Animasi Bab 9-10"
-  },
-  {
-   "t": "2026-12-22T09:51:36+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Rekam pratinjau Bab 5-12"
-  },
-  {
-   "t": "2026-12-22T10:18:17+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Bab 5-12 selesai, menunggu Gerbang B"
-  },
   {
    "t": "2026-12-22T10:19:03+00:00",
    "agent": "checker-reviewer",
@@ -391,6 +376,21 @@
    "t": "2026-12-22T22:32:25+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Gerbang A Sekolah Libur PERBAIKI: 3 temuan wajib"
+  },
+  {
+   "t": "2026-12-22T22:33:19+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Revisi naskah Sekolah Libur draf 2"
+  },
+  {
+   "t": "2026-12-22T22:37:28+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Draf 2 Sekolah Libur siap cek ulang"
+  },
+  {
+   "t": "2026-12-22T22:37:28+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: naskah — Draf 2 (±8,0 mnt, 9 short) siap cek ulang Gerbang A"
   }
  ]
 }

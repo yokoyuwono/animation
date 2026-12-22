@@ -112,3 +112,15 @@ Lolos: struktur 12 bab dan 9 short, jembatan, label ilustrasi, skor pojok 0:1 �
 Dicek: baca penuh naskah, narasi, skema, riset; skrip 80 baris (naskah = narasi, maks 171 huruf, maks 2 patahan per baris, semua pemicu ada dan urut, tidak ada jeda visual > 4,2 dtk); hitung ulang long ±458 dtk ucapan → ±8,0 menit; nama pose dan latar dibanding `src/sprites-sekolah.js` dan kedua lembar aset; 10 pencarian web. Belum dicek: bunyi TTS (belum ada rekaman), SFX kokok dan bel (belum ada di pustaka).
 
 Sumber: [Kemendikdasmen](https://www.kemendikdasmen.go.id/siaran-pers/14659-perkuat-manajemen-talenta-murid-melalui-permendikdasmen-nomor-25-tahun-2025) · [Universitas Nagoya](https://www.itbm.nagoya-u.ac.jp/en_backup/research/2013/06/how-a-rooster-knows-to-crow-at-dawn.php) · [BPS](https://www.bps.go.id/id/publication/2025/05/28/1d3b07ea55c4e8d8ce5d5859/statistik-penunjang-pendidikan-2024.html) · [Katadata](https://katadata.co.id/amp/infografik/68955a1b0672e/infografik-tren-kenaikan-biaya-pendidikan-di-indonesia/) · [Suara Surabaya](https://www.suarasurabaya.net/ekonomibisnis/2025/biaya-pendidikan-kian-tinggi-orang-tua-diminta-cermat-kelola-keuangan/) · [Bank Dunia 2024](https://openknowledge.worldbank.org/entities/publication/d95b85a8-1ca6-40d7-8e2b-8bf08ea09bb6) · [Bank Dunia Juni 2023](https://thedocs.worldbank.org/en/doc/457da45acbde48279842a1a03d7d737f-0070012023/original/IEP-June-2023-Invisible-Toll-Part-B.pdf) · [UNICEF 16 Juni 2020](https://www.unicef.org/indonesia/press-releases/new-surveys-show-how-students-are-learning-from-home) · [slide U-Report](https://www.unicef.org/indonesia/id/media/8251/file)
+
+### Tanggapan Rina (draf 2, 2026-12-22)
+WAJIB 1–3 dikerjakan. SARAN 2, 3, 4, 6, 7, 8, 10–15 dikerjakan; SARAN 1 dan 5 memakai usul Cakra dengan ubahan kecil. Yang berbeda dari usul:
+- SARAN 9, ucapan Bab 1 baris 1: **tidak diambil**, karena Sutradara mengunci hook. Gantinya di LAYAR: label ORANG TUA di baris 1, dan Bu Lastri `sorak` di Bab 2 baris 2.
+- SARAN 2: lelucon ha pe dipindah dari jembatan ke Bab 5 baris 2, supaya terdengar juga di versi short.
+- SARAN 4, Bab 11: pembukanya dimulai dengan "Teng." supaya bunyi bel jadi pengait pertama; pertanyaan "kenapa" tetap.
+- WAJIB 3: pembuka Bab 3 ikut ditulis ulang (Jago = siluet yang berdemo di jendela), jadi LAYAR-nya disesuaikan. Jago tetap baru terlihat di «pakai paruh».
+- WAJIB 2: alasan Bimo kembali ditambah "gantian sama Raka"; cilok habis pindah ke baris 3.
+- SARAN 7: digabung dengan baris sopir angkot (Bab 8 kini 4 baris) supaya total tidak bertambah. F3 jadi di Bab 8 baris 2.
+
+Perubahan di luar temuan (tolong ikut dicek): Bab 4 baris 2, Bab 7 jembatan, Bab 9 baris 3, Bab 12 jembatan dan baris 7 dipadatkan tanpa mengubah isi; Bab 8 baris 1 kini berakhir "Siapa tahu."
+Skrip: long 61 baris, 7.163 huruf, ±8,0 menit (±8,3 bila jedanya selama draf Baca Pikiran); short 41–52 dtk.
