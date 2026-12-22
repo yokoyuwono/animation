@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T22:39:29+00:00",
+ "updated": "2026-12-22T22:56:46+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "gerbang-a",
-   "note": "Draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik",
-   "since": "2026-12-22T22:39:29+00:00"
+   "stage": "suara",
+   "note": "Naskah disetujui; VO Gemini Charon (fal) 79 kalimat jadi, menunggu pendapat pemilik",
+   "since": "2026-12-22T22:56:46+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,11 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T10:30:27+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Perbaikan Gerbang B Bab 5-12"
-  },
   {
    "t": "2026-12-22T11:13:57+00:00",
    "agent": "visual-animasi",
@@ -391,6 +386,11 @@
    "t": "2026-12-22T22:39:29+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — Draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-22T22:56:46+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: suara — Naskah disetujui; VO Gemini Charon (fal) 79 kalimat jadi, menunggu pendapat pemilik"
   }
  ]
 }
