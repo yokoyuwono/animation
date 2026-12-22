@@ -693,7 +693,7 @@ class Movie extends Phaser.Scene {
 
     this.clockText = null; this.kwObj = null;
     if (sc.clock) this.clock({ clock: sc.clock, instant: true });
-    if (sc.note) this.uobj(this.add.text(12, STORY.pikiran ? (this.V ? this.GH - 36 : 50) : this.V ? 118 : this.GH - 22, sc.note, STORY.pikiran ? { fontFamily: FONT, fontSize: this.V ? '16px' : '12px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 6, y: 5 } } : { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
+    if (sc.note) this.uobj(this.add.text(12, STORY.pikiran ? (this.V ? this.GH * 0.8 : 50) : this.V ? 118 : this.GH - 22, sc.note, STORY.pikiran ? { fontFamily: FONT, fontSize: this.V ? '16px' : '12px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 6, y: 5 } } : { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
 
     (sc.awal || []).forEach(st => this.runStep(st, this.run));            // keadaan awal (kostum, siluet) sudah benar sejak bingkai pertama
     if (sc.sisi) this.labelSisi(sc.sisi, true);

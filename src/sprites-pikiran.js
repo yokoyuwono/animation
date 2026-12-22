@@ -400,7 +400,7 @@ const BP_PROP = {
     P.rect(0, 3, 76, 40, '#b13e53'); P.rect(0, 41, 76, 2, '#7a2a3a'); P.rect(3, 1, 34, 38, '#fff6dc'); P.rect(39, 1, 34, 38, '#fff6dc'); P.rect(36, 1, 4, 39, '#d9c9a0'); P.rect(37, 1, 2, 39, '#a8946a');
     bpTulis(P, 'UTANG', 20, 4, '#b13e53'); bpTulis(P, 'DIMAS', 56, 4, '#29366f');
     for (let y = 13; y < 37; y += 5) { P.rect(6, y + 3, 28, 1, '#bcd0e4'); P.rect(42, y + 3, 28, 1, '#bcd0e4'); P.rect(7, y, 11 + y % 4, 2, '#4a5266'); P.rect(27, y, 6, 2, '#4a5266'); }
-    for (let i = 0; i < 4; i++) { const X = 44 + (i % 2) * 14, Y = 14 + (i >> 1) * 11; for (let k = 0; k < 4; k++) P.rect(X + 1 + k * 2, Y, 1, 7, '#e43b44'); P.line(X, Y + 6, X + 9, Y, '#e43b44'); }
+    for (let i = 0; i < 2; i++) { const X = 44 + i * 14, Y = 18; for (let k = 0; k < 4; k++) P.rect(X + 1 + k * 2, Y, 1, 10, '#e43b44'); if (!i) P.line(X, Y + 8, X + 9, Y + 1, '#e43b44'); }   // 5 + 4 = utang ke-9
   }],
   kertas_ulangan: [50, 52, P => {
     P.rect(1, 1, 48, 50, '#ffffff'); P.rect(48, 2, 1, 49, '#c9ced8'); P.rect(1, 50, 48, 1, '#c9ced8'); bpTulis(P, 'ULANGAN', 25, 5, '#29366f'); P.rect(5, 12, 40, 1, '#7a8aa8');
