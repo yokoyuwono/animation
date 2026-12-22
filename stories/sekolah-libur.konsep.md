@@ -19,7 +19,7 @@ Kampung Santai Jaya (peta): SMA TUNAS BANGUN PAGI dengan gerbang dan lapangan up
 |---|---|---|
 | Andi | sprite tetap `andi` | ikut liburan, pulang paling lelah |
 | Raka, 16 | rambut bantal berdiri ke satu sisi, kaos longgar, sarung diselempang; versi seragam | juara rebahan; bulan ke-3 diam-diam pakai seragam di rumah |
-| Naya, 16 | berkerudung, kacamata bulat, papan jadwal; versi seragam | ranking 1; tidak bisa libur, sampai kucing pun diberi jadwal piket |
+| Naya, 16 | berkerudung, kacamata bulat, papan jadwal; versi seragam | ranking 1; tidak bisa libur, sampai Jago pun diberi jadwal piket |
 | Dodo, 8 | adik Raka, topi terbalik, plester di lutut, jubah handuk | tenaganya tidak pernah habis |
 | Bu Lastri | ibu Raka: rambut digelung, celemek, sendok sayur | HARI 1 "asyik, dibantu anak"; BULAN 3 demo di gerbang: BUKA SEKOLAH! |
 | Mang Ujang | penjual cilok kantin, topi, handuk di leher, gerobak | hafal pesanan semua murid; sekarang dagangannya menatap balik |
