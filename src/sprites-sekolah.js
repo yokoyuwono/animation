@@ -143,6 +143,9 @@ function slMimik(G, cx, cy, L, ex, hd = 0) {
   } else if (ex === 'bosan') {                                // kelopak setengah tertutup, lirikan malas, mulut datar panjang
     dua(s => { const a = s < 0 ? -6 : 2; r(a, -1, a + 4, 0, hdDark(S, 0.14)); r(a, 1, a + 4, 1, K); r(a, 2, a + 4, 3, W); r(a + 2, 2, a + 3, 3, K); r(a + 1, 4, a + 3, 4, S2); });
     alis([[3, -2], [4, -2], [5, -2], [6, -2]]); r(-3, 6 + m, 3, 6 + m, K); p(4, 7 + m, K);
+  } else if (ex === 'lirik_ki' || ex === 'lirik_ka') {       // takut ketahuan: mata terbuka, bola mata di sudut, mulut terkatup miring
+    const g = ex === 'lirik_ki' ? 0 : 3, t = ex === 'lirik_ki' ? -1 : 1; dua(s => { const a = s < 0 ? -6 : 2; r(a, -1, a + 4, 3, K); r(a, 0, a + 4, 2, W); r(a + g, 0, a + g + 1, 2, K); });
+    alis([[2, -3], [3, -4], [4, -4], [5, -3]]); r(-1 + t, 6 + m, 2 + t, 6 + m, K); p(t < 0 ? -2 + t : 3 + t, 5 + m, K);
   } else if (ex === 'panik') {
     dua(s => { const a = s < 0 ? -6 : 2; r(a, -1, a + 4, 3, kc ? W : K); r(a + (kc ? 0 : 1), kc ? -1 : 0, a + (kc ? 4 : 3), kc ? 3 : 2, W); p(a + 2, 1, K); if (kc) p(a + 2, 2, K); });
     alis([[2, -4], [3, -4], [4, -3], [5, -3], [6, -2]]); r(-3, 5 + m, 3, 8, K); r(-2, 5 + m, 2, 5 + m, W); r(-2, 6 + m, 2, 7, RD); if (L.rambut !== 'kerudung') { tetes(-12 - hd, -7); } tetes(10 - hd, -7);
@@ -709,6 +712,8 @@ function buildSekolahTextures(scene) {
   pasang('sl_sopir_tunggu', slRakit('sopir', 'tunggu', 'bosan', { duduk: true, w: 35, h: 43 }));                    // duduk di pintu angkot, dagu bertopang
   pasang('sl_raka_rebahan', slRebahan('raka', 'senang')); pasang('sl_raka_rebahan_bosan', slRebahan('raka', 'bosan')); pasang('sl_raka_tidur', slRebahan('raka', 'tidur', { tidur: true })); add('sl_raka_face_tidur', kanvas(slWajah('raka', 'lelah')));
   ['haru', 'bosan'].forEach(ex => pasang(`sl_raka_peluk_${ex}`, slRakit('raka', 'peluk', ex, { tanpaSarung: true, w: 53, h: 41 })));
+  [['lirik_ki', 0, 1], ['lirik_ka', 4, 1]].forEach(([ex, hx, hy]) => pasang(`sl_raka_peluk_${ex}`, slRakit('raka', 'peluk', ex, { tanpaSarung: true, w: 53, h: 41, pose: { hx, hy } })));   // melirik kiri/kanan, kepala ikut menoleh
+  jalan('sl_ortu_c_nangis_jalan', F.map(f => slRakit('ortu_c', P0[f], 'nangis', { w: 35, h: 41 })));                // berjalan sambil menangis
   for (const k of ['naya', 'naya_srg']) [['', null], ['_senang', 'senang'], ['_panik', 'panik'], ['_lelah', 'lelah']].forEach(([a, ex]) => pasang(`sl_${k}_papan${a}`, slRakit(k, 'papan', ex, { w: 41, h: 41 })));
   pasang('sl_dodo_angkat', slRakit('dodo', 'angkat', 'senang', { w: 35, h: 41 })); pasang('sl_dodo_duduk_angkat', slRakit('dodo', 'angkat', 'senang', { duduk: true, w: 35, h: 41 }));
   [['', 'senang'], ['_teriak', 'teriak']].forEach(([a, ex]) => pasang(`sl_lastri_sendok${a}`, slRakit('lastri', 'sendok', ex, { w: 41, h: 44 }))); pasang('sl_lastri_daftar', slRakit('lastri', 'daftar', 'senang', { w: 83, h: 41 }));
@@ -720,6 +725,7 @@ function buildSekolahTextures(scene) {
   const prop = (k, w, h, d) => { const P = hdPainter(w + 2, h + 2), Q = hdPainter(w, h); d(Q); Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.g[y + 1][x + 1] = v; })); P.outline(); dariP(`sl_${k}`, P); };
   Object.entries(SL_PROP).forEach(([k, [w, h, d]]) => prop(k, w, h, d)); for (const k of ['bel', 'jam_weker']) prop(`${k}_bunyi`, SL_PROP[k][0], SL_PROP[k][1], P => SL_PROP[k][2](P, 1));
   Object.keys(SL_DEMO).forEach(k => { const D = dm(k); prop(`papan_demo_${k}`, D.W, D.H, Q => D.g.forEach((r, y) => r.forEach((v, x) => { if (v) Q.px(x, y, v); }))); }); SL_STIKER_NAMA.forEach(k => dariP(`sl_stiker_${k}`, slStiker(k)));
+  prop('tetes_air', 3, 5, P => { P.rect(1, 0, 1, 1, SL_AIR); P.rect(0, 1, 3, 3, SL_AIR); P.rect(1, 4, 1, 1, SL_AIR); P.rect(0, 2, 1, 1, '#e0fbff'); });
   if (typeof buildPetaHDTextures === 'function') buildPetaHDTextures(scene);
   slPetaTekstur(scene); SL_PETA_KUNCI.forEach(k => kecil(k, scene.textures.get(`${k}_hd`).getSourceImage()));
   Object.entries(SL_LATAR).forEach(([k, d]) => { if (ada(`sl_latar_${k}`)) return; const P = hdPainter(320, 180); d(P); P.toTexture(scene, `sl_latar_${k}`); });

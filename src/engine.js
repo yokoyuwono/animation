@@ -395,6 +395,10 @@ class Movie extends Phaser.Scene {
     if ('hujanKertas' in st) return this.hujanKertas(st);
     if ('sorak' in st) return this.sorak(st);
     if ('konfeti' in st) return this.konfeti(st);
+    if ('isak' in st) return this.isak(st);
+    if ('gerak' in st) return this.gerak(st);
+    if ('papanTurun' in st) return this.papanTurun(st);
+    if ('airMata' in st) return this.airMata(st);
     // { nyala: [[x, y, w, h], ...], dur } -> jendela menyala kuning di atas tint malam (satuan dunia)
     if ('nyala' in st) {
       const b = st.nyala.flatMap(([x, y, w, h]) => [...[[7, 0.1], [4.6, 0.14], [2.8, 0.2]].map(([k, al]) => [this.add.ellipse(x * S, y * S, w * k * S, h * k * S, 0xffcd75), al]), [this.add.rectangle(x * S, y * S, w * S, h * S, 0xffe08a), 1]]);
@@ -1345,7 +1349,7 @@ class Movie extends Phaser.Scene {
     this.tickRain(delta);
     this.tickBuzz(time);
     this.tickLinks();
-    this.tickSorak(time);
+    this.tickSorak(time); this.tickIsak(time);
     this.tickGelembung(time);
     this.lifeTick(time);
     this.tickWalkers(delta / 1000);
@@ -1503,10 +1507,10 @@ class Movie extends Phaser.Scene {
   async clock(st) {
     if (!this.clockText || !this.clockText.active) {
       this.clockText = this.uobj(this.add.text(14, this.V ? 52 : 14, '', {
-        fontFamily: FONT, fontSize: `${this.V ? 16 : 15}px`, color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 10, y: 8 },
+        fontFamily: FONT, fontSize: `${STORY.ukJam ?? (this.V ? 16 : 15)}px`, color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 10, y: 8 },
       }).setDepth(165));
     }
-    const set = t => this.clockText.setText(`${st.prefix ?? '>> '}${t}`);
+    const set = t => this.clockText.setText(`${st.prefix ?? STORY.awalanJam ?? '>> '}${t}`);
     if (st.from === undefined) {
       set(st.clock);
       if (!st.instant) { this.clockText.setScale(1.25); await this.tween({ targets: this.clockText, scale: 1, duration: 200 }); }
@@ -1904,6 +1908,45 @@ class Movie extends Phaser.Scene {
       s.y = k.y0 - h + (udara ? k.angkat : 0);
       const r = 1 - 0.45 * Math.min(1, h / (20 * S)); k.bay.setPosition(s.x, k.y0).setScale(r).setAlpha(s.visible ? 0.9 * r : 0);
     });
+  }
+  // { isak: ids, lama: 620, sel: 1 } -> sesenggukan: badan naik turun 1 sel dua kali lalu diam, irama tiap tokoh berbeda; { isak: ids, henti: true }
+  async isak(st) {
+    [].concat(st.isak).forEach((id, i) => {
+      const a = this.actor(id);
+      if (st.henti) { if (a.isk) { a.spr.y = a.isk.y0; a.isk = null; } return; }
+      this.calm(a); a.busy = true; a.isk = { y0: a.spr.y, t0: this.time.now, ph: (i * 0.41) % 1, T: (st.lama || 620) * (0.86 + ((i * 3) % 5) * 0.09), h: (st.sel || 1) * 0.4 * Math.abs(a.spr.scaleX) };
+    });
+    await this.wait(st.dur ?? 0);
+  }
+  tickIsak(time) {
+    Object.values(this.actors).forEach(a => { const k = a.isk; if (!k) return; if (!a.spr.active) { a.isk = null; return; } const u = ((time - k.t0) / k.T + k.ph) % 1; a.spr.y = k.y0 - (u < 0.16 || (u > 0.32 && u < 0.48) ? k.h : 0); });
+  }
+  // { gerak: id, dx, dy, sx, sy, sudut, dur, ease } -> bahasa tubuh kecil, selalu dihitung dari sikap awal tokoh (gerak: id saja = kembali ke sikap awal)
+  async gerak(st) {
+    const a = this.actor(st.gerak), s = a.spr; this.calm(a); a.busy = true;
+    const d = a.grk = a.grk || { x: s.x, y: s.y, kx: s.scaleX, ky: s.scaleY }; if (d.tw) d.tw.stop();
+    d.tw = this.tweens.add({ targets: s, x: d.x + (st.dx || 0) * S, ...(a.isk ? {} : { y: d.y + (st.dy || 0) * S }), scaleX: d.kx * (st.sx ?? 1), scaleY: d.ky * (st.sy ?? 1), angle: st.sudut || 0, duration: st.dur ?? 160, ease: st.ease || 'Quad.easeOut' });
+    await this.wait(0);
+  }
+  // { papanTurun: id, dari: 42, dur: 190 } -> papan demo (bagian gambar di atas 'dari' sel dari telapak) turun ke balik badan; { pudar: true } = meredup di tempat
+  //   panggil SEBELUM kostum *_demo diganti
+  async papanTurun(st) {
+    const a = this.actor(st.papanTurun), s = a.spr, k = `${a.sprite}_hd_0`; if (!this.textures.exists(k)) return;
+    const o = this.wobj(this.add.image(s.x, a.srk ? a.srk.y0 : s.y, k).setOrigin(s.originX, s.originY).setScale(Math.abs(s.scaleX) * 0.4, s.scaleY * 0.4).setDepth(st.pudar ? s.depth + 0.1 : 9.5));
+    o.setCrop(0, 0, o.width, o.height - (st.dari ?? 42)); const lama = st.dur ?? 190;
+    if (st.pudar) this.tweens.add({ targets: o, alpha: 0, y: o.y + 2 * S, duration: lama, onComplete: () => o.destroy() });
+    else { this.tweens.add({ targets: o, y: o.y + 34 * S, angle: st.sudut ?? 4, duration: lama, ease: 'Quad.easeIn' }); this.tweens.add({ targets: o, alpha: 0, delay: lama * 0.6, duration: lama * 0.4, onComplete: () => o.destroy() }); }
+    await this.wait(0);
+  }
+  // { airMata: id, dx, dy, dur: 460 } -> satu tetes jatuh dari pipi (dx, dy dari telapak, satuan dunia) lalu pecah di tanah
+  async airMata(st) {
+    const s = this.actor(st.airMata).spr, k = Math.abs(s.scaleX) * 0.4, x = s.x + (st.dx || 0) * S, y = s.y + (st.dy ?? -11) * S, o = this.wobj(this.add.image(x, y, 'sl_tetes_air_hd').setScale(0).setDepth(s.depth + 0.5));
+    this.tweens.add({ targets: o, scale: k * 1.25, duration: 170, ease: 'Back.out' });
+    this.tweens.add({ targets: o, y: s.y - 0.8 * S, delay: 190, duration: st.dur ?? 430, ease: 'Quad.easeIn', onComplete: () => {
+      if (!o.active) return; o.destroy();
+      [-1, 1].forEach(q => { const p = this.wobj(this.add.rectangle(x, s.y - 0.8 * S, k * 1.6, k * 1.6, 0x5ccdf5).setDepth(s.depth + 0.5)); this.tweens.add({ targets: p, x: x + q * 2.6 * S, duration: 260 }); this.tweens.add({ targets: p, y: p.y - 1.8 * S, duration: 130, yoyo: true, ease: 'Quad.out', onComplete: () => p.destroy() }); });
+    } });
+    await this.wait(st.lama ?? 0);
   }
   // { konfeti: 40, warna: ['#ffd23f', ...], lama: 2200, tengah: true } -> potongan kertas warna berjatuhan di layar (tengah: sudah memenuhi layar sejak bingkai pertama)
   async konfeti(st) {
