@@ -75,7 +75,7 @@ Di lapangan semua permainan sudah habis, jadi mereka lomba diam, dan lombanya ma
 
 Malamnya Raka menatap kalender yang isinya Minggu semua, dan untuk pertama kali dalam hidupnya, dia mencari hari Senin.
 
-**Penutup short:** Jawab tanpa melihat ha pe, sekarang tanggal berapa? Yang mengintip dulu, selamat datang di kampung ini.
+**Penutup short:** Hayo, tanpa melihat ha pe, sekarang tanggal berapa? Yang mengintip dulu, selamat datang di kampung ini.
 
 
 ## Bab 6 — Sekolah Naya

@@ -67,6 +67,7 @@ Ikuti format `stories/indonesia-2045.naskah.md`:
     Contoh: `Mulut Dimas bilang "biasa aja", tapi balon di kepalanya? "Jantung, tolong diam." Dan satu kelas membacanya.`
     Maks 1–2 patahan pendek per baris, jangan 3+ potongan beruntun, dan jangan semua baris berpola "…? '…'". Baris cerita boleh tanpa patahan.
     Jeda dibuat dengan titik atau tanda tanya; titik-titik (…) terbukti hampir tidak memberi jeda. Satu baris maks ±180 huruf.
+    - Gemini TTS: jangan membuka baris dengan kata perintah ke penonton (Jawab, Kirim); model bisa menurutinya, bukan membacanya. Setelah VO, cek ms/huruf tiap baris dan buat ulang yang jauh lebih cepat dari median.
   - Suara lain (Fikri, dll.): kalimat pendek, maksimal ±60 huruf.
 - Satu gagasan utuh per kalimat. Tanpa ruang hening. Tulis suara yang dipakai di kepala naskah.
 - Tulis catatan visual singkat per bab dalam *miring* (apa yang terlihat/berubah tiap 2–4 detik).

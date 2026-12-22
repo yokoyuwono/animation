@@ -122,8 +122,8 @@
    LAYAR: «Di lapangan» peta lapangan, bola diam di tengah | «lomba diam» empat anak duduk melingkar `bosan`, TEKS: LOMBA DIAM | «Selasa» jam maju cepat (`tick`), tidak ada yang bergerak | «Atau Kamis» TEKS: SELASA? KAMIS?, stiker gabut
 4. Malamnya Raka menatap kalender yang isinya Minggu semua, dan untuk pertama kali dalam hidupnya, dia mencari hari Senin.
    LAYAR: «Malamnya» kamar redup, Raka duduk menghadap dinding | «Minggu semua» zoom kalender | «pertama kali» wajah besar Raka `bosan` berubah `haru` | «hari Senin» kamera menyusuri kotak demi kotak, semuanya tetap MINGGU, TEKS: SENIN? (biru), skor pojok
-*(short outro)* Jawab tanpa melihat ha pe, sekarang tanggal berapa? Yang mengintip dulu, selamat datang di kampung ini.
-   LAYAR: «Jawab» kalender besar menghadap penonton, satu kotak bertanda tanya | «tanggal» hitung mundur 3, 2, 1 (`tick`) | «selamat datang» gapura SANTAI JAYA, warga melambai
+*(short outro)* Hayo, tanpa melihat ha pe, sekarang tanggal berapa? Yang mengintip dulu, selamat datang di kampung ini.
+   LAYAR: «Hayo» kalender besar menghadap penonton, satu kotak bertanda tanya | «tanggal» hitung mundur 3, 2, 1 (`tick`) | «selamat datang» gapura SANTAI JAYA, warga melambai
 
 ---
 
@@ -273,6 +273,7 @@
 - **Pola:** cerita = kalimat panjang mengalir; punchline dan ucapan tokoh = kalimat pendek yang berdiri sendiri, maksimal 1–2 patahan per baris. Bab 9–11 sengaja paling lembut.
 - Kirim ke TTS hanya teks ucapan, tanpa nomor, penanda, dan baris LAYAR. Tanda kutip, titik, dan tanda tanya **dipertahankan**, karena dari situ jedanya. Jangan memakai titik-titik (…).
 - Sudah ditulis seperti diucapkan: "pe er" = PR, "es em a" = SMA, "es de" = SD, "er te" = RT, "ha pe" = HP, "skrol" = scroll, "be pe es" = BPS, "eks" = X, "Unisef" = UNICEF. Di layar tetap ditulis PR, SMA, SD, BPS, X, UNICEF.
+- Jangan membuka baris dengan kata perintah ke penonton (Jawab, Kirim): Gemini bisa menurutinya, bukan membacanya. Cek durasi tiap baris (±45–85 ms/huruf).
 - "Teng." (Bab 11 jembatan dan pembuka short) dan "Pe er." (Bab 2 jembatan) harus terdengar terpisah. Bila menempel, buat ulang baris itu saja.
 - "Kalau berhenti, saya takut kalian tidak kembali." dibaca pelan, jangan didramatisir.
 
