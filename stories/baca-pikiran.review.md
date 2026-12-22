@@ -190,3 +190,46 @@ D. [SARAN] Keras keseluruhan −17 LUFS, puncak −3,2 dBFS. Untuk YouTube/TikTo
 Tidak bisa dipastikan (tidak bisa mendengar): intonasi, rasa musik, dan apakah efek suara terasa mengganggu. Awal kata diperkirakan dari akhir jeda suara. Cerita lama tidak diuji ulang di putaran ini; dari diff, perubahan mesin dibatasi `STORY.pikiran` atau hanya pengaman tokoh yang sudah dihapus.
 
 Dicek: 1 frame/dtk kedua MP4 penuh (149,8 dtk); 19 kalimat VO dicocokkan posisinya dengan korelasi audio (tanpa pergeseran sampai akhir tiap kalimat); 10 frame berurutan di 9 punchline × 2 format; `render.sh` untuk short Bab 3 dan 4 di folder scratch (`renders/` tidak disentuh); `ebur128`, `silencedetect`, `pace.js`.
+
+## Gerbang B (Bab 5–12 + short Bab 5–11, commit a096834; cek ulang 33ee069) — 2026-12-22 — PERBAIKI (2 wajib)
+Detik = waktu di `renders/baca-pikiran_bab5-12_{h,v}.mp4`. Skor hook short: **Bab 5 8 · Bab 6 8 · Bab 7 8 · Bab 8 9 · Bab 9 7 · Bab 10 6 · Bab 11 8**.
+
+**WAJIB**
+1. [WAJIB] Bab 10, bingkai awal (16:9 dtk 218,5–240; 9:16 dtk 219–239; short Bab 10 dari dtk ±5). Bukan kamera rusak: sengaja, kamera diturunkan (y 83–92, zoom 2,4–4) supaya balon Ibu tersembunyi, sesuai LAYAR "kamera hanya sampai dagu Ibu". Hasilnya ±21 dtk layar berisi taplak dan lantai: muka Ibu tertutup label jam atau di luar layar, KOTAK "Sudah makan belum?" keluar dari tokoh yang tidak terlihat, ada ±3 dtk (231,5–234,5) tanpa satu muka pun. Di 9:16 KOTAK "Sudah." terpotong tepi kiri (229–231) dan Dimas keluar bingkai. Penonton tidak sempat sayang pada Ibu sebelum balonnya muncul, jadi puncaknya melemah.
+   → Sembunyikan **balonnya**, bukan Ibunya. Muka Ibu dan meja utuh; hanya ujung balon mengintip di tepi atas. Sudah diuji di salinan scratch (kedua format, tanpa galat):
+   - prop `ujung`: y 74 → **54**
+   - jembatan/short, adegan rumah: kamera y 85 → **74**, zoom awal 3,7/3,5 → **2,2 (9:16) / 2,6 (16:9)**; `cam(82, [83.5, 83.5], 3.8, 4, …)` → `cam(80, [74, 74], 2.9, 2.4, …)`
+   - p10-1: kamera awal y **82/81**, zoom **1,5/2**; `cam(VERT ? 88 : 86, [81, 82], 2.05, 1.6, 7000)`; akhir `cam(80, [78, 78], 2.3, 2, 1600)`
+   - p10-2: kamera awal y **82/81**, zoom **1,5/2**; kamera naik di 5000 ms tetap.
+   - Masih perlu dirapikan Vino: 16:9 naikkan ±3 satuan (KOTAK Ibu menyentuh rambut/dahi dan ujung balon belum terlihat); 9:16 Dimas berhenti di x ≥ 66 sampai "Sudah." selesai dibaca, baru keluar. Komentar di baris `RUMAH DIMAS` juga perlu disesuaikan.
+2. [WAJIB] Pembuka dua short di bawah 8.
+   - **Bab 10 (6/10):** 0–4,9 dtk peta malam hampir gelap, balai kosong dengan "zzz", tanpa muka; lalu langsung taplak (butir 1). → buka langsung di ruang makan: Ibu sendirian, dua piring, ujung balon di tepi atas; peta malam cukup ≤1,5 dtk atau dibuang. TEKS "1 BALON *TAK DILIHAT*" saat "satu balon".
+   - **Bab 9 (7/10):** 0–4,7 dtk peta kosong + "0 RAHASIA"/"0 PEMBOHONG"; helm baru terlihat ±1 dtk, balon JANGAN baru 4,7 dtk, jadi andaiannya tidak terbaca. → mulai dekat rumah berhelm dengan balon JANGAN sudah tampil di frame 0, baru kamera menjauh ke jalan kosong saat "lihat jalannya".
+
+**SARAN (urut manfaat)**
+3. [SARAN] Buku utang (Bab 6 dtk 66–80, Bab 12 dtk 340): turusnya 4 ikat = 20, padahal balon dan narasi bilang KE-9. → satu ikat 5 + empat garis.
+4. [SARAN] Bab 12 dtk 386–389 (16:9): balon IKAN GORENG menutupi sebagian rambut/badan Salsa dan Bu Wati, dan di 9:16 Andi serta Pak RT terpotong separuh di gambar terakhir. → 16:9 naikkan balon ±12 satuan; 9:16 rapatkan tokoh ±8 satuan ke tengah.
+5. [SARAN] Bab 9 dan 12: helm di atas warung dan rumah biru melayang dengan celah (177–182, 192–195); hanya di balai yang menempel. Leluconnya "rumah pakai helm" jadi kurang terbaca. → turunkan h1, h2, h4 sampai menyentuh atap.
+6. [SARAN] Bab 11 9:16: Dimas terpotong separuh saat "Penghapusnya kok empat?" (314–316) dan Salsa saat HENING (296–301), padahal reaksi keduanya bagian lelucon. → zoom ±1,3 atau geser x ±5.
+7. [SARAN] Bab 5 dtk 10,8: teks YANG IKUT: NAMANYA tampil ±0,4 dtk sebelum kata "namanya", dan "Orangnya tidak" (12,1) tidak punya penanda. → geser ke ±5450 ms, lalu ganti "ORANGNYA *TIDAK*" di 6420 ms.
+8. [SARAN] Bab 5 dtk 29: KOTAK "Kuota habis." tertimpa "Sudah setengah jadi." → buang KOTAK lama dulu. 9:16 memakai "77 ORANG", 16:9 "77 MAHASISWA": samakan ke MAHASISWA (lebih akurat).
+9. [SARAN] Label kecil "riset: pengakuan sendiri" dan "… = ilustrasi" di 9:16 menempel tepi bawah, area yang tertutup teks aplikasi TikTok/Reels. → naikkan ke ±78–80% tinggi layar. Di 390 px masih terbaca, tetapi kecil.
+10. [SARAN] Bab 7 dtk 108–109 (16:9): empat balon PULANG melayang di taplak tanpa tokohnya. → buang balon warga saat kamera masuk ke Pak RT.
+
+**Jawaban fokus**
+1. Punchline: tidak ada yang mendahului ucapan (frame 10 fps terhadap awal kata di audio, ±0,1 dtk): SISA SATU, KEASINAN, BAKSO, Salsa lewat + hati, IBU KANGEN NGOBROL, PENGHAPUSNYA KOK EMPAT, MULUT, IKAN GORENG pas di kedua format. Pengecualian ringan: butir 7. "Ikan goreng" punya ±5 dtk gambar setelah kata terakhir, jadi tidak terputus.
+2. Bab 10: isi dan tempo lembut, tanpa stiker/lelucon keras; Ibu tidak berbalon berisi sebelum "kangen ngobrol". Balon kosongnya sudah terlihat ±4 dtk sebelumnya, dan itu bagus sebagai penantian. Yang merusak hanya bingkai (butir 1). Penggantian LAYAR: tanpa uap/wajah besar **tidak merugikan** (wajah haru Ibu sudah besar); Bab 11 tanpa kilas balik **tidak merugikan** (PENGHAPUS KE-4 ada di Bab 2, PUNYA EMPAT di short); Bab 9 "0 PEMBOHONG" aman di isi, tetapi ikut melemahkan pembuka short (butir 2).
+3. Kartu riset Bab 11: tidak merusak. Diam ±3 dtk (302–305), lalu dua batang bergerak, kamera terus mendekat, dan tanda "?" memancing jawaban. Boleh ditambah "?" bergoyang.
+4. Label penelitian (AS 1996, Wegner 1987, Boothby 2018) dan ilustrasi ada. Skor 1:2 → 1:3 → 2:3 → 3:3 → 4:3 → 4:4 → SERI benar; jam HARI 2 → 17 berurutan (HARI 8 dan 11–13 kilas balik jelas); penghapus empat konsisten; utang salah di gambar buku (butir 3).
+5. Bab 9 terasa sepi (jalan kosong, warna redup). Bab 11 sopan. 9:16: butir 1, 4, 6, 9.
+6. Pembuka: lihat skor; lima short lulus, dua di butir 2.
+
+**Cek ulang Bab 1–4 (33ee069): semua SELESAI**
+- `render.sh`: suara mulai 0,20 dtk (short Bab 3; dulu 0,63), keras −14,0 sampai −14,1 LUFS, puncak ≤ −1,2 dBFS pada 3 uji + MP4 Bab 5–12.
+- Jeda antar-bab kini 1,9–2,3 dtk (dulu 2,6–3,1), diukur di Bab 5–10 yang memakai transisi sama. Bab 10→11 dan 11→12 3,1 dtk: wajar setelah momen haru.
+- KALEM dihapus; KETAHUAN ditunda 0,28 dtk; komposisi 9:16 lebih penuh dan stiker/teks turun ke lantai.
+- MP4 `renders/baca-pikiran_bab1-4_*` masih versi lama; render ulang sebelum dipakai atau dibagikan.
+
+Tidak bisa dipastikan (tidak bisa mendengar): kelembutan suara Ibu, rasa musik malam, dan apakah hening Bab 9 nyaman. Awal kata diperkirakan dari akhir jeda suara. `vo-lines.js --changed` masih mendaftar 83 kalimat karena `--save` belum dijalankan; urusan Gerbang C.
+
+Dicek: 1 frame/dtk kedua MP4 penuh (390 dtk); 46 kalimat VO dicocokkan posisinya di audio; frame berurutan di 10 titik punchline × 2 format; 7 short di pemutar 9:16 (tanpa galat konsol); usulan kamera Bab 10 dicoba di salinan scratch; `render.sh` short Bab 3, Bab 2 16:9, short Bab 10 di folder scratch; `ebur128`, `silencedetect`, `pace.js`, `clouds.js`.

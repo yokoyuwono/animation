@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:18:17+00:00",
+ "updated": "2026-12-22T10:29:23+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Gerbang B Bab 1-4 LULUS: hook 8/10, 1 perbaikan render",
+   "state": "blocked",
+   "task": "Gerbang B Bab 5-12 PERBAIKI: 2 wajib (bingkai Bab 10, hook short 9 & 10)",
    "video": "baca-pikiran",
    "progress": null,
-   "since": "2026-12-22T08:20:02+00:00"
+   "since": "2026-12-22T10:29:23+00:00"
   },
   {
    "id": "visual-animasi",
@@ -46,9 +46,9 @@
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "animasi",
-   "note": "Bab 1-4 disetujui pemilik; Vino mengerjakan Bab 5-12",
-   "since": "2026-12-22T09:21:31+00:00"
+   "stage": "gerbang-b",
+   "note": "Bab 1-4 lulus; Bab 5-12 PERBAIKI: 2 wajib, 8 saran",
+   "since": "2026-12-22T10:29:23+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,21 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T02:37:01+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset selesai, menulis 12 bab Baca Pikiran"
-  },
-  {
-   "t": "2026-12-22T02:39:17+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: Naskah Baca Pikiran draf 1: 12 bab, 9 short, 8,0 mnt"
-  },
-  {
-   "t": "2026-12-22T02:39:17+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 1 menunggu cek Cakra"
-  },
   {
    "t": "2026-12-22T02:39:50+00:00",
    "agent": "checker-reviewer",
@@ -384,6 +369,21 @@
    "t": "2026-12-22T10:18:17+00:00",
    "agent": "visual-animasi",
    "msg": "Menunggu: Bab 5-12 selesai, menunggu Gerbang B"
+  },
+  {
+   "t": "2026-12-22T10:19:03+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B baca-pikiran Bab 5-12"
+  },
+  {
+   "t": "2026-12-22T10:29:23+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang B Bab 5-12 PERBAIKI: 2 wajib (bingkai Bab 10, hook short 9 & 10)"
+  },
+  {
+   "t": "2026-12-22T10:29:23+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-b — Bab 1-4 lulus; Bab 5-12 PERBAIKI: 2 wajib, 8 saran"
   }
  ]
 }
