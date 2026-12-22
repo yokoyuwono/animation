@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:13:41+00:00",
+ "updated": "2026-12-22T04:36:30+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "gerbang-a",
-   "note": "Draf 3 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik",
-   "since": "2026-12-22T04:13:41+00:00"
+   "stage": "suara",
+   "note": "VO Gemini Charon semua bab jadi, menunggu persetujuan pemilik sebelum animasi",
+   "since": "2026-12-22T04:36:30+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,11 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-10T03:07:31+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Perbaikan Gerbang B hook Bab 1 tanpa-nyamuk selesai"
-  },
   {
    "t": "2026-12-10T03:08:27+00:00",
    "agent": "checker-reviewer",
@@ -384,6 +379,11 @@
    "t": "2026-12-22T04:13:41+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Draf 3 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-22T04:36:30+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: suara — VO Gemini Charon semua bab jadi, menunggu persetujuan pemilik sebelum animasi"
   }
  ]
 }
