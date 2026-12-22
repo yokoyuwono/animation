@@ -307,7 +307,7 @@ class Movie extends Phaser.Scene {
       }
       else this.fade(false, i === 0 ? 250 : (quick ? 250 : 600));
       if (sc._chapter && STORY.chapters.length > 1) this.chapterCard(sc._chapter);
-      await this.wait(i === 0 || quick ? 100 : 300);
+      if (!STORY.pikiran || !quick) await this.wait(i === 0 || quick ? 100 : 300);
       for (const step of sc.steps || []) {
         if (!this.alive(run)) return;
         await this.runStep(step, run);
@@ -376,6 +376,18 @@ class Movie extends Phaser.Scene {
       this.tweens.add({ targets: a.spr, x: a.spr.x + S, duration: 60, yoyo: true, repeat: 6, delay: 260 });
       return this.wait(0);
     }
+    // --- video "baca pikiran" (opsional): lihat README bagian "Balon pikiran" ---
+    if ('pikir' in st) return this.pikir(st);
+    if ('ucap' in st) return this.ucap(st);
+    if ('stiker' in st) return this.stiker(st);
+    if ('dongak' in st) return this.dongak(st);
+    if ('hadap' in st) { [].concat(st.hadap).forEach(id => { const a = this.actor(id), x = typeof st.ke === 'number' ? st.ke * S : this.actor(st.ke).spr.x; this.calm(a); if (Math.abs(x - a.spr.x) > 1) a.spr.setFlipX(x < a.spr.x); }); return this.wait(st.dur ?? 0); }
+    if ('siluet' in st) { [].concat(st.siluet).forEach(id => { const s = this.actor(id).spr; if (st.on === false) s.clearTint(); else { s.setTint(0x2b1d48); if (s.setTintMode) s.setTintMode(1); else s.tintFill = true; } }); return this.wait(0); }
+    if ('kilat' in st) { const k = this.uobj(this.add.rectangle(0, 0, this.GW, this.GH, 0xffffff).setOrigin(0).setDepth(195)); this.tweens.add({ targets: k, alpha: 0, duration: st.kilat || 260, onComplete: () => k.destroy() }); return this.wait(0); }
+    if ('sisi' in st) return this.labelSisi(st.sisi);
+    if ('skorMini' in st) return this.skorMini(st);
+    if ('hujanKertas' in st) return this.hujanKertas(st);
+    if ('lanjut' in st) return this.lanjut(st, run);
     if ('together' in st) return Promise.all(st.together.map(s => this.runStep(s, run)));
     if ('wait' in st) return this.wait(st.wait);
     if ('bigHook' in st) return this.hookCard(st);
@@ -460,6 +472,7 @@ class Movie extends Phaser.Scene {
     this.extras = [];
     this.stopRain();
     this.buzzers = []; this.links = []; this.counterObj = null;
+    this.gelembung = []; this.sisiTag = null; this.skorObj = null;
     this.props = [];
     this.trafficOn = true;
     this.ctl.forEach(c => c.cam.postFX && c.cam.postFX.clear());
@@ -630,6 +643,9 @@ class Movie extends Phaser.Scene {
       ex.fillStyle = 'rgba(0,0,0,0.12)'; ex.fillRect(0, 0, et.width, et.height);
       et.refresh();
       this.wobj(this.add.image(0, H * S, 'bgext').setOrigin(0).setScale(S / k).setDepth(fromFg ? 2 : 0));
+      [sc.bgImage, this.split && sc.bgImageB].forEach((b, i) => {   // latar gambar yang punya sambungan lantai sendiri (<kunci>_ext)
+        if (b && this.textures.exists(`${b}_ext`)) this.wobj(this.add.image((i ? W : 0) * S, H * S, `${b}_ext`).setOrigin(0).setDisplaySize((this.split ? W : SW) * S, this.extY * S).setDepth(0.5));
+      });
     }
 
     if (sky.clouds && !sc.noClouds) {
@@ -665,7 +681,11 @@ class Movie extends Phaser.Scene {
 
     this.clockText = null; this.kwObj = null;
     if (sc.clock) this.clock({ clock: sc.clock, instant: true });
-    if (sc.note) this.uobj(this.add.text(12, this.V ? 118 : this.GH - 22, sc.note, { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
+    if (sc.note) this.uobj(this.add.text(12, STORY.pikiran ? (this.V ? this.GH - 30 : 50) : this.V ? 118 : this.GH - 22, sc.note, STORY.pikiran ? { fontFamily: FONT, fontSize: '12px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 6, y: 5 } } : { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
+
+    (sc.awal || []).forEach(st => this.runStep(st, this.run));            // keadaan awal (kostum, siluet) sudah benar sejak bingkai pertama
+    if (sc.sisi) this.labelSisi(sc.sisi, true);
+    if (sc.skorMini) this.skorMini({ skorMini: sc.skorMini, diam: true });
 
     // label sisi (BENSIN / LISTRIK)
     if (this.split && sc.tags) {
@@ -1302,6 +1322,7 @@ class Movie extends Phaser.Scene {
     this.tickRain(delta);
     this.tickBuzz(time);
     this.tickLinks();
+    this.tickGelembung(time);
     this.lifeTick(time);
     this.tickWalkers(delta / 1000);
     this.tickWork(delta);
@@ -1344,7 +1365,7 @@ class Movie extends Phaser.Scene {
       let y = (this.V && i === 1 && vp.y > 10) ? vp.y + vp.h - 170 - stackH : vp.y + (i === 0 || vp.y < 10 ? top : 14);
       // jam (pojok kiri atas) tidak boleh menutupi label sisi: label turun ke bawah jam
       const ck = this.clockText && this.clockText.active && this.clockText.visible ? this.clockText : null;
-      if (ck && vp.x < ck.x + ck.width && Math.abs(y - ck.y) < ck.height) y = ck.y + ck.height + 6;
+      if (ck && (STORY.pikiran ? vp.x + vp.w / 2 - t.width / 2 : vp.x) < ck.x + ck.width && Math.abs(y - ck.y) < ck.height) y = ck.y + ck.height + 6;
       if (STORY.bigTags) t.setVisible(vis).setPosition(vp.x + vp.w / 2 - t.width / 2, y);     // label sisi besar di tengah atas
       else t.setVisible(vis).setPosition(vp.x + 14, y);
       y += t.height + 8;
@@ -1605,7 +1626,7 @@ class Movie extends Phaser.Scene {
     if (!text) { this.kwObj = null; return; }
     const size = this.V ? 36 : 32;
     const parts = text.split('*');
-    const box = this.uobj(this.add.container(this.GW / 2, this.V ? this.GH * 0.66 : this.GH * 0.84).setDepth(160));
+    const box = this.uobj(this.add.container(this.GW / 2, this.V ? this.GH * 0.66 : this.GH * (STORY.pikiran ? 0.93 : 0.84)).setDepth(160));
     let x = 0;
     const texts = parts.map((p, i) => [p, i % 2 === 1]).filter(([p]) => p !== '').map(([p, hi]) => {
       const t = this.add.text(x, 0, p, { fontFamily: FONT, fontSize: `${size}px`, color: hi ? '#ffcd75' : '#ffffff', stroke: '#1a1c2c', strokeThickness: 10 }).setOrigin(0, 0.5);
@@ -1623,13 +1644,178 @@ class Movie extends Phaser.Scene {
   scheduleCues(st, totalMs, run) {
     const spoken = (st.speak || st.caption || st.hook || '').toLowerCase();
     (st.cues || []).forEach(cue => {
-      const { at, at_, until, ...rest } = cue;
+      const { at, at_, until, ms, ...rest } = cue;       // ms (opsional): waktu pasti dari awal suara (hasil ukur jeda rekaman), mengalahkan at
       if (at_) rest.at = at_;   // posisi stiker (at dipakai untuk waktu)
       const frac = a => { if (typeof a === 'number') return a; if (!a) return 0; const i = spoken.indexOf(a.toLowerCase()); return i < 0 ? 0 : i / Math.max(1, spoken.length); };
       const f = frac(at);
       if (until !== undefined) rest.dur = Math.max(0, frac(until) - f) * totalMs;   // { until: 'kata' } -> selesai tepat saat kata itu diucapkan
-      this.time.delayedCall(f * totalMs, () => { if (this.alive(run)) this.runStep(rest, run); });
+      this.time.delayedCall(ms !== undefined ? Math.max(0, ms - (st._lewat || 0)) : f * totalMs, () => { if (this.alive(run)) this.runStep(rest, run); });
     });
+  }
+
+  // ---------- balon pikiran, kotak ucapan, dll. (video "baca pikiran"; aset src/sprites-pikiran.js) ----------
+  // { pikir: 'dimas', text: 'JANTUNG TOLONG DIAM', gaya: 'getar'|'bocor'|'kosong'|'kresek', ikon: 'hati', ukuran: 2|3|4, dari: 'salsa', life }
+  //   -> awan ungu-putih di atas kepala, ikut tokoh, tidak keluar layar; panggil lagi = ganti isi; { pikir: id|[id], hapus: true } = hilang
+  // { ucap: 'dimas', text: 'Hai.', life } -> kotak krem berekor; bila keduanya ada, balon pikiran naik ke atas kotak
+  bungkus(text, n) {
+    const out = [''];
+    text.split(' ').forEach(w => { const l = out[out.length - 1]; if (l && (l + ' ' + w).length > n) out.push(w); else out[out.length - 1] = l ? `${l} ${w}` : w; });
+    return out.join('\n');
+  }
+  buangGelembung(e, cepat) {
+    if (e.mati) return; e.mati = true;
+    this.gelembung = this.gelembung.filter(o => o !== e);
+    const ps = e.parts.filter(o => o.active);
+    if (cepat) return ps.forEach(o => o.destroy());
+    this.tweens.add({ targets: ps, alpha: 0, duration: 140, onComplete: () => ps.forEach(o => o.destroy()) });
+  }
+  cariGelembung(id, jenis) { return this.gelembung.find(e => e.id === id && e.jenis === jenis); }
+  async pikir(st) {
+    if (st.hapus) { [].concat(st.pikir).forEach(id => { const e = this.cariGelembung(id, 'pikir'); if (e) this.buangGelembung(e); }); return; }
+    const id = st.pikir; this.actor(id);
+    const k = st.ukuran || 3, gaya = st.gaya, lama = this.cariGelembung(id, 'pikir');
+    const teks = st.text ? this.bungkus(st.text, st.lebar || 12) : '';
+    const [w, h] = st.ikon ? [30, 24] : teks ? bpUkuranTeks(teks) : [40, 10];
+    const buat = f => { const key = `bpb_${w}x${h}_${gaya || 'biasa'}_${st.ikon || ''}_${f}`; if (!this.textures.exists(key)) bpBalon(w, h, { gaya, f, ekor: 0, isi: st.ikon && BP_IKON[st.ikon] }).toTexture(this, key); return key; };
+    const kunci = gaya === 'getar' || gaya === 'bocor' ? [buat(0), buat(1)] : [buat(0)];
+    ['#fbf9ff', '#fbf9ff', '#fbf9ff'].forEach((c, i) => { const g = `bpb_gel_${i}`; if (this.textures.exists(g)) return; const [rx, ry] = [[4, 3], [3, 2], [1, 1]][i], P = hdPainter(rx * 2 + 3, ry * 2 + 3); P.ell(rx + 1, ry + 1, rx, ry, c); P.rect(2, ry * 2 + 1, rx * 2 - 1, 1, '#c4b5f5'); P.outline('#5d3fa6'); P.toTexture(this, g); });
+    const dep = st.depth ?? (k >= 3 ? 172 : 168);
+    const img = this.uobj(this.add.image(0, 0, kunci[0]).setOrigin(0.5, 0).setDepth(dep)), fh = img.height, bodi = h + 18;
+    img.setCrop(0, 0, img.width, bodi);
+    const gel = [0, 1, 2].map(i => this.uobj(this.add.image(0, 0, `bpb_gel_${i}`).setDepth(dep - 0.5).setScale(k)));
+    const txt = teks ? this.uobj(this.add.text(0, 0, teks, { fontFamily: FONT, fontSize: `${8 * k}px`, color: gaya === 'getar' ? '#b13e53' : '#3a2570', align: 'center', lineSpacing: 3 * k }).setOrigin(0.5).setDepth(dep + 0.1)) : null;
+    const e = { id, jenis: 'pikir', k, gaya, kunci, img, gel, txt, bw: img.width * k, bh: bodi * k, mid: (9 + h / 2) * k, fh, dx: st.dx || 0, dy: st.dy || 0, arah: st.arah, muncul: 0, lompat: null, parts: [img, ...gel, txt].filter(Boolean) };
+    if (st.dari) {                                                            // melompat dari kepala tokoh lain (lengkung)
+      const a = this.actor(st.dari), b = this.actor(id), c = this.ctlForX(a.spr.x / S), A = this.toScreen(c, a.spr.x, a.spr.y), B = this.toScreen(c, b.spr.x, b.spr.y);
+      e.lompat = { x: A.x - B.x, t: 1 }; this.tweens.add({ targets: e.lompat, t: 0, duration: 330, ease: 'Sine.inOut' });
+    }
+    if (lama) this.buangGelembung(lama, true);
+    this.gelembung.push(e);
+    this.tweens.add({ targets: e, muncul: 1, duration: lama && !st.kejut ? 170 : 240, ease: 'Back.out' });
+    if (!st.diam) this.sfx('pop', k >= 3 ? 0.7 : 0.45);
+    if (st.life) this.time.delayedCall(st.life, () => this.buangGelembung(e));
+    this.tickGelembung(this.time.now);
+    await this.wait(st.dur ?? 0);
+  }
+  async ucap(st) {
+    if (st.hapus) { [].concat(st.ucap).forEach(id => { const e = this.cariGelembung(id, 'ucap'); if (e) this.buangGelembung(e); }); return; }
+    const id = st.ucap; this.actor(id);
+    const lama = this.cariGelembung(id, 'ucap'); if (lama) this.buangGelembung(lama, true);
+    const sz = st.ukuran || 18;
+    const g = this.uobj(this.add.graphics().setDepth(170));
+    const txt = this.uobj(this.add.text(0, 0, this.bungkus(st.text, st.lebar || 15), { fontFamily: FONT, fontSize: `${sz}px`, color: '#3a2416', align: 'center', lineSpacing: 8 }).setOrigin(0.5).setDepth(170.1));
+    const e = { id, jenis: 'ucap', g, txt, bw: txt.width + 30, bh: txt.height + 24, dx: st.dx || 0, dy: st.dy || 0, arah: st.arah, muncul: 0, parts: [g, txt] };
+    this.gelembung.push(e);
+    this.tweens.add({ targets: e, muncul: 1, duration: 180, ease: 'Back.out' });
+    if (st.life) this.time.delayedCall(st.life, () => this.buangGelembung(e));
+    this.tickGelembung(this.time.now);
+    await this.wait(st.dur ?? 0);
+  }
+  tickGelembung(time) {
+    if (!this.gelembung || !this.gelembung.length) return;
+    const atas = [...(this.tags || []), this.sisiTag, this.clockText, ...(this.skorObj ? [this.skorObj.latar] : [])].filter(o => o && o.active && o.visible).map(o => o.getBounds());
+    const batas = (x, w, min) => atas.reduce((m, b) => (b.right > x - 4 && b.left < x + w + 4 ? Math.max(m, b.bottom + 8) : m), min);
+    const urut = [...this.gelembung].sort((a, b) => (a.jenis === 'ucap' ? 0 : 1) - (b.jenis === 'ucap' ? 0 : 1));
+    for (const e of urut) {
+      const a = this.actors[e.id]; if (!a || !a.spr.active) { this.buangGelembung(e, true); continue; }
+      const c = this.ctlForX(a.spr.x / S), vp = c.vp, tampil = vp.w > 200 && a.spr.visible;
+      e.parts.forEach(o => o.active && o.setVisible(tampil)); if (!tampil) continue;
+      const hd = this.toScreen(c, a.spr.x, a.spr.y - a.spr.displayHeight * (e.kepala ?? 0.97));
+      if (a.tagText && a.tagText.active && a.tagText.visible) hd.y = Math.min(hd.y, this.toScreen(c, a.spr.x, a.tagText.y - a.tagText.displayHeight).y);
+      const L = vp.x + 10, R = vp.x + vp.w - 10, m = Math.max(0.01, e.muncul);
+      const taruh = (x, y) => { if (e.ox === undefined || time - (e.akhir || 0) > 400) { e.ox = x - hd.x; e.oy = y - hd.y; } else { e.ox += (x - hd.x - e.ox) * 0.22; e.oy += (y - hd.y - e.oy) * 0.22; } e.akhir = time; return [hd.x + e.ox, hd.y + e.oy]; };
+      if (e.jenis === 'ucap') {
+        const punyaPikir = this.cariGelembung(e.id, 'pikir'), arah = e.arah || (hd.x > vp.x + vp.w / 2 ? -1 : 1);
+        let x = (punyaPikir ? (arah < 0 ? hd.x - e.bw + 30 : hd.x - 30) : hd.x - e.bw / 2) + e.dx;
+        x = Phaser.Math.Clamp(x, L, Math.max(L, R - e.bw));
+        let y = Math.max(batas(x, e.bw, vp.y + 12), hd.y - e.bh - 20 + e.dy);
+        [x, y] = taruh(x, y);
+        e.kotak = { x, y, arah };
+        const cx = x + e.bw / 2, by = y + e.bh, w = e.bw * m, h = e.bh * m, X = cx - w / 2, Y = by - h, tx = Phaser.Math.Clamp(hd.x, X + 18, X + w - 18);
+        const g = e.g; g.clear();
+        g.fillStyle(0x8b5a2b).fillRect(X - 4, Y, w + 8, h).fillRect(X, Y - 4, w, h + 8).fillTriangle(tx - 13, by + 2, tx + 13, by + 2, hd.x, by + 20);
+        g.fillStyle(0xf4e4c1).fillRect(X, Y, w, h).fillTriangle(tx - 8, by - 2, tx + 8, by - 2, hd.x, by + 13);
+        g.fillStyle(0xfff6dc).fillRect(X + 4, Y + 3, Math.max(0, w - 8), 4);
+        e.txt.setPosition(cx, by - h / 2).setScale(m);
+      } else {
+        const u = this.cariGelembung(e.id, 'ucap'), k = e.k, celah = 11 * k;
+        let dasar = u && u.kotak ? u.kotak.y - 16 : hd.y - celah;
+        let x = Phaser.Math.Clamp(hd.x + e.dx - e.bw / 2, L, Math.max(L, R - e.bw)), y = dasar - e.bh + e.dy;
+        const min = batas(x, e.bw, vp.y + 10);
+        if (y < min) { y = min; if (!u && y + e.bh > hd.y + 8) { const d = e.arah || (hd.x > vp.x + vp.w / 2 ? -1 : 1); x = Phaser.Math.Clamp(hd.x + d * (a.spr.displayWidth * c.cam.zoom * 0.42 + 14) - (d < 0 ? e.bw : 0), L, Math.max(L, R - e.bw)); } }
+        [x, y] = taruh(x, y);
+        let ox = 0, oy = 0;
+        if (e.lompat) { ox = e.lompat.x * e.lompat.t; oy = -90 * Math.sin(Math.PI * e.lompat.t); }
+        const f = Math.floor(time / 110) % 2, cx = x + e.bw / 2 + ox, by = y + e.bh + oy, ap = Math.sin(time / 520 + hd.x) * 2;
+        if (e.kunci.length > 1) { const kk = e.kunci[f]; if (e.img.texture.key !== kk) { e.img.setTexture(kk); e.img.setCrop(0, 0, e.img.width, e.bh / k); } }
+        const gx = e.gaya === 'getar' ? (f ? 2 : -2) : 0;
+        e.img.setScale(k * m).setPosition(cx + gx, by - e.bh * m + ap);
+        if (e.txt) e.txt.setScale(m).setPosition(cx + gx, by - e.bh * m + e.mid * m + ap);
+        // gelembung kecil: dari dasar balon menuju kepala; bila ada kotak ucapan, lewat sisi luar kotaknya
+        const sx = u && u.kotak ? (u.kotak.arah < 0 ? Math.max(u.kotak.x + u.bw + 18, hd.x) : Math.min(u.kotak.x - 18, hd.x)) : Phaser.Math.Clamp(hd.x + (hd.x > cx ? -8 : 8), x + 24 + ox, x + e.bw - 24 + ox);
+        const p0 = { x: Phaser.Math.Clamp(sx, L + 8, R - 8), y: by + 3 * k + ap }, p1 = { x: u ? p0.x : hd.x + ox * 0.6, y: Math.max(hd.y - 2, by + 6 * k) };
+        e.gel.forEach((s, i) => { const t = [0, 0.55, 1][i]; s.setScale(k * m).setPosition(p0.x + (p1.x - p0.x) * t, p0.y + (p1.y - p0.y) * t); });
+      }
+    }
+  }
+  // { stiker: 'ngakak', at: [fx, fy], size, life, cap: true } -> stiker reaksi buatan sendiri; cap = menghantam layar seperti stempel
+  async stiker(st) {
+    const [fx, fy] = st.at || [0.8, 0.3], sc = (st.size || 1) * (this.V ? 3 : 3), miring = st.angle ?? Phaser.Math.Between(-10, 10);
+    const img = this.uobj(this.add.image(this.GW * fx, this.GH * fy, `bp_stiker_${st.stiker}`).setDepth(178).setScale(st.cap ? sc * 2.6 : 0).setAlpha(st.cap ? 0 : 1).setAngle(miring));
+    const hdKey = `bp_stiker_${st.stiker}_hd`; if (this.textures.exists(hdKey)) img.setTexture(hdKey);
+    const s1 = sc * 46 / Math.max(1, img.frame.realHeight);
+    if (st.cap) { this.sfx('stamp'); this.ctl.forEach(c => c.cam.shake(200, 0.01)); }
+    this.tweens.add({ targets: img, scale: s1, alpha: 1, duration: st.cap ? 130 : 240, ease: st.cap ? 'Quad.easeIn' : 'Back.out' });
+    this.tweens.add({ targets: img, angle: miring + 6, yoyo: true, repeat: -1, duration: 260, delay: 260 });
+    this.time.delayedCall(st.life ?? 1500, () => { if (img.active) this.tweens.add({ targets: img, scale: 0, duration: 160, onComplete: () => img.destroy() }); });
+    await this.wait(st.dur ?? 0);
+  }
+  // { dongak: ['siswa', 'guru'], ke: 'dimas', lama: 1500 } -> menghadap sasaran, melonjak kecil, lalu condong menengadah
+  async dongak(st) {
+    [].concat(st.dongak).forEach((id, i) => {
+      const a = this.actor(id), s = a.spr; this.calm(a); a.busy = true;
+      const x = st.ke === undefined ? s.x : this.actor(st.ke).spr.x; if (Math.abs(x - s.x) > 1) s.setFlipX(x < s.x);
+      const y0 = s.y;
+      this.time.delayedCall(i * (st.jeda ?? 40), () => {
+        if (!s.active) return;
+        this.tweens.add({ targets: s, y: y0 - 2.5 * S, duration: 110, yoyo: true, ease: 'Quad.out' });
+        this.tweens.add({ targets: s, angle: s.flipX ? 9 : -9, duration: 180, ease: 'Back.out' });
+        this.time.delayedCall(st.lama ?? 1500, () => { if (s.active) this.tweens.add({ targets: s, angle: 0, duration: 200, onComplete: () => { a.busy = false; } }); });
+      });
+    });
+    await this.wait(st.dur ?? 0);
+  }
+  // label sisi untuk adegan tidak terbelah: { sisi: 'A'|'B' } (nama & warna dari STORY.sisi)
+  labelSisi(k, diam) {
+    const [t, w] = STORY.sisi[k === 'B' ? 1 : 0];
+    if (this.sisiTag) this.sisiTag.destroy();
+    const o = this.sisiTag = this.uobj(this.add.text(this.GW / 2, this.V ? 90 : 14, t, { fontFamily: FONT, fontSize: `${this.layout().tagSize}px`, color: '#ffffff', backgroundColor: w, padding: { x: 16, y: 10 } }).setOrigin(0.5, 0).setDepth(140));
+    if (!diam) { o.setScale(1.5); this.tweens.add({ targets: o, scale: 1, duration: 260, ease: 'Back.out' }); this.sfx('pop', 0.6); }
+  }
+  // { skorMini: [1, 0], naik: 0|1 } -> papan skor kecil menetap di pojok kanan atas
+  async skorMini(st) {
+    const [A, B] = STORY.sisi.map(s => s[0].split(' ').pop()), sz = this.V ? 13 : 13, pad = { x: 8, y: 8 }, y = this.V ? 52 : 14;
+    if (this.skorObj) this.skorObj.parts.forEach(o => o.destroy());
+    const mk = (t, bg, c = '#ffffff') => this.uobj(this.add.text(0, y, t, { fontFamily: FONT, fontSize: `${sz}px`, color: c, backgroundColor: bg, padding: pad }).setOrigin(0, 0).setDepth(166));
+    const awal = st.skorMini.map((n, i) => (st.naik === i ? n - 1 : n));
+    const a = mk(A, STORY.sisi[0][1]), na = mk(String(awal[0]), '#1a1c2c', '#ffcd75'), nb = mk(String(awal[1]), '#1a1c2c', '#ffcd75'), b = mk(B, STORY.sisi[1][1]);
+    const w = a.width + na.width + nb.width + b.width, x0 = this.GW - w - 14;
+    let x = x0; [a, na, nb, b].forEach(o => { o.x = x; x += o.width; });
+    const latar = this.uobj(this.add.rectangle(x0 - 3, y - 3, w + 6, a.height + 6, 0xffffff).setOrigin(0).setDepth(165.5));
+    const parts = [latar, a, na, nb, b]; this.skorObj = { latar, parts };
+    if (st.diam) return;
+    parts.forEach(o => { const yy = o.y; o.y = yy - 90; this.tweens.add({ targets: o, y: yy, duration: 260, ease: 'Back.out' }); });
+    if (st.naik !== undefined) this.time.delayedCall(380, () => { const o = [na, nb][st.naik]; if (!o.active) return; o.setText(String(st.skorMini[st.naik])).setBackgroundColor('#ffcd75').setColor('#1a1c2c'); this.sfx('success', 0.55); this.tweens.add({ targets: o, scale: { from: 1.9, to: 1 }, duration: 380, ease: 'Back.out' }); });
+    await this.wait(st.dur ?? 0);
+  }
+  // { hujanKertas: 9, key } -> lembar ulangan berjatuhan di layar
+  async hujanKertas(st) {
+    const key = this.textures.exists(`${st.key}_hd`) ? `${st.key}_hd` : st.key;
+    for (let i = 0; i < st.hujanKertas; i++) {
+      const im = this.uobj(this.add.image(this.GW * ((i * 0.37 + 0.1) % 1), -90, key).setDepth(159).setScale(this.V ? 2.2 : 2).setAngle(Phaser.Math.Between(-25, 25)));
+      this.tweens.add({ targets: im, y: this.GH + 100, x: im.x + Phaser.Math.Between(-60, 60), angle: im.angle + Phaser.Math.Between(-60, 60), duration: Phaser.Math.Between(1300, 1900), delay: i * 110, ease: 'Sine.easeIn', onComplete: () => im.destroy() });
+    }
+    await this.wait(st.dur ?? 0);
   }
 
   // ---------- aksi hook (opsional) ----------
@@ -2091,8 +2277,9 @@ class Movie extends Phaser.Scene {
       }
       this.scheduleCues(st, vo || hold, run ?? this.run);
       this.reactToName(st, vo || hold);
+      this.voMulai = this.time.now; this.voLama = hold;
       if (st.punch) this.ctl.forEach(c => !this.tweens.isTweening(c) && this.tweens.add({ targets: c, z: c.z * 1.1, duration: hold + 300, ease: 'Sine.easeInOut' }));
-      await this.wait(hold);
+      await this.wait(st.potong !== undefined ? Math.min(hold, st.potong) : hold);   // potong (opsional): pindah adegan di tengah kalimat, suara jalan terus -> sambung dengan { lanjut }
       if (!st.keepKw) this.showKw(null);
       return;
     }
@@ -2118,6 +2305,14 @@ class Movie extends Phaser.Scene {
     await this.wait(hold);
     await this.tween({ targets: parts, alpha: 0, duration: 140 });
     parts.forEach(p => p.destroy());
+  }
+
+  // { lanjut: true, cues: [{ ms, ... }], potong? } -> menyambung kalimat yang dipotong adegan; ms tetap dihitung dari awal suara
+  async lanjut(st, run) {
+    const lewat = this.time.now - (this.voMulai || 0);
+    this.scheduleCues({ ...st, _lewat: lewat }, this.voLama || 0, run ?? this.run);
+    await this.wait(Math.max(0, (st.potong ?? this.voLama ?? 0) - lewat));
+    if (!st.keepKw) this.showKw(null);
   }
 
   async typewrite(txt, full, run, speed = 32) {
@@ -2170,8 +2365,10 @@ class Movie extends Phaser.Scene {
     const items = [overlay, t, ...chips];
     t.setScale(1.4); chips.forEach(c => c.setScale(0.6));
     this.tweens.add({ targets: t, scale: 1, duration: 380, ease: 'Back.out' });
-    this.tweens.add({ targets: chips, scale: 1, duration: 380, delay: 220, ease: 'Back.out' });
-    await this.tween({ targets: items, alpha: { from: 0, to: 1 }, duration: 260 });
+    if (st.chipsAt) {   // opsional: tiap chip muncul pada ms tertentu (sinkron ucapan)
+      chips.forEach((c, i) => this.time.delayedCall(st.chipsAt[i] ?? 0, () => { if (!c.active) return; this.sfx('pop', 0.6); this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 260, ease: 'Back.out' }); }));
+    } else this.tweens.add({ targets: chips, scale: 1, duration: 380, delay: 220, ease: 'Back.out' });
+    await this.tween({ targets: st.chipsAt ? [overlay, t] : items, alpha: { from: 0, to: 1 }, duration: 260 });
     this.sfx('pop', 0.8);
     await this.wait(st.dur || 2000);
     if (st.keep) return;

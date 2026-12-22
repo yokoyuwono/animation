@@ -478,7 +478,7 @@ function bpPetaTekstur(scene) {
 }
 
 // ---------- LATAR ADEGAN DEKAT (320x180, lantai/tanah mulai y=150 untuk telapak kaki) ----------
-function bpLantai(P, y0, a, b) { let y = y0, i = 0; for (const h of [5, 7, 9, 12, 15, 18]) { for (let yy = y; yy < Math.min(180, y + h); yy++) { const t = 12 + (yy - y0) * 0.42; for (let x = 0; x < 320; x++) { const k = Math.floor((x - 160) / t); P.px(x, yy, yy === y ? hdDark(b, 0.12) : (k + i) & 1 ? a : b); } } y += h; i++; } P.rect(0, y0, 320, 1, hdDark(b, 0.4)); }
+function bpLantai(P, y0, a, b, maks = 180) { let y = y0, i = 0; for (const h of [5, 7, 9, 12, 15, 18, 21, 24, 27]) { for (let yy = y; yy < Math.min(maks, y + h); yy++) { const t = 12 + (yy - y0) * 0.42; for (let x = 0; x < 320; x++) { const k = Math.floor((x - 160) / t); P.px(x, yy, yy === y ? hdDark(b, 0.12) : (k + i) & 1 ? a : b); } } y += h; i++; } P.rect(0, y0, 320, 1, hdDark(b, 0.4)); }
 function bpDinding(P, atas, bawah, yb, yl) { P.rect(0, 0, 320, yb, atas); P.noise(0, 0, 320, yb, atas, hdDark(atas, 0.04), 0.06, 3); P.rect(0, yb, 320, yl - yb, bawah); P.rect(0, yb, 320, 2, hdLite(bawah, 0.35)); P.rect(0, yb + 2, 320, 1, hdDark(bawah, 0.3)); P.rect(0, yl - 5, 320, 5, hdDark(bawah, 0.35)); P.rect(0, 0, 320, 3, hdDark(atas, 0.18)); }
 function bpJendela(P, x, y, w, h) { P.rect(x - 3, y - 3, w + 6, h + 6, '#8b5a2b'); P.rect(x - 3, y - 3, w + 6, 1, '#c08a50'); for (let j = 0; j < h; j++) P.rect(x, y + j, w, 1, hdMix('#8fdcf0', '#e0f8fc', j / h)); P.ell(x + w * 0.3, y + h * 0.3, 7, 3, '#ffffff'); for (let i = 0; i < w; i += 8) P.ell(Math.min(x + w - 6, x + i + 5), y + h - 6, 5, 6, i % 16 ? '#4cb06a' : '#38985a'); P.rect(x, y + h - 3, w, 3, '#2f8a55'); P.rect(x + Math.floor(w / 2) - 1, y, 3, h, '#8b5a2b'); P.rect(x, y + Math.floor(h / 2) - 1, w, 2, '#8b5a2b'); P.line(x + 4, y + 12, x + 12, y + 4, '#ffffff', 2); P.rect(x - 5, y + h + 3, w + 10, 3, '#c08a50'); }
 function bpJam(P, x, y) { P.ell(x, y, 11, 11, '#5d3fa6'); P.ell(x, y, 9, 9, '#ffffff'); for (let k = 0; k < 12; k++) P.px(x + Math.cos(k / 12 * 6.283) * 8, y + Math.sin(k / 12 * 6.283) * 8, '#4a5266'); P.line(x, y, x, y - 6, '#1a1c2c', 2); P.line(x, y, x + 4, y + 1, '#1a1c2c', 2); P.px(x, y, '#e43b44'); }
@@ -562,5 +562,9 @@ function buildPikiranTextures(scene) {
   bpPetaTekstur(scene); ['bp_rumah_dimas_top', 'bp_lapangan_top', 'bp_gapura_top'].forEach(k => kecil(k, scene.textures.get(`${k}_hd`).getSourceImage()));
   Object.entries(BP_LATAR).forEach(([k, d]) => { if (ada(`bp_latar_${k}`)) return; const P = hdPainter(320, 180); d(P); P.toTexture(scene, `bp_latar_${k}`); });
   if (!ada('bp_latar_rumah')) bpLatarRumah(scene);
+  // sambungan lantai/tanah di bawah latar untuk 9:16 (40 satuan dunia = 67 sel), petak ubin meneruskan perspektif yang sama
+  const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } });
+  Object.entries({ kelas: [128, '#d9cdb8', '#c9bba4'], warung: [132, '#b8a890', '#a8987e'], balai: [128, '#e4dccb', '#cfc4ae'], rumah: [128, '#c89a78', '#b88866'] }).forEach(([k, [y0, a, b]]) => { if (ada(`bp_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), y0, a, b, 180 + EXT); P.toTexture(scene, `bp_latar_${k}_ext`); });
+  if (!ada('bp_latar_gang_ext')) { const P = hdPainter(320, EXT); P.rect(0, 0, 320, EXT, '#a8a49c'); for (let y = 0, i = 8; y < EXT; y += 6, i++) { P.rect(0, y, 320, 1, '#8a867e'); for (let x = (i % 2) * 8; x < 320; x += 16) P.rect(x, y, 1, 6, '#8a867e'); } P.noise(0, 0, 320, EXT, '#a8a49c', '#b8b4aa', 0.1, 4); P.toTexture(scene, 'bp_latar_gang_ext'); }
 }
 if (typeof module !== 'undefined') module.exports = { BP_CAST, BP_PAL, BP_PETA, buildPikiranTextures };
