@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:06:17+00:00",
+ "updated": "2026-12-22T16:12:17+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Gerbang B Baca Pikiran Bab 1-12 LULUS, 3 saran",
-   "video": "baca-pikiran",
+   "state": "blocked",
+   "task": "Aset Sekolah Libur PERBAIKI: 5 wajib, 10 saran",
+   "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-22T11:23:42+00:00"
+   "since": "2026-12-22T16:12:17+00:00"
   },
   {
    "id": "visual-animasi",
@@ -47,8 +47,8 @@
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
    "stage": "ide",
-   "note": "Lembar aset jadi, menunggu cek Cakra lalu persetujuan pemilik",
-   "since": "2026-12-22T16:06:17+00:00"
+   "note": "Cek aset Cakra: PERBAIKI, 5 wajib. Menunggu revisi Vino",
+   "since": "2026-12-22T16:12:17+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,31 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T04:10:43+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: Draf 3 Baca Pikiran (pola Charon) siap cek Cakra"
-  },
-  {
-   "t": "2026-12-22T04:10:43+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 3 pola lisan Charon, menunggu cek Cakra"
-  },
-  {
-   "t": "2026-12-22T04:11:06+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang A draf 3 Baca Pikiran"
-  },
-  {
-   "t": "2026-12-22T04:12:33+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang A draf 3 LULUS: hook 8/10, 9 saran"
-  },
-  {
-   "t": "2026-12-22T04:13:41+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Draf 3 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
-  },
   {
    "t": "2026-12-22T04:36:30+00:00",
    "agent": "sutradara",
@@ -391,6 +366,31 @@
    "t": "2026-12-22T16:06:17+00:00",
    "agent": "visual-animasi",
    "msg": "Lembar aset & cast Sekolah Libur Setahun selesai, siap dicek Cakra"
+  },
+  {
+   "t": "2026-12-22T16:07:26+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek lembar aset Sekolah Libur"
+  },
+  {
+   "t": "2026-12-22T16:11:56+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Aset Sekolah Libur PERBAIKI: 4 wajib, 10 saran"
+  },
+  {
+   "t": "2026-12-22T16:11:56+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: ide — Cek aset Cakra: PERBAIKI, 4 wajib. Menunggu revisi Vino"
+  },
+  {
+   "t": "2026-12-22T16:12:17+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Aset Sekolah Libur PERBAIKI: 5 wajib, 10 saran"
+  },
+  {
+   "t": "2026-12-22T16:12:17+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: ide — Cek aset Cakra: PERBAIKI, 5 wajib. Menunggu revisi Vino"
   }
  ]
 }
