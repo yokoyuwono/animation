@@ -99,3 +99,36 @@ Cacat baru, tidak ada yang merusak video:
 Masih terbuka sebelum suara dibuat: ketiga tautan sumber (F1–F3) belum pernah dibuka langsung karena diblokir jaringan sesi. Isinya cocok dengan ringkasan abstrak di hasil pencarian, dan rumusan naskah sudah aman.
 
 Dicek: skrip hitung ulang (84 kalimat, 89–171 huruf, semua cue ada dan berurutan, jeda ≤ 4,2 dtk), baca penuh ucapan 12 bab, diff draf 1 → draf 2 termasuk baris LAYAR, silang HARI dan prop antar-bab.
+
+## Gerbang A cek ulang (naskah draf 3, Gemini Charon, commit 10d2428) — 2026-12-22 — LULUS
+**Skor hook: 8/10.** Baris 1 kuat: balon terbaca di ±2 dtk. Baris 3 lebih ringkas dan tetap jelas. Baris 2 melemah (lihat temuan 1); dengan usulan di bawah menjadi ±9/10.
+
+0 WAJIB. SARAN, urut dari yang paling berpengaruh:
+1. [SARAN, utama] Bab 1 baris 2 — di layar masih terbaca berkat jam HARI 1 → 7, tetapi bila hanya didengar, waktu dan sebabnya hilang: tidak jelas mengapa "bohong tamat" berujung helm foil, dan ancamannya (takut berpikir) tidak terdengar. "Malah pakai apa?" juga terasa seperti kuis. Selain itu KETAHUAN, TEKS, dan jam bertumpuk di ±1,4 dtk pertama. → **"Bohong tamat, tapi seminggu kemudian satu kampung takut mikir. Sampai pakai helm foil."** (hook jadi ±19 dtk; jam dipindah ke kata "seminggu"). Baris ini memang belum direkam ulang.
+2. [SARAN] Bab 5 baris 1 — "yang ikut cuma satu. Namanya." menjebak telinga: terdengar seperti akan menyebut nama orang. → **"Dulu "aku ikut aja" kedengaran setia kawan, sampai malam terakhir, waktu yang muncul cuma namanya. Orangnya tidak."**
+3. [SARAN] Bab 4 baris 3 — "Ini caranya gimana?" tanpa pemilik: bisa terdengar sebagai pertanyaan murid. Bab ini juga paling padat patahan (di short, 4 dari 6 baris berakhir punchline pendek, "Kapan istirahat" dua kali). → **"Harapan terakhir tinggal Pak Guru, jadi satu kelas mencari kunci jawaban di atas kepalanya, dan ketemunya cuma "ini caranya gimana"."**
+4. [SARAN] Bab 8 baris 3 — "Bakso." milik siapa? Di short Bab 8 tidak ada petunjuk dari Bab 7. → **"Maka tibalah zaman helm foil dan balon berbungkus kresek, tapi isi kepala Pak RT tetap merembes. "Bakso.""**
+5. [SARAN] Bab 5 baris 4 — "Dikerjakan karena takut." takut apa? Leluconnya hilang bila hanya didengar. → **"… "Dikerjakan karena takut empat puluh lagi.""**
+6. [SARAN] Bab 6 baris 4, LAYAR — buku utang menutup + TEKS LUNAS SATU-SATU bertabrakan dengan UTANG KE-9 (Bab 10) dan "mencicil utangnya" (Bab 12). Ucapannya sendiri aman. → TEKS **DICICIL SATU-SATU**, buku tetap terbuka.
+7. [SARAN] Bab 11 baris 5 — puncak cerita terpotong "Lalu,". → **"Dimas akhirnya bisa membaca semuanya, tapi Salsa bilang, "jangan dibaca, biar aku yang ngomong. Aku juga senang.""**
+8. [SARAN] Bab 10 jembatan — "ruang makan yang masih menyala" terdengar ganjil. → **"… satu ruang makan yang lampunya masih menyala, …"**
+9. [SARAN] Bab 5 penutup short — "lalu lihat dia membalas, atau pura-pura" tersendat. → **"… lalu lihat, dia membalas atau pura-pura belum menonton."**
+
+Jawaban fokus:
+- Punchline: 27 dari 65 baris long berakhir pendek, tidak ada 3+ potongan beruntun, dan Bab 9 serta sebagian besar Bab 7 dan 10 mengalir tanpa patahan, jadi tidak seragam secara keseluruhan. Yang paling enak didengar: "Tiga kali tiga? Salsa.", "Sisa satu.", "Pakai sepatu semua.", "Beliau lapar.", "Mulut." "Sisa satu." jelas karena didahului "stok sabar".
+- Penilaian ini dari teks. Hanya Bab 1 versi lama yang sudah direkam, jadi jeda punchline satu kata baru bisa dipastikan setelah VO dibuat.
+- Kontinuitas: skor pojok utuh 1:0 → 4:4, tiap bab masih punya langkah skor. Penghapus konsisten Bab 2 → 11. Utang: lihat butir 6. "Dua kali dua" Bab 5 → 9 masih terbayar.
+- Bab 10 tetap lembut: hanya satu patahan, yaitu "Ibu kangen ngobrol.", dan itu tepat. Pemangkasan "kenyang dua kali" justru membuatnya lebih halus.
+- `narasi.md` = `naskah.md`: 83 dari 83 baris ucapan identik dan urut (dibanding skrip).
+- Panjang baris 59–158 huruf (batas 180). Semua cue ada di ucapan dan berurutan. Dua jeda cue sedikit di atas 4,2 dtk: Bab 4 pembuka short (4,3) dan Bab 5 baris 3 (4,5).
+
+Bila pemilik ingin ±8 menit, potong 4 baris ini (total ±32 dtk → ±7,9 mnt), urut dari yang paling aman:
+1. Bab 5 baris 3 (77 mahasiswa, ±9 dtk): paling datar di babnya.
+2. Bab 11 baris 3 (penelitian, ±8 dtk): menyela puncak Dimas dan Salsa.
+3. Bab 9 baris 2 (orang sembunyi, ±8 dtk): mengulang isi jembatan.
+4. Bab 7 baris 2 (iuran dan pulang, ±7 dtk): lucu, tetapi baris 1 dan 5 sudah cukup.
+Beruang putih (Bab 8) dipertahankan sebagai satu-satunya fakta karena menopang lelucon bebek. Butir 2 dan 5 tetap berlaku.
+
+Masih terbuka sebelum VO penuh: tautan F1–F3 belum pernah dibuka langsung (diblokir jaringan sesi). Bila baris 1 dan 2 di atas dipotong, tinggal F2 yang perlu dicek.
+
+Dicek: skrip banding naskah vs narasi, panjang baris, cue, pola akhir baris; baca penuh 12 bab; diff Bab 1 terhadap versi yang direkam (54e461d); durasi berkas VO Bab 1.
