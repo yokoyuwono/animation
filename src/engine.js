@@ -1703,7 +1703,9 @@ class Movie extends Phaser.Scene {
     await this.wait(st.dur ?? 0);
   }
   async ucap(st) {
-    if (st.hapus) { [].concat(st.ucap).forEach(id => { const e = this.cariGelembung(id, 'ucap'); if (e) this.buangGelembung(e); }); return; }
+    if (st.hapus) { [].concat(st.ucap).forEach((id, i) => { const e = this.cariGelembung(id, 'ucap'); if (!e) return; if (!st.jatuh) return this.buangGelembung(e);
+      e.mati = true; this.gelembung = this.gelembung.filter(o => o !== e);   // jatuh: kotak ucapan rontok ke lantai
+      this.tweens.add({ targets: e.parts, y: `+=${this.GH * 0.9}`, delay: i * 110, duration: 620, ease: 'Quad.easeIn', onComplete: () => e.parts.forEach(o => o.destroy()) }); }); return; }
     const id = st.ucap; this.actor(id);
     const lama = this.cariGelembung(id, 'ucap'); if (lama) this.buangGelembung(lama, true);
     const sz = st.ukuran || 18;
