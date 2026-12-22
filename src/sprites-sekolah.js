@@ -24,7 +24,7 @@ const SL_LOOK = {
   ujang:    { umur: 'dewasa', S: '#c98a5a', H: '#2b2430', rambut: 'topi', C: '#e8593f', atas: 'kemeja', T: '#7cc0e8', bawah: 'celana', B: '#5a4a42', alas: 'sandal', ekstra: 'handuk', janggut: true },
   jaya:     { umur: 'dewasa', S: '#c98a5a', H: '#6a6f7e', rambut: 'pet', C: '#1f3468', atas: 'satpam', T: '#f2f5fa', bawah: 'celana', B: '#24407f', alas: 'sepatu', kumis: '#4a4d5a' },
   // figuran
-  sopir:    { umur: 'dewasa', S: '#b97a4c', H: '#2b2430', rambut: 'rimba', C: '#f0dca8', atas: 'kemeja', T: '#ff9a3c', bawah: 'celana', B: '#3f5a52', alas: 'sandal', kumis: '#2b2430' },
+  sopir:    { umur: 'dewasa', S: '#b97a4c', H: '#2b2430', rambut: 'datar', C: '#4d7a6c', atas: 'kemeja', T: '#ff9a3c', bawah: 'celana', B: '#3f5a52', alas: 'sandal', kumis: '#5a3a28', kumisTipis: true, ekstra: 'handuk_bahu' },
   murid_a:  { umur: 'remaja', S: '#c98a5a', H: '#241f2e', rambut: 'keriting', atas: 'seragam', T: '#ffffff', bawah: 'celana', B: SL_ABU, alas: 'sepatu' },
   murid_b:  { umur: 'gadis', S: '#f4c29a', H: '#4a2f22', rambut: 'kuncir', atas: 'seragam', T: '#ffffff', bawah: 'rok', B: SL_ABU, alas: 'sepatu', panjang: true },
   murid_c:  { umur: 'remaja', S: '#f0be96', H: '#2b2430', rambut: 'cepak', atas: 'seragam', T: '#ffffff', bawah: 'celana', B: SL_ABU, alas: 'sepatu' },
@@ -43,7 +43,7 @@ const SL_CAST = {
   dodo:   { nama: 'Dodo', umur: '8 th · adik Raka', note: 'Topi terbalik, plester lutut|jubah handuk|Tenaganya tidak pernah habis' },
   lastri: { nama: 'Bu Lastri', umur: 'ibu Raka & Dodo', note: 'Gelung, celemek, sendok sayur|Hari 1: "asyik, dibantu anak"|Bulan 3: demo di gerbang' },
   ujang:  { nama: 'Mang Ujang', umur: 'penjual cilok', note: 'Topi, handuk di leher|Hafal pesanan semua murid|Sekarang cilok menatap balik' },
-  sopir:  { nama: 'Sopir Angkot', umur: 'figuran', note: 'Topi rimba, kemeja oranye|Dulu rebutan penumpang seragam|Sekarang menunggu di angkot kosong' },
+  sopir:  { nama: 'Sopir Angkot', umur: 'figuran', note: 'Topi pet kain, handuk di bahu|Dulu rebutan penumpang seragam|Sekarang menunggu di angkot kosong' },
   jaya:   { nama: 'Pak Jaya', umur: 'penjaga sekolah', note: 'Kumis, peluit, topi pet|Bel tetap dibunyikan tiap jam|untuk sekolah kosong' },
 };
 const SL_UKUR = { dewasa: { k: 7, b: 10, h: 6, r: 8.5 }, remaja: { k: 6, b: 10, h: 6, r: 8.5 }, gadis: { k: 7, b: 9, h: 6, r: 8.5 }, ibu: { k: 6, b: 9, h: 6, r: 8.5 }, anak: { k: 7, b: 7, h: 5, r: 8 } };
@@ -111,10 +111,12 @@ function slKepala(G, cx, cy, k, L, hd = 0) {
     slLapis(G, T => { tiap(T, (x, y) => dalam(x, y, r + 1, r + 1.2, -0.8) && y <= -4 ? (x > 5 ? C2 : C) : null); });
     slLapis(G, T => T.poly(pp([[-7.6, -4.6], [8.4 + hd, -4.6], [11 + hd, -2.6], [10 + hd, -1.8], [4, -2.6], [-6, -2.8]]), C2)); G.line(X(-5.4), Y(-7.2), X(-2.4), Y(-8.6), CL, Math.max(1, Math.round(k * 0.7))); slLapis(G, T => E(T, 1 + hd, -6.8, 2, 1.6, '#fff3c4'), { datar: true });
   }
-  if (R === 'rimba') {                                        // topi rimba sopir angkot: kubah pendek, pinggiran lebar
-    capa(x => -3.6, 1);
-    slLapis(G, T => tiap(T, (x, y) => dalam(x, y, r - 0.2, r + 1.4, -0.8) && y <= -4.6 ? (x > 4.4 ? C2 : C) : null)); slLapis(G, T => { tiap(T, (x, y) => dalam(x, y, r - 0.1, r + 1.4, -0.8) && y > -6.8 && y <= -5 ? SL_NAVY : null); }, { datar: true });
-    slLapis(G, T => T.poly(pp([[-9, -5.2], [9, -5.2], [12.6, -2.8], [11, -1.8], [6, -2.8], [-6, -2.8], [-11, -1.8], [-12.6, -2.8]]), (x, y) => (x - cx) / k > 6 ? C2 : C)); G.line(X(-5), Y(-8), X(-2), Y(-9), CL, Math.max(1, Math.round(k * 0.7)));
+  if (R === 'datar') {                                        // topi pet kain sopir angkot: mahkota lembut melebar, jahitan panel, kancing kain, lidah pendek
+    capa(x => -3.4, 1);
+    slLapis(G, T => T.poly(pp([[-8.6, -4.2], [-9.8, -6.4], [-8, -9], [-3.6, -10.6], [2.6, -10.6], [7.4, -8.8], [9.8, -6], [9.2, -4.2]]), (x, y) => ((x - cx) / k > 5.4 ? C2 : C)));
+    for (const [a, b, c, d] of [[-0.6, -10, -4.6, -5.2], [0.6, -10, 4.6, -5.2]]) G.line(X(a), Y(b), X(c), Y(d), hdDark(C, 0.16), 1);
+    slLapis(G, T => T.poly(pp([[-6.8, -4.6], [7.4 + hd, -4.6], [8.8 + hd, -3], [7.4 + hd, -2.2], [-5.6, -2.2], [-7.6, -3]]), C2)); G.line(X(-5), Y(-4), X(4), Y(-4), hdLite(C2, 0.16), Math.max(1, Math.round(k * 0.5)));
+    G.line(X(-6.4), Y(-7.4), X(-4), Y(-9), CL, Math.max(1, Math.round(k * 0.7))); Q(G, -0.6, -11, 0.6, -10.6, C2);
   }
   if (R === 'pet') {                                          // topi pet penjaga: mahkota lebar, pita, lidah; lencana polos
     capa(x => -4, 1.4);
@@ -128,7 +130,7 @@ function slKepala(G, cx, cy, k, L, hd = 0) {
 function slMimik(G, cx, cy, L, ex, hd = 0) {
   const K = SL_K, W = '#ffffff', S = L.S, S2 = hdDark(S, 0.28), kc = L.kacamata, A = L.rambut === 'kerudung' ? hdDark(S, 0.62) : hdDark(L.H, L.rambut === 'pet' ? 0.35 : 0.2), M = hdMix(S, '#e8433f', 0.5), RD = '#e43b44';
   const p = (x, y, c) => G.px(cx + x + hd, cy + y, c), r = (a, b, c, d, v) => G.rect(cx + a + hd, cy + b, cx + c + hd, cy + d, v), dua = f => { f(-1); f(1); };
-  const m = L.kumis ? 1 : 0, topi = ['pet', 'topi', 'rimba'].includes(L.rambut) ? 1 : 0;
+  const m = L.kumis ? 1 : 0, topi = ['pet', 'topi', 'datar'].includes(L.rambut) ? 1 : 0;
   const alis = pts => { if (kc) return; pts.forEach(([x, y]) => dua(s => p(s * x, Math.max(y, topi ? -1 : -3), A))); };
   const tetes = (x, y) => { p(x + 1, y - 1, SL_AIR); r(x, y, x + 2, y + 2, SL_AIR); p(x + 1, y + 3, SL_AIR); p(x, y + 1, '#e0fbff'); };
   if (kc) dua(s => { r(s * 4 - 2, -1, s * 4 + 2, 3, hdMix(S, '#ffffff', 0.55)); });
@@ -160,7 +162,8 @@ function slMimik(G, cx, cy, L, ex, hd = 0) {
   } else if (ex === 'tidur') {
     dua(s => { r(s < 0 ? -6 : 2, 2, s < 0 ? -2 : 6, 2, K); p(s * 6, 1, K); }); alis([[3, -2], [4, -2], [5, -2]]); r(-1, 5, 2, 7, K); r(0, 6, 1, 6, RD); r(3, 6, 3, 8, SL_AIR); r(-7, 3, -5, 4, M); r(5, 3, 7, 4, M);
   }
-  if (L.kumis) { r(-5, 4, 5, 4, L.kumis); r(-6, 5, -2, 5, L.kumis); r(2, 5, 6, 5, L.kumis); p(-6, 6, L.kumis); p(6, 6, L.kumis); p(0, 3, S2); }
+  if (L.kumisTipis) { r(-3, 4, -1, 4, L.kumis); r(1, 4, 3, 4, L.kumis); p(0, 3, S2); }
+  else if (L.kumis) { r(-5, 4, 5, 4, L.kumis); r(-6, 5, -2, 5, L.kumis); r(2, 5, 6, 5, L.kumis); p(-6, 6, L.kumis); p(6, 6, L.kumis); p(0, 3, S2); }
   if (L.janggut) { p(-1, 8, hdDark(S, 0.5)); p(1, 8, hdDark(S, 0.5)); if (ex !== 'lelah') p(0, 8, hdDark(S, 0.5)); }
   if (kc) dua(s => { const a = s * 4, F = '#33416f'; r(a - 1, -2, a + 1, -2, F); r(a - 1, 4, a + 1, 4, F); r(a - 3, 0, a - 3, 2, F); r(a + 3, 0, a + 3, 2, F); for (const q of [-2, 2]) { p(a + q, -1, F); p(a + q, 3, F); } }), p(0, 1, '#33416f');
 }
@@ -214,7 +217,7 @@ function slRakit(key, pose = 'diam', ex, o = {}) {            // -> grid sel (le
     const f = o.f || 0, lari = /^lari/.test(pose), garis = pts => T.poly(pts, (x, y) => (lari ? Math.floor((x + y * 0.4 + 90) / 4) % 3 : Math.floor((y - sy) / 3) % 3) === 2 ? '#fff3e8' : '#ff6b57');
     if (lari) garis([[sx - 2, sy - 2], [sx + 2, sy + 2], [sx - 5, sy + u.b], [sx - 14, sy + u.b + 1 + (f - 1) * 1.5], [sx - 20, sy + u.b - 2 - f], [sx - 22, sy - 3 + f], [sx - 13, sy - 5 + f * 0.7]]);
     else if (pose === 'sorak') garis([[sx - 5, sy - 1], [sx + 5, sy - 1], [sx + 13, sy + 4], [sx + 14, sy + u.b + 3], [sx, sy + u.b + 1], [sx - 14, sy + u.b + 3], [sx - 13, sy + 4]]);
-    else { const yb = duduk ? by - 2 : sy + u.b + 1; garis([[sx - 5, sy - 1], [sx + 5, sy - 1], [sx + 9, sy + 3], [sx + 10.6, yb - 1], [sx + 8, yb], [sx - 8, yb], [sx - 10.6, yb - 1], [sx - 9, sy + 3]]); }                                // berdiri: jubah sampai pinggul supaya kaki terlihat
+    else { const yb = duduk ? by - 2 : sy + u.b + 1; const [ki, ka] = { bosan: [7, 7], haru: [duduk ? 7 : 10.6, 7] }[pose] || [10.6, 10.6]; garis([[sx - 5, sy - 1], [sx + 5, sy - 1], [sx + Math.min(9, ka), sy + 3], [sx + ka, yb - 1], [sx + Math.min(8, ka), yb], [sx - Math.min(8, ki), yb], [sx - ki, yb - 1], [sx - Math.min(9, ki), sy + 3]]); }   // siku yang keluar (bosan, haru) menutup sisi jubahnya: tidak ada ujung runcing tersisa                                // berdiri: jubah sampai pinggul supaya kaki terlihat
   });
   const PJ = L.panjang, TP = L.atas === 'garis' ? L.T : L.T, lengan = (sisi, gelap) => {
     const [e, t] = P[sisi], s = sisi === 'L' ? -1 : 1, bh = [sx + (P['b' + sisi] ?? s * (h - 0.5)), sy + 1.6], E = J(e), H = J(t), w = 3, d = c => gelap ? hdDark(c, 0.2) : c;
@@ -271,8 +274,10 @@ function slRakit(key, pose = 'diam', ex, o = {}) {            // -> grid sel (le
   const benda = P.benda && SL_PEGANG[P.benda], T0 = { sx, sy, CX, hy0, by, S, J, hx, hcy };
   if (benda && benda.blk) benda.blk(G, T0, o);
   if (P.atas) lenganDepan();
+  if (L.ekstra === 'handuk_bahu') slLapis(G, T => { T.poly([[sx - 8, sy + 1], [sx - 7, sy - 1], [sx - 5, sy - 2], [sx - 3, sy - 1], [sx - 3, sy + 9], [sx - 7, sy + 9], [sx - 7, sy + 3]], '#f7fbff'); for (const v of [5, 7]) T.rect(sx - 7, sy + v, sx - 3, sy + v, '#4f8fe0'); }, { tepi: '#4a3a4a' });   // handuk kecil tersampir di satu bahu, menjuntai ke dada
   if (benda && benda.dpn) benda.dpn(G, T0, o);
   if (o.tambah) o.tambah(G, T0);
+  if (PJ && pose === 'lari2') for (let y = sy; y < hy0; y++) for (let x = sx - 9; x <= sx + 9; x++) if (G.g[y][x] === SL_K && ![-1, 0, 1].some(b => [-1, 0, 1].some(a => (a || b) && (!G.g[y + b][x + a] || G.g[y + b][x + a] === SL_K)))) G.g[y][x] = G.g[y][x - 1];   // garis siku yang terpotong kerudung: buang satu titik yang tersisa
   bpTepi(G.g);
   return slPotong(G, CX, DASAR, o.w || 29, o.h || 40);
 }
@@ -356,10 +361,11 @@ function slWajah(key, ex) {
     if (L.ekstra === 'sarung') slLapis(G, T => T.poly([[6, 45], [16, 43], [38, 57], [24, 57]], (x, y) => (x + y * 2) % 9 < 2 ? '#fff3c4' : (x - y + 200) % 8 < 2 ? '#9a2f45' : '#f0594a'));
     slKepala(G, cx, cy, k, L, 0);
     if (L.ekstra === 'handuk') { slLapis(G, T => { T.poly([[8, 41], [36, 41], [34, 47], [10, 47]], '#f7fbff'); T.rect(8, 45, 15, 56, '#f7fbff'); T.rect(29, 45, 36, 53, '#f7fbff'); T.rect(8, 52, 15, 53, '#ff6b57'); T.rect(29, 50, 36, 51, '#ff6b57'); }); }
+    if (L.ekstra === 'handuk_bahu') slLapis(G, T => { T.poly([[4, 46], [9, 43], [14, 44], [14, 57], [3, 57]], '#f7fbff'); T.rect(3, 52, 14, 53, '#4f8fe0'); });
     if (L.ekstra === 'jubah') slLapis(G, T => { T.poly([[8, 43], [36, 43], [34, 47], [10, 47]], '#ff6b57'); T.rect(19, 45, 25, 51, '#ff6b57'); T.rect(21, 47, 23, 49, '#fff3e8'); });
   }
   const X = Math.round(cx), Y = Math.round(cy) + (andi ? 1 : 0), p = (x, y, c) => G.px(X + x, Y + y, c), r = (a, b, c, d, v) => G.rect(X + a, Y + b, X + c, Y + d, v), l = (a, b, c, d, v, t = 1) => G.line(X + a, Y + b, X + c, Y + d, v, t), e = (x, y, a, b, c) => G.ell(X + x, Y + y, a, b, c), dua = f => { f(-1); f(1); };
-  const kc = L.kacamata, kr = L.rambut === 'kerudung', A = kr ? hdDark(S, 0.6) : hdDark(L.H, L.rambut === 'pet' ? 0.3 : 0.15), M = hdMix(S, '#ff5a6a', 0.5), RD = '#e43b44', LD = '#ff8fa0', m = L.kumis ? 2 : 0, rendah = ['pet', 'topi'].includes(L.rambut), ex0 = kc ? 7 : 7.5;
+  const kc = L.kacamata, kr = L.rambut === 'kerudung', A = kr ? hdDark(S, 0.6) : hdDark(L.H, L.rambut === 'pet' ? 0.3 : 0.15), M = hdMix(S, '#ff5a6a', 0.5), RD = '#e43b44', LD = '#ff8fa0', m = L.kumis ? 2 : 0, rendah = ['pet', 'topi', 'datar'].includes(L.rambut), ex0 = kc ? 7 : 7.5;
   const mata = Math.round(ex0), alis = (a, b, c, d) => dua(s => l(s * a - (s < 0 ? 0 : 1), rendah ? Math.max(-5, b + 2) : b, s * c - (s < 0 ? 0 : 1), rendah ? Math.max(-5, d + 2) : d, A, 2));
   const tetes = (x, y, q = 1) => { r(x, y - 2 * q - 1, x, y - q, SL_AIR); r(x - q + 1, y - q, x + q - 1, y - q, SL_AIR); e(x, y + 1, q + 0.4, q + 0.6, SL_AIR); r(x - q + (q > 1 ? 1 : 0), y, x - q + (q > 1 ? 1 : 0), y + 1, '#e0fbff'); };
   if (kc) dua(s => e(s * mata, 1, 5, 5, hdMix(S, W, 0.6)));
@@ -390,7 +396,8 @@ function slWajah(key, ex) {
     pipi(); dua(s => { const a = s * mata; e(a, 1, 2, 4, K); r(a - 1, -1, a, 0, W); }); if (!kc) alis(4, -7, 10, -7); r(-4, 11 + m, 4, 12 + m, '#a0405a'); r(-6, 10 + m, -5, 11 + m, '#a0405a'); r(5, 10 + m, 6, 11 + m, '#a0405a');
   }
   if (!ex || !['panik', 'lelah'].includes(ex)) r(-1, 5, 0, 5, hdDark(S, 0.3));
-  if (L.kumis) { const Q = L.kumis; r(-9, 7, 8, 8, Q); r(-11, 8, -2, 10, Q); r(1, 8, 10, 10, Q); r(-12, 10, -9, 11, Q); r(8, 10, 11, 11, Q); r(-1, 6, 0, 7, hdDark(S, 0.25)); r(-7, 7, -3, 7, hdLite(Q, 0.25)); }
+  if (L.kumisTipis) { const Q = L.kumis, y = { senang: 6, teriak: 6, lelah: 6, panik: 7, nangis: 7 }[ex] ?? 8; r(-5, y, -2, y, Q); r(1, y, 4, y, Q); r(-6, y + 1, -2, y + 1, Q); r(1, y + 1, 5, y + 1, Q); }
+  else if (L.kumis) { const Q = L.kumis; r(-9, 7, 8, 8, Q); r(-11, 8, -2, 10, Q); r(1, 8, 10, 10, Q); r(-12, 10, -9, 11, Q); r(8, 10, 11, 11, Q); r(-1, 6, 0, 7, hdDark(S, 0.25)); r(-7, 7, -3, 7, hdLite(Q, 0.25)); }
   if (L.janggut && ex !== 'lelah') { r(-2, 16, 1, 16, hdDark(S, 0.5)); p(-1, 17, hdDark(S, 0.5)); }
   if (kc) { dua(s => { for (let a = 0; a < 60; a++) { const t = a / 60 * 6.283; r(Math.round(s * mata + Math.cos(t) * 6), Math.round(1 + Math.sin(t) * 6), Math.round(s * mata + Math.cos(t) * 6), Math.round(1 + Math.sin(t) * 6), '#33416f'); } }); r(-1, 0, 1, 1, '#33416f'); }
   return bpTepi(G.g);
@@ -486,8 +493,8 @@ function slAngkot(P, ramai) {                                        // angkot k
   for (let y = 0; y < 26; y++) { const a = Math.round((26 - y) * 0.16), b = Math.round((26 - y) * 0.75); P.rect(4 + a, 4 + y, 112 - a - b, 1, B); } P.rect(3, 30, 126, 24, B); P.rect(3, 30, 126, 2, Lk); P.rect(3, 42, 126, 5, SL_NAVY); P.rect(3, 50, 126, 4, D); P.rect(8, 2, 88, 3, Lk); P.rect(7, 5, 90, 1, D);
   P.rect(11, 9, 28, 19, '#24304f'); P.rect(12, 10, 26, 17, '#9fdcf0'); P.line(14, 24, 26, 12, '#e8fbff', 2); P.rect(78, 9, 16, 19, '#24304f'); P.rect(79, 10, 14, 17, '#9fdcf0'); for (let y = 0; y < 18; y++) { P.rect(98, 10 + y, Math.round(y * 0.72) + 1, 1, '#9fdcf0'); } P.rect(97, 9, 2, 20, '#24304f'); P.line(102, 26, 107, 20, '#e8fbff', 2);
   P.rect(43, 8, 30, 43, '#3a2c3a'); for (const x of [46, 60]) { P.rect(x, 25, 11, 12, '#c8432f'); P.rect(x, 25, 11, 2, '#ff8a78'); P.rect(x, 37, 11, 6, '#8f2f3f'); } P.line(43, 14, 72, 14, '#8a94a8'); for (const x of [50, 58, 66]) { P.rect(x, 14, 1, 4, '#8a94a8'); P.rect(x - 1, 18, 3, 3, '#ffd23f'); } if (!ramai) slJaring(P, 72, 9, -1, 11);
-  const kep = (x, y, S, H, kr) => { P.ell(x, y, 5, 5, kr ? H : S); if (kr) { P.ell(x, y + 5, 6, 4, H); P.ell(x, y + 1, 3, 3, S); } else { P.ell(x, y - 3, 5, 3, H); P.rect(x - 5, y - 3, 2, 4, H); } P.rect(x - 2, y, 1, 2, SL_K); P.rect(x + 2, y, 1, 2, SL_K); P.rect(x - 1, y + 3, 3, 1, '#a0405a'); };
-  if (ramai) { kep(18, 21, '#c98a5a', '#241f2e'); kep(31, 21, '#d99a6c', '#f4f6fb', 1); P.rect(12, 27, 26, 1, '#24304f'); kep(58, 23, '#f0be96', '#2b2430'); P.rect(52, 28, 13, 9, '#ffffff'); P.rect(54, 28, 9, 9, SL_NAVY); P.rect(58, 28, 1, 7, '#4f7fd0'); }
+  const kep = (x, y, S, H, kr) => { P.ell(x, y, 5, 5, kr ? H : S); if (kr) { P.ell(x, y + 5, 6, 4, H); P.ell(x, y + 1, 3, 3, S); } else { P.ell(x, y - 3, 5, 3, H); P.rect(x - 5, y - 3, 2, 4, H); } const m = kr ? 0 : 1; P.rect(x - 2, y + m, 1, 2, SL_K); P.rect(x + 2, y + m, 1, 2, SL_K); P.rect(x - 1, y + 3 + m, 3, 1, '#a0405a'); };
+  if (ramai) { kep(18, 21, '#c98a5a', '#241f2e'); kep(31, 21, '#d99a6c', '#f4f6fb', 1); P.rect(12, 27, 26, 1, '#24304f'); kep(58, 23, '#f0be96', '#2b2430'); P.rect(52, 28, 13, 9, '#ffffff'); P.rect(54, 28, 9, 9, SL_NAVY); P.rect(58, 28, 1, 7, '#4f7fd0'); P.rect(52, 35, 1, 2, '#f0be96'); P.rect(64, 35, 1, 2, '#f0be96'); P.rect(54, 37, 9, 10, '#7a8296'); P.rect(58, 39, 1, 8, '#4f566a'); P.rect(53, 47, 5, 3, '#2f2e3c'); P.rect(59, 47, 5, 3, '#2f2e3c'); P.rect(53, 49, 5, 1, '#f4f6fb'); P.rect(59, 49, 5, 1, '#f4f6fb'); }   // murid di pintu berdiri utuh: celana abu-abu dan sepatu
   P.rect(41, 7, 2, 45, D); P.rect(73, 7, 2, 45, D); P.rect(123, 33, 6, 7, '#fff3c4'); P.rect(3, 34, 4, 6, '#e43b44'); P.rect(1, 52, 130, 3, '#3a4258'); slTeks(P, ramai ? 'PENUH' : 'KOSONG', 24, 34, ramai ? SL_NAVY : '#c8324a'); P.rect(100, 31, 18, 9, '#ffffff'); slTeks(P, '07', 109, 33, SL_NAVY);
   for (const x of [26, 104]) { P.ell(x, 55, 10, 10, SL_K); P.ell(x, 55, 5, 5, '#c9ced8'); P.ell(x, 55, 2, 2, '#5a6276'); }
 }
