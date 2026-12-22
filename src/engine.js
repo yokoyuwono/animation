@@ -135,7 +135,7 @@ class Movie extends Phaser.Scene {
     });
     // sisanya (belum ada versi buatan tangan): HD otomatis 5x (src/sprites-hd-auto.js) — kecuali wajah/potret besar
     if (typeof autoHDCanvas !== 'function') return;
-    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_|^bp_/.test(k) || done.has(k) || this.hdMap[k];
+    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_|^bpb?_/.test(k) || done.has(k) || this.hdMap[k];
     const swapped = new Set();
     for (const k of this.textures.getTextureKeys()) {
       if (skip(k)) continue;
@@ -307,7 +307,8 @@ class Movie extends Phaser.Scene {
       }
       else this.fade(false, i === 0 ? 250 : (quick ? 250 : 600));
       if (sc._chapter && STORY.chapters.length > 1) this.chapterCard(sc._chapter);
-      if (!STORY.pikiran || !quick) await this.wait(i === 0 || quick ? 100 : 300);
+      if (STORY.pikiran && i === 0) for (let f = 0; f < (document.body.classList.contains('recording') ? 40 : 6); f++) await this.wait(30);   // tunggu gambar tampil (dan perekam siap) dulu, baru suara; awalnya dipangkas tools/render.sh
+      else if (!STORY.pikiran || !quick) await this.wait(i === 0 || quick ? 100 : 300);
       for (const step of sc.steps || []) {
         if (!this.alive(run)) return;
         await this.runStep(step, run);
@@ -385,6 +386,7 @@ class Movie extends Phaser.Scene {
     if ('siluet' in st) { [].concat(st.siluet).forEach(id => { const s = this.actor(id).spr; if (st.on === false) s.clearTint(); else { s.setTint(0x2b1d48); if (s.setTintMode) s.setTintMode(1); else s.tintFill = true; } }); return this.wait(0); }
     if ('kilat' in st) { const k = this.uobj(this.add.rectangle(0, 0, this.GW, this.GH, 0xffffff).setOrigin(0).setDepth(195)); this.tweens.add({ targets: k, alpha: 0, duration: st.kilat || 260, onComplete: () => k.destroy() }); return this.wait(0); }
     if ('sisi' in st) return this.labelSisi(st.sisi);
+    if ('latar' in st) { if (this.latarObj && this.latarObj.active) this.latarObj.setTexture(st.latar); return; }   // ganti gambar latar (mis. tulisan muncul di papan)
     if ('skorMini' in st) return this.skorMini(st);
     if ('hujanKertas' in st) return this.hujanKertas(st);
     if ('lanjut' in st) return this.lanjut(st, run);
@@ -565,7 +567,8 @@ class Movie extends Phaser.Scene {
     this.wobj(this.add.image(0, 0, 'bg').setOrigin(0).setScale(S).setDepth(0));
     [sc.bgImage, this.split && sc.bgImageB].forEach((k, i) => {   // latar gambar penuh (PNG luar)
       if (!k || !this.textures.exists(k)) return;
-      this.wobj(this.add.image((i ? W : 0) * S, 0, k).setOrigin(0).setDisplaySize((this.split ? W : SW) * S, H * S).setDepth(0.5));
+      const im = this.wobj(this.add.image((i ? W : 0) * S, 0, k).setOrigin(0).setDisplaySize((this.split ? W : SW) * S, H * S).setDepth(0.5));
+      if (!i) this.latarObj = im;
     });
     if (sky.bubbles) {
       for (let i = 0; i < 18; i++) {
@@ -682,7 +685,7 @@ class Movie extends Phaser.Scene {
 
     this.clockText = null; this.kwObj = null;
     if (sc.clock) this.clock({ clock: sc.clock, instant: true });
-    if (sc.note) this.uobj(this.add.text(12, STORY.pikiran ? (this.V ? this.GH - 30 : 50) : this.V ? 118 : this.GH - 22, sc.note, STORY.pikiran ? { fontFamily: FONT, fontSize: '12px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 6, y: 5 } } : { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
+    if (sc.note) this.uobj(this.add.text(12, STORY.pikiran ? (this.V ? this.GH - 36 : 50) : this.V ? 118 : this.GH - 22, sc.note, STORY.pikiran ? { fontFamily: FONT, fontSize: this.V ? '16px' : '12px', color: '#ffffff', backgroundColor: '#1a1c2c', padding: { x: 6, y: 5 } } : { fontFamily: FONT, fontSize: '9px', color: '#c2c3c7' }).setDepth(150).setAlpha(0.85));
 
     (sc.awal || []).forEach(st => this.runStep(st, this.run));            // keadaan awal (kostum, siluet) sudah benar sejak bingkai pertama
     if (sc.sisi) this.labelSisi(sc.sisi, true);
@@ -903,7 +906,7 @@ class Movie extends Phaser.Scene {
     for (const w of this.walkers || []) {
       const s = w.spr;
       if (!s.active || w.mode === 'gone' || w.mode === 'stay') continue;
-      const setWalk = on => { if (on && !w.walking) s.play(`${w.sprite}_walk`); if (!on && w.walking) { s.stop(); s.setTexture(`${w.sprite}_0`); } w.walking = on; };
+      const setWalk = on => { if (!s.active) return; if (on && !w.walking) s.play(`${w.sprite}_walk`); if (!on && w.walking) { s.stop(); s.setTexture(`${w.sprite}_0`); } w.walking = on; };
       if (w.pause > 0) { w.pause -= dt; setWalk(false); continue; }
       let nx, ny;
       if (w.mode !== 'road') {
@@ -1241,11 +1244,11 @@ class Movie extends Phaser.Scene {
     const r = Math.random();
     if (r < 0.32 && idle) {          // melangkah kecil lalu kembali menghadap semula
       const away = s.x - a.homeX;
-      const dx = Math.abs(away) > 2 * S1 ? -away : (Math.random() < 0.5 ? -1 : 1) * Phaser.Math.Between(3, 6) * S1;
+      const dx = Math.abs(away) > 2 * S1 ? -away : (Math.random() < 0.5 ? -1 : 1) * (STORY.pikiran ? Phaser.Math.Between(1, 3) : Phaser.Math.Between(3, 6)) * S1;   // duduk berjajar rapat: geser kecil saja
       const face = s.flipX, tok = ++a.look;
       s.setFlipX(dx < 0); s.play(`${a.sprite}_walk`);
       this.ftween(a, { targets: s, x: s.x + dx, duration: Math.abs(dx / S1) * 90, onComplete: () => {
-        if (a.look !== tok) return;
+        if (a.look !== tok || !s.active) return;
         s.stop(); s.setTexture(`${a.sprite}_0`);
         this.time.delayedCall(500, () => { if (a.look === tok) s.setFlipX(face); });
       } });
@@ -1795,7 +1798,7 @@ class Movie extends Phaser.Scene {
   }
   // { skorMini: [1, 0], naik: 0|1 } -> papan skor kecil menetap di pojok kanan atas
   async skorMini(st) {
-    const [A, B] = STORY.sisi.map(s => s[0].split(' ').pop()), sz = this.V ? 13 : 13, pad = { x: 8, y: 8 }, y = this.V ? 52 : 14;
+    const [A, B] = STORY.sisi.map(s => s[0].split(' ').pop()), sz = this.V ? 16 : 13, pad = { x: 8, y: 8 }, y = this.V ? 52 : 14;
     if (this.skorObj) this.skorObj.parts.forEach(o => o.destroy());
     const mk = (t, bg, c = '#ffffff') => this.uobj(this.add.text(0, y, t, { fontFamily: FONT, fontSize: `${sz}px`, color: c, backgroundColor: bg, padding: pad }).setOrigin(0, 0).setDepth(166));
     const awal = st.skorMini.map((n, i) => (st.naik === i ? n - 1 : n));
@@ -2210,6 +2213,7 @@ class Movie extends Phaser.Scene {
     }
     await this.tween({ targets: a.spr, x: tx, y: ty, duration: dur, ease: st.ease || 'Linear' });
     if (fol) fol.remove();
+    if (!a.spr.active) return;                     // adegan sudah berganti / diputar ulang
     if (walk) { a.spr.stop(); a.spr.setTexture(`${a.sprite}_0`); }
     a.busy = false; a.homeX = a.spr.x; a.nextFidget = this.time.now + 1500;
   }

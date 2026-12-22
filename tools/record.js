@@ -12,6 +12,11 @@ const { chromium } = require('playwright');
   await p.evaluate(() => { const b = document.querySelector('#btn-start'); if (b && b.offsetParent) b.click(); });   // tombol 'Putar dengan suara' (bila ada)
   await p.waitForFunction(() => window.game && game.scene.getScene('movie') && game.scene.getScene('movie').run >= 1);
   await p.waitForTimeout(1500);
+  // tunggu sampai semua suara selesai dimuat (memuat sambil merekam membuat gambar macet 1-2 detik di awal)
+  await p.evaluate(async () => {
+    const s = game.scene.getScene('movie'), n = () => Object.keys(s.voDur || {}).filter(k => s.cache.audio.exists('vo-' + k)).length;
+    for (let i = 0, sama = 0, l = -1; i < 60 && sama < 5 && n() < Object.keys(s.voDur || {}).length; i++) { sama = n() === l ? sama + 1 : 0; l = n(); await new Promise(r => setTimeout(r, 500)); }
+  });
   const info = await p.evaluate(() => { const s = game.scene.getScene('movie'); return { vo: Object.keys(s.voDur || {}).length, loaded: Object.keys(s.voDur || {}).filter(k => s.cache.audio.exists('vo-' + k)).length, ctx: game.sound.context && game.sound.context.state }; });
   console.log('audio:', JSON.stringify(info));
   const t0 = Date.now();

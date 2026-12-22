@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T07:27:04+00:00",
+ "updated": "2026-12-22T08:14:57+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "waiting",
-   "task": "Animasi Bab 1-4 selesai, menunggu Gerbang B",
+   "task": "Perbaikan Bab 1-4 + video pratinjau selesai, menunggu cek ulang",
    "video": "baca-pikiran",
-   "progress": 0.35,
-   "since": "2026-12-22T06:08:19+00:00"
+   "progress": 0.45,
+   "since": "2026-12-22T08:14:57+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-21T23:32:28+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Revisi aset Baca Pikiran"
-  },
-  {
-   "t": "2026-12-21T23:36:44+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Revisi aset Baca Pikiran selesai, siap dicek ulang Cakra"
-  },
   {
    "t": "2026-12-21T23:37:06+00:00",
    "agent": "checker-reviewer",
@@ -384,6 +374,16 @@
    "t": "2026-12-22T07:27:04+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-b — Bab 1-4 PERBAIKI: 5 wajib, 5 saran (hook 6/10)"
+  },
+  {
+   "t": "2026-12-22T07:28:12+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Perbaikan Gerbang B Bab 1-4 + video pratinjau"
+  },
+  {
+   "t": "2026-12-22T08:14:57+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Perbaikan Bab 1-4 + video pratinjau selesai, menunggu cek ulang"
   }
  ]
 }

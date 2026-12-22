@@ -483,12 +483,16 @@ function bpDinding(P, atas, bawah, yb, yl) { P.rect(0, 0, 320, yb, atas); P.nois
 function bpJendela(P, x, y, w, h) { P.rect(x - 3, y - 3, w + 6, h + 6, '#8b5a2b'); P.rect(x - 3, y - 3, w + 6, 1, '#c08a50'); for (let j = 0; j < h; j++) P.rect(x, y + j, w, 1, hdMix('#8fdcf0', '#e0f8fc', j / h)); P.ell(x + w * 0.3, y + h * 0.3, 7, 3, '#ffffff'); for (let i = 0; i < w; i += 8) P.ell(Math.min(x + w - 6, x + i + 5), y + h - 6, 5, 6, i % 16 ? '#4cb06a' : '#38985a'); P.rect(x, y + h - 3, w, 3, '#2f8a55'); P.rect(x + Math.floor(w / 2) - 1, y, 3, h, '#8b5a2b'); P.rect(x, y + Math.floor(h / 2) - 1, w, 2, '#8b5a2b'); P.line(x + 4, y + 12, x + 12, y + 4, '#ffffff', 2); P.rect(x - 5, y + h + 3, w + 10, 3, '#c08a50'); }
 function bpJam(P, x, y) { P.ell(x, y, 11, 11, '#5d3fa6'); P.ell(x, y, 9, 9, '#ffffff'); for (let k = 0; k < 12; k++) P.px(x + Math.cos(k / 12 * 6.283) * 8, y + Math.sin(k / 12 * 6.283) * 8, '#4a5266'); P.line(x, y, x, y - 6, '#1a1c2c', 2); P.line(x, y, x + 4, y + 1, '#1a1c2c', 2); P.px(x, y, '#e43b44'); }
 const BP_LATAR = {
-  kelas: P => {
+  kelas: (P, papan = 0) => {
     bpDinding(P, '#f4ead0', '#8cc4b4', 98, 128); bpLantai(P, 128, '#d9cdb8', '#c9bba4'); bpJendela(P, 14, 34, 52, 46);
     bpKayu(P, 90, 22, 148, 70, '#a0703c', 3); P.rect(94, 26, 140, 61, '#2f6b55'); P.noise(94, 26, 140, 61, '#2f6b55', '#3a7a62', 0.08, 8); P.rect(94, 26, 140, 2, '#245242');
-    bpTulis(P, 'ULANGAN DADAKAN', 164, 32, '#ffffff', 1); P.rect(118, 39, 92, 1, '#c8e0d4'); bpTulis(P, '1. 2X + 5 = 15', 146, 46, '#dff0e6'); bpTulis(P, '2. X = ?', 131, 56, '#dff0e6'); bpTulis(P, 'JANGAN DIPIKIRIN', 164, 74, '#ffcd75'); P.rect(100, 88, 128, 3, '#c08a50'); P.rect(180, 86, 7, 2, '#ffffff'); P.rect(192, 86, 5, 2, '#ff9ab0');
+    if (papan) { bpTulis(P, '1. 2X + 5 = 15', 146, 51, '#dff0e6'); bpTulis(P, '2. X = ?', 131, 61, '#dff0e6'); }                       // soal & judul hanya di Bab 4
+    if (papan > 1) { bpTulis(P, 'ULANGAN DADAKAN', 164, 37, '#ffffff', 1); P.rect(118, 44, 92, 1, '#c8e0d4'); }
+    bpTulis(P, 'JANGAN DIPIKIRIN', 164, 75, '#ffcd75'); P.rect(100, 88, 128, 3, '#c08a50'); P.rect(180, 86, 7, 2, '#ffffff'); P.rect(192, 86, 5, 2, '#ff9ab0');
     bpJam(P, 279, 24); P.rect(252, 44, 54, 44, '#c08a50'); P.rect(254, 46, 50, 40, '#fff6dc'); bpTulis(P, 'JUJUR', 279, 50, '#b13e53', 2); bpTulis(P, 'ITU', 279, 65, '#29366f'); bpTulis(P, 'HEBAT', 279, 74, '#29366f');
   },
+  kelas_soal: P => BP_LATAR.kelas(P, 1),
+  kelas_ulangan: P => BP_LATAR.kelas(P, 2),
   warung: P => {
     P.rect(0, 0, 320, 132, '#c9a46a'); for (let x = 0; x < 320; x += 16) bpKayu(P, x, 0, 16, 132, x % 32 ? '#a8783e' : '#b08046', x + 1);
     P.rect(26, 38, 268, 94, '#6a4424'); P.noise(26, 38, 268, 94, '#6a4424', '#5d3a1a', 0.15, 2);                                                                                // dalam warung
@@ -564,7 +568,7 @@ function buildPikiranTextures(scene) {
   if (!ada('bp_latar_rumah')) bpLatarRumah(scene);
   // sambungan lantai/tanah di bawah latar untuk 9:16 (40 satuan dunia = 67 sel), petak ubin meneruskan perspektif yang sama
   const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } });
-  Object.entries({ kelas: [128, '#d9cdb8', '#c9bba4'], warung: [132, '#b8a890', '#a8987e'], balai: [128, '#e4dccb', '#cfc4ae'], rumah: [128, '#c89a78', '#b88866'] }).forEach(([k, [y0, a, b]]) => { if (ada(`bp_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), y0, a, b, 180 + EXT); P.toTexture(scene, `bp_latar_${k}_ext`); });
+  Object.entries({ ...Object.fromEntries(['kelas', 'kelas_soal', 'kelas_ulangan'].map(k => [k, [128, '#d9cdb8', '#c9bba4']])), warung: [132, '#b8a890', '#a8987e'], balai: [128, '#e4dccb', '#cfc4ae'], rumah: [128, '#c89a78', '#b88866'] }).forEach(([k, [y0, a, b]]) => { if (ada(`bp_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), y0, a, b, 180 + EXT); P.toTexture(scene, `bp_latar_${k}_ext`); });
   if (!ada('bp_latar_gang_ext')) { const P = hdPainter(320, EXT); P.rect(0, 0, 320, EXT, '#a8a49c'); for (let y = 0, i = 8; y < EXT; y += 6, i++) { P.rect(0, y, 320, 1, '#8a867e'); for (let x = (i % 2) * 8; x < 320; x += 16) P.rect(x, y, 1, 6, '#8a867e'); } P.noise(0, 0, 320, EXT, '#a8a49c', '#b8b4aa', 0.1, 4); P.toTexture(scene, 'bp_latar_gang_ext'); }
 }
 if (typeof module !== 'undefined') module.exports = { BP_CAST, BP_PAL, BP_PETA, buildPikiranTextures };

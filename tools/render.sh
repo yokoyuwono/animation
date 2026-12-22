@@ -24,7 +24,10 @@ else
   trap 'rm -rf "$TMP"' EXIT
 fi
 
-mp4() { ffmpeg -v error -y -i "$1" -vf "scale=iw*2:ih*2:flags=neighbor" -c:v libx264 -preset medium -crf 18 -tune animation -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -movflags +faststart "$2"; echo "-> $2 ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$2") detik)"; }
+# cerita STORY.pikiran: perekam butuh ±1 detik untuk siap; pangkas layar hitam/diam di awal sampai tepat sebelum suara pertama
+awal() { grep -q "pikiran: true" "stories/$story.js" || { echo 0; return; }
+  ffmpeg -hide_banner -i "$1" -t 6 -vf blackdetect=d=0.05:pix_th=0.12 -an -f null - 2>&1 | sed -n 's/.*black_end:\([0-9.]*\).*/\1/p' | head -1 | awk '{print $1+0.5} END{if(!NR)print 0}'; }
+mp4() { ffmpeg -v error -y -ss "$(awal "$1")" -i "$1" -vf "scale=iw*2:ih*2:flags=neighbor" -c:v libx264 -preset medium -crf 18 -tune animation -pix_fmt yuv420p -r 30 -c:a aac -b:a 160k -movflags +faststart "$2"; echo "-> $2 ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$2") detik)"; }
 rec() { # hash out.mp4 w h
   node tools/record.js "$1" "$TMP/rec.webm" "$3" "$4" | grep -v '^audio'
   mp4 "$TMP/rec.webm" "$2"
