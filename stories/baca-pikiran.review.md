@@ -160,3 +160,33 @@ Skor hook: **Bab 1 6/10** (8/10 setelah butir 1) · **short Bab 3 8/10** · **sh
 Tidak bisa dipastikan (tidak bisa mendengar): intonasi, keras musik terhadap suara, dan letak kata yang tidak didahului jeda (X = 5, X = 7, PASTI DIBENCI, SAYA NYONTEK). Awal ucapan diperkirakan dari jeda, bukan dari mendengar kata.
 
 Dicek: `pace.js`, `clouds.js`; tangkapan tiap ±0,25 dtk untuk Bab 1–2 (16:9, 9:16), Bab 3–4 long (16:9, 9:16), dan short 3–4 (9:16) dengan catatan waktu tiap cue; `silencedetect` 23 kalimat; satu rekaman `record.js` (Bab 1 16:9); perbandingan mesin lama/baru 2 cerita. Bab 2–4 tidak direkam ke MP4.
+
+## Gerbang B cek ulang dari MP4 (Bab 1–4, commit c5babcf) — 2026-12-22 — LULUS (animasi), 1 perbaikan alat render
+Kelima WAJIB sebelumnya selesai. Skor hook baru: **Bab 1 8/10 · short Bab 3 8/10 · short Bab 4 8/10**. Detik = waktu di `renders/baca-pikiran_bab1-4_{h,v}.mp4`.
+
+**WAJIB lama**
+1. Balon rusak: SELESAI. Balon utuh sejak frame pertama di kedua format, juga di dua short yang dirender ulang.
+2. Papan ulangan bocor: SELESAI. Bab 1–3 hanya JANGAN DIPIKIRIN; soal muncul di Bab 4 (±109 dtk).
+3. Judul ULANGAN DADAKAN: SELESAI. Muncul utuh tepat saat diucapkan (112,4 dtk) dan bertahan ±1,3 dtk, tidak tertutup label.
+4. Hook short Bab 4: SELESAI. X = 5 sudah tampil di frame 0, stiker di lantai tidak menutupi balon.
+5. Muka Oyen: SELESAI. RAHASIA BESAR? berada di bawah mukanya (41–42 dtk).
+
+**SARAN lama:** 7, 8, 9 selesai (jeda 2,3 → 0,8 dtk; Pak RT dan siswi terlihat di 9:16; "Hai." dibuang saat ADUH muncul). 6 selesai di adegan, sisa kartu (butir B). 10 sebagian: teks skor/ilustrasi sudah 16 px, lantai kosong masih ±45% layar.
+
+**Temuan baru**
+A. [WAJIB sebelum render final/Gerbang C, bukan animasi] `tools/render.sh` fungsi `awal()`: pemangkasan tidak konsisten. Uji `render.sh` di folder scratch: suara baru mulai **0,63 dtk** (short Bab 3) dan **1,06 dtk** (short Bab 4), sebelumnya hening total tanpa musik, sedangkan gambar sudah tampil dari 0. Kata pertama TIDAK terpotong (0,4 dtk pertama cocok dengan rekaman asli, korelasi 0,98 dan 0,99). Sebabnya: patokan "akhir layar hitam + 0,5" tidak mengikuti kapan suara mulai. → patok ke suara: akhir hening pertama (`silencedetect=noise=-45dB:d=0.1`) dikurangi 0,2 dtk. Sudah dicoba pada kedua hasil render: suara mulai 0,19 dtk di keduanya, tanpa layar hitam, kata pertama utuh.
+B. [SARAN] Bab 2 dtk 30–31: kartu KALEM kini memakai muka tertawa lebar, berlawanan dengan "anak paling kalem". → hapus kartu (muka Salsa di adegan sudah kalem) atau buat wajah besar netral.
+C. [SARAN] Bab 3 16:9 dtk 87,8: stempel KETAHUAN menutupi kata SALSA ±0,1 dtk saat menghantam. → tunda stempel 0,2–0,3 dtk supaya SALSA terbaca dulu.
+D. [SARAN] Keras keseluruhan −17 LUFS, puncak −3,2 dBFS. Untuk YouTube/TikTok lazimnya sekitar −14. → `loudnorm=I=-14:TP=-1` di tahap akhir render.
+
+**Waktu balon terhadap awal kata (hasil ukur MP4, 30 fps; ± satu frame = 33 ms)**
+- IKAN: 16:9 +13 ms, 9:16 −20 ms (masih kecil, penuh di +13). Pas; jangan digeser lagi.
+- Lainnya mulai tampil antara −54 dan +22 ms, dan umumnya baru terbaca di sekitar atau setelah awal kata: JANTUNG (Bab 1 dan 3), JANGAN LIHAT ATAS, SALSA, KOK DIA SENYUM, KAPAN ISTIRAHAT, INI CARANYA GIMANA. Kilat papan ULANGAN DADAKAN mulai −67/−57 ms. Tidak ada punchline yang bocor.
+
+**Jeda antar-bab:** dari akhir ucapan ke ucapan berikutnya 2,77 dtk (1→2), 2,59 (2→3), 3,13 (3→4), termasuk ±1,2 dtk layar awan putih penuh. Terlalu lama untuk tempo video ini. → usul **1,8 dtk** (2,1 bila ada skor): ±0,8 dtk menikmati punchline, awan ±0,8 dtk dengan putih penuh ≤0,4, dan kalimat jembatan mulai saat awan mulai membuka. Hemat ±10 dtk untuk 11 pergantian.
+
+**Musik terhadap suara:** suara ±−19,5 dB RMS. Saat narasi, sisa selain suara (musik + efek) ±−34 dB, jadi ±14 dB di bawah suara. Di jeda antar-bab musik ±−31,5 dB, jadi ±12 dB di bawah suara. Aman, tidak menutupi narasi; tidak perlu diubah.
+
+Tidak bisa dipastikan (tidak bisa mendengar): intonasi, rasa musik, dan apakah efek suara terasa mengganggu. Awal kata diperkirakan dari akhir jeda suara. Cerita lama tidak diuji ulang di putaran ini; dari diff, perubahan mesin dibatasi `STORY.pikiran` atau hanya pengaman tokoh yang sudah dihapus.
+
+Dicek: 1 frame/dtk kedua MP4 penuh (149,8 dtk); 19 kalimat VO dicocokkan posisinya dengan korelasi audio (tanpa pergeseran sampai akhir tiap kalimat); 10 frame berurutan di 9 punchline × 2 format; `render.sh` untuk short Bab 3 dan 4 di folder scratch (`renders/` tidak disentuh); `ebur128`, `silencedetect`, `pace.js`.
