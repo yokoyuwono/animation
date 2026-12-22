@@ -21,7 +21,7 @@ Bacaan wajib: `CLAUDE.md` (preferensi & etika), `STUDIO.md` (alur & file serah-t
    - tanpa menyudutkan kelompok
    - tanpa klaim menyesatkan
    - topik sensitif netral
-4. **Panjang kalimat:** hitung otomatis. Baris ucapan lebih dari 60 huruf = temuan.
+4. **Panjang kalimat:** hitung otomatis. Ikuti suara di kepala naskah: xAI Leo = ±90–180 huruf (lebih dari 200, atau banyak potongan pendek beruntun = temuan; tiap kalimat harus punya 2–4 titik visual); suara lain = lebih dari 60 huruf temuan.
 5. **Struktur:**
    - Bab 1 punya hook ±10 detik dan "Andaikan… ayo kita lihat!".
    - Hook memenuhi "Standar hook" di skill `riset-naskah` (kejadian di kalimat 1, taruhan + twist besar, open loop, logika adegan). Satu poin gagal = temuan.

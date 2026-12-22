@@ -59,7 +59,12 @@ Ikuti format `stories/indonesia-2045.naskah.md`:
 - **[KATA *KUNCI*]** = teks kata kunci di layar (kata bercetak miring = warna sorot).
 - Penanda baris: *(jembatan)* dan *(long only)* hanya untuk video panjang; *(short)* = pembuka short; *(short outro)* = penutup short; `[SHORT: SKIP BAB INI]` pada bab non-short.
 - Judul bab hanya penanda struktur: **jangan pernah** diucapkan atau ditampilkan.
-- Kalimat pendek, maksimal ±60 huruf. Satu ide per kalimat. Tanpa ruang hening.
+- Panjang kalimat tergantung suara:
+  - **xAI Leo** (permintaan pemilik 22 Des 2026): kalimat utuh yang mengalir, ±90–180 huruf ucapan, sambung dengan koma/"tapi"/"karena"/"sampai".
+    Hindari potongan 1–4 kata yang berdiri sendiri; baris pendek hanya sesekali untuk punchline. Tetap harus enak diucapkan satu napas (maks ±200 huruf).
+    Tiap kalimat panjang wajib punya 2–4 titik perubahan visual (`cues`) agar layar tetap berubah tiap 2–4 detik.
+  - Suara lain (Fikri, dll.): kalimat pendek, maksimal ±60 huruf.
+- Satu gagasan utuh per kalimat. Tanpa ruang hening. Tulis suara yang dipakai di kepala naskah.
 - Tulis catatan visual singkat per bab dalam *miring* (apa yang terlihat/berubah tiap 2–4 detik).
 - Bagian "Catatan ucapan": daftar angka/singkatan/istilah asing beserta cara ucapnya.
   Contoh: "Rp3 juta" → "tiga juta rupiah", "KPR" → "ka pe er", "2045" → "dua ribu empat puluh lima".

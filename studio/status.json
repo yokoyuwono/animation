@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:43:52+00:00",
+ "updated": "2026-12-22T02:31:36+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "Aset Baca Pikiran menunggu persetujuan pemilik",
+   "state": "done",
+   "task": "Aset Baca Pikiran disetujui pemilik",
    "video": "baca-pikiran",
    "progress": null,
-   "since": "2026-12-21T23:43:52+00:00"
+   "since": "2026-12-22T02:31:36+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -46,9 +46,9 @@
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "ide",
-   "note": "Aset art jadi, menunggu persetujuan pemilik",
-   "since": "2026-12-21T23:43:52+00:00"
+   "stage": "naskah",
+   "note": "Aset disetujui; Rina menulis naskah (suara xAI Leo, kalimat panjang)",
+   "since": "2026-12-22T02:31:36+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-09T09:12:17+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Animasi tanpa-nyamuk 11 bab (draf, tanpa suara)"
-  },
-  {
-   "t": "2026-12-09T09:12:17+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: animasi — 11 bab animasi draf jadi, siap Gerbang B"
-  },
   {
    "t": "2026-12-09T09:12:17+00:00",
    "agent": "visual-animasi",
@@ -384,6 +374,16 @@
    "t": "2026-12-21T23:43:52+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: ide — Aset art jadi, menunggu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-22T02:31:36+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Aset Baca Pikiran disetujui pemilik"
+  },
+  {
+   "t": "2026-12-22T02:31:36+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: naskah — Aset disetujui; Rina menulis naskah (suara xAI Leo, kalimat panjang)"
   }
  ]
 }

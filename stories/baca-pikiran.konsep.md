@@ -1,5 +1,6 @@
 # Konsep: Andaikan Semua Orang Bisa Baca Pikiran
-Status: ide disetujui pemilik. Tahap sekarang: aset art. Naskah lengkap ditulis setelah aset disetujui.
+Status: ide dan aset art disetujui pemilik (22 Des 2026). Tahap sekarang: naskah.
+Suara: xAI Leo via fal.ai. Permintaan pemilik: kalimat panjang / satu kalimat utuh, karena lebih enak didengar dengan suara ini.
 
 **Penonton:** 13–24 tahun (SMP–kuliah). Permintaan pemilik: aset DAN narasi harus lucu dan dekat dengan usia ini.
 
