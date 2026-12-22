@@ -1,5 +1,5 @@
 # Konsep: Andaikan Sekolah Libur Setahun
-Status: ide disetujui pemilik (22 Des 2026). Tahap sekarang: aset art, menunggu persetujuan pemilik. Naskah belum ditulis; fakta belum diriset.
+Status: ide dan aset disetujui pemilik (22 Des 2026). Tahap sekarang: riset dan naskah.
 
 **Penonton:** 13–24 tahun (SMP–kuliah). Aset dan narasi harus lucu dan dekat dengan usia ini.
 

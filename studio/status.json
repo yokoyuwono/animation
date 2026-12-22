@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:29:37+00:00",
+ "updated": "2026-12-22T22:08:26+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "ide",
-   "note": "Aset LULUS cek Cakra, menunggu persetujuan pemilik",
-   "since": "2026-12-22T16:25:30+00:00"
+   "stage": "naskah",
+   "note": "Aset disetujui pemilik; Rina riset fakta dan menulis naskah",
+   "since": "2026-12-22T22:08:26+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,11 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T07:27:04+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-b — Bab 1-4 PERBAIKI: 5 wajib, 5 saran (hook 6/10)"
-  },
   {
    "t": "2026-12-22T07:28:12+00:00",
    "agent": "visual-animasi",
@@ -391,6 +386,11 @@
    "t": "2026-12-22T16:29:37+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Aset Sekolah Libur: 4 saran sisa dirapikan"
+  },
+  {
+   "t": "2026-12-22T22:08:26+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: naskah — Aset disetujui pemilik; Rina riset fakta dan menulis naskah"
   }
  ]
 }
