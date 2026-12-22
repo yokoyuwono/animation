@@ -29,3 +29,23 @@ Lolos:
 - Mesin: `src/engine.js` aman. Bab-1 `tanpa-nyamuk`, `baca-pikiran`, `tanpa-gunung-api` mesin lama vs baru: 0 tekstur bernama yang berbeda, 0 kunci sl_ termuat, 0 galat. Uji `sekolah: true`: 1.936 tekstur sl_, 0 kosong, 0 galat.
 
 Dicek: kedua lembar per bagian pada ukuran penuh (perbesaran 2–4x), simulasi 390 px untuk contoh a–d, 9 adegan dekat, dan semua ekspresi; seluruh pose tokoh dan figuran, termasuk yang tidak tampil di lembar, kecuali murid_c; playwright tiga cerita lama. Belum dicek: gerak sebenarnya di video dan bingkai 9:16, karena belum ada naskah.
+
+## Cek ulang lembar aset (commit bd80b60) — 2026-12-22 — LULUS
+Lima WAJIB selesai, dicek pada ukuran penuh dan 390 px:
+- 1 ✔ Raka memeluk seragam: seragam miring di samping badan, gantungan dan lengan putihnya terlihat, kaos kuning dan celana pendek Raka utuh. Di 390 px langsung terbaca sebagai seragam yang dipeluk.
+- 2 ✔ Tunik Naya biru muda dan murid_d hijau, panjang menutupi atas rok, titik kancing hilang. Tidak lagi terbaca sebagai kulit. ortu_b juga beres.
+- 3 ✔ Demo: lengan bergaris tepi dan naik, kain baju terlihat di bawahnya. Bosan jadi berkacak pinggang, haru jadi tangan di dada. Berlaku di semua tokoh berlengan pendek.
+- 4 ✔ Pak Jaya: palu melewati depan tiang sampai bibir bel, satu ekspresi di semua bingkai, ada varian biasa dan haru.
+- 5 ✔ Antena di atap rumah Raka dihapus.
+
+SARAN lama 6–15 ✔ semua dikerjakan: JAGO PIKET (prop, catatan, konsep), Dodo berdiri vs bersila jelas beda, cilok bermata hanya saat LIBUR, Pak Jaya di samping gerbang, BUKA SEKOLAH! paling tinggi, urutan ucapan contoh c, label BULAN 3 kuning pudar, kacamata Naya bulat, kolong meja bersih, pose dan figuran tambahan.
+
+Aset tambahan ✔ Memanjat pagar terbaca di 390 px; kerudung utuh, rok mengikuti lutut dengan celana panjang di dalamnya, tidak ada kulit terbuka. Angkot PENUH vs KOSONG dan dua pangkalan jelas berlawanan ("tarif pelajar: senyum" lucu dan hangat). Murid_c lengkap tanpa cacat.
+
+Sisa, tidak menahan persetujuan:
+1. [SARAN, prioritas: sebelum bab angkot dianimasikan] Sopir angkot (`src/sprites-sekolah.js:27`, topi `rimba` `:114`) — pinggiran topi jerami sangat lebar + kumis hitam tebal membuatnya terbaca seperti karikatur orang Meksiko bertopi sombrero, bukan sopir angkot kampung. → Ganti topi pet kain atau topi rimba berpinggiran sempit warna gelap, tipiskan kumis, tambah handuk kecil di bahu.
+2. [SARAN] Penumpang angkot PENUH — murid di pintu tidak punya kaki (badan berhenti di atas jok), dan mata dua murid laki-laki menyatu dengan poni. → Tambah celana abu-abu dan sepatu, turunkan mata 1 sel.
+3. [SARAN] Lari B tokoh berlengan panjang (Naya, murid_d baju main) — tersisa satu titik hitam lepas di atas garis lengan. → Hapus.
+4. [SARAN] Dodo bosan/haru — ujung jubah kanan tersisa sebagai duri kecil di siku. → Potong atau lebarkan seperti sisi kiri.
+
+Dicek: potongan kedua PNG baru (contoh b–d, peta, 12 adegan dekat, prop, tokoh yang berubah, panjat, figuran, murid_c), simulasi 390 px untuk contoh b dan adegan baru, dan seluruh pose murid_c, murid_d, Dodo, Raka, Mang Ujang. Uji mesin `sekolah: true`: 2.140 tekstur sl_, 0 kosong, 0 galat; `src/engine.js` tidak berubah sejak cek pertama. Belum dicek: pose sopir yang tidak tampil di lembar, gerak di video, dan bingkai 9:16.
