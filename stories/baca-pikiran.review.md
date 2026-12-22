@@ -233,3 +233,32 @@ Detik = waktu di `renders/baca-pikiran_bab5-12_{h,v}.mp4`. Skor hook short: **Ba
 Tidak bisa dipastikan (tidak bisa mendengar): kelembutan suara Ibu, rasa musik malam, dan apakah hening Bab 9 nyaman. Awal kata diperkirakan dari akhir jeda suara. `vo-lines.js --changed` masih mendaftar 83 kalimat karena `--save` belum dijalankan; urusan Gerbang C.
 
 Dicek: 1 frame/dtk kedua MP4 penuh (390 dtk); 46 kalimat VO dicocokkan posisinya di audio; frame berurutan di 10 titik punchline × 2 format; 7 short di pemutar 9:16 (tanpa galat konsol); usulan kamera Bab 10 dicoba di salinan scratch; `render.sh` short Bab 3, Bab 2 16:9, short Bab 10 di folder scratch; `ebur128`, `silencedetect`, `pace.js`, `clouds.js`.
+
+## Gerbang B cek akhir (cerita penuh Bab 1–12, commit 2583001) — 2026-12-22 — LULUS
+Detik = waktu di `renders/baca-pikiran_long_preview_{h,v}.mp4` (8:56). Hook: **Bab 1 8/10 · short Bab 9 8/10 (dulu 7) · short Bab 10 8/10 (dulu 6)**; short lain tetap 8–9.
+
+**WAJIB lama: SELESAI**
+1. Bab 10 (365–392): muka Ibu dan meja selalu utuh, ujung balon mengintip di tepi atas, dan "Sudah." terbaca penuh sebelum Dimas keluar, di kedua format. Tidak ada lagi layar taplak/lantai kosong.
+2. Short Bab 9: rumah berhelm dan balon JANGAN sudah ada sejak awal, lalu kamera menjauh ke jalan sepi. Short Bab 10: langsung ke Ibu sendirian, balonnya terpotong di atas. Tiga detik pertamanya masih tenang; bila mau lebih kuat, majukan TEKS "1 BALON TAK DILIHAT" ke ±1,5 dtk.
+
+**SARAN lama:** 3–8 dan 10 selesai (turus utang 5 + 4 = 9; helm menempel di atap; Bab 11 9:16 kedua tokoh utuh; "ORANGNYA TIDAK" pas; 77 MAHASISWA; KOTAK Bab 5 tidak bertumpuk; balon PULANG dibuang; gambar terakhir utuh). 9 selesai, tetapi menimbulkan butir A.
+
+**Temuan baru (rapikan sebelum render final, tidak menahan)**
+A. [SARAN] Bab 7 9:16, dtk 241–246 dan 254–255: label "lama rapat = ilustrasi" yang dinaikkan kini melintang di muka/dahi Pak Guru dan Dimas (±8 dtk). → khusus adegan balai turunkan label ke ±0,92 tinggi layar, atau tampilkan label hanya saat "7 MENIT".
+B. [SARAN] Bab 12 16:9, dtk 531,4–532: stiker tertawa mendarat di muka Bu Wati ±0,4 dtk sebelum kamera mundur. → tunda stiker 500 ms (7300 → 7800).
+
+**Sinkron punchline** (frame 10 fps terhadap awal kata, ±0,1 dtk): SUDAH TUA YA, IKAN, IBU KANGEN NGOBROL, BESOK LAGI YA, PINDAH PLANET, PENGHAPUSNYA KOK EMPAT, AKU JUGA SENANG, MULUT, IKAN GORENG, dan ORANGNYA TIDAK pas di kedua format; tidak ada yang bocor.
+
+**Waktu:** suara versi panjang (tanpa pembuka/penutup short) 451,5 dtk = **7:31**, bukan 7:54, jadi selisih dengan 8:56 adalah ±85 dtk:
+- 53 jeda antar-kalimat di dalam bab: ±56 dtk (rata-rata 1,06 dtk, wajar dan berisi reaksi visual)
+- 11 pergantian bab: ±24 dtk (rata-rata 2,2 dtk; 1→2 dan 2→3 1,7; 3→4 sampai 9→10 1,9–2,3; 10→11 dan 11→12 3,1)
+- awal + akhir: ±4,5 dtk
+Tidak ada ruang mati yang merusak. Bila ingin lebih rapat, hanya Bab 12 yang layak:
+C. [SARAN] Jeda sebelum p12-1 (2,05), p12-2 (2,08), p12-5 (2,16), p12-6 (1,69) → ±1,2 dtk. Dua yang pertama melewati layar hampir hitam di 482–483 dan 492; ganti transisi `zoom` ke `hard`/`swipe` dan `napas` 1500/950 → 700/500. 11→12 3,1 → 2,4. Hemat ±4 dtk.
+Jangan pendekkan Bab 10 dan 10→11: jedanya membuat momen Ibu terasa.
+
+**Alur 1–12:** jam HARI 1 → 17 berurutan, kilas balik jelas; skor 0:0 → 4:4 SERI tanpa lompatan; tiap bab dibuka kalimat jembatan di peta yang sama; tidak ada kebocoran kejutan. Keras −14,0 LUFS, puncak ≤ −1,2 dBFS di kedua format.
+
+Tidak bisa dipastikan (tidak bisa mendengar): kelembutan suara Ibu, rasa musik, dan kenyamanan hening Bab 9 serta Bab 11. Untuk Gerbang C: jalankan `node tools/vo-lines.js stories/baca-pikiran.js --save`; short final belum dirender.
+
+Dicek: 1 frame/dtk kedua MP4 penuh (536 dtk); 65 kalimat VO dicocokkan posisinya di audio; frame berurutan di 11 titik × 2 format; short Bab 9 dan 10 di pemutar (tanpa galat); `ebur128`, `pace.js`.
