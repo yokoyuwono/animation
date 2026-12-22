@@ -73,7 +73,7 @@
    LAYAR: «ribut» BALON Pak Guru: LANJUTANNYA MANA?, siswa `senang` | «kalem» KOTAK Salsa: Hai. | «kuncirnya» zoom ke Salsa `tenang` | «kok» BALON Salsa: KOK DIA SENYUM?! (getar)
 5. Sayangnya Dimas sudah kabur, jadi satu-satunya orang yang tidak membaca balon itu adalah orang yang paling perlu membacanya.
    LAYAR: «kabur» Dimas `lari` keluar layar | «membaca» semua kepala menengok dari balon Salsa ke pintu kosong | «perlu» gang, Dimas bersandar terengah, BALON Dimas: PASTI DIBENCI, skor pojok
-*(short outro)* Siapa orang pertama yang bakal kamu hindari kalau besok balonmu muncul? Tulis inisialnya saja, nanti dia pasti merasa sendiri.
+*(short outro)* Siapa orang pertama yang bakal kamu hindari kalau besok balonmu muncul? Tulis inisialnya saja, nanti dia pasti merasa tersindir.
    LAYAR: «Siapa» Andi menghadap penonton | «balonmu» balon kosong muncul, BALON Andi: BANYAK SEKALI | «inisialnya» TEKS: TULIS INISIALNYA
 
 ---
@@ -85,7 +85,7 @@
    LAYAR: «menyontek» deret tiga meja siswa, Dimas melirik | «jawaban» balon X = 5, X = 7, X = ? muncul berurutan | «bencananya» stiker panik, nilai 40 melintas sekejap
 *(jembatan)* Dimas baru berani kembali setelah bel berbunyi, dan di papan tulis sudah menunggu masalah baru, yaitu ulangan dadakan.
    LAYAR: «Dimas» peta, Dimas mengendap dari gang ke SMA | «bel» latar kelas, `notif` | «papan» Dimas menyelinap ke bangkunya | «ulangan» zoom papan ULANGAN DADAKAN, KOTAK Pak Guru: Simpan bukunya.
-1. Dulu menyontek butuh kode batuk, sekarang cukup melihat ke atas, masalahnya balon depan menulis lima, balon samping tujuh, dan yang paling yakin menulis "kapan istirahat".
+1. Dulu menyontek butuh kode batuk, sekarang cukup melihat ke atas, tapi balon depan menulis lima, balon samping tujuh, dan yang paling yakin menulis "kapan istirahat".
    LAYAR: «Dulu» sisi RAHASIA, Dimas condong, KOTAK Siswa: Uhuk. Uhuk uhuk. | «sekarang» sapuan ke TERBUKA, Dimas menengok ke atas, balon jawaban berjajar | «lima» BALON Siswi: X = 5, disusul BALON Salsa: X = 7 | «yakin» zoom Siswa `senang` mengangguk mantap, BALON Siswa: KAPAN ISTIRAHAT?
 2. Karena semua menyontek semua, jawaban yang salah berkeliling kelas, pulang ke pemiliknya, lalu dipercaya karena sudah ramai dipakai.
    LAYAR: «semua» semua kepala menoleh bergiliran | «berkeliling» balon X = 7 melompat dari meja ke meja | «pulang» sampai lagi ke Salsa, BALON Salsa: OH BENAR, TUJUH | «ramai» semua balon berubah jadi X = 7
@@ -133,7 +133,7 @@
    LAYAR: «tersenyum» wajah besar Bu Wati `senang`, KOTAK Bu Wati: Iya, Nak. | «kesembilan» BALON Bu Wati: UTANG KE-9, buku utang terbuka (label ilustrasi) | «sabarnya» BALON Bu Wati: SABAR SISA SATU
 3. Untungnya balon itu berlaku dua arah, karena waktu Bu Wati bilang gorengannya baru matang, di atas kerudungnya muncul tulisan "kemarin".
    LAYAR: «dua arah» kamera berayun dari Dimas ke Bu Wati | «matang» KOTAK Bu Wati: Ini baru matang, lho. | «kemarin» BALON Bu Wati: KEMARIN, Bu Wati `panik`, stiker KETAHUAN
-4. Sejak itu pembeli membayar, penjual mengaku, dan buku utang, bacaan paling tebal di kampung itu, akhirnya resmi tamat.
+4. Sejak itu pembeli membayar, penjual mengaku, dan buku utang, bacaan paling tebal di kampung itu, akhirnya berhenti bertambah tebal.
    LAYAR: «membayar» koin mengalir ke konter (`coin`), balon ikon uang | «mengaku» KOTAK Bu Wati: Yang ini dari kemarin. | «buku utang» buku utang jatuh berdebum di konter | «tamat» buku menutup, TEKS: TAMAT (`stamp`), warga `senang`, skor pojok
 5. Semua senang kecuali Oyen, yang menatap etalase lama sekali, lalu menyimpulkan dengan kecewa bahwa tidak ada gorengan rasa ikan.
    LAYAR: «Oyen» Oyen duduk di depan etalase | «lama» jeda, mata bergeser mengikuti gorengan | «kecewa» BALON Oyen: BUKAN IKAN, Oyen berjalan pergi
@@ -191,7 +191,7 @@
    LAYAR: «Kampung» peta redup, gapura SUKAJUJUR | «pembohong» stiker KETAHUAN berdebu dicoret | «jalannya» kamera menyusuri jalan kosong | «keluar» balon kecil gemetar JANGAN di jendela rumah
 *(jembatan)* Di hari keempat belas setiap rumah sudah punya helm foil, dan kampung paling jujur itu berubah jadi kampung paling sunyi.
    LAYAR: «keempat belas» jam HARI 7 → HARI 14 | «helm foil» ikon helm foil muncul di atas tiap rumah | «jujur» warga masuk rumah satu per satu (`leave`) | «sunyi» warna meredup, `jangkrik`
-1. Semua bermula waktu Pak Guru menatap pohon dan terpikir "sudah tua, ya", tepat saat Pak RT lewat, dan penjelasannya baru selesai menjelang magrib.
+1. Puncaknya waktu Pak Guru menatap pohon dan terpikir "sudah tua, ya", tepat saat Pak RT lewat, dan penjelasannya baru selesai menjelang magrib.
    LAYAR: «pohon» peta, kilas balik HARI 8, Pak Guru `foil` di depan pohon, balonnya bocor | «sudah tua» BALON Pak Guru: SUDAH TUA, YA | «lewat» Pak RT berhenti di tengahnya, `curiga` | «penjelasannya» KOTAK Pak Guru: Pohonnya, Pak. Pohonnya!, langit berubah jingga (`tick`)
 2. Sejak itu orang memilih sembunyi, lapangan dan pos ronda kosong, dan pembeli warung menaruh uang lalu kabur sebelum sempat berpikir.
    LAYAR: «sembunyi» pintu-pintu tertutup, jam kembali ke HARI 14 | «lapangan» peta geser ke lapangan | «pos ronda» geser ke pos ronda | «warung» latar warung, Pak RT `foil_tegang` menaruh koin (`coin`) lalu `lari`, Bu Wati menatap kosong
