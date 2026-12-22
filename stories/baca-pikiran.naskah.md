@@ -31,7 +31,7 @@
 
 1. Mulut Dimas bilang "biasa aja", tapi balon di kepalanya? "Jantung, tolong diam." Dan satu kelas membacanya.
    LAYAR: «Mulut» langsung close-up Dimas `tenang` di kelas, KOTAK Dimas: Hai, biasa aja kok., balon kosong sudah bergetar di atas kepala | «balon» BALON Dimas: JANTUNG TOLONG DIAM (utuh di ±2 dtk) | «satu kelas» kamera mundur, siswa dan siswi menengok ke atas, Dimas `panik`
-2. Bohong tamat, tapi satu kampung malah pakai apa? Helm foil.
+2. Bohong tamat. Seminggu kemudian, satu kampung malah pakai helm foil.
    LAYAR: «Bohong» stiker KETAHUAN menghantam layar (`stamp`), TEKS: BOHONG TAMAT, jam HARI 1 → HARI 7 (`tick`) | «satu kampung» gang, bayangan warga berjejer dari belakang | «Helm foil» warga berbalik: Pak RT, Salsa, Bu Wati `foil_panik`, balon kosong; BALON Oyen: IKAN
 3. Andaikan semua orang bisa baca pikiran, bohong atau sayang yang bocor duluan? Ayo kita lihat!
    LAYAR: «Andaikan» awan → peta Sukajujur, `bigHook` ANDAIKAN BISA BACA PIKIRAN | «bohong» chip BOHONG (oranye) lalu chip SAYANG? (cyan) | «Ayo» Andi melambai, KOTAK Andi: Ayo kita lihat!, BALON Andi: AKU DEG-DEGAN
@@ -89,7 +89,7 @@
    LAYAR: «Dulu» sisi RAHASIA, Dimas condong, KOTAK Siswa: Uhuk. Uhuk uhuk. | «sekarang» sapuan ke TERBUKA, Dimas menengok ke atas, balon jawaban berjajar | «lima» BALON Siswi: X = 5, disusul BALON Salsa: X = 7 | «yakin» zoom Siswa `senang` mengangguk mantap, BALON Siswa: KAPAN ISTIRAHAT?
 2. Karena semua menyontek semua, jawaban yang salah keliling kelas, pulang ke pemiliknya, lalu dipercaya karena banyak yang pakai.
    LAYAR: «semua» semua kepala menoleh bergiliran | «keliling» balon X = 7 melompat dari meja ke meja | «pulang» sampai lagi ke Salsa, BALON Salsa: OH BENAR, TUJUH | «banyak» semua balon berubah jadi X = 7
-3. Harapan terakhir tinggal Pak Guru, jadi satu kelas menatap kepalanya, mencari kunci jawaban. "Ini caranya gimana?"
+3. Harapan terakhir tinggal Pak Guru, jadi satu kelas menatap ke atas kepalanya, mencari kunci jawaban, dan ketemunya cuma "ini caranya gimana".
    LAYAR: «menatap» semua menengok ke meja guru | «kunci» Pak Guru `tenang`, KOTAK Pak Guru: Waktu tinggal sedikit. | «caranya» BALON Pak Guru: INI CARANYA GIMANA?, stiker ngakak
 4. Nilainya kompak empat puluh semua, dan tidak ada yang bisa protes, karena balonnya sudah mengaku duluan.
    LAYAR: «empat puluh» kertas ulangan 40 berjatuhan (`stamp`, label ilustrasi) | «protes» Siswa membuka mulut, KOTAK Siswa: Pak, saya— | «mengaku» BALON Siswa: SAYA NYONTEK, stiker KETAHUAN, skor pojok
@@ -105,17 +105,17 @@
    LAYAR: «kelompok» empat tokoh mengelilingi dua meja | «ikut» KOTAK Siswa: Aku ikut aja. | «maksud» zoom ke atas kepala Siswa, balon kosong berkedip
 *(jembatan)* Hukumannya tugas kelompok, dan di situlah pikiran yang terbuka mulai kelihatan untungnya.
    LAYAR: «Hukuman» peta, jam HARI 2, SMA menyala | «kelompok» latar kelas, empat tokoh duduk melingkar | «untung» TEKS: UNTUNG PERTAMA, `success`
-1. Dulu "aku ikut aja" kedengaran setia kawan, sampai malam terakhir, waktu kita sadar yang ikut cuma satu. Namanya.
+1. Dulu "aku ikut aja" kedengaran setia kawan, sampai malam terakhir, waktu yang muncul cuma namanya. Orangnya tidak.
    LAYAR: «Dulu» sisi RAHASIA, KOTAK Siswa: Aku ikut aja. | «setia» teman-teman tersenyum, hati kecil | «malam» layar menggelap, Salsa sendirian di meja | «namanya» TEKS: YANG IKUT: NAMANYA
 2. Sekarang balonnya langsung jujur, "semoga tidak kebagian presentasi", dan satu kelompok mengangguk karena doanya sama.
    LAYAR: «Sekarang» sapuan ke TERBUKA | «semoga» BALON Siswa: SEMOGA TIDAK KEBAGIAN PRESENTASI | «mengangguk» Dimas dan Siswi mengangguk | «sama» tiga balon kecil berbunyi AMIN
 3. Dalam satu penelitian, tujuh puluh tujuh mahasiswa mengaku berbohong rata-rata dua kali sehari. Kelompok ini? Jatahnya habis sebelum bel.
    LAYAR: «penelitian» kartu 77 MAHASISWA (label kecil: studi buku harian, AS 1996) | «dua kali» kartu 2 BOHONG / HARI | «jatah» KOTAK Siswa: Sudah setengah jadi., lalu BALON Siswa: BARU JUDUL | «bel» `notif`, stiker KETAHUAN
-4. Begitu alasan habis, tugasnya selesai dalam satu sore, lengkap dengan catatan jujur di halaman terakhir. "Dikerjakan karena takut."
+4. Begitu alasan habis, tugasnya selesai dalam satu sore, lengkap dengan catatan jujur di halaman terakhir. "Dikerjakan karena takut empat puluh lagi."
    LAYAR: «alasan» kotak-kotak ucapan rontok ke lantai | «selesai» jam berputar cepat (`tick`), Siswi menggambar, `success` | «jujur» TEKS: DIKERJAKAN KARENA TAKUT | «takut» kertas ulangan 40 melintas, stiker ngakak
 5. Dimas masih yakin dia dibenci, sebab tiap dia menoleh, Salsa buru-buru memikirkan dua kali dua. Teman-temannya tahu, tapi ini terlalu seru.
    LAYAR: «dibenci» BALON Dimas: PASTI DIBENCI, di belakangnya BALON Salsa: DIA LUCU JUGA | «menoleh» Dimas menoleh, BALON Salsa berganti kilat: 2 x 2 = 4 (`scratch`) | «buru-buru» Dimas berpaling, BALON Salsa: DIA LUCU JUGA; menoleh lagi: 2 x 2 = 4 | «teman-temannya» BALON Siswa: JANGAN KASIH TAHU, BALON Siswi: SERU BANGET, skor pojok
-*(short outro)* Sebut satu teman yang paling sering bilang "aku ikut aja", lalu lihat dia membalas, atau pura-pura belum menonton.
+*(short outro)* Sebut satu teman yang paling sering bilang "aku ikut aja", lalu lihat, dia membalas atau pura-pura belum menonton.
    LAYAR: «teman» Siswa pelan-pelan menoleh ke penonton | «ikut» KOTAK Siswa: Aku ikut aja. | «pura-pura» BALON Siswa: JANGAN DIBUKA (getar)
 
 ---
@@ -134,7 +134,7 @@
 3. Untungnya ini berlaku dua arah, karena waktu Bu Wati bilang gorengannya baru matang, balonnya langsung meralat jadi "kemarin".
    LAYAR: «dua arah» kamera berayun dari Dimas ke Bu Wati | «matang» KOTAK Bu Wati: Ini baru matang, lho. | «kemarin» BALON Bu Wati: KEMARIN, Bu Wati `panik`, stiker KETAHUAN
 4. Sejak itu pembeli membayar, penjual mengaku, dan semua orang senang kecuali Oyen, yang sudah memeriksa seluruh etalase. Tidak ada rasa ikan.
-   LAYAR: «membayar» koin mengalir ke konter (`coin`), balon ikon uang | «mengaku» KOTAK Bu Wati: Yang ini dari kemarin., buku utang menutup (`stamp`), TEKS: LUNAS SATU-SATU | «Oyen» Oyen duduk di depan etalase, mata bergeser mengikuti gorengan | «Tidak ada» BALON Oyen: BUKAN IKAN, Oyen berjalan pergi, skor pojok
+   LAYAR: «membayar» koin mengalir ke konter (`coin`), balon ikon uang | «mengaku» KOTAK Bu Wati: Yang ini dari kemarin., buku utang menutup (`stamp`), TEKS: DICICIL SATU-SATU | «Oyen» Oyen duduk di depan etalase, mata bergeser mengikuti gorengan | «Tidak ada» BALON Oyen: BUKAN IKAN, Oyen berjalan pergi, skor pojok
 *(short outro)* Berapa utangmu di warung langganan? Jawab yang jujur, karena Bu Wati sudah tahu, dan beliau masih tersenyum.
    LAYAR: «utangmu» buku utang terbuka menghadap penonton | «jujur» TEKS: JAWAB JUJUR | «tersenyum» wajah besar Bu Wati `senang`, BALON Bu Wati: SAYA CATAT YA
 
@@ -173,7 +173,7 @@
    LAYAR: «contoh» Pak RT di tengah gang, KOTAK Pak RT: Mohon pikirannya tertib. | «jangan» KOTAK Pak RT: Jangan pikirkan bebek! | «detik» hening, warga `panik` menahan napas | «satu gang» BALON Warga: BEBEK PAKAI SEPATU ×6 (`pop` berantai), Pak RT juga
 2. Itu wajar, sebab dalam satu penelitian, orang yang diminta jangan memikirkan beruang putih malah terus kedatangan beruang itu.
    LAYAR: «penelitian» kartu JANGAN PIKIRKAN BERUANG (label kecil: Wegner dkk., 1987) | «jangan» stiker bengong menahan diri | «malah» BALON: BERUANG PUTIH bertambah 1, 3, 6 memenuhi layar (`notif`)
-3. Maka tibalah zaman helm foil dan balon berbungkus kresek, meskipun pikiran yang terlalu semangat tetap merembes. "Bakso."
+3. Maka tibalah zaman helm foil dan balon berbungkus kresek, tapi isi kepala Pak RT tetap merembes. "Bakso."
    LAYAR: «helm» jam HARI 7, helm foil jatuh ke kepala tiga tokoh (`stamp`) | «kresek» balon Bu Wati dan Siswa terbungkus kresek | «merembes» balon bocor Pak RT menetes | «Bakso» BALON Pak RT: BAKSO
 4. Di lapangan dibuka kursus pikiran kosong, dijamin bengong, dan murid terbaiknya adalah Dimas. Sampai Salsa lewat.
    LAYAR: «lapangan» spanduk KURSUS PIKIRAN KOSONG | «bengong» deretan warga berbalon kosong, stiker bengong | «Dimas» zoom Dimas, balon kosong sempurna, `success` | «Salsa» Salsa lewat, balon Dimas berubah jadi hati besar, Oyen di tepi spanduk ber-BALON Oyen: IKAN, skor pojok
@@ -207,7 +207,7 @@
 
 *(short)* Di kampung ini pikiran semua orang bisa dibaca, tapi ada satu balon yang dua minggu tidak dilihat siapa-siapa, balon ibunya Dimas.
    LAYAR: «pikiran» peta malam, balon ikon di atas rumah-rumah | «satu balon» zoom ke jendela rumah Dimas yang menyala | «ibunya» latar ruang makan, Ibu duduk sendirian, balon masih di luar bingkai
-*(jembatan)* Malam itu tinggal satu ruang makan yang masih menyala, di rumah Dimas, dan di sanalah balon paling penting menunggu.
+*(jembatan)* Malam itu tinggal satu ruang makan yang lampunya masih menyala, di rumah Dimas, dan di sanalah balon paling penting menunggu.
    LAYAR: «Malam» peta malam gelap | «menyala» jendela rumah Dimas menyala kuning | «rumah Dimas» zoom ke latar ruang makan, dua piring nasi, Ibu duduk
 1. Setiap malam Ibu bertanya "sudah makan belum", dan Dimas menjawab "sudah" sambil lewat tanpa menoleh, karena dia kira itu soal nasi.
    LAYAR: «bertanya» KOTAK Ibu: Sudah makan belum? | «menjawab» KOTAK Dimas: Sudah. | «lewat» adegan yang sama berulang 3x dengan cepat, tanggal kalender berganti | «nasi» kamera hanya sampai dagu Ibu, ujung balon mengintip di tepi atas
@@ -239,7 +239,7 @@
    LAYAR: «penelitian» gerak beku, latar meredup, kartu RISET 2018 (label kecil: Boothby dkk.) | «menyukai» dua batang: KATAMU pendek, SEBENARNYA panjang (tanpa angka) | «kira» batang KATAMU bertanda tanya
 4. Salsa melepas helmnya, dan semua yang dia tahan tumpah, "kok dia senyum", "aku jawab apa", sampai yang paling penting. "Penghapusnya kok empat?"
    LAYAR: «melepas» helm foil jatuh berguling (`pop`) | «senyum» BALON Salsa: KOK DIA SENYUM?! | «jawab» BALON Salsa: AKU JAWAB APA | «penghapusnya» BALON Salsa: PENGHAPUSNYA KOK EMPAT?, Dimas `panik`
-5. Dimas akhirnya bisa membaca semuanya, tapi Salsa bilang, "jangan dibaca, biar aku yang ngomong." Lalu, "aku juga senang."
+5. Dimas akhirnya bisa membaca semuanya, tapi Salsa bilang, "jangan dibaca, biar aku yang ngomong. Aku juga senang."
    LAYAR: «membaca» kilas balik setengah detik ke kelas HARI 1 | «jangan» KOTAK Salsa: Jangan dibaca! | «juga» KOTAK Salsa: Aku juga senang. | «senang» kedua balon hilang, keduanya `senang`, stempel DIUCAPKAN (`success`)
 *(short outro)* Siapa yang masih menyimpan penghapus pinjaman di kotak pensilnya? Kembalikan hari ini, siapa tahu pemiliknya memang menunggu kamu.
    LAYAR: «penghapus» BALON Salsa: PENGHAPUSNYA KOK EMPAT? muncul lagi | «Kembalikan» TEKS: KEMBALIKAN HARI INI | «menunggu» Dimas dan Salsa `senang`, berjalan bersama

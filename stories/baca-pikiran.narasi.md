@@ -9,7 +9,7 @@ Narasi saja, tanpa catatan visual. 12 bab, ±8,5 menit, 9 short (Bab 3–11). Su
 
 Mulut Dimas bilang "biasa aja", tapi balon di kepalanya? "Jantung, tolong diam." Dan satu kelas membacanya.
 
-Bohong tamat, tapi satu kampung malah pakai apa? Helm foil.
+Bohong tamat. Seminggu kemudian, satu kampung malah pakai helm foil.
 
 Andaikan semua orang bisa baca pikiran, bohong atau sayang yang bocor duluan? Ayo kita lihat!
 
@@ -56,7 +56,7 @@ Dulu menyontek butuh kode batuk, sekarang tinggal dongak. Tapi balon depan bilan
 
 Karena semua menyontek semua, jawaban yang salah keliling kelas, pulang ke pemiliknya, lalu dipercaya karena banyak yang pakai.
 
-Harapan terakhir tinggal Pak Guru, jadi satu kelas menatap kepalanya, mencari kunci jawaban. "Ini caranya gimana?"
+Harapan terakhir tinggal Pak Guru, jadi satu kelas menatap ke atas kepalanya, mencari kunci jawaban, dan ketemunya cuma "ini caranya gimana".
 
 Nilainya kompak empat puluh semua, dan tidak ada yang bisa protes, karena balonnya sudah mengaku duluan.
 
@@ -69,17 +69,17 @@ Nilainya kompak empat puluh semua, dan tidak ada yang bisa protes, karena balonn
 
 Hukumannya tugas kelompok, dan di situlah pikiran yang terbuka mulai kelihatan untungnya.
 
-Dulu "aku ikut aja" kedengaran setia kawan, sampai malam terakhir, waktu kita sadar yang ikut cuma satu. Namanya.
+Dulu "aku ikut aja" kedengaran setia kawan, sampai malam terakhir, waktu yang muncul cuma namanya. Orangnya tidak.
 
 Sekarang balonnya langsung jujur, "semoga tidak kebagian presentasi", dan satu kelompok mengangguk karena doanya sama.
 
 Dalam satu penelitian, tujuh puluh tujuh mahasiswa mengaku berbohong rata-rata dua kali sehari. Kelompok ini? Jatahnya habis sebelum bel.
 
-Begitu alasan habis, tugasnya selesai dalam satu sore, lengkap dengan catatan jujur di halaman terakhir. "Dikerjakan karena takut."
+Begitu alasan habis, tugasnya selesai dalam satu sore, lengkap dengan catatan jujur di halaman terakhir. "Dikerjakan karena takut empat puluh lagi."
 
 Dimas masih yakin dia dibenci, sebab tiap dia menoleh, Salsa buru-buru memikirkan dua kali dua. Teman-temannya tahu, tapi ini terlalu seru.
 
-**Penutup short:** Sebut satu teman yang paling sering bilang "aku ikut aja", lalu lihat dia membalas, atau pura-pura belum menonton.
+**Penutup short:** Sebut satu teman yang paling sering bilang "aku ikut aja", lalu lihat, dia membalas atau pura-pura belum menonton.
 
 
 ## Bab 6 — Besok itu konsep
@@ -128,7 +128,7 @@ Pak RT memberi contoh, "tolong jangan memikirkan bebek pakai sepatu", dan detik 
 
 Itu wajar, sebab dalam satu penelitian, orang yang diminta jangan memikirkan beruang putih malah terus kedatangan beruang itu.
 
-Maka tibalah zaman helm foil dan balon berbungkus kresek, meskipun pikiran yang terlalu semangat tetap merembes. "Bakso."
+Maka tibalah zaman helm foil dan balon berbungkus kresek, tapi isi kepala Pak RT tetap merembes. "Bakso."
 
 Di lapangan dibuka kursus pikiran kosong, dijamin bengong, dan murid terbaiknya adalah Dimas. Sampai Salsa lewat.
 
@@ -156,7 +156,7 @@ Yang masih jalan-jalan santai cuma Oyen, melewati gang kosong dengan balon yang 
 
 **Pembuka short:** Di kampung ini pikiran semua orang bisa dibaca, tapi ada satu balon yang dua minggu tidak dilihat siapa-siapa, balon ibunya Dimas.
 
-Malam itu tinggal satu ruang makan yang masih menyala, di rumah Dimas, dan di sanalah balon paling penting menunggu.
+Malam itu tinggal satu ruang makan yang lampunya masih menyala, di rumah Dimas, dan di sanalah balon paling penting menunggu.
 
 Setiap malam Ibu bertanya "sudah makan belum", dan Dimas menjawab "sudah" sambil lewat tanpa menoleh, karena dia kira itu soal nasi.
 
@@ -185,7 +185,7 @@ Padahal menurut satu penelitian, orang yang baru kita ajak ngobrol biasanya lebi
 
 Salsa melepas helmnya, dan semua yang dia tahan tumpah, "kok dia senyum", "aku jawab apa", sampai yang paling penting. "Penghapusnya kok empat?"
 
-Dimas akhirnya bisa membaca semuanya, tapi Salsa bilang, "jangan dibaca, biar aku yang ngomong." Lalu, "aku juga senang."
+Dimas akhirnya bisa membaca semuanya, tapi Salsa bilang, "jangan dibaca, biar aku yang ngomong. Aku juga senang."
 
 **Penutup short:** Siapa yang masih menyimpan penghapus pinjaman di kotak pensilnya? Kembalikan hari ini, siapa tahu pemiliknya memang menunggu kamu.
 
