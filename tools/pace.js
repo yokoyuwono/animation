@@ -20,7 +20,7 @@ function dur(st) {
 }
 function isVis(st) { return st.together ? st.together.some(isVis) : VIS.some(k => k in st); }
 // cue di dalam kalimat (sinkron kata) juga perubahan visual: dipakai untuk kolom "dg cue" (standar hook ≤ 2 dtk)
-const CUE_VIS = [...VIS, 'mug', 'sticker', 'pop', 'poof', 'strike', 'counter', 'count', 'link', 'unlink', 'mono', 'show', 'hide', 'jump', 'tag', 'dialog', 'stamp', 'receipt', 'score', 'quote', 'bigHook', 'tint', 'kw', 'clock'];
+const CUE_VIS = [...VIS, 'mug', 'sticker', 'pop', 'poof', 'strike', 'counter', 'count', 'link', 'unlink', 'mono', 'show', 'hide', 'jump', 'tag', 'dialog', 'stamp', 'receipt', 'score', 'quote', 'bigHook', 'tint', 'kw', 'clock', 'batang', 'nyala'];
 function cueTimes(st) {   // waktu (ms, relatif awal langkah) tiap cue visual
   const caps = st.together ? st.together.filter(s => s.caption) : (st.caption ? [st] : []);
   return caps.flatMap(c => {

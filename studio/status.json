@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:35:15+00:00",
+ "updated": "2026-12-22T09:51:36+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "working",
-   "task": "Animasi Bab 9-10",
+   "task": "Rekam pratinjau Bab 5-12",
    "video": "baca-pikiran",
-   "progress": 0.62,
-   "since": "2026-12-22T09:35:15+00:00"
+   "progress": 0.9,
+   "since": "2026-12-22T09:51:36+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -185,11 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T02:31:52+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Menulis skema & naskah Baca Pikiran"
-  },
   {
    "t": "2026-12-22T02:31:52+00:00",
    "agent": "sutradara",
@@ -384,6 +379,11 @@
    "t": "2026-12-22T09:35:15+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Animasi Bab 9-10"
+  },
+  {
+   "t": "2026-12-22T09:51:36+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Rekam pratinjau Bab 5-12"
   }
  ]
 }

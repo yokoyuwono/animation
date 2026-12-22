@@ -130,6 +130,10 @@ Antar adegan otomatis ada transisi fade hitam.
 | Kartu angka + hitung | `{ counter: 'KASUS SETAHUN', value: 160, unit: ' RIBU+', src: '2025 · SUMBER' }` lalu `{ count: 0, dur, final: '0', src: 'ANDAIAN', srcColor, color }` |
 | Jaring/garis antar-tokoh | `{ link: ['a', 'b'], color }` (garis tumbuh) / `{ unlink: true }` (semua garis putus, sfx scratch) |
 | Musik latar | `{ music: false }` / `{ music: true }`: hentikan/lanjutkan musik |
+| Kotak ucapan jatuh | `{ ucap: ['a', 'b'], hapus: true, jatuh: true }`: kotak ucapan rontok ke lantai |
+| Jendela menyala | `{ nyala: [[x, y, w, h], ...], dur }`: kotak kuning + pendar di atas `tint` malam (satuan dunia) |
+| Dua batang tanpa angka | `{ batang: [['KATAMU', 0.34, '#d9662b', '?'], ['SEBENARNYA', 0.9, '#2a8a8f']], judul, sumber, jeda: [ms, ms], at }`; hapus dengan `{ clear: true }` |
+| Jalan memakai kostum | `{ move: 'dimas', to: 100, kostum: true }`: gambar kostum hasil `swap` dipertahankan (mis. helm foil), badan bergoyang |
 | Cue sampai kata | cue `{ at: 'kata1', until: 'kata2', ... }`: `dur` = jarak kedua kata |
 | Jam berawalan | `{ clock: 'KILAS BALIK', prefix: '<< ' }` |
 | Emosi besar | `{ emote: 'id', icon: 'question', size: 2 }` |
