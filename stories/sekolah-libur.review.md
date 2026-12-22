@@ -156,3 +156,33 @@ Masih terbuka: sumber F3 dan F5 perlu dibuka sekali sebelum publikasi (situsnya 
 Dicek: diff draf 1 → draf 2 untuk naskah, narasi, skema, dan riset; skrip hitung ulang. Bagian yang sudah lolos di draf 1 tidak diulang. Bunyi TTS belum bisa dinilai.
 
 **Sutradara (2026-12-22):** keempat SARAN draf 2 diterapkan (Bab 8 baris 2, LAYAR short Bab 3, "Skrol", kepala Bab 9); 79 baris narasi = naskah, semua pemicu cocok.
+
+## Gerbang B — Bab 1 (commit f986837) — 2026-12-22 — LULUS
+**Skor hook: 9/10** (16:9 = 9; 9:16 = 8,5). 0 WAJIB, 6 SARAN.
+
+**1. Hook** ✔ Bingkai 0 sudah penuh: spanduk LIBUR 1 TAHUN, murid di udara, konfeti. Dalam 3 detik kejadiannya terbaca tanpa suara. HARI 1 → BULAN 3 (6,47–6,87 dtk) memakai sudut kamera yang persis sama, jadi spanduk cerah dan pudar langsung terbanding; ini bagian terbaiknya. Pertanyaan soal Raka jelas: layar tinggal dia, label RAKA, lalu MEMELUK dan SERAGAMNYA? tepat di katanya.
+
+**2. Sinkron** ✔ Posisi suara diukur dengan mencocokkan rekaman VO ke audio video (korelasi 0,96–0,97), awal kata dari jeda dan energi suara. Tidak ada yang mendahului secara terasa.
+| Kejadian | Ucapan | Gambar |
+|---|---|---|
+| Kotak LIBUR SETAHUN! | 1,77 | 1,76 |
+| Label ORANG TUA | "orang tuanya" ±3,9 | 3,90 (16:9) · 4,23 (9:16) |
+| Loncatan tertinggi | "paling tinggi" ±5,1–5,8 | naik 4,9, puncak 5,2–5,7 |
+| Papan AMBIL ANAK KAMI | 11,04 | 11,07, satu bingkai sesudahnya, kedua format |
+| Kotak Ayo kita lihat! | 17,21 | ±17,23 |
+
+**3. Tata layar** ✔ Teks hanya menimpa badan atau kaki, tidak menutupi muka, spanduk, atau papan. Spanduk dan papan utuh di kedua format (9:16 saat AMBIL: huruf L berjarak 11 px dari tepi, masih aman). Aspal di bawah garis jalan 9:16 ±18%, wajar untuk ruang tombol aplikasi. Di 390 px semua teks utama terbaca. Tidak ada bingkai macet; hitam hanya 2–3 bingkai terakhir berkas.
+
+**4. Gerak** ✔ HARI 1 sangat hidup, irama lompat tiap tokoh berbeda, sapuan ke peta 0,2 dtk mulus dan Andi langsung bicara. Yang masih kaku: butir 1–3.
+
+SARAN, urut dari yang paling berpengaruh:
+1. [SARAN, utama] 14,5–15,7 dan 16,4–17,05 dtk, kedua format — Raka nyaris seperti foto (hanya ±1–3% area berubah), padahal ini gambar kunci pertanyaannya. → 14,6 melirik kiri, 15,1 melirik kanan (takut ketahuan), di "memeluk" 15,67 badannya mengempis sedikit seperti mendekap lebih erat, lalu satu tetes air mata jatuh ±16,5.
+2. [SARAN] 10,87 dan 12,57 dtk — papan lenyap dalam satu bingkai. Sebelum AMBIL ada ±0,2 dtk tangan kosong, terasa seperti gambar hilang. → BUKA SEKOLAH dan KAMI MENYERAH turun ke bawah ±150 ms; AMBIL ANAK KAMI meredup bersama munculnya judul.
+3. [SARAN] 12,7–14,1 dtk — di balik judul, 9:16 nyaris membeku (1–2% berubah), dan di 16:9 ibu berol rambut menggeser badan tanpa melangkah. → Semua orang tua sesenggukan (naik turun 1 sel, irama berbeda); ibu berol memakai gambar jalan, atau sudah berdiri di x 106 sejak awal adegan.
+4. [SARAN] 4,1–6,6 dtk, 9:16 — separuh muka Raka tertutup bapak berkacamata dan Naya hampir hilang di balik ibu berkerudung, padahal Raka yang ditanyakan nanti. → Geser bapak ke x ±60 dan Raka ke x ±79, Naya ke x ±115.
+5. [SARAN] 16:9 di 390 px — jam HARI 1 / BULAN 3 paling kecil di layar. → Besarkan ±1,3×.
+6. [SARAN, untuk render utuh] 18,8–19,5 dtk — pudar ke hitam wajar sebagai akhir pratinjau. Pastikan tidak ikut di antara Bab 1 dan Bab 2.
+
+Mesin: `src/engine.js` berubah, jadi dibandingkan versi lama dan baru untuk `baca-pikiran` Bab 1 (9:16), `tanpa-gunung-api` Bab 1 (16:9), `indonesia-2045` Bab 3 (9:16), 6 cuplikan tiap video: tidak ada beda yang terlihat, 0 galat.
+Dicek: seluruh 586 bingkai per format (hitam, macet, perubahan piksel), lembar 0,5 dtk, bingkai demi bingkai di empat perpindahan, simulasi 390 px; `pace.js` jeda terlama 1,6 dtk; `clouds.js` 0 awan; kalimat = rekaman final; suara −14,1 LUFS, puncak −1,7 dBFS.
+Belum dicek: mutu suara dan musik dengan telinga, dan bunyi SFX satu per satu.
