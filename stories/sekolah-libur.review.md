@@ -124,3 +124,33 @@ WAJIB 1–3 dikerjakan. SARAN 2, 3, 4, 6, 7, 8, 10–15 dikerjakan; SARAN 1 dan 
 
 Perubahan di luar temuan (tolong ikut dicek): Bab 4 baris 2, Bab 7 jembatan, Bab 9 baris 3, Bab 12 jembatan dan baris 7 dipadatkan tanpa mengubah isi; Bab 8 baris 1 kini berakhir "Siapa tahu."
 Skrip: long 61 baris, 7.163 huruf, ±8,0 menit (±8,3 bila jedanya selama draf Baca Pikiran); short 41–52 dtk.
+
+## Gerbang A cek ulang (naskah draf 2, commit 2f27011) — 2026-12-22 — LULUS
+**Skor hook Bab 1: 8/10** (tidak berubah, hook dikunci Sutradara). Semua pembuka short kini ≥ 8, rata-rata 8,4 (sebelumnya 7,8).
+
+| Pembuka short | Draf 1 | Draf 2 | Catatan |
+|---|---|---|---|
+| 3 Pakai paruh | 7 | 8,5 | "Demo di depan jendela" membuat penonton mengira manusia; Jago baru terlihat di kata terakhir |
+| 5 Kalender | 6,5 | 8 | |
+| 9 Seragam | 7,5 | 8 | |
+| 11 Teng | 7 | 9 | Bunyi jadi pengait pertama, pertanyaan "kenapa" bertahan sampai baris 5 |
+
+**WAJIB**
+- 1 ✔ Bab 10 baris 3 memakai 87% (F5 siaran pers), kartu dan riset ikut diganti, 51% dicatat sebagai angka yang tidak dipakai.
+- 2 ✔ Bimo kembali karena jaga warnetnya tinggal sore, gantian dengan Raka. Lebih baik dari usul saya: masalahnya selesai lewat teman.
+- 3 ✔ Jago tidak lagi tampil di bingkai pertama (lihat catatan 2).
+
+**Jawaban hook** ✔ Bab 5 sekarang hanya bertanya ("dia mencari hari Senin"), lalu Bab 12 menjawab dengan tiga hal yang sudah ditanam: hari Senin, bel istirahat, Bimo. Kotak MINGGU yang baru berganti SENIN di Bab 12 memperkuat bayarannya.
+
+**Baris yang digabung/dipadatkan** ✔ Bab 4 baris 2, Bab 7 jembatan, 1, dan 4, Bab 8 baris 1, Bab 9 jembatan, 3, dan 4, Bab 12 jembatan, 2, 3, 4, dan 7: isinya utuh dan mengalir. Bab 5 baris 1 jadi lebih lucu ("menatap langit sebelum menjawab. "Siang.""). Yang masih mengganjal hanya Bab 8 baris 2.
+
+0 WAJIB. SARAN kecil, siap diterapkan:
+1. [SARAN, utama] Bab 8 baris 2 — "padahal" tidak menyambung antara Jago dan data BPS, punchline "Tidak bayar" hilang dari ucapan, dan di short Jago belum dikenalkan, jadi bila hanya didengar terdengar seperti nama orang. → **"Menurut data be pe es, hampir tiga perempat pengeluaran sekolah anak itu uang saku dan ongkos, jadi waktu sekolah libur, penumpang angkot tinggal seekor ayam. Tidak bayar."** (171 huruf, +0,4 dtk). LAYAR: **«be pe es» kilas sisi SEKOLAH, angkot PENUH, kartu PENGELUARAN SEKOLAH ANAK, SD–SMA (label kecil: BPS 2024, diolah Katadata) | «tiga perempat» batang terisi 74% (`kaching`) | «uang saku» koin mengalir ke gerobak cilok, lalu ke angkot (`coin`), label UANG SAKU + ONGKOS | «waktu sekolah libur» sapuan ke LIBUR, angkot KOSONG, sopir `tunggu` | «seekor ayam» Jago tidur di bangku pangkalan | «Tidak bayar» sopir menoleh ke Jago `bosan`, stiker gabut**
+2. [SARAN] Bab 3 pembuka short, LAYAR — siluet ayam langsung dikenali dari jengger dan ekornya. → «Pagi pertama» **… gorden tertutup, di baliknya hanya bayangan samar, jengger dan ekor tidak terlihat**; «pakai paruh» **gorden tersibak: wajah besar Jago `kokok`, layar bergetar**.
+3. [SARAN] Bab 5 baris 2 — tulis seperti diucapkan. → **"Skrol ha pe pun sudah mentok, …"**, pemicu LAYAR «Skrol», dan tambahkan "skrol" = scroll di Catatan ucapan.
+4. [SARAN] Bab 9 — kepala bab menulis "tanpa stiker", tetapi penutup short masih memakai stiker kangen. → Tulis **"tanpa stiker, kecuali di penutup short"**.
+
+Lolos: naskah = narasi (79 dari 79 baris), semua pemicu ada dan urut, tidak ada jeda visual > 4,2 dtk, maks 167 huruf, long ±459 dtk ucapan → ±8,0 menit, skor pojok tetap utuh, pose baru yang dipakai ada di kode (Bimo haru, Dodo panik, Bu Lastri sorak).
+Aset yang masih harus dibuat: wajah besar Pak Jaya dengan peluit di bibir (Bab 11), SFX kokok dan bel.
+Masih terbuka: sumber F3 dan F5 perlu dibuka sekali sebelum publikasi (situsnya diblokir di sesi ini).
+Dicek: diff draf 1 → draf 2 untuk naskah, narasi, skema, dan riset; skrip hitung ulang. Bagian yang sudah lolos di draf 1 tidak diulang. Bunyi TTS belum bisa dinilai.
