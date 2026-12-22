@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22T02:41:15+00:00",
+ "updated": "2026-12-22T02:44:17+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
    "state": "done",
-   "task": "Naskah Baca Pikiran draf 1: 12 bab, 9 short, 8,0 mnt",
+   "task": "Draf 2 Baca Pikiran jadi, siap cek ulang Cakra",
    "video": "baca-pikiran",
    "progress": null,
-   "since": "2026-12-22T02:39:17+00:00"
+   "since": "2026-12-22T02:44:17+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -47,8 +47,8 @@
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
    "stage": "gerbang-a",
-   "note": "Cakra cek naskah draf 1",
-   "since": "2026-12-22T02:40:44+00:00"
+   "note": "Naskah draf 2 menunggu cek ulang Cakra",
+   "since": "2026-12-22T02:44:17+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,21 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-10T02:12:17+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Revisi hook Bab 1 tanpa-nyamuk"
-  },
-  {
-   "t": "2026-12-10T02:17:37+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: Hook Bab 1 direvisi (5 kalimat, ±14 dtk), siap Cakra"
-  },
-  {
-   "t": "2026-12-10T02:17:38+00:00",
-   "agent": "riset-naskah",
-   "msg": "Tanpa Nyamuk: hook Bab 1 direvisi sesuai standar hook (angka DBD 2025 Kemenkes, open loop)"
-  },
   {
    "t": "2026-12-10T02:18:49+00:00",
    "agent": "checker-reviewer",
@@ -384,6 +369,21 @@
    "t": "2026-12-22T02:41:15+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Gerbang A PERBAIKI: 4 temuan wajib (hook 7/10)"
+  },
+  {
+   "t": "2026-12-22T02:42:12+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Draf 2 naskah Baca Pikiran (temuan Gerbang A)"
+  },
+  {
+   "t": "2026-12-22T02:44:17+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Draf 2 Baca Pikiran jadi, siap cek ulang Cakra"
+  },
+  {
+   "t": "2026-12-22T02:44:17+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 2 menunggu cek ulang Cakra"
   }
  ]
 }
