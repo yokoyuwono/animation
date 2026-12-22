@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:39:17+00:00",
+ "updated": "2026-12-22T02:41:15+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -16,10 +16,10 @@
    "name": "Cakra",
    "role": "Checker & Reviewer",
    "state": "blocked",
-   "task": "Cek ulang aset Baca Pikiran: 2 wajib baru",
+   "task": "Gerbang A PERBAIKI: 4 temuan wajib (hook 7/10)",
    "video": "baca-pikiran",
    "progress": null,
-   "since": "2026-12-21T23:38:39+00:00"
+   "since": "2026-12-22T02:41:15+00:00"
   },
   {
    "id": "visual-animasi",
@@ -47,8 +47,8 @@
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
    "stage": "gerbang-a",
-   "note": "Naskah draf 1 menunggu cek Cakra",
-   "since": "2026-12-22T02:39:17+00:00"
+   "note": "Cakra cek naskah draf 1",
+   "since": "2026-12-22T02:40:44+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,21 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-09T23:43:39+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Samakan sprite tanpa-nyamuk dengan gaya HD"
-  },
-  {
-   "t": "2026-12-09T23:58:13+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Sprite Tanpa Nyamuk diseragamkan ke gaya HD"
-  },
-  {
-   "t": "2026-12-09T23:58:13+00:00",
-   "agent": "visual-animasi",
-   "msg": "Tanpa Nyamuk: tokoh peta & adegan dekat pakai pola HD (andi asli + ny_* 29x40), benda peta HD, cast sheet & lembar banding baru"
-  },
   {
    "t": "2026-12-10T02:12:17+00:00",
    "agent": "riset-naskah",
@@ -384,6 +369,21 @@
    "t": "2026-12-22T02:39:17+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 1 menunggu cek Cakra"
+  },
+  {
+   "t": "2026-12-22T02:39:50+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang A naskah Baca Pikiran"
+  },
+  {
+   "t": "2026-12-22T02:40:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Cakra cek naskah draf 1"
+  },
+  {
+   "t": "2026-12-22T02:41:15+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang A PERBAIKI: 4 temuan wajib (hook 7/10)"
   }
  ]
 }

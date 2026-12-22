@@ -42,3 +42,39 @@ Cacat baru:
 Font: Press Start 2P (judul) + VT323 (keterangan) terbaca jelas pada ukuran penuh, huruf B tidak lagi mirip G. Bila seluruh lembar dilihat di HP, keterangan perlu diperbesar; tidak masalah karena bukan bagian video.
 Mesin: `src/engine.js` tidak berubah sejak cek sebelumnya. Banding ulang bab-1 tiga cerita vs mesin lama: 0 tekstur berbeda, 0 error. Uji `pikiran: true`: 628 tekstur bp_, 0 kosong, 0 error.
 Dicek: potongan penuh kedua lembar, perbesaran 1,8–3,7x, adegan a–c di 390 px, playwright tiga cerita. Belum dicek: pose dan ekspresi yang tidak tampil di lembar.
+
+## Gerbang A (naskah draf 1, commit ac4f761) — 2026-12-22 — PERBAIKI
+**Skor hook: 7/10.** Kejadian memalukan, untung lalu ancaman, dan pertanyaan terbuka sudah ada. Yang kurang: di 3 detik pertama hanya terlihat Dimas menyapa. Balon pikiran, yaitu premisnya, baru muncul di ±6,2 dtk, dan total 21 dtk (standar 10–15).
+
+1. [WAJIB] Bab 1 — hook kepanjangan dan premis terlambat. Pangkas kalimat 1 dan 2, dan balon harus terlihat sebelum 3 dtk. Usul (±17 dtk, tetap kalimat utuh, kelonggaran untuk Leo):
+   - (1) Mulut Dimas bilang "biasa aja", tapi balon di kepalanya menulis "jantung tolong diam", dan satu kelas membacanya.
+   - (2) Hari itu semua bohong tamat, tapi seminggu kemudian satu kampung memakai helm foil.
+   - (3) Andaikan semua orang bisa baca pikiran, bohong atau sayang yang lebih dulu ketahuan? Ayo kita lihat!
+   "Karena takut pada isi kepalanya sendiri" cukup ditunjukkan lewat gambar.
+2. [WAJIB] Bab 10 pembuka short, baris 1–2 — lubang logika. Ibu tidak pernah memakai helm dan balon sudah ada sejak HARI 1, jadi mengapa Dimas "baru malam ini" (HARI 14) membacanya? → Beri alasan di ucapan, mis. selama dua minggu Dimas selalu menjawab sambil lewat dan tidak pernah menoleh. Ini juga menguatkan pesannya.
+3. [WAJIB] Bab 4–6 — ketegangan utama bocor. Dimas dan Salsa sekelas di HARI 1 siang dan sekelompok di HARI 2, semua balon terbaca, dan teman sekelas sudah melihat balon Salsa. Tetapi sampai Bab 11 Dimas tetap tidak tahu. → Beri satu lelucon penutup lubang, mis. di Bab 5 setiap kali Dimas menoleh, balon Salsa buru-buru berubah jadi 2 x 2 = 4, sedangkan teman-temannya terlalu menikmati tontonan untuk memberi tahu.
+4. [WAJIB] Short Bab 11 — punchline "penghapusnya kok empat" bergantung pada Bab 2 yang bukan short, dan "balon yang dulu terlewat" bergantung pada Bab 3. Pembuka short juga belum menyebut bahwa pikiran bisa dibaca. → Tanam balon dan penghapus di pembuka short (mis. Dimas tiga bulan meminjam penghapus padahal punya empat).
+5. [SARAN] Bab 12 baris 3 — jawabannya bertabrakan dengan Bab 3, karena rasa suka Dimas bocor di hari pertama, bersamaan dengan bohongnya. → Geser jawabannya: bohong ketahuan dalam sehari, tetapi sayang baru sampai setelah diucapkan.
+6. [SARAN] Bab yang datar: Bab 9 (baris 2 abstrak, lucunya baru di baris 4), Bab 5 baris 3–4 (kartu riset lalu rangkuman tanpa punchline), Bab 6 baris 4 (rangkuman). Bab terkuat: 3, 4, 7, 10. → Bab 9 baris 2: ganti dengan satu contoh salah paham yang konkret.
+7. [SARAN] Pesan "ucapkan saja" dinyatakan tiga kali (Bab 10 baris 5, penutup short Bab 11, Bab 12 baris 4). → Di Bab 10 cukup lewat adegan supaya Bab 12 tetap terasa baru.
+8. [SARAN] Pola kalimat mirip: "…, tapi" di 20 dari 84 kalimat, "karena" 16, "cuma" 15. Enam dari 9 penutup short dibuka "Kalau", dan 4 menutup dengan "tulis di komentar/pilihanmu". → Variasikan beberapa, terutama penutup short.
+9. [SARAN] Pertanyaan ditulis dengan koma ("…siapa orang pertama yang bakal kamu hindari, tulis di komentar", juga Bab 6, 7, 8, 9, 12), sehingga Leo kemungkinan membacanya datar dan kalimatnya terasa menyambung paksa. → Pakai "?" lalu ajakan pendek.
+10. [SARAN] Bab 7 baris 4 — butuh wajah Bu Wati terluka/netral, padahal asetnya hanya tenang, panik, curiga, senang, dan pose diamnya tersenyum. → Tampilkan dari kejauhan sambil pergi, atau minta satu ekspresi `haru` (aset baru, perlu persetujuan pemilik) dan catat di tabel aset.
+11. [SARAN] Lelucon "biasa aja kok → jantung tolong diam" diulang persis di Bab 1 dan Bab 3 baris 2. → Pada kali kedua, beri isi balon tambahan yang baru.
+
+Lolos:
+- Panjang kalimat (hitung skrip): 84 kalimat, 107–158 huruf, tidak ada di atas 200 atau potongan pendek beruntun. Umumnya nyaman satu napas (±6–9 dtk). Yang paling berbelit: Bab 12 baris 5, Bab 6 penutup short.
+- Cue: semua kata pemicu ada di ucapan dan berurutan, 3–4 per kalimat, jeda terpanjang ≤ 4,2 dtk.
+- Cerita menanjak: lucu → untung → canggung → kacau → sepi → hangat → jujur. Oyen terbayar (ikan → ikan goreng), Salsa terbayar di Bab 11.
+- Kedekatan usia 13–24 kuat: naksir, menyontek, kerja kelompok, utang jajan, "sudah makan belum". Slang wajar.
+- Ucapan narator, balon, dan kotak dibedakan jelas; hanya baris narator yang diucapkan. Catatan ucap RT ada. Durasi long ±8 mnt cocok dengan plan.
+- Etika: tanpa merek/meme, tanpa ejekan fisik/agama/suku/gender, romansa SMA sopan, menyontek berakhir rugi, angka cerita berlabel ilustrasi.
+- Aset lain yang disebut tersedia; tiga aset baru opsional punya pengganti.
+
+Fakta — **tautan sumber TIDAK bisa dibuka** (PubMed, MIT, Harvard, Yale, Essex diblokir jaringan sesi). Hanya dicocokkan dengan ringkasan hasil pencarian atas abstraknya:
+- F1 cocok: 77 mahasiswa, 2 bohong per hari, pengakuan sendiri (DePaulo dkk. 1996). Catatan: dua ulangan kecil menemukan lebih rendah (0,59 dan 0,90 per hari). Kalimat naskah aman karena menyebut "77 mahasiswa mengaku".
+- F2 cocok: diminta tidak memikirkan beruang putih, tetap terpikir rata-rata lebih dari sekali per menit (Wegner dkk. 1987; APA Monitor 2011).
+- F3 cocok: orang meremehkan seberapa besar lawan bicara menyukai mereka (Boothby dkk. 2018). Kata "biasanya" tepat.
+- Sebelum suara dibuat, seseorang dengan akses internet biasa tetap perlu membuka ketiga tautan sekali.
+
+Dicek: skrip hitung huruf, posisi cue, dan pola kata atas 84 kalimat; baca penuh naskah, plan, riset; pencocokan kunci aset dengan `src/sprites-pikiran.js`; 6 percobaan buka tautan (gagal), 3 pencarian web.
