@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22T22:08:26+00:00",
+ "updated": "2026-12-22T22:24:50+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
    "state": "done",
-   "task": "Draf 3 Baca Pikiran (pola Charon) siap cek Cakra",
-   "video": "baca-pikiran",
+   "task": "Naskah Sekolah Libur draf 1 siap Gerbang A",
+   "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-22T04:10:43+00:00"
+   "since": "2026-12-22T22:24:50+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -47,8 +47,8 @@
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
    "stage": "naskah",
-   "note": "Aset disetujui pemilik; Rina riset fakta dan menulis naskah",
-   "since": "2026-12-22T22:08:26+00:00"
+   "note": "Riset + skema + naskah draf 1 jadi (12 bab, ±8 mnt, 9 short), siap Gerbang A",
+   "since": "2026-12-22T22:24:50+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,26 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T07:28:12+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Perbaikan Gerbang B Bab 1-4 + video pratinjau"
-  },
-  {
-   "t": "2026-12-22T08:14:57+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Perbaikan Bab 1-4 + video pratinjau selesai, menunggu cek ulang"
-  },
-  {
-   "t": "2026-12-22T08:15:32+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek ulang Gerbang B Bab 1-4 dari MP4"
-  },
-  {
-   "t": "2026-12-22T08:20:02+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang B Bab 1-4 LULUS: hook 8/10, 1 perbaikan render"
-  },
   {
    "t": "2026-12-22T08:20:02+00:00",
    "agent": "sutradara",
@@ -391,6 +371,26 @@
    "t": "2026-12-22T22:08:26+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: naskah — Aset disetujui pemilik; Rina riset fakta dan menulis naskah"
+  },
+  {
+   "t": "2026-12-22T22:08:52+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset fakta Sekolah Libur Setahun"
+  },
+  {
+   "t": "2026-12-22T22:19:29+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset selesai, menulis naskah 12 bab"
+  },
+  {
+   "t": "2026-12-22T22:24:50+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Naskah Sekolah Libur draf 1 siap Gerbang A"
+  },
+  {
+   "t": "2026-12-22T22:24:50+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: naskah — Riset + skema + naskah draf 1 jadi (12 bab, ±8 mnt, 9 short), siap Gerbang A"
   }
  ]
 }
