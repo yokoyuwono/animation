@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22T02:31:36+00:00",
+ "updated": "2026-12-22T02:39:17+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
    "state": "done",
-   "task": "Hook Bab 1 direvisi (5 kalimat, ±14 dtk), siap Cakra",
-   "video": "tanpa-nyamuk",
-   "progress": 1,
-   "since": "2026-12-10T02:17:37+00:00"
+   "task": "Naskah Baca Pikiran draf 1: 12 bab, 9 short, 8,0 mnt",
+   "video": "baca-pikiran",
+   "progress": null,
+   "since": "2026-12-22T02:39:17+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -46,9 +46,9 @@
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "naskah",
-   "note": "Aset disetujui; Rina menulis naskah (suara xAI Leo, kalimat panjang)",
-   "since": "2026-12-22T02:31:36+00:00"
+   "stage": "gerbang-a",
+   "note": "Naskah draf 1 menunggu cek Cakra",
+   "since": "2026-12-22T02:39:17+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,31 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-09T09:12:17+00:00",
-   "agent": "visual-animasi",
-   "msg": "tanpa-nyamuk: animasi 11 bab tanpa suara, contoh di renders/tanpa-nyamuk_bab*_contoh.png"
-  },
-  {
-   "t": "2026-12-09T09:12:43+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang B tanpa-nyamuk"
-  },
-  {
-   "t": "2026-12-09T09:13:49+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Gerbang B PERBAIKI: 3 temuan wajib"
-  },
-  {
-   "t": "2026-12-09T09:17:22+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Perbaikan Gerbang B tanpa-nyamuk"
-  },
-  {
-   "t": "2026-12-09T13:23:53+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: ok-animasi — 11 bab animasi jadi (draf tanpa suara) · render draf berjalan"
-  },
   {
    "t": "2026-12-09T23:43:39+00:00",
    "agent": "visual-animasi",
@@ -384,6 +359,31 @@
    "t": "2026-12-22T02:31:36+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: naskah — Aset disetujui; Rina menulis naskah (suara xAI Leo, kalimat panjang)"
+  },
+  {
+   "t": "2026-12-22T02:31:52+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Menulis skema & naskah Baca Pikiran"
+  },
+  {
+   "t": "2026-12-22T02:31:52+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: naskah — Naskah sedang ditulis (kalimat panjang, suara Leo)"
+  },
+  {
+   "t": "2026-12-22T02:37:01+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset selesai, menulis 12 bab Baca Pikiran"
+  },
+  {
+   "t": "2026-12-22T02:39:17+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Naskah Baca Pikiran draf 1: 12 bab, 9 short, 8,0 mnt"
+  },
+  {
+   "t": "2026-12-22T02:39:17+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 1 menunggu cek Cakra"
   }
  ]
 }
