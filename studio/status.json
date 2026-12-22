@@ -1,396 +1,396 @@
 {
- "updated": "2026-12-22T23:53:01+00:00",
- "agents": [
-  {
-   "id": "riset-naskah",
-   "name": "Rina",
-   "role": "Riset & Naskah",
-   "state": "done",
-   "task": "Draf 2 Sekolah Libur siap cek ulang",
-   "video": "sekolah-libur",
-   "progress": null,
-   "since": "2026-12-22T22:37:28+00:00"
-  },
-  {
-   "id": "checker-reviewer",
-   "name": "Cakra",
-   "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Gerbang B Sekolah Libur Bab 1 LULUS, hook 9/10",
-   "video": "sekolah-libur",
-   "progress": null,
-   "since": "2026-12-22T23:42:27+00:00"
-  },
-  {
-   "id": "visual-animasi",
-   "name": "Vino",
-   "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "6 saran Bab 1 Sekolah Libur + 9:16 lebih besar, menunggu pemilik",
-   "video": "sekolah-libur",
-   "progress": 1,
-   "since": "2026-12-22T23:53:01+00:00"
-  },
-  {
-   "id": "cover-copywriting",
-   "name": "Kara",
-   "role": "Cover & Copywriting",
-   "state": "idle",
-   "task": "Menunggu video final",
-   "video": "",
-   "progress": null,
-   "since": "2026-12-06T09:00:00+07:00"
-  }
- ],
- "videos": [
-  {
-   "id": "sekolah-libur",
-   "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "animasi",
-   "note": "Bab 1 LULUS Gerbang B, 6 saran sudah diterapkan, menunggu pemilik",
-   "since": "2026-12-22T23:53:01+00:00"
-  },
-  {
-   "id": "baca-pikiran",
-   "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "gerbang-b",
-   "note": "Bab 1-12 LULUS Gerbang B, menunggu persetujuan pemilik",
-   "since": "2026-12-22T11:23:42+00:00"
-  },
-  {
-   "id": "tanpa-nyamuk",
-   "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
-   "stage": "gerbang-b",
-   "note": "Cakra cek hook Bab 1",
-   "since": "2026-12-10T02:48:15+00:00"
-  },
-  {
-   "id": "borobudur-hari-ini",
-   "title": "Andaikan Borobudur Dibangun Hari Ini",
-   "stage": "naskah",
-   "note": "Riset + skema + naskah sedang ditulis",
-   "since": "2026-12-08T14:46:37+00:00"
-  },
-  {
-   "id": "tanpa-uang-tunai",
-   "title": "Andaikan Uang Tunai Dihapus Besok Pagi",
-   "stage": "naskah",
-   "note": "Riset+skema+naskah draf 1 jadi (11 bab, ±7,6 mnt, 8 short), siap Gerbang A",
-   "since": "2026-12-08T14:59:42+00:00"
-  },
-  {
-   "id": "proklamasi-1945",
-   "title": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945)",
-   "stage": "animasi",
-   "note": "Naskah draf 2 disetujui · chat Proklamasi lanjut cek fakta → sprite → animasi tanpa suara · cabang andaikan-proklamasi-1945",
-   "since": "2026-12-08T09:09:06+00:00"
-  },
-  {
-   "id": "bangun-2126",
-   "title": "Andaikan Kamu Terbangun 100 Tahun Lagi",
-   "stage": "suara",
-   "note": "Draf 16:9 (naskah draf 7) · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-2126",
-   "since": "2026-12-08T14:46:44+00:00"
-  },
-  {
-   "id": "semua-kaya",
-   "title": "Andaikan Semua Orang Kaya Raya",
-   "stage": "suara",
-   "note": "Animasi disetujui · suara: ±2.900 kredit ElevenLabs (sisa 57, reset 16 Des) atau Gemini gratis · cabang andaikan-semua-kaya",
-   "since": "2026-12-08T09:12:20+00:00"
-  },
-  {
-   "id": "satu-pria",
-   "title": "Andaikan Aku Satu-satunya Pria di Dunia",
-   "stage": "suara",
-   "note": "Draf 16:9 · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-satu-pria",
-   "since": "2026-12-08T14:46:44+00:00"
-  },
-  {
-   "id": "romawi-kuno",
-   "title": "Andaikan Terlempar ke Roma 50 M",
-   "stage": "render",
-   "note": "Long 16:9 + 9:16 bersuara jadi · short, thumbnail & caption belum · cabang romawi-kuno",
-   "since": "2026-12-08T08:09:03+00:00"
-  },
-  {
-   "id": "indonesia-2045",
-   "title": "Indonesia 2045: Emas atau Cemas?",
-   "stage": "animasi",
-   "note": "Bab 1–3 dari 14 jadi · draf MP4 tanpa suara",
-   "since": "2026-12-05T15:26:00+07:00"
-  },
-  {
-   "id": "tanpa-koruptor",
-   "title": "Andaikan Indonesia Tanpa Koruptor",
-   "stage": "render",
-   "note": "Suara + animasi jadi · antre render setelah Tanpa Nasi",
-   "since": "2026-12-08T14:46:44+00:00"
-  },
-  {
-   "id": "tanpa-nasi",
-   "title": "Andaikan Berhenti Makan Nasi Setahun",
-   "stage": "render",
-   "note": "Suara + animasi jadi · render long + short berjalan",
-   "since": "2026-12-08T14:46:44+00:00"
-  },
-  {
-   "id": "rupiah-7000",
-   "title": "Andaikan Rupiah Menjadi Rp7.000 Lagi",
-   "stage": "suara",
-   "note": "9 bab animasi jadi · persetujuan dilewati (perintah pemilik) · suara Fikri ±4.700 kredit, menunggu reset 16 Des",
-   "since": "2026-12-08T14:46:44+00:00"
-  },
-  {
-   "id": "genz-milenial",
-   "title": "Andaikan Gen Z vs Milenial Terdampar",
-   "stage": "siap-unggah",
-   "note": "Long + 12 short + thumbnail + paket",
-   "since": "2026-11-30T12:00:00+07:00"
-  },
-  {
-   "id": "internet-mati",
-   "title": "Andaikan Internet Mati Seminggu",
-   "stage": "siap-unggah",
-   "note": "Long + 8 short + thumbnail + paket",
-   "since": "2026-11-28T12:00:00+07:00"
-  },
-  {
-   "id": "ojol-libur",
-   "title": "Andaikan Ojol Libur Sebulan",
-   "stage": "siap-unggah",
-   "note": "Long + 8 short + thumbnail + paket",
-   "since": "2026-11-27T12:00:00+07:00"
-  },
-  {
-   "id": "tanpa-gunung-api",
-   "title": "Andaikan Indonesia Tanpa Gunung Berapi",
-   "stage": "siap-unggah",
-   "note": "Long + 8 short + thumbnail + paket",
-   "since": "2026-11-25T12:00:00+07:00"
-  },
-  {
-   "id": "mbg-berhenti",
-   "title": "Andaikan MBG Berhenti Besok",
-   "stage": "siap-unggah",
-   "note": "Long + 8 short + thumbnail + paket",
-   "since": "2026-11-22T12:00:00+07:00"
-  },
-  {
-   "id": "wapres-kosong",
-   "title": "Andaikan Kursi Wapres Kosong",
-   "stage": "siap-unggah",
-   "note": "Long + 8 short + thumbnail + paket",
-   "since": "2026-11-20T12:00:00+07:00"
-  },
-  {
-   "id": "paylater",
-   "title": "Paylater vs Menabung",
-   "stage": "siap-unggah",
-   "note": "Long + 6 short + thumbnail + paket",
-   "since": "2026-11-18T12:00:00+07:00"
-  }
- ],
- "log": [
-  {
-   "t": "2026-12-22T16:07:26+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek lembar aset Sekolah Libur"
-  },
-  {
-   "t": "2026-12-22T16:11:56+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Aset Sekolah Libur PERBAIKI: 4 wajib, 10 saran"
-  },
-  {
-   "t": "2026-12-22T16:11:56+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: ide — Cek aset Cakra: PERBAIKI, 4 wajib. Menunggu revisi Vino"
-  },
-  {
-   "t": "2026-12-22T16:12:17+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Aset Sekolah Libur PERBAIKI: 5 wajib, 10 saran"
-  },
-  {
-   "t": "2026-12-22T16:12:17+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: ide — Cek aset Cakra: PERBAIKI, 5 wajib. Menunggu revisi Vino"
-  },
-  {
-   "t": "2026-12-22T16:13:09+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Perbaikan aset Sekolah Libur: 5 wajib, 10 saran, aset baru"
-  },
-  {
-   "t": "2026-12-22T16:22:47+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Perbaikan aset Sekolah Libur selesai, siap cek ulang"
-  },
-  {
-   "t": "2026-12-22T16:22:47+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: ide — Aset diperbaiki, menunggu cek ulang Cakra"
-  },
-  {
-   "t": "2026-12-22T16:23:55+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek ulang aset Sekolah Libur"
-  },
-  {
-   "t": "2026-12-22T16:25:30+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Aset Sekolah Libur LULUS, 4 saran kecil"
-  },
-  {
-   "t": "2026-12-22T16:25:30+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: ide — Aset LULUS cek Cakra, menunggu persetujuan pemilik"
-  },
-  {
-   "t": "2026-12-22T16:26:16+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Rapikan 4 saran aset Sekolah Libur"
-  },
-  {
-   "t": "2026-12-22T16:29:37+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Aset Sekolah Libur: 4 saran sisa dirapikan"
-  },
-  {
-   "t": "2026-12-22T22:08:26+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: naskah — Aset disetujui pemilik; Rina riset fakta dan menulis naskah"
-  },
-  {
-   "t": "2026-12-22T22:08:52+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset fakta Sekolah Libur Setahun"
-  },
-  {
-   "t": "2026-12-22T22:19:29+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset selesai, menulis naskah 12 bab"
-  },
-  {
-   "t": "2026-12-22T22:24:50+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: Naskah Sekolah Libur draf 1 siap Gerbang A"
-  },
-  {
-   "t": "2026-12-22T22:24:50+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: naskah — Riset + skema + naskah draf 1 jadi (12 bab, ±8 mnt, 9 short), siap Gerbang A"
-  },
-  {
-   "t": "2026-12-22T22:25:57+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang A naskah Sekolah Libur draf 1"
-  },
-  {
-   "t": "2026-12-22T22:25:57+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — Cakra memeriksa naskah draf 1"
-  },
-  {
-   "t": "2026-12-22T22:32:11+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang A Sekolah Libur: PERBAIKI (3 WAJIB, 15 SARAN)"
-  },
-  {
-   "t": "2026-12-22T22:32:11+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — PERBAIKI: fakta Unisef, kembalinya Bimo, pembuka short Bab 3. Menunggu Rina"
-  },
-  {
-   "t": "2026-12-22T22:32:25+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Gerbang A Sekolah Libur PERBAIKI: 3 temuan wajib"
-  },
-  {
-   "t": "2026-12-22T22:33:19+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Revisi naskah Sekolah Libur draf 2"
-  },
-  {
-   "t": "2026-12-22T22:37:28+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: Draf 2 Sekolah Libur siap cek ulang"
-  },
-  {
-   "t": "2026-12-22T22:37:28+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: naskah — Draf 2 (±8,0 mnt, 9 short) siap cek ulang Gerbang A"
-  },
-  {
-   "t": "2026-12-22T22:38:29+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek ulang Gerbang A Sekolah Libur draf 2"
-  },
-  {
-   "t": "2026-12-22T22:39:29+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang A Sekolah Libur LULUS, 4 saran kecil"
-  },
-  {
-   "t": "2026-12-22T22:39:29+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — Draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
-  },
-  {
-   "t": "2026-12-22T22:56:46+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: suara — Naskah disetujui; VO Gemini Charon (fal) 79 kalimat jadi, menunggu pendapat pemilik"
-  },
-  {
-   "t": "2026-12-22T23:02:05+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: animasi — Suara disetujui pemilik; Vino mengerjakan animasi Bab 1"
-  },
-  {
-   "t": "2026-12-22T23:02:16+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Animasi Sekolah Libur Bab 1"
-  },
-  {
-   "t": "2026-12-22T23:34:46+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Bab 1 Sekolah Libur jadi (16:9 + 9:16), menunggu cek Cakra"
-  },
-  {
-   "t": "2026-12-22T23:34:46+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: animasi — Bab 1 jadi, menunggu cek Cakra"
-  },
-  {
-   "t": "2026-12-22T23:35:57+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang B Sekolah Libur Bab 1"
-  },
-  {
-   "t": "2026-12-22T23:42:27+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang B Sekolah Libur Bab 1 LULUS, hook 9/10"
-  },
-  {
-   "t": "2026-12-22T23:42:27+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 1 LULUS Gerbang B (hook 9/10, 6 saran), menunggu persetujuan pemilik"
-  },
-  {
-   "t": "2026-12-22T23:43:33+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: 6 saran Bab 1 Sekolah Libur + komposisi 9:16"
-  },
-  {
-   "t": "2026-12-22T23:53:01+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: 6 saran Bab 1 Sekolah Libur + 9:16 lebih besar, menunggu pemilik"
-  },
-  {
-   "t": "2026-12-22T23:53:01+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: animasi — Bab 1 LULUS Gerbang B, 6 saran sudah diterapkan, menunggu pemilik"
-  }
- ]
+  "updated": "2026-12-22T23:53:01+00:00",
+  "agents": [
+    {
+      "id": "riset-naskah",
+      "name": "Rina",
+      "role": "Riset & Naskah",
+      "state": "done",
+      "task": "Draf 2 Sekolah Libur siap cek ulang",
+      "video": "sekolah-libur",
+      "progress": null,
+      "since": "2026-12-22T22:37:28+00:00"
+    },
+    {
+      "id": "checker-reviewer",
+      "name": "Cakra",
+      "role": "Checker & Reviewer",
+      "state": "done",
+      "task": "Gerbang B Sekolah Libur Bab 1 LULUS, hook 9/10",
+      "video": "sekolah-libur",
+      "progress": null,
+      "since": "2026-12-22T23:42:27+00:00"
+    },
+    {
+      "id": "visual-animasi",
+      "name": "Vino",
+      "role": "Visual & Animasi",
+      "state": "waiting",
+      "task": "6 saran Bab 1 Sekolah Libur + 9:16 lebih besar, menunggu pemilik",
+      "video": "sekolah-libur",
+      "progress": 1,
+      "since": "2026-12-22T23:53:01+00:00"
+    },
+    {
+      "id": "cover-copywriting",
+      "name": "Kara",
+      "role": "Cover & Copywriting",
+      "state": "idle",
+      "task": "Menunggu video final",
+      "video": "",
+      "progress": null,
+      "since": "2026-12-06T09:00:00+07:00"
+    }
+  ],
+  "videos": [
+    {
+      "id": "sekolah-libur",
+      "title": "Andaikan Sekolah Libur Setahun",
+      "stage": "gerbang-b",
+      "note": "Bab 1 LULUS Gerbang B, 6 saran sudah diterapkan, menunggu pemilik",
+      "since": "2026-12-22T23:53:01+00:00"
+    },
+    {
+      "id": "baca-pikiran",
+      "title": "Andaikan Semua Orang Bisa Baca Pikiran",
+      "stage": "gerbang-b",
+      "note": "Bab 1-12 LULUS Gerbang B, menunggu persetujuan pemilik",
+      "since": "2026-12-22T11:23:42+00:00"
+    },
+    {
+      "id": "tanpa-nyamuk",
+      "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
+      "stage": "gerbang-b",
+      "note": "Cakra cek hook Bab 1",
+      "since": "2026-12-10T02:48:15+00:00"
+    },
+    {
+      "id": "borobudur-hari-ini",
+      "title": "Andaikan Borobudur Dibangun Hari Ini",
+      "stage": "naskah",
+      "note": "Riset + skema + naskah sedang ditulis",
+      "since": "2026-12-08T14:46:37+00:00"
+    },
+    {
+      "id": "tanpa-uang-tunai",
+      "title": "Andaikan Uang Tunai Dihapus Besok Pagi",
+      "stage": "naskah",
+      "note": "Riset+skema+naskah draf 1 jadi (11 bab, ±7,6 mnt, 8 short), siap Gerbang A",
+      "since": "2026-12-08T14:59:42+00:00"
+    },
+    {
+      "id": "proklamasi-1945",
+      "title": "Andaikan Terlempar ke Zaman Penjajahan Jepang (1942–1945)",
+      "stage": "animasi",
+      "note": "Naskah draf 2 disetujui · chat Proklamasi lanjut cek fakta → sprite → animasi tanpa suara · cabang andaikan-proklamasi-1945",
+      "since": "2026-12-08T09:09:06+00:00"
+    },
+    {
+      "id": "bangun-2126",
+      "title": "Andaikan Kamu Terbangun 100 Tahun Lagi",
+      "stage": "suara",
+      "note": "Draf 16:9 (naskah draf 7) · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-2126",
+      "since": "2026-12-08T14:46:44+00:00"
+    },
+    {
+      "id": "semua-kaya",
+      "title": "Andaikan Semua Orang Kaya Raya",
+      "stage": "suara",
+      "note": "Animasi disetujui · suara: ±2.900 kredit ElevenLabs (sisa 57, reset 16 Des) atau Gemini gratis · cabang andaikan-semua-kaya",
+      "since": "2026-12-08T09:12:20+00:00"
+    },
+    {
+      "id": "satu-pria",
+      "title": "Andaikan Aku Satu-satunya Pria di Dunia",
+      "stage": "suara",
+      "note": "Draf 16:9 · persetujuan dilewati (perintah pemilik) · suara menunggu kredit 16 Des · cabang andaikan-satu-pria",
+      "since": "2026-12-08T14:46:44+00:00"
+    },
+    {
+      "id": "romawi-kuno",
+      "title": "Andaikan Terlempar ke Roma 50 M",
+      "stage": "render",
+      "note": "Long 16:9 + 9:16 bersuara jadi · short, thumbnail & caption belum · cabang romawi-kuno",
+      "since": "2026-12-08T08:09:03+00:00"
+    },
+    {
+      "id": "indonesia-2045",
+      "title": "Indonesia 2045: Emas atau Cemas?",
+      "stage": "animasi",
+      "note": "Bab 1–3 dari 14 jadi · draf MP4 tanpa suara",
+      "since": "2026-12-05T15:26:00+07:00"
+    },
+    {
+      "id": "tanpa-koruptor",
+      "title": "Andaikan Indonesia Tanpa Koruptor",
+      "stage": "render",
+      "note": "Suara + animasi jadi · antre render setelah Tanpa Nasi",
+      "since": "2026-12-08T14:46:44+00:00"
+    },
+    {
+      "id": "tanpa-nasi",
+      "title": "Andaikan Berhenti Makan Nasi Setahun",
+      "stage": "render",
+      "note": "Suara + animasi jadi · render long + short berjalan",
+      "since": "2026-12-08T14:46:44+00:00"
+    },
+    {
+      "id": "rupiah-7000",
+      "title": "Andaikan Rupiah Menjadi Rp7.000 Lagi",
+      "stage": "suara",
+      "note": "9 bab animasi jadi · persetujuan dilewati (perintah pemilik) · suara Fikri ±4.700 kredit, menunggu reset 16 Des",
+      "since": "2026-12-08T14:46:44+00:00"
+    },
+    {
+      "id": "genz-milenial",
+      "title": "Andaikan Gen Z vs Milenial Terdampar",
+      "stage": "siap-unggah",
+      "note": "Long + 12 short + thumbnail + paket",
+      "since": "2026-11-30T12:00:00+07:00"
+    },
+    {
+      "id": "internet-mati",
+      "title": "Andaikan Internet Mati Seminggu",
+      "stage": "siap-unggah",
+      "note": "Long + 8 short + thumbnail + paket",
+      "since": "2026-11-28T12:00:00+07:00"
+    },
+    {
+      "id": "ojol-libur",
+      "title": "Andaikan Ojol Libur Sebulan",
+      "stage": "siap-unggah",
+      "note": "Long + 8 short + thumbnail + paket",
+      "since": "2026-11-27T12:00:00+07:00"
+    },
+    {
+      "id": "tanpa-gunung-api",
+      "title": "Andaikan Indonesia Tanpa Gunung Berapi",
+      "stage": "siap-unggah",
+      "note": "Long + 8 short + thumbnail + paket",
+      "since": "2026-11-25T12:00:00+07:00"
+    },
+    {
+      "id": "mbg-berhenti",
+      "title": "Andaikan MBG Berhenti Besok",
+      "stage": "siap-unggah",
+      "note": "Long + 8 short + thumbnail + paket",
+      "since": "2026-11-22T12:00:00+07:00"
+    },
+    {
+      "id": "wapres-kosong",
+      "title": "Andaikan Kursi Wapres Kosong",
+      "stage": "siap-unggah",
+      "note": "Long + 8 short + thumbnail + paket",
+      "since": "2026-11-20T12:00:00+07:00"
+    },
+    {
+      "id": "paylater",
+      "title": "Paylater vs Menabung",
+      "stage": "siap-unggah",
+      "note": "Long + 6 short + thumbnail + paket",
+      "since": "2026-11-18T12:00:00+07:00"
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-12-22T16:07:26+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Mulai: Cek lembar aset Sekolah Libur"
+    },
+    {
+      "t": "2026-12-22T16:11:56+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Terhambat: Aset Sekolah Libur PERBAIKI: 4 wajib, 10 saran"
+    },
+    {
+      "t": "2026-12-22T16:11:56+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: ide — Cek aset Cakra: PERBAIKI, 4 wajib. Menunggu revisi Vino"
+    },
+    {
+      "t": "2026-12-22T16:12:17+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Terhambat: Aset Sekolah Libur PERBAIKI: 5 wajib, 10 saran"
+    },
+    {
+      "t": "2026-12-22T16:12:17+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: ide — Cek aset Cakra: PERBAIKI, 5 wajib. Menunggu revisi Vino"
+    },
+    {
+      "t": "2026-12-22T16:13:09+00:00",
+      "agent": "visual-animasi",
+      "msg": "Mulai: Perbaikan aset Sekolah Libur: 5 wajib, 10 saran, aset baru"
+    },
+    {
+      "t": "2026-12-22T16:22:47+00:00",
+      "agent": "visual-animasi",
+      "msg": "Selesai: Perbaikan aset Sekolah Libur selesai, siap cek ulang"
+    },
+    {
+      "t": "2026-12-22T16:22:47+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: ide — Aset diperbaiki, menunggu cek ulang Cakra"
+    },
+    {
+      "t": "2026-12-22T16:23:55+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Mulai: Cek ulang aset Sekolah Libur"
+    },
+    {
+      "t": "2026-12-22T16:25:30+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Selesai: Aset Sekolah Libur LULUS, 4 saran kecil"
+    },
+    {
+      "t": "2026-12-22T16:25:30+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: ide — Aset LULUS cek Cakra, menunggu persetujuan pemilik"
+    },
+    {
+      "t": "2026-12-22T16:26:16+00:00",
+      "agent": "visual-animasi",
+      "msg": "Mulai: Rapikan 4 saran aset Sekolah Libur"
+    },
+    {
+      "t": "2026-12-22T16:29:37+00:00",
+      "agent": "visual-animasi",
+      "msg": "Selesai: Aset Sekolah Libur: 4 saran sisa dirapikan"
+    },
+    {
+      "t": "2026-12-22T22:08:26+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: naskah — Aset disetujui pemilik; Rina riset fakta dan menulis naskah"
+    },
+    {
+      "t": "2026-12-22T22:08:52+00:00",
+      "agent": "riset-naskah",
+      "msg": "Mulai: Riset fakta Sekolah Libur Setahun"
+    },
+    {
+      "t": "2026-12-22T22:19:29+00:00",
+      "agent": "riset-naskah",
+      "msg": "Mulai: Riset selesai, menulis naskah 12 bab"
+    },
+    {
+      "t": "2026-12-22T22:24:50+00:00",
+      "agent": "riset-naskah",
+      "msg": "Selesai: Naskah Sekolah Libur draf 1 siap Gerbang A"
+    },
+    {
+      "t": "2026-12-22T22:24:50+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: naskah — Riset + skema + naskah draf 1 jadi (12 bab, ±8 mnt, 9 short), siap Gerbang A"
+    },
+    {
+      "t": "2026-12-22T22:25:57+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Mulai: Gerbang A naskah Sekolah Libur draf 1"
+    },
+    {
+      "t": "2026-12-22T22:25:57+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — Cakra memeriksa naskah draf 1"
+    },
+    {
+      "t": "2026-12-22T22:32:11+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Selesai: Gerbang A Sekolah Libur: PERBAIKI (3 WAJIB, 15 SARAN)"
+    },
+    {
+      "t": "2026-12-22T22:32:11+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — PERBAIKI: fakta Unisef, kembalinya Bimo, pembuka short Bab 3. Menunggu Rina"
+    },
+    {
+      "t": "2026-12-22T22:32:25+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Terhambat: Gerbang A Sekolah Libur PERBAIKI: 3 temuan wajib"
+    },
+    {
+      "t": "2026-12-22T22:33:19+00:00",
+      "agent": "riset-naskah",
+      "msg": "Mulai: Revisi naskah Sekolah Libur draf 2"
+    },
+    {
+      "t": "2026-12-22T22:37:28+00:00",
+      "agent": "riset-naskah",
+      "msg": "Selesai: Draf 2 Sekolah Libur siap cek ulang"
+    },
+    {
+      "t": "2026-12-22T22:37:28+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: naskah — Draf 2 (±8,0 mnt, 9 short) siap cek ulang Gerbang A"
+    },
+    {
+      "t": "2026-12-22T22:38:29+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Mulai: Cek ulang Gerbang A Sekolah Libur draf 2"
+    },
+    {
+      "t": "2026-12-22T22:39:29+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Selesai: Gerbang A Sekolah Libur LULUS, 4 saran kecil"
+    },
+    {
+      "t": "2026-12-22T22:39:29+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — Draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
+    },
+    {
+      "t": "2026-12-22T22:56:46+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: suara — Naskah disetujui; VO Gemini Charon (fal) 79 kalimat jadi, menunggu pendapat pemilik"
+    },
+    {
+      "t": "2026-12-22T23:02:05+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: animasi — Suara disetujui pemilik; Vino mengerjakan animasi Bab 1"
+    },
+    {
+      "t": "2026-12-22T23:02:16+00:00",
+      "agent": "visual-animasi",
+      "msg": "Mulai: Animasi Sekolah Libur Bab 1"
+    },
+    {
+      "t": "2026-12-22T23:34:46+00:00",
+      "agent": "visual-animasi",
+      "msg": "Menunggu: Bab 1 Sekolah Libur jadi (16:9 + 9:16), menunggu cek Cakra"
+    },
+    {
+      "t": "2026-12-22T23:34:46+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: animasi — Bab 1 jadi, menunggu cek Cakra"
+    },
+    {
+      "t": "2026-12-22T23:35:57+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Mulai: Gerbang B Sekolah Libur Bab 1"
+    },
+    {
+      "t": "2026-12-22T23:42:27+00:00",
+      "agent": "checker-reviewer",
+      "msg": "Selesai: Gerbang B Sekolah Libur Bab 1 LULUS, hook 9/10"
+    },
+    {
+      "t": "2026-12-22T23:42:27+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 1 LULUS Gerbang B (hook 9/10, 6 saran), menunggu persetujuan pemilik"
+    },
+    {
+      "t": "2026-12-22T23:43:33+00:00",
+      "agent": "visual-animasi",
+      "msg": "Mulai: 6 saran Bab 1 Sekolah Libur + komposisi 9:16"
+    },
+    {
+      "t": "2026-12-22T23:53:01+00:00",
+      "agent": "visual-animasi",
+      "msg": "Menunggu: 6 saran Bab 1 Sekolah Libur + 9:16 lebih besar, menunggu pemilik"
+    },
+    {
+      "t": "2026-12-22T23:53:01+00:00",
+      "agent": "sutradara",
+      "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 1 LULUS Gerbang B, 6 saran sudah diterapkan, menunggu pemilik"
+    }
+  ]
 }
