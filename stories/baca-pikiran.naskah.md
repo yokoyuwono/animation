@@ -134,7 +134,7 @@
 3. Untungnya balon itu berlaku dua arah, karena waktu Bu Wati bilang gorengannya baru matang, di atas kerudungnya muncul tulisan "kemarin".
    LAYAR: «dua arah» kamera berayun dari Dimas ke Bu Wati | «matang» KOTAK Bu Wati: Ini baru matang, lho. | «kemarin» BALON Bu Wati: KEMARIN, Bu Wati `panik`, stiker KETAHUAN
 4. Sejak itu pembeli membayar, penjual mengaku, dan buku utang, bacaan paling tebal di kampung itu, akhirnya berhenti bertambah tebal.
-   LAYAR: «membayar» koin mengalir ke konter (`coin`), balon ikon uang | «mengaku» KOTAK Bu Wati: Yang ini dari kemarin. | «buku utang» buku utang jatuh berdebum di konter | «tamat» buku menutup, TEKS: TAMAT (`stamp`), warga `senang`, skor pojok
+   LAYAR: «membayar» koin mengalir ke konter (`coin`), balon ikon uang | «mengaku» KOTAK Bu Wati: Yang ini dari kemarin. | «buku utang» buku utang jatuh berdebum di konter | «berhenti» buku menutup, TEKS: LUNAS SATU-SATU (`stamp`), warga `senang`, skor pojok
 5. Semua senang kecuali Oyen, yang menatap etalase lama sekali, lalu menyimpulkan dengan kecewa bahwa tidak ada gorengan rasa ikan.
    LAYAR: «Oyen» Oyen duduk di depan etalase | «lama» jeda, mata bergeser mengikuti gorengan | «kecewa» BALON Oyen: BUKAN IKAN, Oyen berjalan pergi
 *(short outro)* Berapa utangmu di warung langganan? Jawab yang jujur di komentar, sebab Bu Wati sudah tahu, dan beliau masih tersenyum.
