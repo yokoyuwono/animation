@@ -138,6 +138,8 @@ Antar adegan otomatis ada transisi fade hitam.
 - `{ pikir: 'dimas', text | ikon, gaya: 'normal'|'getar'|'bocor'|'kosong'|'kresek', ukuran: 2|3|4, dari: 'salsa', kejut, life }` — balon awan di atas kepala, ikut tokoh, tidak keluar layar. `{ pikir: [ids], hapus: true }`.
 - `{ ucap: 'dimas', text, lebar, life }` — kotak ucapan krem bersudut (selalu beda dari awan). `{ ucap: [ids], hapus: true }`.
 - `{ stiker: 'ngakak', at: [fx, fy], size, life, cap }`, `{ dongak: [ids], ke, lama }`, `{ hadap: ids, ke }`, `{ siluet: ids, on }`, `{ kilat: ms }`, `{ hujanKertas: n, key }`, `{ sisi: 'A'|'B' }`, `{ skorMini: [a, b], naik }`.
+- Opsi cerita (bawaan: seperti semula): `awanCepat: true` (awan antar-bab ±0,8 dtk, suara jembatan mulai saat awan membuka), `vGeser` (9:16 `vLow`: geser pandangan, bawaan 0.17; makin kecil makin rendah tokohnya), `vTeks` (tinggi teks kata kunci 9:16, bawaan 0.66).
+- `OUT=/folder tools/render.sh …` menulis hasil uji ke folder lain. Render baru otomatis ±-14 LUFS, puncak <= -1 dBTP.
 - Cue `{ ms: 2150, ... }` = waktu persis dari awal suara (ganti `at` yang proporsional huruf).
 - Kalimat menyeberang adegan: `{ caption, vo, potong: 2560, cues }` → adegan baru → `{ lanjut: true, cues }` (`ms` tetap dari awal suara).
 - `{ latar: kunci }` = ganti gambar latar di tengah adegan (tulisan muncul di papan).

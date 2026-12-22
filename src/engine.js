@@ -287,7 +287,7 @@ class Movie extends Phaser.Scene {
       // 'hard' (opsional, video baru): potong keras tanpa redup/hitam + sentakan kamera kecil
       const quick = tr === 'cut' || tr === 'swipe' || tr === 'hard';
       if (i > 0) {
-        if (tr === 'zoom' || tr === 'clouds') this.ctl.forEach(c => this.tweens.add({ targets: c, z: c.z * 2.5, duration: 600, ease: 'Quad.easeIn' }));
+        if (tr === 'zoom' || tr === 'clouds') this.ctl.forEach(c => this.tweens.add({ targets: c, z: c.z * 2.5, duration: tr === 'clouds' && STORY.awanCepat ? 400 : 600, ease: 'Quad.easeIn' }));
         if (tr === 'clouds') await this.cloudCover(true);
         else if (tr === 'swipe') await this.swipe(true);
         else if (tr === 'hard') { /* tanpa redup */ }
@@ -308,6 +308,7 @@ class Movie extends Phaser.Scene {
       else this.fade(false, i === 0 ? 250 : (quick ? 250 : 600));
       if (sc._chapter && STORY.chapters.length > 1) this.chapterCard(sc._chapter);
       if (STORY.pikiran && i === 0) for (let f = 0; f < (document.body.classList.contains('recording') ? 40 : 6); f++) await this.wait(30);   // tunggu gambar tampil (dan perekam siap) dulu, baru suara; awalnya dipangkas tools/render.sh
+      else if (tr === 'clouds' && STORY.awanCepat) { /* suara jembatan mulai saat awan membuka */ }
       else if (!STORY.pikiran || !quick) await this.wait(i === 0 || quick ? 100 : 300);
       for (const step of sc.steps || []) {
         if (!this.alive(run)) return;
@@ -1184,7 +1185,7 @@ class Movie extends Phaser.Scene {
 
   // ---------- transisi awan (masuk dari ketinggian) ----------
   async cloudCover(cover) {
-    const GW = this.GW, GH = this.GH;
+    const GW = this.GW, GH = this.GH, q = !!STORY.awanCepat;   // awanCepat: awan ±0,8 dtk, putih penuh ≤0,4 dtk
     if (cover) {
       this.cloudObjs = [];
       const sc = Math.max(GW, GH) / 64 * 0.62;
@@ -1194,14 +1195,14 @@ class Movie extends Phaser.Scene {
       for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
         const img = this.uobj(this.add.image(GW * 1.3 + c * GW * 0.35, (r + 0.3) * GH / 3.4 + Phaser.Math.Between(-20, 20), 'awan_besar').setScale(sc).setDepth(950), true);
         this.cloudObjs.push(img);
-        tw.push(this.tween({ targets: img, x: c * GW * 0.33 + Phaser.Math.Between(-30, 30), duration: 650 + r * 60, ease: 'Cubic.easeOut' }));
+        tw.push(this.tween({ targets: img, x: c * GW * 0.33 + Phaser.Math.Between(-30, 30), duration: q ? 330 + r * 30 : 650 + r * 60, ease: 'Cubic.easeOut' }));
       }
-      tw.push(this.tween({ targets: white, alpha: 1, duration: 600, delay: 250 }));
+      tw.push(this.tween({ targets: white, alpha: 1, duration: q ? 220 : 600, delay: q ? 200 : 250 }));
       await Promise.all(tw);
     } else {
       const objs = this.cloudObjs || [];
       this.cloudObjs = null;
-      await Promise.all(objs.map(o => this.tween(o.type === 'Rectangle' ? { targets: o, alpha: 0, duration: 450 } : { targets: o, x: o.x - GW * 1.6, duration: 900, ease: 'Cubic.easeIn' })));
+      await Promise.all(objs.map(o => this.tween(o.type === 'Rectangle' ? { targets: o, alpha: 0, duration: q ? 220 : 450 } : { targets: o, x: o.x - GW * 1.6, duration: q ? 520 : 900, ease: q ? 'Quad.easeIn' : 'Cubic.easeIn' })));
       objs.forEach(o => o.destroy());
     }
   }
@@ -1244,7 +1245,7 @@ class Movie extends Phaser.Scene {
     const r = Math.random();
     if (r < 0.32 && idle) {          // melangkah kecil lalu kembali menghadap semula
       const away = s.x - a.homeX;
-      const dx = Math.abs(away) > 2 * S1 ? -away : (Math.random() < 0.5 ? -1 : 1) * (STORY.pikiran ? Phaser.Math.Between(1, 3) : Phaser.Math.Between(3, 6)) * S1;   // duduk berjajar rapat: geser kecil saja
+      const dx = Math.abs(away) > 2 * S1 ? -away : (Math.random() < 0.5 ? -1 : 1) * (STORY.pikiran ? Phaser.Math.Between(1, 2) : Phaser.Math.Between(3, 6)) * S1;   // duduk berjajar rapat: geser kecil saja
       const face = s.flipX, tok = ++a.look;
       s.setFlipX(dx < 0); s.play(`${a.sprite}_walk`);
       this.ftween(a, { targets: s, x: s.x + dx, duration: Math.abs(dx / S1) * 90, onComplete: () => {
@@ -1346,7 +1347,7 @@ class Movie extends Phaser.Scene {
         z = zs + (z - zs) * f;
       }
       cam.setZoom(base * z * breathe);
-      const yOff = this.extY ? 0.17 * H / z : 0;     // vLow 9:16: pandangan diturunkan -> kaki tokoh ±55–60% tinggi layar, di atas teks
+      const yOff = this.extY ? (STORY.vGeser ?? 0.17) * H / z : 0;     // vLow 9:16: pandangan diturunkan -> kaki tokoh ±55–60% tinggi layar, di atas teks
       cam.centerOn((c.x + Math.sin(time / 3000 + c.phase) * 0.8) * S, (c.y + yOff) * S);
     });
 
@@ -1630,7 +1631,7 @@ class Movie extends Phaser.Scene {
     if (!text) { this.kwObj = null; return; }
     const size = this.V ? 36 : 32;
     const parts = text.split('*');
-    const box = this.uobj(this.add.container(this.GW / 2, this.V ? this.GH * 0.66 : this.GH * (STORY.pikiran ? 0.93 : 0.84)).setDepth(160));
+    const box = this.uobj(this.add.container(this.GW / 2, this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (STORY.pikiran ? 0.93 : 0.84)).setDepth(160));
     let x = 0;
     const texts = parts.map((p, i) => [p, i % 2 === 1]).filter(([p]) => p !== '').map(([p, hi]) => {
       const t = this.add.text(x, 0, p, { fontFamily: FONT, fontSize: `${size}px`, color: hi ? '#ffcd75' : '#ffffff', stroke: '#1a1c2c', strokeThickness: 10 }).setOrigin(0, 0.5);
