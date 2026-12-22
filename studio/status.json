@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:44:17+00:00",
+ "updated": "2026-12-22T02:45:13+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Gerbang A PERBAIKI: 4 temuan wajib (hook 7/10)",
+   "state": "done",
+   "task": "Gerbang A LULUS: hook 8/10, 5 saran",
    "video": "baca-pikiran",
    "progress": null,
-   "since": "2026-12-22T02:41:15+00:00"
+   "since": "2026-12-22T02:45:13+00:00"
   },
   {
    "id": "visual-animasi",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-10T02:18:49+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang A ulang: hook Bab 1 tanpa-nyamuk"
-  },
-  {
-   "t": "2026-12-10T02:22:04+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang A ulang hook Bab 1 LULUS (4 saran)"
-  },
   {
    "t": "2026-12-10T02:22:04+00:00",
    "agent": "checker-reviewer",
@@ -384,6 +374,16 @@
    "t": "2026-12-22T02:44:17+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: gerbang-a — Naskah draf 2 menunggu cek ulang Cakra"
+  },
+  {
+   "t": "2026-12-22T02:44:46+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek ulang Gerbang A naskah Baca Pikiran"
+  },
+  {
+   "t": "2026-12-22T02:45:13+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Gerbang A LULUS: hook 8/10, 5 saran"
   }
  ]
 }

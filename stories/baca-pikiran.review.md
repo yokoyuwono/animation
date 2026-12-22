@@ -78,3 +78,24 @@ Fakta — **tautan sumber TIDAK bisa dibuka** (PubMed, MIT, Harvard, Yale, Essex
 - Sebelum suara dibuat, seseorang dengan akses internet biasa tetap perlu membuka ketiga tautan sekali.
 
 Dicek: skrip hitung huruf, posisi cue, dan pola kata atas 84 kalimat; baca penuh naskah, plan, riset; pencocokan kunci aset dengan `src/sprites-pikiran.js`; 6 percobaan buka tautan (gagal), 3 pencarian web.
+
+## Gerbang A cek ulang (naskah draf 2, commit 1850a4a) — 2026-12-22 — LULUS
+**Skor hook: 8/10** (sebelumnya 7). Balon pikiran terbaca di ±2,1 dtk dan total 17 dtk. Uji 3 detik lulus di atas kertas: wajah sok tenang + balon JANTUNG TOLONG DIAM. Sedikit di atas standar 15 dtk, wajar untuk kalimat Leo.
+
+WAJIB lama, keempatnya selesai:
+- 1 ✔ Hook dipangkas, premis langsung tampak.
+- 2 ✔ Bab 10: dua minggu Dimas menjawab tanpa menoleh, lalu menoleh karena malam itu terlalu sepi. Alasannya masuk akal dan momen hangatnya lebih kuat.
+- 3 ✔ Bab 5 baris 5: "dua kali dua" Salsa dan teman-teman yang terlalu terhibur. Lubangnya tertutup, lucu, dan dibayar lagi di Bab 9.
+- 4 ✔ Short Bab 11 menanam penghapus dan "pikiran bisa dibaca" di pembukanya.
+SARAN lama: 5–11 dikerjakan. Jawaban Bab 12 tidak lagi bertabrakan, Bab 9 punya contoh konkret yang lucu, pesan tidak diulang tiga kali, penutup short beragam (yang dibuka "Kalau" tinggal 1 dari 9), "cuma" turun dari 15 ke 5, pertanyaan memakai "?", dan Bu Wati memakai aset yang ada.
+
+Cacat baru, tidak ada yang merusak video:
+1. [SARAN] Bab 6 baris 4 vs Bab 10 baris 4 dan Bab 12 baris 1 — buku utang "resmi tamat" di HARI 2, tetapi Dimas masih membahas UTANG KE-9 di HARI 14 dan "mencicil utangnya" di HARI 16. → Bab 6: "akhirnya berhenti bertambah tebal", atau Bab 12: Dimas membayar tunai untuk pertama kali.
+2. [SARAN] Bab 9 baris 1 — "Semua bermula" di HARI 8, padahal helm foil sudah dipakai sejak HARI 7 (Bab 8). → "Puncaknya waktu Pak Guru menatap pohon…".
+3. [SARAN] Bab 4 baris 1 — kalimat terpanjang (±170 huruf, ±10 dtk) memuat dua gagasan: cara menyontek dulu/sekarang, lalu isi tiga balon. Paling berisiko tersengal. → Pecah jadi dua kalimat di "masalahnya".
+4. [SARAN] Bab 3 penutup short — "nanti dia pasti merasa sendiri" bisa terdengar seperti "kesepian". → "nanti dia pasti merasa tersindir".
+5. [SARAN] Untuk Vino — jangan tampilkan Ibu Dimas berbalon di Balai RT (Bab 7) atau di antara warga (Bab 2–9), sebab Bab 10 menyebut balonnya dua minggu tidak dilihat siapa-siapa.
+
+Masih terbuka sebelum suara dibuat: ketiga tautan sumber (F1–F3) belum pernah dibuka langsung karena diblokir jaringan sesi. Isinya cocok dengan ringkasan abstrak di hasil pencarian, dan rumusan naskah sudah aman.
+
+Dicek: skrip hitung ulang (84 kalimat, 89–171 huruf, semua cue ada dan berurutan, jeda ≤ 4,2 dtk), baca penuh ucapan 12 bab, diff draf 1 → draf 2 termasuk baris LAYAR, silang HARI dan prop antar-bab.
