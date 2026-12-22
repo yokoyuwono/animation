@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:36:30+00:00",
+ "updated": "2026-12-22T05:35:59+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "done",
-   "task": "Aset Baca Pikiran disetujui pemilik",
+   "state": "working",
+   "task": "Animasi Baca Pikiran Bab 1-4",
    "video": "baca-pikiran",
-   "progress": null,
-   "since": "2026-12-22T02:31:36+00:00"
+   "progress": 0.1,
+   "since": "2026-12-22T05:35:59+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -46,9 +46,9 @@
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "suara",
-   "note": "VO Gemini Charon semua bab jadi, menunggu persetujuan pemilik sebelum animasi",
-   "since": "2026-12-22T04:36:30+00:00"
+   "stage": "animasi",
+   "note": "Naskah & VO disetujui pemilik; Vino menganimasikan Bab 1-4 dulu",
+   "since": "2026-12-22T05:35:59+00:00"
   },
   {
    "id": "tanpa-nyamuk",
@@ -185,16 +185,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-10T03:08:27+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang B ulang: hook Bab 1 tanpa-nyamuk"
-  },
-  {
-   "t": "2026-12-10T03:11:28+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang B ulang LULUS: hook 9/10 · 8/10, 3 saran"
-  },
   {
    "t": "2026-12-10T03:11:28+00:00",
    "agent": "checker-reviewer",
@@ -384,6 +374,16 @@
    "t": "2026-12-22T04:36:30+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: suara — VO Gemini Charon semua bab jadi, menunggu persetujuan pemilik sebelum animasi"
+  },
+  {
+   "t": "2026-12-22T05:35:59+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: animasi — Naskah & VO disetujui pemilik; Vino menganimasikan Bab 1-4 dulu"
+  },
+  {
+   "t": "2026-12-22T05:35:59+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Animasi Baca Pikiran Bab 1-4"
   }
  ]
 }

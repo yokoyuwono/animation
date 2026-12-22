@@ -1,5 +1,5 @@
 # Konsep: Andaikan Semua Orang Bisa Baca Pikiran
-Status: ide dan aset art disetujui pemilik (22 Des 2026). Tahap sekarang: naskah.
+Status: ide, aset, naskah draf 3, dan VO Gemini Charon disetujui pemilik (22 Des 2026). Tahap sekarang: animasi.
 Suara: Gemini Charon. Pola disetujui pemilik: cerita pakai kalimat panjang, punchline dan isi balon pakai kalimat pendek.
 
 **Penonton:** 13–24 tahun (SMP–kuliah). Permintaan pemilik: aset DAN narasi harus lucu dan dekat dengan usia ini.
