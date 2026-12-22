@@ -1,7 +1,7 @@
-# Andaikan Semua Orang Bisa Baca Pikiran — skema (draf 2, perbaikan Gerbang A)
+# Andaikan Semua Orang Bisa Baca Pikiran — skema (draf 3, pola lisan Gemini Charon)
 
-**Format:** seri "Andaikan", gaya peta + adegan dekat, HD (`hd: true`, `pikiran: true`), **±8,1 menit, 12 bab**; **9 short** (Bab 3–11, ±44–55 dtk).
-`chapterCards: false`, `vSwap: true`, `bigTags: true`, `sfx: true`. Suara: **xAI Leo**, kalimat utuh 89–169 huruf ucapan (rata-rata 127).
+**Format:** seri "Andaikan", gaya peta + adegan dekat, HD (`hd: true`, `pikiran: true`), **±8,5 menit, 12 bab**; **9 short** (Bab 3–11, ±49–59 dtk).
+`chapterCards: false`, `vSwap: true`, `bigTags: true`, `sfx: true`. Suara: **Gemini Charon** (1,2×): cerita = kalimat panjang mengalir, punchline dan isi balon = kalimat pendek berdiri sendiri (59–156 huruf ucapan per baris, rata-rata 116).
 Naskah: `baca-pikiran.naskah.md` · riset: `baca-pikiran.riset.md` · konsep: `baca-pikiran.konsep.md`.
 
 **Penonton:** 13–24 tahun. **Mesin lucu:** ucapan (kotak krem) lalu isi kepala (awan ungu) yang membocorkannya. Narator bercerita geli, tidak menggurui.
@@ -19,26 +19,26 @@ Naskah: `baca-pikiran.naskah.md` · riset: `baca-pikiran.riset.md` · konsep: `b
 |---|---|---|---|---|
 | 1 Hook *(bukan short)* | Balon Dimas terbaca di ±2 dtk; bohong tamat tapi sekampung berhelm foil; pertanyaan pengikat | Kelas → gang → peta | balon JANTUNG TOLONG DIAM, stiker KETAHUAN, HARI 1 → 7, `bigHook` | 17 dtk |
 | 2 Kampung Sukajujur *(bukan short)* | Perkenalan, 4 penghapus, "rahasia besar" Oyen, bunyi pop | Peta → kelas → gang → gapura | balon muncul berantai, BALON Oyen: IKAN | 37 dtk |
-| 3 Satu kata: hai | "Hai" vs konser di dada; 3 x 3 = SALSA; balon Salsa tak terbaca Dimas | Peta → kelas → gang | sapuan A/B, balon getar & bocor | 43 dtk |
-| 4 Ulangan dadakan | Menyontek massal, semua salah; Pak Guru ikut bingung | Kelas | balon X = 7 menular, kertas 40 berjatuhan | 39 dtk |
-| 5 Aku ikut aja | Untung pertama: alasan habis, tugas selesai (F1); balon Salsa "2 x 2 = 4" | Peta → kelas | YANG IKUT: NAMANYA, kartu 77 mahasiswa | 47 dtk |
-| 6 Besok itu konsep | Utang ketahuan, gorengan "baru matang" juga ketahuan | Peta → warung | gerak beku, UTANG KE-9, KEMARIN, BUKAN IKAN | 44 dtk |
-| 7 Rapat paling cepat | Soto atau bakso; semua ingin pulang; KEASINAN melukai Bu Wati | Peta → balai RT | balon PULANG berantai, musik mengecil, 7 MENIT | 45 dtk |
-| 8 Jangan dipikirkan | Bebek pakai sepatu, beruang putih (F2), helm foil, kresek, kursus | Peta → gang → lapangan | balon memenuhi layar, spanduk, balon kosong jadi hati | 37 dtk |
-| 9 Kampung paling sepi | Salah paham "sudah tua, ya" (pohon vs Pak RT); semua sembunyi; Dimas merasa dibenci; Oyen santai | Peta redup → warung → kelas → gang | warga menghilang, TERNYATA SEPI | 38 dtk |
-| 10 Sudah makan belum | Dua minggu Dimas menjawab tanpa menoleh; malam itu terlalu sepi, dia menoleh: "Ibu kangen ngobrol"; bohong demi menemani | Peta malam → ruang makan | wajah haru, SUDAH DUA PIRING, BESOK LAGI, YA, tanpa stiker | 47 dtk |
-| 11 Selembar foil | Dimas bicara duluan; liking gap (F3); balon Salsa tumpah | Peta pagi → gang | PINDAH PLANET, PENGHAPUSNYA KOK EMPAT?, stempel DIUCAPKAN | 42 dtk |
-| 12 Penutup *(bukan short)* | Helm dilepas, balon hilang, jawaban hook, CTA, Oyen berubah | Peta ramai → warung → balai → gang | skor seri, kartu BUKAN DIBACA. DIUCAPKAN., IKAN GORENG | 49 dtk |
-| | | | **Total long** | **±8,1 menit** (66 kalimat, 8.418 huruf) |
+| 3 Satu kata: hai | "Hai" vs konser di dada; 3 x 3 = SALSA; balon Salsa tak terbaca Dimas | Peta → kelas → gang | sapuan A/B, balon getar & bocor | 45 dtk |
+| 4 Ulangan dadakan | Menyontek massal, semua salah; Pak Guru ikut bingung | Kelas | balon X = 7 menular, kertas 40 berjatuhan | 41 dtk |
+| 5 Aku ikut aja | Untung pertama: alasan habis, tugas selesai (F1); balon Salsa "2 x 2 = 4" | Peta → kelas | YANG IKUT: NAMANYA, kartu 77 mahasiswa | 48 dtk |
+| 6 Besok itu konsep | Utang ketahuan, gorengan "baru matang" juga ketahuan; semua senang kecuali Oyen | Peta → warung | gerak beku, UTANG KE-9, KEMARIN, BUKAN IKAN | 42 dtk |
+| 7 Rapat paling cepat | Soto atau bakso; semua ingin pulang; KEASINAN melukai Bu Wati | Peta → balai RT | balon PULANG berantai, musik mengecil, 7 MENIT | 48 dtk |
+| 8 Jangan dipikirkan | Bebek pakai sepatu, beruang putih (F2), helm foil, kresek, kursus | Peta → gang → lapangan | balon memenuhi layar, spanduk, balon kosong jadi hati | 40 dtk |
+| 9 Kampung paling sepi | Salah paham "sudah tua, ya" (pohon vs Pak RT); semua sembunyi; Dimas merasa dibenci; Oyen santai | Peta redup → warung → kelas → gang | warga menghilang, TERNYATA SEPI | 40 dtk |
+| 10 Sudah makan belum | Dua minggu Dimas menjawab tanpa menoleh; malam itu terlalu sepi, dia menoleh: "Ibu kangen ngobrol"; bohong demi menemani | Peta malam → ruang makan | wajah haru, SUDAH DUA PIRING, BESOK LAGI, YA, tanpa stiker | 50 dtk |
+| 11 Selembar foil | Dimas bicara duluan; liking gap (F3); balon Salsa tumpah | Peta pagi → gang | PINDAH PLANET, PENGHAPUSNYA KOK EMPAT?, stempel DIUCAPKAN | 48 dtk |
+| 12 Penutup *(bukan short)* | Helm dilepas, balon hilang, jawaban hook, CTA, Oyen berubah | Peta ramai → warung → balai → gang | skor seri, kartu BUKAN DIBACA. DIUCAPKAN., IKAN GORENG | 52 dtk |
+| | | | **Total long** | **±8,5 menit** (65 baris, 7.562 huruf) |
 
-**Short (±dtk):** Bab 3 (52) · 4 (47) · 5 (54) · 6 (52) · 7 (53) · 8 (44) · 9 (46) · 10 (55) · 11 (51). Short Bab 11 menanam soal penghapus dan "pikiran bisa dibaca" di pembukanya sendiri.
+**Short (±dtk):** Bab 3 (55) · 4 (50) · 5 (58) · 6 (51) · 7 (56) · 8 (49) · 9 (49) · 10 (59) · 11 (59). Short Bab 11 menanam soal penghapus dan "pikiran bisa dibaca" di pembukanya sendiri.
 
 **Keputusan Rina**
-1. Hook ±17 dtk (3 kalimat utuh, standar 10–15 dtk, kelonggaran untuk Leo). Balon pikiran terbaca di ±2 dtk. Tidak ada angka di hook; F1 disimpan untuk Bab 5.
+1. Hook ±17 dtk (perkiraan; rekaman versi sebelumnya 20,2 dtk). Baris 1 tetap; baris 2 dan 3 diringkas dan perlu direkam ulang. "Seminggu kemudian" dan pertanyaan "bohong atau sayang" dibantu gambar (jam HARI 1 → 7, chip). F1 disimpan untuk Bab 5.
 2. Kalimat khas menyatu dalam kalimat 3; Andi mengucapkannya lagi lewat kotak ucapan "Ayo kita lihat!".
 3. Bu Wati di Bab 7 memakai ekspresi `tenang` (cengir berkeringat) yang sudah disetujui + balon kosong; tidak perlu wajah baru. Bab 9 baris 1 memakai Pak Guru `foil` dengan balon bocor.
 4. Balon dan kotak di layar tidak pernah dibacakan otomatis. Yang diucapkan hanya baris narator.
-5. Setiap kalimat punya 3–4 cue; jeda antar-cue terpanjang ±4,2 dtk (perkiraan dari jumlah huruf).
+5. Setiap kalimat punya 3–4 cue; jeda antar-cue terpanjang ±4,5 dtk (perkiraan dari jumlah huruf).
 6. Oyen "ikan" muncul di Bab 1, 2, 6, 8, 9 lalu berubah di Bab 12, dengan variasi tiap kali.
 
 **Aset:** semua dari `renders/aset_baca-pikiran.png` dan `renders/cast_baca-pikiran.png`. Tiga aset baru opsional (penghapus, ikon bebek bersepatu, ikon beruang putih) ada di akhir naskah beserta penggantinya.
