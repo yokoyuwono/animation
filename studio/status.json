@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:55:05+00:00",
+ "updated": "2026-12-23T13:43:29+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -43,6 +43,13 @@
   }
  ],
  "videos": [
+  {
+   "id": "paylater-2",
+   "title": "paylater-2",
+   "stage": "animasi",
+   "note": "Versi baru: aset HD sedang dibuat",
+   "since": "2026-12-23T13:43:29+00:00"
+  },
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
@@ -192,11 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T07:34:52+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 1-9 dan 11 vertikal LULUS, sambungan long bersih; Bab 10 dan 12 PERBAIKI (3 wajib)"
-  },
   {
    "t": "2026-12-23T07:36:05+00:00",
    "agent": "visual-animasi",
@@ -391,6 +393,11 @@
    "t": "2026-12-23T12:55:05+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-d — Gerbang C & D lulus; menunggu pemilik memilih thumbnail & judul"
+  },
+  {
+   "t": "2026-12-23T13:43:29+00:00",
+   "agent": "sutradara",
+   "msg": "paylater-2: animasi — Versi baru: aset HD sedang dibuat"
   }
  ]
 }
