@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T08:31:01+00:00",
+ "updated": "2026-12-23T08:58:50+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Perbaikan Bab 6 & 9, lalu 16:9 Bab 1-6",
+   "state": "waiting",
+   "task": "16:9 Bab 1-6 jadi, menunggu cek",
    "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-23T08:31:01+00:00"
+   "since": "2026-12-23T08:58:50+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "animasi",
-   "note": "Vertikal disetujui; 2 perbaikan alur (Bab 6, 9), lalu versi 16:9",
-   "since": "2026-12-23T08:30:49+00:00"
+   "stage": "gerbang-b",
+   "note": "16:9 Bab 1-6 siap dicek; vertikal Bab 6 & 9 diperbarui",
+   "since": "2026-12-23T08:58:50+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,16 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T03:43:19+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang B Bab 3 vertikal LULUS (long 8,5, short 8,5)"
-  },
-  {
-   "t": "2026-12-23T03:43:19+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 3 vertikal LULUS (8,5, 7 saran); Bab 2 masih PERBAIKI; 16:9 Bab 3 belum"
-  },
   {
    "t": "2026-12-23T03:44:08+00:00",
    "agent": "visual-animasi",
@@ -391,6 +381,16 @@
    "t": "2026-12-23T08:31:01+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Perbaikan Bab 6 & 9, lalu 16:9 Bab 1-6"
+  },
+  {
+   "t": "2026-12-23T08:58:50+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: 16:9 Bab 1-6 jadi, menunggu cek"
+  },
+  {
+   "t": "2026-12-23T08:58:50+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — 16:9 Bab 1-6 siap dicek; vertikal Bab 6 & 9 diperbarui"
   }
  ]
 }
