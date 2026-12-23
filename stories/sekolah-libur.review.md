@@ -577,3 +577,38 @@ Belum dicek: suara dengan telinga manusia; perubahan mesin (`x` pada teks kata k
 
 Dicek: 4 PNG di ukuran penuh dan 200 px; publish.md dibandingkan dengan naskah, riset.md, long preview 16:9, dan 9 short preview.
 Belum dicek: timestamp dan nama berkas pada render final 1080p (Gerbang C); sumber F1–F5 di halaman aslinya; hasil gambar Nano Banana.
+
+## Gerbang C — render final 1080p (commit 39a4c7d) — 2026-12-23 — LULUS
+
+| Berkas | Hasil | Skor | Durasi |
+|---|---|---|---|
+| `sekolah-libur_long_16x9.mp4` | LULUS | 10/10 | 562,40 dtk |
+| `sekolah-libur_long_9x16.mp4` | LULUS | 10/10 | 562,63 dtk |
+| short Bab 3 / 4 / 5 | LULUS | 10/10 | 55,17 / 52,73 / 55,30 dtk |
+| short Bab 6 / 7 / 8 | LULUS | 10/10 | 49,33 / 56,40 / 51,63 dtk |
+| short Bab 9 / 10 | LULUS | 10/10 | 59,87 / 53,70 dtk |
+| short Bab 11 | LULUS | 9/10 | 72,03 dtk |
+
+**Temuan WAJIB:** tidak ada.
+
+**Pemeriksaan**
+- Teknis: semua 1080p, 30 fps, H.264 + AAC, di bawah 100 MB. Keras −14,0 sampai −14,1 LUFS, puncak −1,5 sampai −1,7 dBFS.
+- Isi: jumlah bingkai sama dengan versi lulus (Bab 5 lebih 1 bingkai). Suara selaras 0 md; selisih gambar hanya gerak kecil kamera/tokoh.
+  Kecuali musik penutup 16:9 setelah hening 551,9 dtk: bergeser ±0,18 dtk dari pratinjau. Efek dan gambar tetap tepat, jadi bukan temuan.
+- Sambungan: 11 sambungan bab dan 3 titik potong per long bersih, tanpa bingkai hitam, dobel, atau kilat. Kandidat kilat (16:9 208,9; Bab 3 7,6 dan 20,3; Bab 6 47,5) = guncangan kamera.
+- Hitam: long hanya di akhir (16:9 560,5; 9:16 560,8 dtk); short hanya bingkai terakhir.
+- Hening >1,5 dtk: hanya 550,3–551,9 (16:9) dan 550,5–552,1 (9:16), jeda sebelum punchline "KAPAN LIBUR?", sama dengan pratinjau lulus; lalu penutup.
+- Piksel tajam: tiap piksel 720p menjadi blok 2x2 bersih. Tidak ada `[draf]` di bingkai per 15 dtk.
+- Skor akhir 5 : 5 SERI di kedua long. Bab 12 16:9 530–536 dtk: kaki Andi utuh, label ANDI terbaca, TUTUP TEKO tidak menutupi Andi.
+- VO: 79 kalimat di cerita sama persis dengan `lines.json` dan semua ada di `manifest.json`. `vo-lines --changed` tetap melaporkan 79 karena `vo-text.json` belum pernah disimpan (saran 1).
+- `publish.md`: 12 timestamp cocok dengan awal bab di 16:9 final (selisih ≤0,5 dtk); nama 10 video ada di disk. Empat perbaikan Kara (c8d9200) benar; lengan Raka tidak lagi menyentuh VS.
+
+**Short Bab 11 (72 dtk):** cocok untuk ketiganya, tidak perlu dipotong. Batas Shorts 3 menit; Reels sampai 3 menit masih direkomendasikan ke bukan pengikut; TikTok menerima video lebih panjang.
+Angka ini dari panduan pihak ketiga (Hootsuite, Buffer), bukan halaman resmi. Risikonya hanya retensi: ini short terpanjang, jadi jangan dipakai sebagai unggahan pertama.
+
+**Saran**
+1. [SARAN] Jalankan `node tools/vo-lines.js stories/sekolah-libur.js --save` agar revisi berikutnya tidak menganggap semua suara perlu dibuat ulang. Belum diuji.
+2. [SARAN] `publish.md` belum menyebut `sekolah-libur_long_9x16.mp4`. Tambahkan satu baris tujuannya; dengan 9:22 menit berkas ini terlalu panjang untuk Shorts.
+
+Dicek: 11 berkas final (probe, keras, hitam, hening, banding dengan versi lulus), lembar bingkai sambungan/titik potong/per 15 dtk/awal-akhir short, potongan piksel, publish.md, 2 thumbnail ilustrasi.
+Belum dicek: suara dengan telinga manusia; seluruh bingkai satu per satu; batas durasi di halaman resmi platform; unggahan nyata.
