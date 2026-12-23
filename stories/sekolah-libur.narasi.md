@@ -84,7 +84,7 @@ Malamnya Raka menatap kalender yang isinya Minggu semua, dan untuk pertama kali 
 
 Bulan kedua, waktu orang-orang lupa hari, tinggal rumah Naya yang jadwalnya masih jalan sampai ke menitnya.
 
-Di jadwal Naya, jam lima dibangunkan Jago, lalu belajar, belajar lagi, lalu istirahat lima menit sambil merasa bersalah.
+Jam istirahatnya cuma lima menit, itu pun sambil merasa bersalah.
 
 Waktu diabsen, Dodo teriak "hadir", Jago menjawab paling keras, dan boneka beruang diam saja. Murid teladan.
 

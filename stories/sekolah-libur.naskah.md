@@ -134,8 +134,8 @@
    LAYAR: «Sekolahnya» papan SEKOLAH NAYA jatuh ke tempatnya (`stamp`), label LIBUR 1 TAHUN, foto dinding tertutup papan | «sekolah sendiri» Naya `papan_senang` di samping papan, label NAYA, 16 | «Muridnya tiga» TEKS: MURID: 3, kamera masih di Naya | «manusia» kamera geser melewati Jago dan boneka beruang, berhenti di Dodo `hadir`
 *(jembatan)* Bulan kedua, waktu orang-orang lupa hari, tinggal rumah Naya yang jadwalnya masih jalan sampai ke menitnya.
    LAYAR: «Bulan kedua» peta, jam BULAN 2, warga berjalan tak tentu (`roam`) | «rumah Naya» zoom ke rumah Naya | «jadwalnya» zoom papan JADWAL NAYA | «menitnya» jam dinding berdetak (`tick`)
-1. Di jadwal Naya, jam lima dibangunkan Jago, lalu belajar, belajar lagi, lalu istirahat lima menit sambil merasa bersalah.
-   LAYAR: «Di jadwal» papan JADWAL NAYA, baris 05 BANGUN menyala, Jago `kokok` | «belajar» baris 07 dan 09 menyala bergantian | «istirahat» baris REHAT 5 MENIT, Naya duduk satu detik | «bersalah» Naya `panik` berdiri lagi
+1. Jam istirahatnya cuma lima menit, itu pun sambil merasa bersalah.
+   LAYAR: «istirahatnya» papan JADWAL NAYA penuh kata BELAJAR, sorotan jatuh ke baris REHAT 5 MENIT | «lima menit» Naya duduk satu detik | «bersalah» Naya `panik` berdiri lagi
 2. Waktu diabsen, Dodo teriak "hadir", Jago menjawab paling keras, dan boneka beruang diam saja. Murid teladan.
    LAYAR: «diabsen» Naya `papan`, KOTAK Naya: Absen dulu. | «hadir» Dodo `duduk_angkat`, KOTAK Dodo: HADIR! | «Jago» Jago `kokok`, layar bergetar | «boneka» zoom boneka beruang, hening | «Murid teladan» TEKS: MURID TELADAN (`success`)
 3. Dodo belajar berhitung pakai kokok Jago, jadi waktu ditanya tujuh kali tiga, jawabannya mantap. "Dua puluh satu kokok."

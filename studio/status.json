@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T08:16:50+00:00",
+ "updated": "2026-12-23T08:30:49+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "gerbang-b",
-   "note": "Bab 1-12 + long utuh vertikal LULUS (9/10), menunggu persetujuan pemilik",
-   "since": "2026-12-23T08:16:50+00:00"
+   "stage": "animasi",
+   "note": "Vertikal disetujui; 2 perbaikan alur (Bab 6, 9), lalu versi 16:9",
+   "since": "2026-12-23T08:30:49+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,11 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T03:40:34+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 3 vertikal jadi (long + short), menunggu cek Cakra; Bab 2 masih PERBAIKI; 16:9 Bab 3 belum"
-  },
   {
    "t": "2026-12-23T03:41:18+00:00",
    "agent": "checker-reviewer",
@@ -391,6 +386,11 @@
    "t": "2026-12-23T08:16:50+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 1-12 + long utuh vertikal LULUS (9/10), menunggu persetujuan pemilik"
+  },
+  {
+   "t": "2026-12-23T08:30:49+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: animasi — Vertikal disetujui; 2 perbaikan alur (Bab 6, 9), lalu versi 16:9"
   }
  ]
 }
