@@ -35,10 +35,11 @@ function cueTimes(st) {   // waktu (ms, relatif awal langkah) tiap cue visual
 // STORY.kataCue (paylater-2): cue dijangkar ke kata; tanpa rekaman memakai tempo perkiraan yang sama dengan mesin (msKata di src/engine.js).
 if (STORY.pikiran || STORY.sekolah || STORY.kataCue) {
   const man = fs.existsSync(`${STORY.audioDir}/manifest.json`) ? JSON.parse(fs.readFileSync(`${STORY.audioDir}/manifest.json`, 'utf8')) : {};
-  const berat = t => [...t].reduce((n, c) => n + (/[.?!]/.test(c) ? 5 : c === ',' ? 3 : 1), 0); let kal = '';
-  const ms = q => { if (!STORY.kataCue) return q.ms ?? 0; if (!q.at) return q.geser || 0; const i = kal.indexOf(q.at.toLowerCase()); if (i < 0) console.log('  KATA TIDAK ADA:', q.at, '|', kal.slice(0, 50)); return berat(kal.slice(0, Math.max(0, i))) / berat(kal.replace(/[.?!"]+$/, '')) * (lama - 320) + (q.geser || 0); };
+  const berat = t => [...t].reduce((n, c) => n + (/[.?!]/.test(c) ? 5 : c === ',' ? 3 : 1), 0); let kal = '', J = null;
+  const ms = q => { if (!STORY.kataCue) return q.ms ?? 0; if (!q.at) return q.geser || 0; const i = kal.indexOf(q.at.toLowerCase()); if (i < 0) console.log('  KATA TIDAK ADA:', q.at, '|', kal.slice(0, 50)); if (J) return ukur(i) + (q.geser || 0); return berat(kal.slice(0, Math.max(0, i))) / berat(kal.replace(/[.?!"]+$/, '')) * (lama - 320) + (q.geser || 0); };
+  const ukur = i => { const b = J.findIndex(([n]) => n > i); if (b < 0) return J[J.length - 1][1]; if (!b) return J[0][1]; const [a, x] = J[b - 1], [c, y] = J[b]; return x + (y - x) * (i - a) / Math.max(1, c - a); };
   let lama = 0;
-  const V = [...CUE_VIS, 'pikir', 'ucap', 'stiker', 'dongak', 'latar', 'sisi', 'skorMini', 'hujanKertas', 'kilat', 'siluet', 'sorak', 'konfeti', 'gerak', 'lempar', 'airMata', 'hadap'].filter(k => k !== 'hadap');
+  const V = [...CUE_VIS, 'pikir', 'ucap', 'stiker', 'dongak', 'latar', 'sisi', 'skorMini', 'hujanKertas', 'kilat', 'siluet', 'sorak', 'konfeti', 'gerak', 'lempar', 'airMata', 'gambar', 'hadap'].filter(k => k !== 'hadap');
   const vis = q => V.some(k => k in q) && !q.hapus && !('kw' in q && !q.kw);
   for (const ch of STORY.chapters) for (const mode of (ch.scenes.some(s => s.only === 'short') || ch.scenes.some(s => (s.steps || []).some(x => x.only === 'short')) ? ['long', 'short'] : ['long'])) {
     const ev = []; let t = 0, vo = 0, n = 0; lama = 0;
@@ -46,8 +47,8 @@ if (STORY.pikiran || STORY.sekolah || STORY.kataCue) {
     const jalan = st => {   // -> lama langkah (ms)
       if (st.only && st.only !== mode) return 0;
       if (st.together) return Math.max(0, ...st.together.map(jalan));
-      if (st.caption) { n++; vo = t; kal = st.speak.toLowerCase(); lama = man[st.vo] !== undefined ? man[st.vo] * 1000 + (STORY.kataCue ? 320 : 120) : kal.length * (STORY.tempo || 59) + 320; cues(st, 0); return Array.isArray(st.potong) ? ms({ at: st.potong[0], geser: st.potong[1] }) : st.potong ?? lama; }
-      if (st.lanjut) { const off = t - vo; cues(st, off); return Math.max(0, (st.potong ?? lama) - off); }
+      if (st.caption) { n++; vo = t; kal = st.speak.toLowerCase(); J = man[st.vo] !== undefined && Array.isArray((STORY.waktuKata || {})[st.vo]) ? STORY.waktuKata[st.vo] : null; lama = man[st.vo] !== undefined ? man[st.vo] * 1000 + (STORY.kataCue ? 320 : 120) : kal.length * (STORY.tempo || 59) + 320; cues(st, 0); return Array.isArray(st.potong) ? ms({ at: st.potong[0], geser: st.potong[1] }) : st.potong ?? lama; }
+      if (st.lanjut) { const off = t - vo; cues(st, off); return Math.max(0, (Array.isArray(st.potong) ? ms({ at: st.potong[0], geser: st.potong[1] }) : st.potong ?? lama) - off); }
       if (vis(st)) ev.push([t, Object.keys(st).find(k => V.includes(k))]);
       return st.wait ?? (st.camera || st.bigHook ? st.dur ?? 700 : 0);
     };
