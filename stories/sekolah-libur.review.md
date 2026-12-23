@@ -370,3 +370,40 @@ Belum dicek: suara dengan telinga; 16:9; perubahan mesin terhadap video lama.
 
 Dicek: 12 video dari commit fdf7f0c per 0,5 dtk (Bab 4–6 hanya bagian yang berubah), tampilan 390 px di momen penting, layar beku, layar hitam, volume, sinkron VO, dan teks LAYAR naskah.
 Belum dicek: 16:9, suara dengan telinga manusia, perubahan mesin (`tipis`, `warna`, `sisi: null`) pada video lama, sumber BPS dan Bank Dunia di halaman aslinya.
+
+## Gerbang B — Bab 9 cek ulang, Bab 10–12 vertikal, sambungan long 1–12 (commit 06185ad) — 2026-12-23 — PERBAIKI (3 wajib: Bab 10 dan 12)
+
+| Video | Hasil | Skor | Hook short |
+|---|---|---|---|
+| Bab 9 long / short | LULUS / LULUS | 9 / 9 | 8,5 (tadinya 7,5) |
+| Bab 10 long / short | PERBAIKI / PERBAIKI | 8 / 8,5 | 8,5 |
+| Bab 11 long / short | LULUS / LULUS | 9 / 9 | 9 |
+| Bab 12 long | PERBAIKI | 8,5 | – |
+| Sambungan long 1–12 | LULUS | – | – |
+
+**A. Dua WAJIB Bab 9: beres**
+- Hook short: sampai ±3,3 hanya gantungan; Raka berseragam muncul bersama «SERAGAM LENGKAP» (±3,5). Dodo kembali ke pose biasa di «padahal».
+- Puncak Bimo (long dan short): kedua anak utuh, perubahan Raka menjadi haru terlihat, kaki lepas dari atap pangkalan, balon utuh.
+
+**B. Pemeriksaan khusus**
+- UNICEF: "87%", "INGIN SEGERA KEMBALI", "U-REPORT UNICEF INDONESIA, JUNI 2020" sama dengan naskah, terbaca di 390 px, kartu utuh, tanpa stiker.
+- Pak Jaya dengan peluit: palet, garis tepi, dan gaya serasi. Sudut kamera Bab 11 cermin Bab 2 (lapangan, lonceng, jarak, gerak mundur sama).
+- Bagian haru Bab 11–12: hormat, tanpa stiker lucu; Bab 11 tanpa skor.
+- Bab 12: kartu pesan, pilihan 1 MINGGU / 1 BULAN / 1 TAHUN, TULIS ANGKANYA, KAPAN LIBUR?, 5:5 SERI, lalu layar hitam dan hening ±2 dtk: lengkap.
+
+**C. Sambungan long 1–12** (direkam bersambung dalam 4 bagian yang bertumpang satu bab, jadi ke-11 sambungan terliput)
+- Skor runtut: 0:1, 0:2, 1:2, 2:2, 2:3, 3:3, 4:3, 5:3, 5:4, lalu papan besar 5:4 dan 5:5 SERI.
+- Tidak ada bingkai hitam di sambungan; hitam hanya di penutup Bab 12. Bingkai pembuka tiap rekaman uji juga hitam, itu dari alat rekam.
+
+**Temuan**
+1. [WAJIB] Bab 10 long, 3,95–6,1: Naya sudah tampak utuh dan panik di pagar ±2 dtk sebelum "memanjat" (±6,0), jadi kejutannya bocor; naskah meminta ia terlihat di «memanjat». → Adegan `gerbang_lama` di jembatan: `awalKam([[22, 90, 3], [21.5, 88, 1.9]])`; `pada(3760, cam([22, 88, 3.2], [21.5, 86.5, 2], 700))`; pindahkan kamera melebar dari `pada(5360)` ke `pada(5620)` dengan dur 300. Nilai pertama tiap pasangan (16:9) belum diuji. Sudah diuji di 9:16: Raka utuh selama memanjat, Naya baru masuk saat kamera melebar. Rambut Raka menyentuh label BULAN 9 sebentar, muka bebas.
+2. [WAJIB] Bab 10, balon "Aku cuma lewat." (long ±40,9–43,2; short ±41,4–43,7): ekornya menunjuk siswi di belakang, jadi punchline bab terbaca diucapkan orang yang salah. → `dy: -120` menjadi `dy: 0`, dan kamera 9:16 di `pada(6640)` dari `[101, 97, 1.12]` ke `[111, 92, 1.8]`. Sudah diuji di long: Bimo besar di tengah dan ekor tepat di atas kepalanya. Akibat samping: balon menutup mulut siswi, dan ±0,9 dtk saat kamera melebar ia menutup muka barisan belakang. Karena itu majukan `buang('bimo')` ke sebelum `cam([97, 96, 1.8], …)` (bagian ini belum diuji). Jangan hanya mengubah `dy` (balon menutup muka) atau menambah label BIMO (menutup muka siswi); keduanya sudah dicoba. Short memakai kode yang sama, belum direkam ulang.
+3. [WAJIB] Bab 12 long, ±26,9–28,8: badan Mang Ujang terpotong, hanya kakinya menggantung di tepi atas selama TIDAK SEMPAT MENATAP. → Di `pada(1400)` ganti `jadi('ujang', 'sl_ujang_senang')` dengan `{ hide: 'ujang', dur: 100 }`. Sudah diuji: layar tinggal piring dan satu cilok.
+4. [SARAN] Bab 11, LIMA KEPALA (long 21,5–24,3; short 22–25): kepala tidak sejajar jendela, tampak berdiri di luar. → x `[19.6, 31.7, 43.8, 55.9, 68]`, kamera 9:16 `[43.8, 56, 1]`. Sudah diuji di long: tiap kepala tepat di satu jendela, kelimanya utuh.
+5. [SARAN] Bab 12, 26,3–26,7: HABIS! menutup topi Mang Ujang. → y 0.17 menjadi 0.125 (sudah diuji: topi bebas).
+6. [SARAN] Bab 12, 39,5–40,3: lengan kanan seragam terpotong tepi layar. → Kurangi zoom sedikit (belum diuji).
+7. [SARAN] Bab 10, 22–23: label BULAN 9 menutup sebagian tulisan papan "…TAHUN DEPAN". → Hapus `clock` di adegan itu (belum diuji).
+8. [SARAN] Bab 11, TIUP PELUIT (long 26–27): peluit belum tampak di dada, padahal naskah menyebutnya. → Tampilkan talinya sejak awal (belum diuji).
+
+Dicek: 7 video hasil render (lembar 0,5 dtk, bingkai rapat di momen penting, 390 px), layar beku (terlama 0,6 dtk selain kartu pesan 2,3 dtk), layar hitam, −14,0/−14,1 LUFS dan puncak −1,4 s.d. −1,8 dBFS, narasi rata-rata 13,7–27 dB di atas efek, dan rekaman sambungan. Usulan diuji di salinan terpisah.
+Belum dicek: suara dengan telinga manusia (termasuk di sambungan), 16:9 Bab 3 ke atas, berkas long gabungan hasil render (belum ada), perubahan mesin pada video lama, sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
