@@ -47,6 +47,30 @@ Varian twist (kanan diganti):
 Right character: smiling Indonesian grandmother in a grey hijab and purple clothes, hugging two grandchildren, an old radio beside them, warm happy expression. Right title: "KELUARGA NGOBROL" (yellow).
 ```
 
+## 4) Sekolah libur setahun
+Pilih satu prompt. Unggah juga `renders/cast_sekolah-libur.png` (tokoh) dan `renders/andi_ref_*.png` (Andi) sebagai referensi. Simpan hasilnya sebagai `renders/thumbnail_sekolah-libur_nanobanana.png` (1280×720).
+
+**A · Sorak vs demo (utama):**
+```
+Left title: "LIBUR" (bright yellow). Right title: "SETAHUN" (white).
+Left character: Raka, Indonesian teenage boy, 16, messy black bed-hair sticking up to one side, loose yellow t-shirt, red plaid sarong slung across his chest, cheering with both fists raised, eyes closed, huge open-mouth laugh.
+Right character: Bu Lastri, his mother, Indonesian woman, dark hair in a bun with a yellow hairpin, green floral house dress, yellow apron, crying comically with big blue tears, holding a big yellow protest sign with both hands. The sign says exactly: "AMBIL ANAK KAMI".
+Background: top-down pixel-art map of a small Indonesian town with a white-and-blue school, a padlocked gate, and a small food stall with a yellow-and-coral striped awning.
+Small yellow label near the bottom left: "HARI 1". Small red label at the bottom, just right of the divider: "BULAN 3".
+Keep the bottom right corner free of text. Closed fists only, no pointing fingers.
+```
+
+**B · Raka lawan dirinya sendiri (twist):** ganti tokoh kanan menjadi
+```
+Right character: the SAME boy Raka (same hair, same yellow t-shirt), sitting hugging his school uniform on a hanger tightly against his cheek: white shirt, navy vest, light blue tie. Big sparkling teary eyes, wobbly embarrassed smile.
+```
+
+**C · Dengan Andi (tokoh tetap channel):** tambahkan ke prompt A atau B
+```
+Between and slightly behind the two characters, smaller: Andi, Indonesian young man, early 20s, messy spiky black hair, round cyan aviator goggles pushed up on his forehead, long orange-and-red striped scarf, purple hoodie, exhausted face with sweat drops, both hands on his cheeks. The VS badge stays in front of him.
+```
+Tambahan bila perlu: `No real school names, emblems or badges. The school is fictional.`
+
 ## Konsep maskot tetap channel (lembar karakter, untuk dipilih)
 Lembar konsep pixel: `renders/maskot_konsep.png` (sumber `tools/maskot-konsep.html`). Prompt lembar karakter Nano Banana (rasio 16:9):
 ```

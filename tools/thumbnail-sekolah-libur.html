@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thumbnail · Andaikan Sekolah Libur Setahun</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>html, body { margin: 0; background: #111; } canvas { display: block; }</style>
+</head>
+<body>
+  <!--
+    Thumbnail formula: label sejajar di atas, wajah besar ekspresif, barisan benda, hasil di bawah.
+      #a -> TIM LIBUR (Raka senang) / TIM SEKOLAH (Bu Lastri menangis): murid sorak, ibu menyerah
+      #b -> twist: Raka yang sama, HARI 1 sorak / BULAN 3 kok malah kangen?
+    Wajah & benda: src/sprites-sekolah.js (tokoh yang sama dengan video).
+  -->
+  <div id="stage"></div>
+  <script src="../lib/phaser.min.js"></script>
+  <script src="../src/sprites.js"></script><script src="../src/sprites-map.js"></script><script src="../src/sprites-faces.js"></script>
+  <script src="../src/sprites-hd.js"></script><script src="../src/sprites-hd-peta.js"></script><script src="../src/sprites-hd-dekat.js"></script>
+  <script src="../src/sprites-nyamuk.js"></script><script src="../src/sprites-pikiran.js"></script><script src="../src/sprites-sekolah.js"></script>
+  <script>
+    const VAR = location.hash.slice(1) || 'a';
+    const FONT = '"Pixelify Sans", monospace', NUMFONT = '"Press Start 2P", monospace';
+    const GOLD = '#ffd23f', BIRU = '#8fd0ff', CORAL = '#ff8a78', W = '#ffffff', INK = '#1a1c2c';
+
+    class Thumb extends Phaser.Scene {
+      constructor() { super('thumb'); }
+      img(key, x, y, s, o = {}) { return this.add.image(x, y, key).setScale(s).setOrigin(0.5, o.oy ?? 1).setAngle(o.angle || 0).setFlipX(!!o.flip); }
+      side(x0, w, c1, c2) {                                   // latar bermotif diagonal
+        const g = this.add.graphics(); g.fillStyle(c1).fillRect(x0, 0, w, 720); g.fillStyle(c2);
+        const P = (x, y) => new Phaser.Geom.Point(Phaser.Math.Clamp(x, x0, x0 + w), y);
+        for (let y = 0; y < 720; y += 8) for (let k = -720; k < w; k += 64) { const a = P(x0 + k + 720 - y, y), b = P(x0 + k + 752 - y, y); if (b.x > a.x) g.fillRect(a.x, y, b.x - a.x, 8); }
+      }
+      label(parts, cx, cy, size, bg = 0x1a1c2c) {             // parts = [['TIM', '#fff'], ['LIBUR', GOLD]]
+        const texts = parts.map(([t, c]) => this.add.text(0, 0, t, { fontFamily: NUMFONT, fontSize: `${size}px`, color: c, stroke: INK, strokeThickness: Math.round(size / 6) }).setOrigin(0, 0.5));
+        const gap = size * 0.5, w = texts.reduce((s, t) => s + t.width, 0) + gap * (texts.length - 1), h = size * 1.5, g = this.add.graphics();
+        g.fillStyle(bg, 0.94).fillRoundedRect(cx - w / 2 - 20, cy - h / 2 - 6, w + 40, h + 12, 14);
+        g.lineStyle(6, 0xf4f4f4, 1).strokeRoundedRect(cx - w / 2 - 20, cy - h / 2 - 6, w + 40, h + 12, 14);
+        let x = cx - w / 2; texts.forEach(t => { t.setPosition(x, cy + 3).setDepth(2); x += t.width + gap; }); g.setDepth(1);
+      }
+      vsBadge(x, y) {
+        this.add.rectangle(x, y, 118, 118, 0xef7d57).setAngle(45).setStrokeStyle(10, 0x1a1c2c).setDepth(3);
+        this.add.rectangle(x, y, 92, 92).setAngle(45).setStrokeStyle(4, 0xffffff).setDepth(3);
+        this.add.text(x + 2, y + 2, 'VS', { fontFamily: FONT, fontSize: '56px', color: W, stroke: INK, strokeThickness: 10 }).setOrigin(0.5).setDepth(3);
+      }
+      tag(text, x, y, angle, bg, size, color) {
+        const t = this.add.text(x, y, text, { fontFamily: NUMFONT, fontSize: `${size}px`, color, padding: { x: 12, y: 12 } }).setOrigin(0.5).setAngle(angle).setDepth(5);
+        this.add.rectangle(x, y, t.width, t.height, bg).setAngle(angle).setStrokeStyle(7, 0x1a1c2c).setDepth(4);
+      }
+      create() {
+        buildTextures(this); buildMapTextures(this); buildFaceTextures(this); buildPetaHDTextures(this); buildDekatHDTextures(this); buildSekolahTextures(this);
+        this.side(0, 640, 0x3b1f5c, 0x4a2873);                // ungu: TIM LIBUR
+        this.side(640, 640, 0x0f5c5a, 0x147370);              // teal: TIM SEKOLAH
+        this.add.rectangle(640, 360, 12, 720, 0xf4f4f4);
+        const S = 10.2, y = 726;                               // wajah besar 44x56; label bawah di y 612 agar tidak tertutup angka durasi YouTube di pojok kanan
+        // label memakai Press Start 2P: huruf B di Pixelify Sans mirip G (LIBUR terbaca LIGUR)
+        this.label([['TIM', W], ['LIBUR', GOLD]], 318, 58, 50); this.label([['TIM', W], ['SEKOLAH', BIRU]], 962, 58, 50);
+        this.img('sl_raka_face_senang', 318, y, S);
+        if (VAR === 'a') {
+          this.img('sl_jam_weker_rusak_hd', 78, 300, 3.2, { angle: -8 });
+          this.img('sl_bantal_hd', 560, 236, 4, { angle: 10 });
+          this.img('sl_buku_pr_hd', 1206, 290, 3.1, { angle: 8 });
+          this.img('sl_buku_tumpuk_hd', 712, 566, 2);
+          this.img('sl_lastri_face_nangis', 965, y, S);
+          this.label([['BANGUN', W], ['SIANG', GOLD]], 316, 612, 42); this.label([['IBU', W], ['MENYERAH', CORAL]], 964, 612, 42);
+        } else {
+          this.img('sl_jam_weker_rusak_hd', 562, 250, 3.2, { angle: 6 });
+          this.img('sl_seragam_gantung_hd', 1196, 440, 5.6, { angle: 6 });
+          this.img('sl_raka_face_haru', 950, y, S);
+          this.tag('HARI 1', 116, 160, -8, 0xffd23f, 30, INK); this.tag('BULAN 3', 1142, 158, 6, 0xe43b44, 30, W);
+          this.label([['SORAK!', GOLD]], 318, 612, 54); this.label([['KOK', W], ['KANGEN?', CORAL]], 962, 612, 46);
+        }
+        this.vsBadge(640, 420);
+      }
+    }
+    Promise.all([document.fonts.load('700 40px "Pixelify Sans"'), document.fonts.load('40px "Press Start 2P"')]).then(() => {
+      window.game = new Phaser.Game({ type: Phaser.CANVAS, parent: 'stage', width: 1280, height: 720, pixelArt: true, backgroundColor: '#000', scene: [Thumb], render: { preserveDrawingBuffer: true } });
+      setTimeout(() => { window.READY = true; }, 2500);
+    });
+  </script>
+</body>
+</html>
