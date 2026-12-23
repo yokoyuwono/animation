@@ -256,6 +256,11 @@ function slRakit(key, pose = 'diam', ex, o = {}) {            // -> grid sel (le
     for (const [q, U, g, s] of [[P.kL, A, 1, -1], [P.kR, B, 0, 1]]) slLapis(G, T => { const c = g ? hdDark(CP, 0.2) : CP; T.batang(CX + s * 3, hy0, U[0][0], U[0][1], 5, c); T.batang(U[0][0], U[0][1], U[2][0], U[2][1], 4, c); alas(T, U[2][0], U[2][1], q[2], g); });
     slLapis(G, T => { for (const [U, s] of [[A, -1], [B, 1]]) { T.batang(CX + s * 3, hy0 + 1, U[0][0], U[0][1], 7, L.B); T.batang(U[0][0], U[0][1], U[1][0], U[1][1], 7, L.B); } T.poly([[CX - h, hy0 - 2], [CX + h, hy0 - 2], B[0], B[1], [CX, hy0 + 4], A[1], A[0]], L.B); });
     G.line(CX - 1, hy0 + 1, CX - 2, hy0 + 4, hdDark(L.B, 0.2), 1); G.line(CX + 2, hy0, (CX + B[1][0]) / 2, (hy0 + B[1][1]) / 2, hdDark(L.B, 0.2), 1);
+  } else if (rok && P.rokDuduk) {                               // duduk menyamping: rok rebah di paha, menekuk di lutut, lalu jatuh ke betis ('b' = ujung bawah rok)
+    const yb = by - 4, pts = P.rokDuduk.map(q => q[1] === 'b' ? [CX + q[0], yb] : [CX + q[0], hy0 + q[1]]), my = Math.max(...pts.map(q => q[1]));
+    P.rokKaki.forEach((x, i) => slLapis(G, T => { if (my < by - 4) T.rect(CX + x - 1, my - 1, CX + x + 1, by - 3, i ? S : hdDark(S, 0.18)); alas(T, CX + x, by - 2, 'd', !i); }));
+    slLapis(G, T => T.poly(pts, (x, y) => (y >= my - 1 ? hdDark(L.B, 0.3) : L.B)));
+    G.line(CX + 1, hy0 + 1, CX + 6, hy0 + 1, hdDark(L.B, 0.17), 1); if (my - hy0 > 4) G.line(CX + 7, hy0 + 2, CX + 7, my - 2, hdDark(L.B, 0.17), 1);
   } else if (rok) {
     for (const [q, g] of [[P.kL, 1], [P.kR, 0]]) { const F = K(q[1]); slLapis(G, T => alas(T, F[0], q[2] === 'b' ? F[1] : by - 2, q[2], g)); }   // hanya alas kaki yang terlihat di bawah rok
     const [a, b] = P.rok, yb = by - 3;
