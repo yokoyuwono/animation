@@ -3,6 +3,7 @@
 
   python3 tools/r2.py put renders/a.mp4 [renders/shorts/b.mp4 ...]   -> unggah (dilewati bila ukuran & MD5 sama)
   python3 tools/r2.py ls [awalan]                                   -> daftar isi bucket
+  python3 tools/r2.py link [awalan]                                 -> link publik (siapa pun yang punya link bisa membuka)
 
 Nama objek = jalur file tanpa "renders/". Batas 300 MB per file (REST API).
 Kunci: network secret environment untuk api.cloudflare.com (disisipkan proxy, tidak ada di kode).
@@ -12,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ACC = os.environ.get('R2_ACCOUNT', '3cd730446f523e2a242904e564f6a0c7')
 BUCKET = os.environ.get('R2_BUCKET', 'pixel-movie')
+PUBLIK = 'https://pub-961d7354d1034f67b14741503adb1a25.r2.dev'
 API = f'https://api.cloudflare.com/client/v4/accounts/{ACC}/r2/buckets/{BUCKET}/objects'
 
 def curl(*a):
@@ -45,6 +47,8 @@ def main():
         L = ls(*args[:1])
         for o in L: print(f"{int(o['size'])/1e6:8.1f} MB  {o['key']}")
         print(len(L), 'file,', round(sum(int(o['size']) for o in L)/1e9, 2), 'GB')
+    elif cmd == 'link':
+        for o in ls(*args[:1]): print(f"{PUBLIK}/{urllib.parse.quote(o['key'])}")
     elif cmd == 'put':
         ada = {o['key']: (int(o['size']), o.get('etag', '').strip('"')) for o in ls()}
         bad = 0

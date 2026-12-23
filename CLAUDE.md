@@ -74,6 +74,7 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
 10. Link unduhan: `tools/links.sh` (otomatis di `produce.sh`) menulis `DOWNLOADS.md` — daftar link GitHub semua
    hasil render per topik. Commit & push hasil render. Jika pemilik minta "list link", jawab dari `DOWNLOADS.md`.
    (Upload ke Google Drive dari sesi cloud dibatasi ±3 MB per file → video panjang tidak bisa.)
+    **Cloudflare R2 (tersambung, bucket `pixel-movie`, link publik aktif):** `python3 tools/r2.py put <file…>` lalu `python3 tools/r2.py link <awalan>`. Unggah hanya video yang sudah lulus cek.
 11. Publikasikan ulang halaman HP (artifact "Pixel Movie", https://claude.ai/artifact/8rpomo7GzqcbnZqkKaTstX)
    dengan file yang berubah (index.html, src/, stories/, audio/).
 
