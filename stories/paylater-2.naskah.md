@@ -75,7 +75,7 @@
 
 *(short)* Yang paling mahal di konter ini bukan ha pe-nya, tapi satu kata yang ditulis paling besar di dinding. "Cuma."
    LAYAR: «Yang paling» konter HP, kamera di deretan HP, Reza `belakang` memandangi etalase, label REZA, 23 | «bukan ha pe» harga 4 JUTA lewat begitu saja | «satu kata» kamera naik ke papan yang tulisannya tertutup kepala Reza | «Cuma» Reza bergeser, papan CUMA 400 RIBUAN PER BULAN (`stamp`)
-*(jembatan)* Karena penasaran, besoknya Reza mendatangi rumah warga baru itu, sebuah konter ha pe. Katanya cuma mau lihat-lihat.
+*(jembatan)* Besoknya Reza yang penasaran mendatangi rumah warga baru itu, sebuah konter ha pe. Katanya cuma mau lihat-lihat.
    LAYAR: «penasaran» peta siang, Reza menengok ke ujung gang | «mendatangi» Reza `jalan` dari kos ke konter, Andi ikut di belakangnya | «konter» konter HP, Reza `belakang` di depan etalase | «cuma mau» wajah besar Reza `tergoda`
 1. Di etalase ada ha pe impiannya seharga empat juta, sedangkan isi dompet Reza tinggal selembar. Struk parkir.
    LAYAR: «impiannya» HP baru bersinar di etalase | «empat juta» TEKS: 4 JUTA (label ilustrasi) | «dompet» prop dompet kosong | «Struk parkir» selembar kertas kecil melayang keluar (`scratch`)
@@ -97,7 +97,7 @@
 
 *(short)* Penghuni kamar ini punya sepatu baru, tiket ve i pe, dan monitor besar. Yang tidak dia punya cuma uang.
    LAYAR: «Penghuni» kamar Reza BULAN 6 penuh barang, Reza `rebahan`, label REZA, 23 | «sepatu» sepatu disorot | «monitor» monitor menyala | «uang» dompet kosong terbuka (`scratch`)
-*(jembatan)* Karena sudah merasa akrab, tombol itu ikut pulang ke kamar Reza, lalu minta tempat duduk sendiri.
+*(jembatan)* Tombol itu merasa sudah akrab, jadi ikut pulang ke kamar Reza, lalu minta tempat duduk sendiri.
    LAYAR: «akrab» peta, label BULAN 4, Tombol sedang berjalan bergandengan dengan Reza, Andi dan Bu Kos menoleh | «kamar Reza» kamar Reza BULAN 1, Reza `hp` | «tempat duduk» Tombol sedang duduk di kasur, Reza bergeser ke pinggir
 1. Waktu Reza melirik sepatu, si tombol bayar nanti berbisik, "cuma dua ratus dua puluh ribu." Sepatunya memang ringan sekali.
    LAYAR: «melirik» prop sepatu di layar HP | «berbisik» Tombol sedang `merayu` | «cuma dua» KOTAK Tombol: Cuma 220 ribu, Kak. (label ilustrasi, x6 BULAN kecil) | «Sepatunya» Reza `senang` melompat, sepatu baru (`pop`)
@@ -119,8 +119,8 @@
 
 *(short)* Jam dua pagi, laki-laki paling hemat di gang ini hampir memencet tombol bayar nanti. Yang mencegahnya seekor ayam.
    LAYAR: «Jam dua» kamar Arif malam, label 02.00, Arif `telentang`, wajahnya diterangi HP, label ARIF, 23 | «memencet» layar HP: Tombol imut `merayu`, label BAYAR NANTI | «mencegahnya» sepasang mata putih menyala di kegelapan | «seekor ayam» Bendahara `curiga` terlihat utuh (`notif`)
-*(jembatan)* Cahayanya tembus ke kamar sebelah, jadi Arif tidak bisa tidur, apalagi Reza baru mengirim foto konser mereka.
-   LAYAR: «Cahayanya» Tombol sebesar lemari menyala koral di kamar Reza, label BULAN 8 | «tembus» kamera ikut cahayanya menembus dinding | «Arif» kamar Arif malam, Arif `telentang`, garis cahaya koral di wajahnya | «foto konser» foto konser muncul di layar HP (`notif`), Andi terlihat di antara penonton | «mereka» wajah besar Arif `iri`, stiker iri
+*(jembatan)* Cahaya tombol itu tembus ke kamar sebelah, jadi Arif tidak bisa tidur. Apalagi Reza baru mengirim foto konser mereka.
+   LAYAR: «Cahaya tombol» Tombol sebesar lemari menyala koral di kamar Reza, label BULAN 8 | «tembus» kamera ikut cahayanya menembus dinding | «Arif» kamar Arif malam, Arif `telentang`, garis cahaya koral di wajahnya | «foto konser» foto konser muncul di layar HP (`notif`), Andi terlihat di antara penonton | «mereka» wajah besar Arif `iri`, stiker iri
 1. Ha pe Arif sudah tua, jadi di foto konsernya penyanyinya mirip jemuran. Di foto Reza, keringat penyanyinya saja kelihatan.
    LAYAR: «sudah tua» Arif `HP lama` | «mirip jemuran» foto Arif buram, label ARIF, membesar: jemuran dengan lampu panggung (`scratch`) | «foto Reza» foto bening bergeser ke sebelahnya, label REZA (`pop`) | «keringat» zoom satu tetes keringat berkilau (`tetes`), wajah besar Arif `iri`
 2. Lagi pula, menurut o je ka, paylater di bank saja sudah tiga puluh lima koma lima juta rekening. Arif merasa hanya dia yang belum diajak.
@@ -226,8 +226,8 @@
 5. *(long only)* Sampai di kamar, tombol itu sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti."
 5s. *(short only)* Sampai di kamar, tombol bayar nanti sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti."
    LAYAR: «menunggu» kamar Reza malam, Tombol sebesar lemari `ramah`, label BAYAR NANTI | «ada promo» KOTAK Tombol: Kak, ada promo! | «Reza menjawab» wajah besar Reza, tenang untuk pertama kalinya | «Nanti» KOTAK Reza: Nanti., Tombol `kempis` pelan, HP ditutup
-*(pancingan)* Dua tahun lagi, kata itu akan diuji di depan petugas bank.
-   LAYAR: «Dua tahun» lampu kamar padam, Tombol yang kempis mengintip dari sudut | «diuji» peta malam, kamera menyusuri gang | «petugas bank» gedung bank menyala sendirian di ujung peta (`tick`), musik tetap lembut
+*(pancingan)* Tombol itu mulai mengecil. Sayangnya, catatan telat Reza tidak ikut mengecil.
+   LAYAR: «mengecil» Tombol `kempis` menyusut satu langkah | «catatan telat» lembar kalender berlingkar merah tersisa di lantai kamar | «tidak ikut» kamera mendekat ke lingkaran merah (`tick`), musik tetap lembut
 *(short outro)* Kapan terakhir kali kamu menelepon orang rumah tanpa ada perlunya? Hari ini boleh jadi yang pertama.
    LAYAR: «Kapan» Ibu `telepon` di teras malam | «tanpa ada» TEKS: TANPA ADA PERLU | «Hari ini» Reza `hp` tersenyum di bawah lampu jalan
 
@@ -238,9 +238,9 @@
 
 *(short)* Dua sahabat ini mengajukan kredit rumah di meja yang sama dengan gaji yang sama. Stempelnya beda.
    LAYAR: «Dua sahabat» bank, Reza dan Arif TAHUN 5 `belakang` di depan meja, label REZA dan ARIF, 28 | «meja yang sama» Petugas `berkas` | «gaji yang sama» TEKS: GAJI SAMA | «Stempelnya» stempel terangkat tinggi, layar berhenti
-*(jembatan)* Karena telanjur bilang nanti, Reza harus berhenti memencet. Barang-barangnya dia jual untuk mengembalikan uang Ibu, dan sisa cicilannya dibayar pelan-pelan.
-   LAYAR: «berhenti memencet» peta, jam berputar TAHUN 3 → TAHUN 5, Tombol mengecil dari lemari ke sedang | «barang-barangnya» kamar Reza: monitor, kardus, gantungan hilang satu per satu (`coin`) | «uang Ibu» amplop kembali ke teras Ibu | «pelan-pelan» TEKS: SISA CICILAN 15 JUTA → 400 RIBU (label ilustrasi)
-1. Di tahun kelima tabungan Arif cukup, jadi dia mengajak Reza ke bank. Mereka menunggu setegak murid yang dipanggil kepala sekolah.
+*(jembatan)* Sejak malam itu Reza tidak pernah memencet lagi. Barang-barangnya dia jual untuk mengembalikan uang Ibu, dan sisa cicilannya dibayar pelan-pelan.
+   LAYAR: «tidak pernah memencet» peta, jam berputar TAHUN 3 → TAHUN 5, Tombol mengecil dari lemari ke sedang | «barang-barangnya» kamar Reza: monitor, kardus, gantungan hilang satu per satu (`coin`) | «uang Ibu» amplop kembali ke teras Ibu | «pelan-pelan» TEKS: SISA CICILAN 15 JUTA → 400 RIBU (label ilustrasi)
+1. Di tahun kelima tabungan Arif cukup untuk uang muka rumah, jadi dia mengajak Reza ke bank. Mereka menunggu setegak murid yang dipanggil kepala sekolah.
    LAYAR: «cukup» kamar Arif, Bendahara `bangga`, label TAHUN 5 | «ke bank» peta, dua sahabat masuk bank, Andi menunggu di luar sambil mengangkat jempol | «menunggu» keduanya `di kursi`, papan ANTREAN A-07 | «setegak» punggung keduanya menegak, kamera mendekat, dua wajah `panik`, jam berdetak (`tick`)
 2. Tabungan Arif lima puluh lima juta dan catatannya bersih, jadi petugas hanya bertanya awalnya ditabung di mana. "Di ayam, Bu."
    LAYAR: «lima puluh» TEKS: TABUNGAN 55 JUTA (label ilustrasi) | «bersih» berkas Arif, semua centang hijau (`success`) | «di mana» KOTAK Petugas: Awalnya ditabung di mana? | «Di ayam» KOTAK Arif: Di ayam, Bu., gelembung berisi Bendahara di atas kepalanya, label CELENGAN, Petugas berhenti mengetik, lalu stempel DISETUJUI (`stamp`)
@@ -260,16 +260,16 @@
 
 *(short)* Pelaku yang menghabiskan uang Reza ternyata meninggalkan bukti sepanjang lantai kamar. Struk.
    LAYAR: «Pelaku» kamar Reza TAHUN 5 kosong dan gelap, lampu senter menyapu lantai, label REZA, 28 di pintu | «uang Reza» wajah besar Reza TAHUN 5 `panik` | «bukti» sorotan menemukan ujung kertas (`tick`) | «Struk» lampu menyala, struk membentang dari pintu sampai kasur (`kaching`)
-*(jembatan)* Supaya kata belum itu tidak jadi selamanya, malamnya mereka duduk di lantai kamar Reza memecahkan satu misteri. Ke mana perginya uang Reza?
-   LAYAR: «belum itu» berkas Reza diletakkan di lantai, tulisan BELUM | «malamnya» peta malam, dua jendela kos | «lantai» kamar Reza TAHUN 5, bekas poster di dinding, Reza dan Arif `duduk di lantai`, Andi di pintu | «misteri» lampu meja menyorot tumpukan kertas | «Ke mana» TEKS: SIAPA PELAKUNYA?
+*(jembatan)* Kata belum itu ikut pulang bersama mereka. Malamnya, di lantai kamar Reza, mereka memecahkan satu misteri. Ke mana perginya uang Reza?
+   LAYAR: «belum itu» stempel BELUM ikut berjalan di atas kepala Reza | «Malamnya» peta malam, dua jendela kos | «lantai» kamar Reza TAHUN 5, bekas poster di dinding, Reza dan Arif `duduk di lantai`, Andi di pintu | «misteri» lampu meja menyorot tumpukan kertas | «Ke mana» TEKS: SIAPA PELAKUNYA?
 1. Arif menyisihkan sejuta sebulan selama lima tahun, jadi enam puluh juta. Reza menghitung semua yang sudah dia bayarkan. Enam puluh juta juga.
    LAYAR: «Arif» sisi teal: koin sejuta bertumpuk, 60 BULAN (`coin` cepat), TEKS: 60 JUTA | «Reza menghitung» sisi koral: tumpukan struk berjalan | «dia bayarkan» angka naik cepat 10, 30, 50 (`tick`) | «Enam puluh juta juga» TEKS: 60 JUTA, dua angka sejajar (`stamp`), keduanya `panik`
 2. Struk Reza menggelinding sampai ke pintu. Sekitar tiga puluh sembilan juta memang jadi barang, jajan, dan malam konser yang indah.
    LAYAR: «menggelinding» prop struk panjang melewati lantai kosong | «tiga puluh» TEKS: ±39 JUTA, rinciannya menyala satu per satu: BARANG AWAL 9,7 · BELANJA LAGI 26,3 · JAJAN 2,7 (label ilustrasi) | «barang» bayangan sepatu, monitor, HP muncul di tempat lamanya lalu memudar | «konser» Reza dan Arif tersenyum, kilas lampu konser
 3. Sisanya dua puluh satu juta tidak pernah berwujud, karena itu bunga, biaya, dan denda. Itulah harga untuk tidak menunggu.
    LAYAR: «Sisanya» sorotan pindah ke lantai kosong di tengah kamar | «dua puluh» TEKS: ±21 JUTA | «bunga» tiga baris struk menyala: BUNGA, BIAYA, DENDA | «harga untuk» Tombol sedang di sudut menunduk, menyembunyikan struknya di belakang badan
-4. *(long only)* Andi yang dari tadi menyimak ikut mengeluarkan struk paling pendek. Dia juga pernah memencet tombol itu sekali, waktu bannya pecah. Lunas pas gajian.
-4s. *(short only)* Andi, teman mereka, ikut mengeluarkan struk paling pendek. Dia juga pernah memencet tombol bayar nanti sekali, waktu bannya pecah. Lunas pas gajian.
+4. *(long only)* Andi yang dari tadi menyimak ikut mengeluarkan struknya, yang paling pendek. Dia juga pernah memencet tombol itu sekali, waktu bannya pecah. Lunas pas gajian.
+4s. *(short only)* Andi, teman mereka, ikut mengeluarkan struknya, yang paling pendek. Dia juga pernah memencet tombol bayar nanti sekali, waktu bannya pecah. Lunas pas gajian.
    LAYAR: «Andi» Andi maju dari pintu, label ANDI | «struk» struk sebesar kuku terbuka (`pop`) | «sekali» kilas bengkel TAHUN 3: Andi, ban, Tombol imut, label BAYAR NANTI | «bannya» TEKS: BAN 200 RIBU, 1x BAYAR (label ilustrasi) | «Lunas» tiga centang: BUTUH, MUAT, LUNAS PAS GAJIAN (`success`), Tombol imut `kempis` kecewa
 5. Jadi tombolnya tidak jahat. Yang mahal itu memakai uang yang belum kita punya untuk hal yang belum kita butuhkan.
    LAYAR: «tidak jahat» Tombol sedang mengangkat wajah, `ramah` | «Yang mahal» kartu kutipan (`quote`): UANG YANG BELUM DIPUNYA, UNTUK HAL YANG BELUM DIBUTUHKAN | «belum kita butuhkan» Reza dan Arif menatap HP retak di lantai, skor pojok

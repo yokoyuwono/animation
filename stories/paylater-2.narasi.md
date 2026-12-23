@@ -23,7 +23,7 @@ Bu Kos hafal keduanya, dan Andi yang baru datang menjelajah pun langsung dia cat
 
 Yang luput hanya satu, warga yang baru pindah ke ujung gang. Badannya kecil, warnanya merah, dan sopannya luar biasa.
 
-Karena penasaran, besoknya Reza mendatangi rumah warga baru itu, sebuah konter ha pe. Katanya cuma mau lihat-lihat.
+Besoknya Reza yang penasaran mendatangi rumah warga baru itu, sebuah konter ha pe. Katanya cuma mau lihat-lihat.
 
 Di etalase ada ha pe impiannya seharga empat juta, sedangkan isi dompet Reza tinggal selembar. Struk parkir.
 
@@ -35,7 +35,7 @@ Kalau dikalikan jadi empat juta delapan ratus ribu, tapi siapa yang sempat berhi
 
 Jadi Reza memencetnya sekali, dan tombol itu tersenyum. Kalau dilihat baik-baik, badannya bertambah besar sedikit.
 
-Karena sudah merasa akrab, tombol itu ikut pulang ke kamar Reza, lalu minta tempat duduk sendiri.
+Tombol itu merasa sudah akrab, jadi ikut pulang ke kamar Reza, lalu minta tempat duduk sendiri.
 
 Waktu Reza melirik sepatu, si tombol bayar nanti berbisik, "cuma dua ratus dua puluh ribu." Sepatunya memang ringan sekali.
 
@@ -47,7 +47,7 @@ Itu masih di bawah tiga puluh persen gajinya, batas yang sering disebut aman. Ma
 
 Reza menoleh ke tombol itu untuk protes, tapi harus mendongak dulu. Sekarang dia setinggi lemari.
 
-Cahayanya tembus ke kamar sebelah, jadi Arif tidak bisa tidur, apalagi Reza baru mengirim foto konser mereka.
+Cahaya tombol itu tembus ke kamar sebelah, jadi Arif tidak bisa tidur. Apalagi Reza baru mengirim foto konser mereka.
 
 Ha pe Arif sudah tua, jadi di foto konsernya penyanyinya mirip jemuran. Di foto Reza, keringat penyanyinya saja kelihatan.
 
@@ -113,11 +113,11 @@ Tahun ini Reza sudah mendengar kata telat ratusan kali, tapi baru yang satu itu 
 
 Sampai di kamar, tombol itu sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti."
 
-Dua tahun lagi, kata itu akan diuji di depan petugas bank.
+Tombol itu mulai mengecil. Sayangnya, catatan telat Reza tidak ikut mengecil.
 
-Karena telanjur bilang nanti, Reza harus berhenti memencet. Barang-barangnya dia jual untuk mengembalikan uang Ibu, dan sisa cicilannya dibayar pelan-pelan.
+Sejak malam itu Reza tidak pernah memencet lagi. Barang-barangnya dia jual untuk mengembalikan uang Ibu, dan sisa cicilannya dibayar pelan-pelan.
 
-Di tahun kelima tabungan Arif cukup, jadi dia mengajak Reza ke bank. Mereka menunggu setegak murid yang dipanggil kepala sekolah.
+Di tahun kelima tabungan Arif cukup untuk uang muka rumah, jadi dia mengajak Reza ke bank. Mereka menunggu setegak murid yang dipanggil kepala sekolah.
 
 Tabungan Arif lima puluh lima juta dan catatannya bersih, jadi petugas hanya bertanya awalnya ditabung di mana. "Di ayam, Bu."
 
@@ -127,7 +127,7 @@ Catatan kredit memang bukan satu-satunya penilaian bank, tapi riwayat telat Reza
 
 Kata petugas itu, catatan bisa membaik kalau bayarnya rapi, lalu berkasnya dikembalikan dengan dua tangan. "Ini bukan tidak, Mas. Ini belum."
 
-Supaya kata belum itu tidak jadi selamanya, malamnya mereka duduk di lantai kamar Reza memecahkan satu misteri. Ke mana perginya uang Reza?
+Kata belum itu ikut pulang bersama mereka. Malamnya, di lantai kamar Reza, mereka memecahkan satu misteri. Ke mana perginya uang Reza?
 
 Arif menyisihkan sejuta sebulan selama lima tahun, jadi enam puluh juta. Reza menghitung semua yang sudah dia bayarkan. Enam puluh juta juga.
 
@@ -135,7 +135,7 @@ Struk Reza menggelinding sampai ke pintu. Sekitar tiga puluh sembilan juta meman
 
 Sisanya dua puluh satu juta tidak pernah berwujud, karena itu bunga, biaya, dan denda. Itulah harga untuk tidak menunggu.
 
-Andi yang dari tadi menyimak ikut mengeluarkan struk paling pendek. Dia juga pernah memencet tombol itu sekali, waktu bannya pecah. Lunas pas gajian.
+Andi yang dari tadi menyimak ikut mengeluarkan struknya, yang paling pendek. Dia juga pernah memencet tombol itu sekali, waktu bannya pecah. Lunas pas gajian.
 
 Jadi tombolnya tidak jahat. Yang mahal itu memakai uang yang belum kita punya untuk hal yang belum kita butuhkan.
 
@@ -196,5 +196,5 @@ Oh iya, ayam baru itu juga sudah punya nama, diambil dari kata yang paling mahal
 
 **Bab 11, Struk lima tahun**
 - Pembuka: Pelaku yang menghabiskan uang Reza ternyata meninggalkan bukti sepanjang lantai kamar. Struk.
-- Baris 4 versi short: Andi, teman mereka, ikut mengeluarkan struk paling pendek. Dia juga pernah memencet tombol bayar nanti sekali, waktu bannya pecah. Lunas pas gajian.
+- Baris 4 versi short: Andi, teman mereka, ikut mengeluarkan struknya, yang paling pendek. Dia juga pernah memencet tombol bayar nanti sekali, waktu bannya pecah. Lunas pas gajian.
 - Penutup: Kalau lima tahun terakhirmu dicetak jadi satu struk, baris mana yang paling bikin kamu senyum malu? Reza sudah duluan.
