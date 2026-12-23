@@ -25,6 +25,8 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
 - `audio/<cerita>/raw/` — VO mentah ElevenLabs; `audio/<cerita>/*.mp3` + `manifest.json` — hasil proses.
 - `renders/` — MP4 & thumbnail PNG. `tools/` — skrip produksi (lihat di bawah).
 
+- `skills/animasi-pixel/` — skill portabel untuk model AI apa pun (SKILL.md + kit canvas mandiri, tidak memakai mesin proyek ini). Untuk proyek ini tetap pakai `.claude/skills/`.
+
 ## Preferensi yang sudah disepakati
 - **Suara:** ElevenLabs "Fikri - Warm & Steady Storyteller" (`voice_id: uzkxbhFCx9Ni2LANf1zB`), model `eleven_v4`,
   `generations_count: 1` (hemat kredit), lalu dipercepat **1,2×** dengan `tools/process-vo.sh`.

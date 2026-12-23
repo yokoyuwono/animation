@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animasi Pixel</title>
+<style>body{margin:0;background:#0b0b12;color:#f4f4f4;font:14px system-ui;display:flex;flex-direction:column;align-items:center;height:100dvh}canvas{flex:1;min-height:0;max-width:100%;object-fit:contain;image-rendering:pixelated}#b{display:flex;gap:8px;padding:10px;align-items:center;flex-wrap:wrap;justify-content:center}button,select{font:inherit;padding:8px 14px}#g{width:min(50vw,420px)}</style></head>
+<body><canvas id="k"></canvas><div id="b"><button id="p">Putar</button><select id="f" aria-label="Format"><option value="h">16:9</option><option value="v">9:16</option></select><input id="g" type="range" min="0" max="1000" value="0" aria-label="Posisi"><span id="w"></span></div>
+<script src="mesin.js"></script><script src="audio/durasi.js"></script><script src="cerita.js"></script>
+<script>
+const q = new URLSearchParams(location.search), $ = i => document.getElementById(i), fmt = q.get('f') === 'v' ? 'v' : 'h';
+window.FILM = Mesin.buat(CERITA, $('k'), fmt, { versi: q.get('versi') || 'long' });
+$('f').value = fmt; $('f').onchange = () => { q.set('f', $('f').value); location.search = q; };
+let t = 0, main = false, lalu = 0, bunyi = [];
+const lukis = () => { FILM.gambar(t); $('w').textContent = t.toFixed(1) + ' / ' + FILM.dur.toFixed(1); $('g').value = t / FILM.dur * 1000; };
+const henti = () => { main = false; $('p').textContent = 'Putar'; bunyi.forEach(b => b.pause()); bunyi = []; };
+function tik(n) { if (!main) return; const l = t; t += Math.min(.1, (n - lalu) / 1000); lalu = n; FILM.suara.filter(s => s.t >= l && s.t < t || (l === 0 && s.t === 0)).forEach(s => { const a = new Audio(s.file); a.volume = s.vol; a.play().catch(() => {}); bunyi.push(a); }); if (t >= FILM.dur) { t = FILM.dur; lukis(); return henti(); } lukis(); requestAnimationFrame(tik); }
+$('p').onclick = () => { if (main) return henti(); if (t >= FILM.dur) t = 0; main = true; $('p').textContent = 'Jeda'; lalu = performance.now(); requestAnimationFrame(tik); };
+$('g').oninput = () => { henti(); t = $('g').value / 1000 * FILM.dur; lukis(); };
+lukis();
+</script></body></html>
