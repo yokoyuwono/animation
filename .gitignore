@@ -3,3 +3,9 @@ renders/**/*.up.mp4
 renders/*.up.mp4
 studio/lib/*/
 tools/.*_tmp.js
+
+# Render final besar (>100 MB tidak diterima GitHub): disimpan di Cloudflare R2, lihat tools/r2.py
+renders/sekolah-libur_long_16x9.mp4
+renders/sekolah-libur_long_9x16.mp4
+renders/shorts/sekolah-libur_short_*.mp4
+renders/sekolah-libur_paket.zip
