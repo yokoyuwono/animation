@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-23T19:12:30+00:00",
+ "updated": "2026-12-23T22:43:21+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
    "state": "done",
-   "task": "Naskah Paylater-2 draf 2: ±9,1 mnt, siap cek ulang Gerbang A",
+   "task": "Naskah Paylater-2 draf 3: satu cerita utuh, ±9,6 mnt",
    "video": "paylater-2",
    "progress": 1,
-   "since": "2026-12-23T18:45:01+00:00"
+   "since": "2026-12-23T22:43:21+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -200,16 +200,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-23T12:22:50+00:00",
-   "agent": "cover-copywriting",
-   "msg": "Mulai: Thumbnail & teks unggahan Sekolah Libur"
-  },
-  {
-   "t": "2026-12-23T12:24:11+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Render final 1080p: long 2 format + 9 short"
-  },
-  {
    "t": "2026-12-23T12:31:28+00:00",
    "agent": "cover-copywriting",
    "msg": "Selesai: 4 thumbnail + teks unggahan siap dicek (Gerbang D)"
@@ -398,6 +388,16 @@
    "t": "2026-12-23T19:12:30+00:00",
    "agent": "visual-animasi",
    "msg": "Menunggu: Bab 1 Paylater 2 diperbaiki, menunggu pemilik"
+  },
+  {
+   "t": "2026-12-23T22:40:10+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Naskah Paylater-2 draf 3: alur mengalir"
+  },
+  {
+   "t": "2026-12-23T22:43:21+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Naskah Paylater-2 draf 3: satu cerita utuh, ±9,6 mnt"
   }
  ]
 }

@@ -57,7 +57,7 @@ Aturan isi:
 Ikuti format `stories/indonesia-2045.naskah.md`:
 - Baris bernomor = ucapan narator.
 - **[KATA *KUNCI*]** = teks kata kunci di layar (kata bercetak miring = warna sorot).
-- Penanda baris: *(jembatan)* dan *(long only)* hanya untuk video panjang; *(short)* = pembuka short; *(short outro)* = penutup short; `[SHORT: SKIP BAB INI]` pada bab non-short.
+- Penanda baris: *(jembatan)*, *(pancingan)*, dan *(long only)* hanya untuk video panjang; *(short)* = pembuka short; *(short outro)* = penutup short; `[SHORT: SKIP BAB INI]` pada bab non-short.
 - Judul bab hanya penanda struktur: **jangan pernah** diucapkan atau ditampilkan.
 - Panjang kalimat tergantung suara:
   - **xAI Leo** (permintaan pemilik 22 Des 2026): kalimat utuh yang mengalir, ±90–180 huruf ucapan, sambung dengan koma/"tapi"/"karena"/"sampai".
@@ -69,6 +69,10 @@ Ikuti format `stories/indonesia-2045.naskah.md`:
     Jeda dibuat dengan titik atau tanda tanya; titik-titik (…) terbukti hampir tidak memberi jeda. Satu baris maks ±180 huruf.
     - Gemini TTS: jangan membuka baris dengan kata perintah ke penonton (Jawab, Kirim); model bisa menurutinya, bukan membacanya. Setelah VO, cek ms/huruf tiap baris dan buat ulang yang jauh lebih cepat dari median.
   - Suara lain (Fikri, dll.): kalimat pendek, maksimal ±60 huruf.
+- **Versi long = satu cerita utuh (WAJIB, permintaan pemilik):** baca semua baris long dari awal sampai akhir tanpa judul bab. Bila terasa seperti cerita baru, perbaiki.
+  - Tiap bab **ditutup pancingan** (kejadian yang belum selesai), dan bab berikutnya **dibuka sambungan sebab-akibat** dari pancingan itu, bukan penanda waktu ("Tahun ketiga, …"). Waktu cukup di label layar. Jangan mengulang isi pancingan.
+  - Baris di dalam bab juga saling menyebabkan, bukan kumpulan lelucon. Pakai benang berulang, dan jangan biarkan Andi hilang berbab-bab (boleh hanya di layar).
+  - Penanda *(pancingan)* = baris terakhir bab, hanya untuk long. Pancingan tidak boleh membocorkan twist berikutnya. Di `narasi.md`, tulis versi long menyambung tanpa judul bab; kalimat khusus short dipisah di bawahnya.
 - Satu gagasan utuh per kalimat. Tanpa ruang hening. Tulis suara yang dipakai di kepala naskah.
 - Tulis catatan visual singkat per bab dalam *miring* (apa yang terlihat/berubah tiap 2–4 detik).
 - Bagian "Catatan ucapan": daftar angka/singkatan/istilah asing beserta cara ucapnya.
