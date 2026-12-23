@@ -1653,7 +1653,7 @@ class Movie extends Phaser.Scene {
   }
 
   // teks kata kunci besar (gaya referensi). *kata* = sorotan kuning
-  showKw(text, o = {}) {   // o.y = tinggi layar 0..1, o.besar = pengali ukuran (keduanya opsional)
+  showKw(text, o = {}) {   // o.y = tinggi layar 0..1, o.besar = pengali ukuran, o.warna = warna kata kunci (semuanya opsional)
     if (this.kwObj && this.kwObj.active) this.kwObj.destroy();
     if (!text) { this.kwObj = null; return; }
     const size = this.V ? 36 : 32;
@@ -1661,7 +1661,7 @@ class Movie extends Phaser.Scene {
     const box = this.uobj(this.add.container(this.GW / 2, o.y ? this.GH * o.y : this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (ceritaBaru() ? 0.93 : 0.84)).setDepth(160));
     let x = 0;
     const texts = parts.map((p, i) => [p, i % 2 === 1]).filter(([p]) => p !== '').map(([p, hi]) => {
-      const t = this.add.text(x, 0, p, { fontFamily: FONT, fontSize: `${size}px`, color: hi ? '#ffcd75' : '#ffffff', stroke: '#1a1c2c', strokeThickness: 10 }).setOrigin(0, 0.5);
+      const t = this.add.text(x, 0, p, { fontFamily: FONT, fontSize: `${size}px`, color: hi ? o.warna || '#ffcd75' : '#ffffff', stroke: '#1a1c2c', strokeThickness: 10 }).setOrigin(0, 0.5);
       x += t.width;
       return t;
     });
