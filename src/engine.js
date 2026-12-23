@@ -1983,10 +1983,12 @@ class Movie extends Phaser.Scene {
   }
   // { konfeti: 40, warna: ['#ffd23f', ...], lama: 2200, tengah: true } -> potongan kertas warna berjatuhan di layar (tengah: sudah memenuhi layar sejak bingkai pertama)
   async konfeti(st) {
+    if (st.konfeti === 0) { (this._konfeti || []).forEach(o => o.active && this.tweens.add({ targets: o, alpha: 0, duration: 200, onComplete: () => o.destroy() })); this._konfeti = []; return; }   // 0 = bersihkan sisa konfeti
     const R = Phaser.Math.Between, W0 = st.warna || ['#ffd23f', '#ff6b57', '#4f7fd0', '#ffffff', '#5fcde4'], z = this.V ? 11 : 9;
     for (let i = 0; i < st.konfeti; i++) {
       const y = st.tengah ? R(-this.GH * 0.3, this.GH * 0.7) : -R(10, this.GH * 0.4), lama = (st.lama || 2400) * (0.75 + Math.random() * 0.5);
       const o = this.uobj(this.add.rectangle(this.GW * Math.random(), y, z, z * (i % 3 ? 1 : 1.7), Phaser.Display.Color.HexStringToColor(W0[i % W0.length]).color).setDepth(120).setAngle(R(0, 90)));
+      (this._konfeti = (this._konfeti || []).filter(q => q.active)).push(o);
       this.tweens.add({ targets: o, y: this.GH + 30, x: o.x + R(-90, 90), angle: o.angle + R(-260, 260), duration: lama * (this.GH + 30 - y) / this.GH, onComplete: () => o.destroy() });
       this.tweens.add({ targets: o, scaleX: 0.15, yoyo: true, repeat: -1, duration: R(160, 320) });
     }
