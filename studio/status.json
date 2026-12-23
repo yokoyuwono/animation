@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:36:45+00:00",
+ "updated": "2026-12-23T10:02:17+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Rekam ulang long vertikal utuh",
+   "state": "waiting",
+   "task": "Long vertikal dan 16:9 utuh siap dicek",
    "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-23T09:26:10+00:00"
+   "since": "2026-12-23T10:02:17+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -192,11 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T04:04:44+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang B Bab 2 & 3 vertikal LULUS (9/10)"
-  },
   {
    "t": "2026-12-23T04:04:44+00:00",
    "agent": "sutradara",
@@ -391,6 +386,11 @@
    "t": "2026-12-23T09:36:45+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — 16:9 Bab 1-11 LULUS; Bab 12 PERBAIKI (1 wajib: Naya bocor di tepi)"
+  },
+  {
+   "t": "2026-12-23T10:02:17+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Long vertikal dan 16:9 utuh siap dicek"
   }
  ]
 }
