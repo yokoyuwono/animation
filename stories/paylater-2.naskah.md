@@ -204,7 +204,7 @@
 *TAHUN 3, sore yang sama → malam. Teras rumah Ibu → kamar Reza. Momen haru: tanpa stiker, tanpa skor, musik lembut. Tombol baru muncul di baris terakhir.*
 
 *(short)* Pinjaman ini bunganya nol dan tidak ada jatuh temponya, tapi Reza sampai menyiapkan tujuh alasan. Soalnya, yang meminjamkan ibunya sendiri.
-   LAYAR: «bunganya nol» TEKS: BUNGA 0%, TANPA JATUH TEMPO, stiker lega | «Reza» peta sore, Reza berjalan kaki, label REZA | «tujuh alasan» TEKS: ALASAN 1 … 7 melayang di atas kepalanya (`tick`) | «ibunya» pintu teras rumah Ibu, Reza berhenti melangkah
+   LAYAR: «Pinjaman ini» TEKS: MOTOR RUSAK: 3 JUTA | «bunganya nol» TEKS: BUNGA 0%, TANPA JATUH TEMPO, stiker lega | «Reza» peta sore, Reza berjalan kaki, label REZA | «tujuh alasan» TEKS: ALASAN 1 … 7 melayang di atas kepalanya (`tick`) | «ibunya» pintu teras rumah Ibu, Reza berhenti melangkah
 *(jembatan)* Rumah Ibu letaknya di ujung peta, dan sepanjang jalan Reza menyiapkan tujuh alasan. Semuanya bagus.
    LAYAR: «Rumah Ibu» peta sore, Reza berjalan kaki ke pinggir peta | «tujuh alasan» TEKS: ALASAN 1 … 7 melayang di atas kepalanya (`tick`) | «Semuanya» Reza merapikan jaketnya di depan teras
 1. Begitu pintu dibuka, Ibu melihat sepatunya lalu melihat matanya, dan ketujuh alasan itu hilang. "Kamu sudah makan?"
@@ -215,8 +215,8 @@
    LAYAR: «tidak bertanya» wajah besar Ibu tersenyum | «pamit» Reza berdiri di halaman, malam turun, lampu teras menyala | «Jangan telat» KOTAK Ibu: Jangan telat makan, ya.
 4. Tahun ini Reza sudah mendengar kata telat ratusan kali, tapi baru yang satu itu membuatnya menangis di jalan pulang.
    LAYAR: «ratusan kali» HP ditagih berkilas-kilas, tanpa bunyi | «yang satu itu» amplop di tangan Reza | «menangis» peta malam, Reza kecil berjalan sendirian di bawah lampu jalan, `malu` dari belakang (jangan pakai `nangis lucu`)
-5. *(long only)* Sampai di kamar, tombol itu sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata yang dia pelajari darinya. "Nanti."
-5s. *(short only)* Sampai di kamar, tombol bayar nanti sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata yang dia pelajari darinya. "Nanti."
+5. *(long only)* Sampai di kamar, tombol itu sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti."
+5s. *(short only)* Sampai di kamar, tombol bayar nanti sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti."
    LAYAR: «menunggu» kamar Reza malam, Tombol sebesar lemari `ramah`, label BAYAR NANTI | «ada promo» KOTAK Tombol: Kak, ada promo! | «Reza menjawab» wajah besar Reza, tenang untuk pertama kalinya | «Nanti» KOTAK Reza: Nanti., Tombol `kempis` pelan, HP ditutup
 *(short outro)* Kapan terakhir kali kamu menelepon orang rumah tanpa ada perlunya? Hari ini boleh jadi yang pertama.
    LAYAR: «Kapan» Ibu `telepon` di teras malam | «tanpa ada» TEKS: TANPA ADA PERLU | «Hari ini» Reza `hp` tersenyum di bawah lampu jalan
@@ -232,7 +232,7 @@
    LAYAR: «berhenti memencet» peta, jam berputar TAHUN 3 → TAHUN 5, Tombol mengecil dari lemari ke sedang | «barang-barangnya» kamar Reza: monitor, kardus, gantungan hilang satu per satu (`coin`) | «uang Ibu» amplop kembali ke teras Ibu | «pelan-pelan» TEKS: SISA CICILAN 15 JUTA → 400 RIBU (label ilustrasi)
 1. Tahun kelima, Arif mengajak Reza ke bank, dan di kursi tunggu mereka duduk setegak murid yang dipanggil kepala sekolah.
    LAYAR: «ke bank» peta, dua sahabat masuk bank, label TAHUN 5 | «kursi tunggu» keduanya `di kursi`, papan ANTREAN A-07 | «setegak» punggung keduanya menegak, kamera mendekat, dua wajah `panik`, jam berdetak (`tick`)
-2. Petugas melihat tabungan Arif lima puluh lima juta dan catatannya bersih, lalu bertanya awalnya ditabung di mana. "Di ayam, Bu."
+2. Tabungan Arif lima puluh lima juta dan catatannya bersih, jadi petugas hanya bertanya awalnya ditabung di mana. "Di ayam, Bu."
    LAYAR: «lima puluh» TEKS: TABUNGAN 55 JUTA (label ilustrasi) | «bersih» berkas Arif, semua centang hijau (`success`) | «di mana» KOTAK Petugas: Awalnya ditabung di mana? | «Di ayam» KOTAK Arif: Di ayam, Bu., gelembung berisi Bendahara di atas kepalanya, label CELENGAN, Petugas berhenti mengetik, lalu stempel DISETUJUI (`stamp`)
 3. Giliran Reza, yang muncul di layar petugas bukan wajahnya, melainkan semua tanggal bayar yang pernah dia lewatkan.
    LAYAR: «Giliran Reza» label REZA, wajah besar Reza TAHUN 5 `panik` | «layar petugas» kalender memenuhi layar | «semua tanggal» lingkaran merah muncul berantai (`tick` cepat)

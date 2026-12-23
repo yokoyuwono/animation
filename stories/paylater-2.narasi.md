@@ -155,9 +155,9 @@ Ibu tidak bertanya uangnya untuk apa. Waktu Reza pamit, pesannya hanya satu. "Ja
 
 Tahun ini Reza sudah mendengar kata telat ratusan kali, tapi baru yang satu itu membuatnya menangis di jalan pulang.
 
-*(versi long)* Sampai di kamar, tombol itu sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata yang dia pelajari darinya. "Nanti."
+*(versi long)* Sampai di kamar, tombol itu sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti."
 
-*(versi short)* Sampai di kamar, tombol bayar nanti sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata yang dia pelajari darinya. "Nanti."
+*(versi short)* Sampai di kamar, tombol bayar nanti sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti."
 
 **Penutup short:** Kapan terakhir kali kamu menelepon orang rumah tanpa ada perlunya? Hari ini boleh jadi yang pertama.
 
@@ -170,7 +170,7 @@ Sejak malam itu Reza berhenti memencet. Barang-barangnya dia jual untuk mengemba
 
 Tahun kelima, Arif mengajak Reza ke bank, dan di kursi tunggu mereka duduk setegak murid yang dipanggil kepala sekolah.
 
-Petugas melihat tabungan Arif lima puluh lima juta dan catatannya bersih, lalu bertanya awalnya ditabung di mana. "Di ayam, Bu."
+Tabungan Arif lima puluh lima juta dan catatannya bersih, jadi petugas hanya bertanya awalnya ditabung di mana. "Di ayam, Bu."
 
 Giliran Reza, yang muncul di layar petugas bukan wajahnya, melainkan semua tanggal bayar yang pernah dia lewatkan.
 
