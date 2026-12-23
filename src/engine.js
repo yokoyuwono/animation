@@ -398,6 +398,7 @@ class Movie extends Phaser.Scene {
     if ('isak' in st) return this.isak(st);
     if ('gerak' in st) return this.gerak(st);
     if ('papanTurun' in st) return this.papanTurun(st);
+    if ('lempar' in st) return this.lempar(st);
     if ('airMata' in st) return this.airMata(st);
     // { nyala: [[x, y, w, h], ...], dur } -> jendela menyala kuning di atas tint malam (satuan dunia)
     if ('nyala' in st) {
@@ -471,7 +472,7 @@ class Movie extends Phaser.Scene {
     if ('hide' in st) { const a = this.actor(st.hide); await this.tween({ targets: a.spr, alpha: 0, duration: st.dur || 400 }); a.spr.setVisible(false).setAlpha(1); return; }
     if ('enter' in st) return this.enter(st);
     if ('exit' in st) return this.exit(st);
-    if ('shake' in st) { this.ctl.forEach(c => c.cam.shake(st.shake, 0.01)); return this.wait(st.shake); }
+    if ('shake' in st) { this.ctl.forEach(c => c.cam.shake(st.shake, st.kuat ?? 0.01)); return this.wait(st.shake); }
     if ('birds' in st) { this.spawnBirds(st.birds); return this.wait(st.dur || 0); }
     console.warn('Langkah tidak dikenal:', st);
   }
@@ -1923,9 +1924,19 @@ class Movie extends Phaser.Scene {
   }
   // { gerak: id, dx, dy, sx, sy, sudut, dur, ease } -> bahasa tubuh kecil, selalu dihitung dari sikap awal tokoh (gerak: id saja = kembali ke sikap awal)
   async gerak(st) {
-    const a = this.actor(st.gerak), s = a.spr; this.calm(a); a.busy = true;
+    const a = this.actor(st.gerak), s = a.spr; if (a.mendarat) a.mendarat(); this.calm(a); a.busy = true;
     const d = a.grk = a.grk || { x: s.x, y: s.y, kx: s.scaleX, ky: s.scaleY }; if (d.tw) d.tw.stop();
+    if (st.dur === 0) { s.setPosition(d.x + (st.dx || 0) * S, d.y + (st.dy || 0) * S).setScale(d.kx * (st.sx ?? 1), d.ky * (st.sy ?? 1)).setAngle(st.sudut || 0); return; }   // dur: 0 = langsung (sikap awal sejak bingkai pertama)
     d.tw = this.tweens.add({ targets: s, x: d.x + (st.dx || 0) * S, ...(a.isk ? {} : { y: d.y + (st.dy || 0) * S }), scaleX: d.kx * (st.sx ?? 1), scaleY: d.ky * (st.sy ?? 1), angle: st.sudut || 0, duration: st.dur ?? 160, ease: st.ease || 'Quad.easeOut' });
+    await this.wait(0);
+  }
+  // { lempar: id, to, toY, tinggi: 20, putar: 540, sudut: 0, dur } -> benda melayang melengkung sambil berputar pada titik tengahnya, lalu mendarat (sudut = sikap akhir)
+  async lempar(st) {
+    const a = this.actor(st.lempar), s = a.spr, o = { u: 0 }; if (a.mendarat) a.mendarat(); this.tweens.killTweensOf(s); if (!a.prop) this.calm(a); a.busy = true; a.grk = null;
+    s.setVisible(true).setAlpha(1); const h = s.displayHeight * (s.originY - 0.5), x0 = s.x, y0 = s.y - h, x1 = (st.to ?? x0 / S) * S, y1 = (st.toY ?? s.y / S) * S - h, H = (st.tinggi ?? 20) * S; s.setOrigin(0.5, 0.5);
+    const gambar = () => { if (!s.active) return; const u = o.u; s.setPosition(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - 4 * H * u * (1 - u)).setAngle((st.putar ?? 360) * u); }; gambar();
+    const mendarat = a.mendarat = () => { if (a.mendarat !== mendarat) return; a.mendarat = null; tw.stop(); if (s.active) { s.setAngle(st.sudut || 0).setOrigin(0.5, 1).setPosition(x1, y1 + h); a.busy = false; } };   // gerak/lempar berikutnya selalu mulai dari tempat mendarat
+    const tw = this.tweens.add({ targets: o, u: 1, duration: st.dur ?? 450, onUpdate: () => { if (a.mendarat === mendarat) gambar(); }, onComplete: mendarat });
     await this.wait(0);
   }
   // { papanTurun: id, dari: 42, dur: 190 } -> papan demo (bagian gambar di atas 'dari' sel dari telapak) turun ke balik badan; { pudar: true } = meredup di tempat
@@ -2020,7 +2031,7 @@ class Movie extends Phaser.Scene {
     const [fx, fy] = st.at || [0.5, V ? 0.25 : 0.27];
     const cx = GW * fx, pad = 18, B = st.besar || 1, px = n => `${Math.round(n * B)}px`;   // { besar: 1.6 } (opsional): huruf kartu lebih besar (terbaca di lebar 390 px)
     const ttl = this.add.text(0, 0, st.counter, { fontFamily: FONT, fontSize: px(16), color: '#f4f4f4' }).setOrigin(0.5, 0);
-    const num = this.add.text(0, 0, `${st.value}${st.unit || ''}`, { fontFamily: FONT, fontSize: px(V ? 38 : 42), color: '#ffcd75', stroke: '#1a1c2c', strokeThickness: 8 }).setOrigin(0.5, 0);
+    const num = this.add.text(0, 0, `${st.value}${st.unit || ''}`, { fontFamily: FONT, fontSize: st.ukNilai ? `${st.ukNilai}px` : px(V ? 38 : 42), color: '#ffcd75', stroke: '#1a1c2c', strokeThickness: 8, ...(st.ukNilai ? { align: 'center', lineSpacing: 8 } : {}) }).setOrigin(0.5, 0);
     const src = this.add.text(0, 0, st.src || '', { fontFamily: FONT, fontSize: px(V ? 17 : 16), color: '#ffffff', backgroundColor: st.srcColor || '#29366f', padding: { x: 10, y: 7 } }).setOrigin(0.5, 0);
     const w = Math.max(ttl.width, num.width, src.width) + pad * 2;
     let y = pad; ttl.y = y; y += ttl.height + 10; num.y = y; y += num.height + 10; src.y = y; y += src.height + pad;

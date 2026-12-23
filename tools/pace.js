@@ -34,7 +34,7 @@ function cueTimes(st) {   // waktu (ms, relatif awal langkah) tiap cue visual
 // Cerita bersuara asli dengan cue `ms` (STORY.pikiran / STORY.sekolah): durasi dari manifest.json, kalimat boleh menyeberang adegan (potong/lanjut).
 if (STORY.pikiran || STORY.sekolah) {
   const man = JSON.parse(fs.readFileSync(`${STORY.audioDir}/manifest.json`, 'utf8'));
-  const V = [...CUE_VIS, 'pikir', 'ucap', 'stiker', 'dongak', 'latar', 'sisi', 'skorMini', 'hujanKertas', 'kilat', 'siluet', 'sorak', 'konfeti', 'gerak', 'airMata', 'hadap'].filter(k => k !== 'hadap');
+  const V = [...CUE_VIS, 'pikir', 'ucap', 'stiker', 'dongak', 'latar', 'sisi', 'skorMini', 'hujanKertas', 'kilat', 'siluet', 'sorak', 'konfeti', 'gerak', 'lempar', 'airMata', 'hadap'].filter(k => k !== 'hadap');
   const vis = q => V.some(k => k in q) && !q.hapus && !('kw' in q && !q.kw);
   for (const ch of STORY.chapters) for (const mode of (ch.scenes.some(s => s.only === 'short') || ch.scenes.some(s => (s.steps || []).some(x => x.only === 'short')) ? ['long', 'short'] : ['long'])) {
     const ev = []; let t = 0, vo = 0, lama = 0, n = 0;
