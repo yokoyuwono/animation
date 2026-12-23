@@ -466,7 +466,7 @@ class Movie extends Phaser.Scene {
     if ('dialog' in st) return this.dialog(st, run);
     if ('crowd' in st) return this.crowd(st);
     if ('swapAll' in st) return this.swapAll(st);
-    if ('tint' in st) { const rs = st.side ? [this.hazeRects[this.sideIdx(st.side)]] : this.hazeRects; rs.forEach(r => r && r.setFillStyle(Phaser.Display.Color.HexStringToColor(st.color || '#8a7f6a').color, 1)); return this.tween({ targets: rs, alpha: st.tint, duration: st.dur ?? 1200 }); }
+    if ('tint' in st) { const rs = st.side ? [this.hazeRects[this.sideIdx(st.side)]] : this.hazeRects; rs.forEach(r => r && r.setFillStyle(Phaser.Display.Color.HexStringToColor(st.color || '#8a7f6a').color, 1)); if (st.dur === 0) { rs.forEach(r => r && r.setAlpha(st.tint)); return; }   /* langsung, tanpa kilat satu bingkai */ return this.tween({ targets: rs, alpha: st.tint, duration: st.dur ?? 1200 }); }
     if ('jump' in st) return this.jump(st);
     if ('emote' in st) return this.emote(st);
     if ('face' in st) { const a = this.actor(st.face); this.calm(a); a.spr.setFlipX(st.dir === 'left'); return this.wait(150); }
@@ -1153,11 +1153,11 @@ class Movie extends Phaser.Scene {
   }
 
   // ---------- kartu kutipan: 1 frame bersih (punchline + status skor) untuk di-screenshot ----------
-  // { quote: 'Teks punchline', sub: 'Infrastruktur: B ✓', dur }
+  // { quote: 'Teks punchline', sub: 'Infrastruktur: B ✓', dur, ukuran }   ukuran = besar huruf (opsional, bawaan 22)
   async quoteCard(st) {
     const GW = this.GW, GH = this.GH, V = this.V;
     const bg = this.uobj(this.add.rectangle(0, 0, GW, GH, 0x29366f, 1).setOrigin(0).setDepth(185));
-    const fs = V ? 22 : 22;
+    const fs = st.ukuran || 22;
     const q = this.uobj(this.add.text(GW / 2, GH * (V ? 0.42 : 0.4), `"${st.quote}"`, { fontFamily: FONT, fontSize: `${fs}px`, color: '#ffffff', align: 'center', lineSpacing: 10, wordWrap: { width: GW * (V ? 0.84 : 0.72) } }).setOrigin(0.5).setDepth(186));
     const parts = [bg, q];
     if (st.sub) parts.push(this.uobj(this.add.text(GW / 2, q.y + q.height / 2 + 48, st.sub, { fontFamily: FONT, fontSize: `${V ? 18 : 16}px`, color: '#1a1c2c', backgroundColor: '#ffcd75', padding: { x: 12, y: 8 } }).setOrigin(0.5).setDepth(186)));
