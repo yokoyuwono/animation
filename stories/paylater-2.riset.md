@@ -3,7 +3,8 @@
 
 **Catatan akses (penting):** halaman OJK, Bisnis.com, dan Kontan **tidak bisa dibuka dari jaringan sesi ini**. Tidak satu pun halaman atau PDF asli di bawah saya baca sendiri.
 Semua angka baru dilihat dari **cuplikan dan ringkasan hasil pencarian**. Kolom "Bunyi cuplikan" bukan salinan dari dokumennya.
-**Seseorang dengan internet biasa perlu membuka tautan F1, F3, F4, F5, dan F6 sekali sebelum suara dibuat.** Yang paling perlu: F3.
+**Pembaruan F3 (Sutradara, 23 Des 2026): cocok.** Kutipan isi SEOJK 19/SEOJK.06/2025 (ditetapkan 31 Juli 2025), Romawi XIV angka 3 huruf b, terlihat di hasil pencarian: pendanaan konsumtif "sebesar 0,3% per hari kalender … untuk tenor sampai dengan 6 bulan" dan 0,2% di atas 6 bulan. [PDF OJK](https://www.ojk.go.id/id/regulasi/Documents/Pages/SEOJK-19-SEOJK06-2025-Penyelenggaraan-LPBBTI/SEOJK%2019-SEOJK06-2025%20Penyelenggaraan%20Layanan%20Pendanaan%20Bersama%20Berbasis%20Teknologi%20Informasi.pdf). Kalimat Bab 7 baris 3 boleh dipakai. Perubahan setelah aturan itu belum dicek tuntas.
+**F1, F4, F5, dan F6 masih perlu dibuka sekali oleh pemilik** (internet biasa) sebelum video diunggah.
 
 ## Tiga jenis yang sering dicampur (jangan disamakan)
 | | Paylater bank | Paylater perusahaan pembiayaan | Pinjaman online resmi (pindar) |
