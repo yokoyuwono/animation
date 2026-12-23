@@ -5,7 +5,7 @@
 //  Kerangka tokoh (slRakit, slKepala, slMimik, slWajah) dari sprites-sekolah.js; tokoh di sini memasang rambut, baju, dan mimik sendiri
 //  lewat bendera `pl` di tampilannya, jadi tokoh cerita lain tidak berubah. Muat SESUDAH sprites-sekolah.js.
 //    pl_<tokoh> (diam/jalan) · pl_<tokoh>_samping (3 frame) · pl_<tokoh>_<ekspresi> · pl_<tokoh>_duduk[_<ekspresi>] · pl_<tokoh>_face_<ekspresi>
-//    TAHUN 5: pl_dimas5, pl_arif5 (pose sama)
+//    TAHUN 5: pl_reza5, pl_arif5 (pose sama)
 //  Latar dekat 320x180: pl_latar_* (+ _ext untuk 9:16).
 // ============================================================
 const PL_PAL = { nabung: ['#1f8a80', '#e4faf4', '#4fc9b8'], nanti: ['#ff5f73', '#ffe3dc', '#ffb0a0'] };
@@ -73,8 +73,8 @@ const PL_DADA = {
 
 // ---------- tokoh ----------
 const PL_LOOK = {
-  dimas:  { umur: 'dewasa', S: '#efb98c', H: '#3c2620', helai: '#d08a4a', rambut: 'belah', atas: 'jaket', T: '#ffeccd', badan: '#ff5f73', rajut: '#7a2f6a', bawah: 'celana', B: '#5f8fc8', alas: 'sepatu', sepatu: '#c8f03a', panjang: true },
-  dimas5: { umur: 'dewasa', S: '#e4ac82', H: '#3c2620', rambut: 'belah', kusut: true, atas: 'jaket', T: '#dccbb4', badan: '#c9707a', rajut: '#6a4a6a', tambal: true, bawah: 'celana', B: '#6a7f9c', alas: 'sepatu', sepatu: '#a8b070', panjang: true, brewok: true, kantong: true },
+  reza:  { umur: 'dewasa', S: '#efb98c', H: '#3c2620', helai: '#d08a4a', rambut: 'belah', atas: 'jaket', T: '#ffeccd', badan: '#ff5f73', rajut: '#7a2f6a', bawah: 'celana', B: '#5f8fc8', alas: 'sepatu', sepatu: '#c8f03a', panjang: true },
+  reza5: { umur: 'dewasa', S: '#e4ac82', H: '#3c2620', rambut: 'belah', kusut: true, atas: 'jaket', T: '#dccbb4', badan: '#c9707a', rajut: '#6a4a6a', tambal: true, bawah: 'celana', B: '#6a7f9c', alas: 'sepatu', sepatu: '#a8b070', panjang: true, brewok: true, kantong: true },
   arif:   { umur: 'dewasa', S: '#cb8f60', H: '#231f2c', rambut: 'plontos', atas: 'polos', T: '#7cc4b8', bawah: 'pendek', B: '#a08a62', alas: 'sandal' },
   arif5:  { umur: 'dewasa', S: '#cb8f60', H: '#231f2c', rambut: 'plontos', atas: 'kemeja', T: '#3fa596', bawah: 'celana', B: '#4a4a5e', alas: 'sepatu', sepatu: '#7a4a2a' },
   ibu:    { umur: 'ibu', S: '#efb98c', H: '#f5b83c', rambut: 'kerudung', atas: 'daster', T: '#9a6ac0', bawah: 'rok', B: '#9a6ac0', alas: 'sandal', panjang: true },
@@ -83,9 +83,9 @@ const PL_LOOK = {
   montir: { umur: 'dewasa', S: '#a86c44', H: '#2a2430', rambut: 'ikat', C: '#ff8a3c', atas: 'montir', T: '#6f8a8c', bawah: 'celana', B: '#6f8a8c', alas: 'sepatu', sepatu: '#4a3a34', kumis: '#2a2430', oli: true },
 };
 const PL_CAST = {
-  dimas: { nama: 'Dimas', umur: '23 th, tim BAYAR NANTI', note: 'Belah tengah bergelombang, jaket koral, sepatu hijau stabilo|Lucu dan murah hati. Semuanya "cuma"' },
+  reza: { nama: 'Reza', umur: '23 th, tim BAYAR NANTI', note: 'Belah tengah bergelombang, jaket koral, sepatu hijau stabilo|Lucu dan murah hati. Semuanya "cuma"' },
   arif: { nama: 'Arif', umur: '23 th, tim NABUNG', note: 'Rambut cepak, kaos pudar, tas pinggang, sandal jepit|Pelit lucu, tapi juga sering iri' },
-  ibu: { nama: 'Ibu Dimas', umur: 'tempat Dimas pulang', note: 'Kerudung instan, daster ungu' },
+  ibu: { nama: 'Ibu Reza', umur: 'tempat Reza pulang', note: 'Kerudung instan, daster ungu' },
   bukos: { nama: 'Bu Kos', umur: 'pemilik kos', note: 'Sanggul tinggi, dua rol, buku tagihan' },
   bank: { nama: 'Petugas Bank', umur: 'pengurus KPR', note: 'Rambut bob, blazer, stempel. Ramah' },
   montir: { nama: 'Montir', umur: 'bengkel gang', note: 'Ikat kepala, kumis, kunci pas' },
@@ -176,7 +176,7 @@ Object.assign(SL_POSE, {
   pl_gali2:   { L: [[-3, 4], [4, 4]], R: [[11, 1], [12, -3]], benda: 'pl_sekop2', atas: true, hadap: 3, lean: -1, kL: [[-4, 3], [-5, 6], 'd'], kR: [[5, 3], [5, 6], 'd'] },
   pl_lap:     { L: [[-8, 6], [-1, 6]], R: [[9, 6], [3, 6]], benda: 'pl_lap', atas: true, hx: -1, hy: 1 },
 });
-const PL_HP = '#ffd23f', PL_HP_ARIF = '#9aa4b8';                 // HP baru Dimas berbingkai kuning, HP lama Arif abu-abu
+const PL_HP = '#ffd23f', PL_HP_ARIF = '#9aa4b8';                 // HP baru Reza berbingkai kuning, HP lama Arif abu-abu
 const plHPkecil = (T, x, y, isi = '#8fe0ff') => { T.rect(x, y, x + 6, y + 10, PL_HP); T.rect(x + 1, y + 1, x + 5, y + 8, isi); T.rect(x + 2, y + 2, x + 4, y + 3, '#ffffff'); T.rect(x + 2, y + 5, x + 4, y + 6, '#ff5f73'); };
 // sekop: garis gagang dari (a) ke (b) relatif bahu, daun sekop di ujung b; tanah = ada gundukan di daunnya
 const plSekopPegang = (a, b, tanah) => ({ blk: (G, t) => { const [x0, y0] = t.J(a), [x1, y1] = t.J(b), n = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / n, uy = (y1 - y0) / n; slLapis(G, T => T.batang(x0, y0, x1, y1, 2, '#c08a50')); slLapis(G, T => T.batang(x0 - uy * 2, y0 + ux * 2, x0 + uy * 2, y0 - ux * 2, 2, '#8b5a2b'));
@@ -459,7 +459,7 @@ const PL_PROP = {
   makanan: [82, 50, P => {                                     // ayam geprek, es kopi susu, kentang
     P.ell(28, 40, 27, 8, '#c9d2e0'); P.ell(28, 38, 27, 8, '#ffffff'); P.ell(28, 38, 21, 5, '#e8eef8'); P.ell(17, 31, 11, 9, '#fffdf2'); for (const [x, y] of [[12, 27], [18, 25], [15, 32], [22, 30]]) P.rect(x, y, 2, 1, '#d8dce8'); P.ell(37, 30, 13, 8, '#c8802e'); P.ell(35, 28, 10, 5, '#e0a04a'); for (const [x, y] of [[30, 26], [36, 25], [42, 30], [38, 33], [32, 32]]) P.rect(x, y, 2, 2, '#f4cc7a'); for (const [x, y] of [[33, 27], [39, 27], [43, 27], [36, 30]]) P.ell(x, y, 2, 1, '#e43b44'); P.ell(12, 37, 4, 2, '#5cc06a'); P.ell(19, 40, 4, 2, '#5cc06a');
     for (let y = 0; y < 34; y++) { const w = 9 - Math.round(y * 0.09); P.rect(66 - w, 12 + y, w * 2 + 1, 1, y < 4 ? '#eaf8ff' : y < 14 ? '#f4dcb8' : '#b87a48'); } P.rect(55, 9, 23, 4, '#ff5f73'); P.rect(55, 9, 23, 1, '#ffb0a0'); P.line(68, 9, 73, 0, '#4fc9b8', 2); for (const [x, y] of [[60, 18], [68, 17], [64, 23]]) P.rect(x, y, 5, 4, '#ffffff'); P.rect(58, 14, 2, 28, '#ffffff'); P.rect(62, 32, 8, 6, '#fff3d8'); P.rect(65, 34, 2, 2, '#ff5f73'); }],
-  motor_dimas: [92, 61, P => plMotor(P, '#ff5f73', false)], motor_dimas_mogok: [92, 61, P => plMotor(P, '#e0566a', true)], motor_arif: [92, 61, P => plMotor(P, '#4faea2', false)], motor_arif_mogok: [92, 61, P => plMotor(P, '#4a9c92', true)],
+  motor_reza: [92, 61, P => plMotor(P, '#ff5f73', false)], motor_reza_mogok: [92, 61, P => plMotor(P, '#e0566a', true)], motor_arif: [92, 61, P => plMotor(P, '#4faea2', false)], motor_arif_mogok: [92, 61, P => plMotor(P, '#4a9c92', true)],
   kunci_rumah: [58, 62, P => { P.ell(15, 14, 13, 13, '#ffd23f'); P.ell(12, 10, 6, 5, '#ffe98a'); P.rect(11, 9, 9, 11, '#9a6a10'); P.ell(15, 14, 4, 4, '#fff3d8'); P.rect(26, 11, 31, 6, '#ffd23f'); P.rect(26, 11, 31, 2, '#ffe98a'); P.rect(41, 17, 5, 6, '#ffd23f'); P.rect(50, 17, 6, 9, '#ffd23f'); P.rect(41, 22, 5, 1, '#c98a1a'); P.rect(50, 25, 6, 1, '#c98a1a'); P.line(15, 26, 19, 34, '#8a94a8', 2); for (let i = 0; i < 13; i++) P.rect(23 - i, 33 + i, i * 2 + 1, 1, i < 2 ? '#ff9a8a' : '#ff7a6b'); P.rect(13, 45, 21, 16, '#fff3d8'); P.rect(13, 45, 21, 1, '#c8a878'); P.rect(20, 50, 7, 11, '#1f8a80'); P.rect(25, 55, 1, 2, '#ffd23f'); P.rect(15, 49, 4, 4, '#8fdcf0'); P.rect(28, 49, 4, 4, '#8fdcf0'); }],
   surat_tagihan: [54, 66, P => { P.rect(0, 0, 54, 66, '#fffdf2'); P.rect(53, 0, 1, 66, '#d8cdb0'); P.rect(0, 0, 54, 14, '#e43b44'); slTeks(P, 'TAGIHAN', 27, 4, '#ffffff'); for (let i = 0; i < 4; i++) { P.rect(5, 20 + i * 7, 22 - (i % 2) * 5, 2, '#8a94a8'); P.rect(38, 20 + i * 7, 11, 2, '#4a5266'); } P.rect(5, 48, 44, 1, '#4a5266'); slTeks(P, 'CUMA?', 27, 53, '#e43b44', 1); P.rect(5, 61, 44, 1, '#e43b44'); }],
   tagihan_tumpuk: [64, 80, P => { plBayang(P, 4, 78, 56); for (let i = 0; i < 9; i++) plSurat(P, 12 + [0, -7, 5, -4, 8, -9, 3, -5, 1][i], 53 - i * 6, i === 8 || i % 3 === 1, i); }],
@@ -502,7 +502,7 @@ const PL_PETA = {
 };
 function plPetaTekstur(scene) {
   const teks = (P, t, x, y, w, bg, fg) => { P.rect(x - w / 2, y, w, 11, bg); P.rect(x - w / 2, y, w, 1, hdLite(bg, 0.4)); P.rect(x - w / 2, y + 10, w, 1, hdDark(bg, 0.35)); slTeks(P, t, x, y + 3, fg); }, jd = (P, x, y, w, h, c) => hdWindow(P, x, y, w, h, { glass: PL_KACA, curtain: c });
-  // kos: satu atap panjang, dua kamar bersebelahan (kiri teal Arif, kanan koral Dimas), papan nama di tengah
+  // kos: satu atap panjang, dua kamar bersebelahan (kiri teal Arif, kanan koral Reza), papan nama di tengah
   hdGedung(scene, 'pl_kos_top', 46, 24, '#b8644a', '#fff0d4', {}, (P, d) => { const m = d.W / 2, y = d.rh; P.rect(2, y, m - 3, d.wh, '#d4f0e6'); P.rect(m + 1, y, m - 3, d.wh, '#ffd9d2'); P.rect(2, y, d.ww, 3, '#a8906a'); P.rect(m - 1, y - 2, 3, d.wh + 2, '#8b5a2b'); hdDoor(P, 32, y + 8, 14, d.wh - 9, '#1f8a80'); hdDoor(P, d.W - 46, y + 8, 14, d.wh - 9, '#ff5f73'); jd(P, 9, y + 9, 16, 12, '#4fc9b8'); jd(P, d.W - 25, y + 9, 16, 12, '#ff9ab0'); teks(P, 'KOS', m, y - 13, 32, '#5a2c54', '#ffe98a'); for (const x of [12, 17]) { P.rect(x, d.H - 7, 4, 4, '#c8604a'); P.rect(x + 1, d.H - 10, 2, 3, '#38985a'); } P.rect(d.W - 22, d.H - 6, 7, 3, '#c8f03a'); P.rect(d.W - 13, d.H - 6, 7, 3, '#9a6ac0'); P.rect(48, d.H - 5, 5, 2, '#ff6b57'); });
   hdGedung(scene, 'pl_konter_top', 25, 21, '#4a3a8a', '#eee8ff', { roofStyle: 'seng' }, (P, d) => { teks(P, 'KONTER HP', d.W / 2, d.rh - 8, 54, '#ffd23f', '#4a2a7a'); P.rect(6, d.rh + 8, 32, 10, '#4a3f5c'); P.rect(7, d.rh + 9, 30, 8, PL_KACA); for (let i = 0; i < 6; i++) P.rect(9 + i * 5, d.rh + 11, 3, 5, ['#ffd23f', '#ff5f73', '#4fc9b8', '#9a6ac0', '#ffffff', '#ff8a3c'][i]); P.rect(6, d.rh + 18, 32, 6, '#7a5ac0'); hdDoor(P, 43, d.rh + 8, 13, d.wh - 9, '#7a5ac0'); });
   hdGedung(scene, 'pl_bengkel_top', 29, 22, '#5a7080', '#d8e2e6', { roofStyle: 'seng' }, (P, d) => { teks(P, 'BENGKEL', d.W / 2, d.rh - 8, 48, '#ff8a3c', '#2a2430'); P.rect(6, d.rh + 6, 40, d.wh - 6, '#39404e'); for (let y = 0; y < 5; y++) P.rect(6, d.rh + 6 + y, 40, 1, y % 2 ? '#8a94a8' : '#a8b2c4'); P.rect(11, d.H - 13, 14, 4, '#ff5f73'); P.ell(12, d.H - 7, 3, 3, '#1a1c2c'); P.ell(25, d.H - 7, 3, 3, '#1a1c2c'); P.rect(32, d.rh + 13, 11, 2, '#c9d2e0'); P.rect(34, d.rh + 15, 1, 5, '#c9d2e0'); P.rect(39, d.rh + 15, 1, 4, '#ff8a3c'); jd(P, 51, d.rh + 8, 13, 10); for (const y of [4, 8, 12]) { P.ell(58, d.H - y, 6, 2, '#1a1c2c'); P.ell(58, d.H - y - 1, 3, 1, '#4a5266'); } });
@@ -546,7 +546,7 @@ function plKamar(P, siapa, masa, malam) {                       // kamar kos: ke
   // pintu
   P.rect(268, 26, 46, 110, '#6a4424'); const pt = D ? '#d8707c' : '#3a9a8c'; P.rect(271, 29, 40, 107, pt); for (const y of [34, 84]) { P.rect(276, y, 30, 42, hdDark(pt, 0.16)); P.rect(276, y, 30, 1, hdDark(pt, 0.4)); P.rect(276, y + 41, 30, 1, hdLite(pt, 0.2)); } P.rect(274, 80, 4, 4, '#ffd23f'); P.rect(271, 29, 1, 107, hdLite(pt, 0.3));
   if (D) {
-    // ---- DIMAS
+    // ---- REZA
     if (masa === 1) { P.rect(92, 28, 40, 30, '#7a3fa0'); P.rect(94, 30, 36, 26, '#ffe14a'); slTeks(P, 'HIDUP', 112, 34, '#7a2f6a'); slTeks(P, 'CUMA', 112, 41, '#c81e44'); slTeks(P, 'SEKALI', 112, 48, '#7a2f6a'); }
     // rak pakaian
     P.rect(196, 44, 58, 3, '#8a94a8'); P.rect(198, 44, 3, 92, '#8a94a8'); P.rect(249, 44, 3, 92, '#8a94a8'); P.rect(194, 134, 10, 3, '#5a6478'); P.rect(246, 134, 10, 3, '#5a6478');
@@ -640,7 +640,7 @@ function plRumahBaru(P, malam) {                                // depan rumah p
   for (const [x, y] of [[20, 160], [70, 170], [96, 156], [232, 168], [292, 162], [54, 152]]) { slRumput(P, x, y, 5, 5); P.rect(x + 2, y - 6, 2, 2, '#ffd23f'); }
   if (malam) { plGelap(P, [[112, 96, 70], [206, 96, 70], [184, 88, 90], [160, 138, 90]], [[98, 80, 28, 24], [192, 80, 28, 24], [0, 0, 320, 29]]); for (const x of [98, 192]) { P.rect(x + 5, 80, 18, 24, '#ffe08a'); P.rect(x, 80, 5, 24, '#4fc9b8'); P.rect(x + 23, 80, 5, 24, '#4fc9b8'); P.rect(x + 13, 80, 2, 24, '#fff6e2'); P.rect(x, 91, 28, 2, '#fff6e2'); } P.rect(182, 84, 3, 4, '#fffbe0'); }
 }
-function plRumahIbu(P, malam) {                                 // teras rumah Ibu Dimas di kampung: dinding kuning pudar, bale bambu, jemuran, pot kaleng
+function plRumahIbu(P, malam) {                                 // teras rumah Ibu Reza di kampung: dinding kuning pudar, bale bambu, jemuran, pot kaleng
   if (malam) for (let y = 0; y < 100; y++) P.rect(0, y, 320, 1, hdMix('#0c1440', '#4456a8', y / 100)); else { slLangit(P, 100, '#8ad4ee', '#f4f8e8'); slAwan(P, 28, 34, 1); } for (let x = 0; x < 320; x++) P.rect(x, 84 - Math.round(Math.sin(x / 30) * 5), 1, 50, '#7cc890'); slPohon(P, 20, 122, 18);
   P.rect(0, 112, 58, 18, '#5cb870'); P.noise(0, 112, 58, 18, '#5cb870', '#4aa860', 0.2, 5);
   // jemuran di halaman samping
@@ -664,7 +664,7 @@ function plRumahIbu(P, malam) {                                 // teras rumah I
   if (malam) { plGelap(P, [[110, 62, 80], [160, 92, 74], [150, 140, 100]], []); for (let y = 30; y < 74; y++) for (let x = 0; x < 58; x++) if (x < 50 && y < 66 && (x * 7 + y * 13) % 211 === 0) P.px(x, y, '#ffffff'); P.rect(107, 42, 7, 4, '#fffbe0'); P.rect(88, 57, 26, 34, '#ffe08a'); for (let i = 1; i < 5; i++) P.rect(81 + i * 6.7, 57, 1, 34, '#8a6a4a'); P.rect(88, 73, 26, 1, '#8a6a4a'); }
 }
 const PL_LATAR = { rumah_ibu: P => plRumahIbu(P), rumah_ibu_malam: P => plRumahIbu(P, true), konter: plKonter, bengkel: plBengkel, bank: plBank, rumah_baru: P => plRumahBaru(P), rumah_baru_malam: P => plRumahBaru(P, true) };
-for (const [n, s] of [['dimas', 'd'], ['arif', 'a']]) for (const [m, v] of [['b1', 1], ['b6', 6], ['t5', 't5']]) { PL_LATAR[`kamar_${n}_${m}`] = P => plKamar(P, s, v); PL_LATAR[`kamar_${n}_${m}_malam`] = P => plKamar(P, s, v, true); }
+for (const [n, s] of [['reza', 'd'], ['arif', 'a']]) for (const [m, v] of [['b1', 1], ['b6', 6], ['t5', 't5']]) { PL_LATAR[`kamar_${n}_${m}`] = P => plKamar(P, s, v); PL_LATAR[`kamar_${n}_${m}_malam`] = P => plKamar(P, s, v, true); }
 
 // ============================================================
 //  PENDAFTARAN TEKSTUR
@@ -676,7 +676,7 @@ const PL_DUDUK = {
 };
 const PL_POSE_EKS = { senang: 'senang', tergoda: 'pl_tergoda', panik: 'panik', malu: 'pl_malu', lega: 'pl_lega', nangis: 'pl_nangis', iri: 'diam', pasrah: 'lelah', lelah: 'lelah' };
 function buildPaylaterTextures(scene) {
-  if (typeof makeTokohHD !== 'function' || typeof bpAlat !== 'function' || scene.textures.exists('pl_dimas_senang')) return;
+  if (typeof makeTokohHD !== 'function' || typeof bpAlat !== 'function' || scene.textures.exists('pl_reza_senang')) return;
   const ada = k => scene.textures.exists(k);
   const kanvas = g => { const c = document.createElement('canvas'); c.width = g[0].length; c.height = g.length; const x = c.getContext('2d'); g.forEach((r, yy) => r.forEach((v, xx) => { if (v) { x.fillStyle = v; x.fillRect(xx, yy, 1, 1); } })); return c; };
   const add = (k, cv, w = cv.width, h = cv.height) => { if (ada(k)) return; const t = scene.textures.createCanvas(k, w, h), c = t.getContext(); c.imageSmoothingEnabled = false; c.drawImage(cv, 0, 0, w, h); t.refresh(); };
@@ -685,7 +685,7 @@ function buildPaylaterTextures(scene) {
   const jalan = (n, frames) => { if (!CHARACTERS[n]) CHARACTERS[n] = { body: CAT_BODY, legs: CAT_LEGS, colors: {} }; frames.forEach((g, i) => { const cv = kanvas(g); add(`${n}_hd_${i}`, cv); kecil(`${n}_${i}`, cv); }); if (!scene.anims.exists(`${n}_walk`)) scene.anims.create({ key: `${n}_walk`, frames: [1, 0, 2, 0].map(i => ({ key: `${n}_${i}` })), frameRate: 8, repeat: -1 }); };
   const F = [0, 1, 2], P0 = ['diam', 'jalan1', 'jalan2'], R = (k, p, ex, o) => slRakit(`pl_${k}`, p, ex, { w: 41, h: 48, ...o });
   Object.keys(PL_LOOK).forEach(k => {
-    const n = `pl_${k}`, utama = /^(dimas|arif)/.test(k);
+    const n = `pl_${k}`, utama = /^(reza|arif)/.test(k);
     jalan(n, F.map(f => R(k, P0[f], null))); 
     if (!utama) { [null, 'senang', 'panik', 'lega', 'pasrah'].forEach(ex => { const a = ex ? `_${ex}` : '', p = ex ? PL_POSE_EKS[ex] : 'pl_samping', L0 = { L: [[-6, 5], [-3, 8]], R: [[7, 5], [9, 7]], hy: 1 };
       Object.entries(PL_DUDUK).forEach(([t, kaki]) => pasang(`${n}_duduk${t === 'lantai' ? '' : `_${t}`}${a}`, R(k, p, ex, { h: 50, pose: { ...kaki, ...(ex === 'pasrah' ? L0 : {}) } }))); pasang(`${n}_duduk_meja${a}`, R(k, ex ? p : 'diam', ex, { duduk: true })); }); }
@@ -700,11 +700,11 @@ function buildPaylaterTextures(scene) {
       ps.forEach(([e, p, ex, q]) => pasang(`${n}${a}${e}`, R(k, p, ex, { hp, h: 50, pose: { ...kaki, ...q } }))); });
     [null, 'senang', 'malu', 'panik', 'lega'].forEach(ex => pasang(`${n}_duduk_meja${ex ? `_${ex}` : ''}`, R(k, ex ? PL_POSE_EKS[ex] : 'diam', ex, { duduk: true })));
     [['', 'diam'], ['_garuk', 'pl_malu'], ['_senang', 'senang'], ['_panik', 'panik']].forEach(([a, p]) => pasang(`${n}_belakang${a}`, R(k, p, null, { balik: true, ...(p === 'diam' ? {} : { pose: { atas: false, hx: 0 } }) })));
-    ['senang', 'tergoda', 'panik', 'malu', 'lega', 'nangis', 'iri', 'lelah'].forEach(ex => { const q = { retak: k === 'dimas5' }; pasang(`${n}_rebahan_${ex}`, plRebahan(n, ex, q)); pasang(`${n}_telentang_${ex}`, plTelentang(n, ex, q)); pasang(`${n}_telentang_malam_${ex}`, plTelentang(n, ex, { ...q, malam: true })); });   // _malam = bantal redup untuk kamar gelap
+    ['senang', 'tergoda', 'panik', 'malu', 'lega', 'nangis', 'iri', 'lelah'].forEach(ex => { const q = { retak: k === 'reza5' }; pasang(`${n}_rebahan_${ex}`, plRebahan(n, ex, q)); pasang(`${n}_telentang_${ex}`, plTelentang(n, ex, q)); pasang(`${n}_telentang_malam_${ex}`, plTelentang(n, ex, { ...q, malam: true })); });   // _malam = bantal redup untuk kamar gelap
     [['', 'panik'], ['_lega', 'lega']].forEach(([a, ex]) => pasang(`${n}_dompet${a}`, R(k, 'pl_dompet', ex)));
   });
-  jalan('pl_dimas_gali', F.map(f => R('dimas', `pl_gali${f}`, 'panik', { w: 65, h: 56 }))); jalan('pl_dimas5_gali', F.map(f => R('dimas5', `pl_gali${f}`, 'lelah', { w: 65, h: 56 })));
-  [['dimas', 'pamer', 'senang'], ['dimas', 'belanja', 'senang'], ['dimas', 'minta', 'malu'], ['dimas5', 'minta', 'malu'], ['arif', 'celengan', 'senang'], ['arif5', 'kunci', 'senang'], ['ibu', 'amplop', 'senang'], ['ibu', 'telepon', null], ['ibu', 'telepon', 'panik', 1], ['bukos', 'buku', null], ['bukos', 'buku', 'teriak', 1], ['bukos', 'buku', 'senang', 1], ['bank', 'stempel', 'senang'], ['bank', 'berkas', null], ['montir', 'pas', 'senang'], ['montir', 'lap', 'pasrah']].forEach(([k, p, ex, a]) => pasang(`pl_${k}_${p}${a ? `_${ex}` : ''}`, R(k, `pl_${p}`, ex, { w: 57, h: 52 })));
+  jalan('pl_reza_gali', F.map(f => R('reza', `pl_gali${f}`, 'panik', { w: 65, h: 56 }))); jalan('pl_reza5_gali', F.map(f => R('reza5', `pl_gali${f}`, 'lelah', { w: 65, h: 56 })));
+  [['reza', 'pamer', 'senang'], ['reza', 'belanja', 'senang'], ['reza', 'minta', 'malu'], ['reza5', 'minta', 'malu'], ['arif', 'celengan', 'senang'], ['arif5', 'kunci', 'senang'], ['ibu', 'amplop', 'senang'], ['ibu', 'telepon', null], ['ibu', 'telepon', 'panik', 1], ['bukos', 'buku', null], ['bukos', 'buku', 'teriak', 1], ['bukos', 'buku', 'senang', 1], ['bank', 'stempel', 'senang'], ['bank', 'berkas', null], ['montir', 'pas', 'senang'], ['montir', 'lap', 'pasrah']].forEach(([k, p, ex, a]) => pasang(`pl_${k}_${p}${a ? `_${ex}` : ''}`, R(k, `pl_${p}`, ex, { w: 57, h: 52 })));
   const dariP = (k, P) => { P.toTexture(scene, `${k}_hd`); kecil(k, scene.textures.get(`${k}_hd`).getSourceImage()); };
   Object.keys(PL_TOMBOL).forEach(u => PL_MOOD.forEach(m => dariP(`pl_tombol_${u}_${m}`, plTombol(u, m))));
   [0, 1, 2, 3].forEach(i => ['biasa', 'curiga', 'bangga', 'kaget'].forEach(m => pasang(`pl_celengan_${i}_${m}`, plCelengan({ isi: i, muka: m })))); pasang('pl_celengan_pecah', plCelenganPecah());
@@ -714,7 +714,7 @@ function buildPaylaterTextures(scene) {
   Object.entries(PL_LATAR).forEach(([k, d]) => { if (ada(`pl_latar_${k}`)) return; const P = hdPainter(320, 180); d(P); P.toTexture(scene, `pl_latar_${k}`); });
   // sambungan ke bawah untuk 9:16 (67 sel)
   const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } }), gl = c => hdMix(c, '#141c48', 0.44);
-  const lantai = { konter: ['#d8d0ec', '#c4b8de'], bengkel: ['#a8a49c', '#9a968e'], bank: ['#efe8dc', '#e2d8c8'], rumah_ibu: ['#e8c8a8', '#dcb48c'], rumah_ibu_malam: [gl('#e8c8a8'), gl('#dcb48c')] }; for (const m of ['b1', 'b6', 't5']) for (const s of ['', '_malam']) { const f = s ? gl : c => c; lantai[`kamar_dimas_${m}${s}`] = [f('#c99a78'), f('#ba8a68')]; lantai[`kamar_arif_${m}${s}`] = [f('#cbb28a'), f('#bca37a')]; }
+  const lantai = { konter: ['#d8d0ec', '#c4b8de'], bengkel: ['#a8a49c', '#9a968e'], bank: ['#efe8dc', '#e2d8c8'], rumah_ibu: ['#e8c8a8', '#dcb48c'], rumah_ibu_malam: [gl('#e8c8a8'), gl('#dcb48c')] }; for (const m of ['b1', 'b6', 't5']) for (const s of ['', '_malam']) { const f = s ? gl : c => c; lantai[`kamar_reza_${m}${s}`] = [f('#c99a78'), f('#ba8a68')]; lantai[`kamar_arif_${m}${s}`] = [f('#cbb28a'), f('#bca37a')]; }
   Object.entries(lantai).forEach(([k, [a, b]]) => { if (ada(`pl_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), 130, a, b, 180 + EXT); P.toTexture(scene, `pl_latar_${k}_ext`); });
   for (const s of ['', '_malam']) { const f = s ? gl : c => c, k = `pl_latar_rumah_baru${s}_ext`; if (ada(k)) continue; const P = hdPainter(320, EXT), h = f('#5cc070'); P.rect(0, 0, 320, EXT, h); P.noise(0, 0, 320, EXT, h, f('#4cb060'), 0.16, 5); for (let y = 0; y < EXT; y++) { const w = 17 + Math.round((y + 52) * 0.62); P.rect(160 - w, y, w * 2, 1, f((y + 52) % 9 === 8 ? '#c8b48c' : '#e4d4ac')); } P.toTexture(scene, k); }
 }

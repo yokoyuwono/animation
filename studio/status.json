@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-23T18:29:21+00:00",
+ "updated": "2026-12-23T18:30:46+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "done",
-   "task": "Draf 2 Sekolah Libur siap cek ulang",
-   "video": "sekolah-libur",
-   "progress": null,
-   "since": "2026-12-22T22:37:28+00:00"
+   "state": "working",
+   "task": "Riset & naskah Paylater vs Menabung versi baru",
+   "video": "paylater-2",
+   "progress": 0.1,
+   "since": "2026-12-23T18:29:45+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "waiting",
-   "task": "Aset Paylater rapi (5 saran), menunggu pemilik",
+   "task": "Dimas jadi Reza selesai, menunggu naskah lulus Gerbang A",
    "video": "paylater-2",
    "progress": null,
-   "since": "2026-12-23T14:42:23+00:00"
+   "since": "2026-12-23T18:30:46+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -199,16 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T08:30:49+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: animasi — Vertikal disetujui; 2 perbaikan alur (Bab 6, 9), lalu versi 16:9"
-  },
-  {
-   "t": "2026-12-23T08:31:01+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Perbaikan Bab 6 & 9, lalu 16:9 Bab 1-6"
-  },
   {
    "t": "2026-12-23T08:58:50+00:00",
    "agent": "visual-animasi",
@@ -398,6 +388,16 @@
    "t": "2026-12-23T18:29:21+00:00",
    "agent": "sutradara",
    "msg": "paylater-2: naskah — Aset disetujui; naskah sedang ditulis (tokoh: Reza & Arif)"
+  },
+  {
+   "t": "2026-12-23T18:29:45+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset & naskah Paylater vs Menabung versi baru"
+  },
+  {
+   "t": "2026-12-23T18:30:46+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Dimas jadi Reza selesai, menunggu naskah lulus Gerbang A"
   }
  ]
 }
