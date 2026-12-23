@@ -186,3 +186,40 @@ SARAN, urut dari yang paling berpengaruh:
 Mesin: `src/engine.js` berubah, jadi dibandingkan versi lama dan baru untuk `baca-pikiran` Bab 1 (9:16), `tanpa-gunung-api` Bab 1 (16:9), `indonesia-2045` Bab 3 (9:16), 6 cuplikan tiap video: tidak ada beda yang terlihat, 0 galat.
 Dicek: seluruh 586 bingkai per format (hitam, macet, perubahan piksel), lembar 0,5 dtk, bingkai demi bingkai di empat perpindahan, simulasi 390 px; `pace.js` jeda terlama 1,6 dtk; `clouds.js` 0 awan; kalimat = rekaman final; suara −14,1 LUFS, puncak −1,7 dBFS.
 Belum dicek: mutu suara dan musik dengan telinga, dan bunyi SFX satu per satu.
+
+## Gerbang B — Bab 2 (commit 45aa6f4) — 2026-12-23 — PERBAIKI
+**Skor bab: 8,5/10** (16:9 = 8,5; 9:16 = 8). Skor hook Bab 1 tetap 9/10. 2 WAJIB, 7 SARAN. Kedua WAJIB kecil, cukup dirender ulang.
+
+**Polesan Bab 1** ✔ Enam saran lama sudah beres tanpa cacat baru: Raka melirik kiri–kanan, mendekap, setetes air mata; papan turun atau meredup; orang tua sesenggukan di balik judul dan ibu berol berjalan; muka Raka dan Naya terbuka di 9:16; jam 16:9 lebih besar; tidak ada hitam di antara bab.
+
+**1. Resep gerak hidup** ✔ kecuali penutup (WAJIB 2). Raka di kasur, dorong PR, wajah memohon, Naya, dan sorak semuanya punya gerak berurutan tiap 0,2–0,5 dtk, irama lompat berbeda-beda. Papan jadwal meredup 150 ms. Emosi ganti tepat di kata.
+
+**2. Sambungan Bab 1→2** ✔ Bingkai 18,80 sama dengan akhir Bab 1, lalu `<< BULAN 3 → 2 → 1` dan HARI 0 di 19,47. Spanduk pudar, rumput hilang, siang jadi malam, lampu menyala, teks MINGGU MALAM. Langsung terbaca sebagai mundur; 0 bingkai hitam.
+
+**3. Punchline** ✔ Tidak ada yang bocor. Spanduk tergulung sejak 35 dtk, tanpa tulisan. Kalender 16:9 terpotong, kata MINGGU tidak terlihat.
+| Kejadian | Ucapan | Gambar |
+|---|---|---|
+| Buku PR mendarat | "Pe er" 26,54 | 26,53 |
+| Kotak Sehari saja. | 33,21 | 33,20–33,23 |
+| Spanduk terbuka | "Libur" 40,40 | 40,40 |
+| Pukulan + TENG! | "bel" ±56,45–56,5 | 56,43 |
+| Lapangan kosong | "Tidak ada" 58,18 | kamera menjauh dari 57,65 |
+
+**4. Tata layar dan aset** — Kartu ±40 JUTA beserta KEMENDIKDASMEN · FEB 2026 terbaca di 390 px, kedua format. Papan jadwal Naya 9:16 utuh dan terbaca, muka Naya bebas. Kamar malam, spanduk tergulung, Raka rebahan panik, dan Raka lemas serasi dengan aset lain, tanpa cacat. Yang kurang: WAJIB 1, butir 3–4.
+
+WAJIB:
+1. [WAJIB] 32,17–32,97 dtk, 9:16 — teks SEKOLAH LIBUR melintang tepat di kedua mata Raka, padahal ini gambar wajah besar menjelang punchline. → Naikkan `muka` (y 104 → ±84) sampai dagunya di atas teks; sekaligus mengisi dinding kosong di atas kepalanya. Atau pindahkan teks ini saja ke dinding di bawah jendela.
+2. [WAJIB] 57,5–61,4 dtk, kedua format — di "Tidak ada yang masuk" Pak Jaya terlihat seperti foto. Naskah animasi memang memuat dua kali menoleh (58,20 dan 59,02) dan satu kali lunglai (59,40), tetapi gambarnya nyaris simetris menghadap depan, jadi yang berubah hanya tali peluit dan kilau topi; lunglainya 4% tertelan kamera yang mundur. Mukanya juga tidak berubah di kata punchline (resep butir 2 dan 3). → Buat gambar kepala menoleh seperti `sl_raka_peluk_lirik_*`: 58,2 menoleh ke gerbang, ±59,0 ke sisi lain, lalu di "masuk" ±59,2 ganti `sl_jaya_lelah` atau `sl_jaya_haru` dengan bahu turun, sebelum tokohnya jadi kecil. Tetap pelan dan tanpa stiker; sepinya sudah pas.
+
+SARAN, urut dari yang paling berpengaruh:
+3. [SARAN, utama] 38,2–40,37 dtk, 16:9 — saat kamera naik ke spanduk, murid hanya tampak pucuk rambut di balik teks, tulisan sekolah terpotong, dan kedua ujung gulungan keluar layar, jadi 2 detik ini paling datar. → Zoom 2,3/2,6 → ±1,8/1,95 dan kamera sedikit turun, supaya gulungan utuh dan muka-muka yang mendongak terlihat.
+4. [SARAN] 9:16 — ADA JAWABAN (38,3–39,1) menimpa rambut Raka, AGAK KEBANYAKAN (39,1–40,07) menimpa dada dua murid, SENIN PAGI (35,1–36,0) menutup kaki Raka sehingga ia tampak meluncur. → Turunkan teks di tiga potongan ini, atau naikkan tokoh ±8.
+5. [SARAN] 59,43–60,17 dan 61,06–akhir — suara benar-benar nol, bisa disangka video bisu. → Beri angin atau sisa dengung bel yang sangat pelan (±-45 dB) sampai akhir adegan.
+6. [SARAN] 27,600 dtk, kedua format — satu bingkai buku PR berdiri tegak menembus kasur sebelum menjadi rebah. → Pasang ukuran gepeng sejak prop dibuat, bukan lewat `gerak` 1 ms.
+7. [SARAN] 26,6–27,5 dtk, 16:9 — rambut Raka terpotong tepi atas dan bersentuhan dengan label HARI 0, tepat di reaksi panik. → Kamera y 80 → ±76.
+8. [SARAN] 46,2–47,5 dtk, 16:9 — dua murid berhenti di tepi layar: pucuk rambut tertinggal di bawah, badan terpotong di atas. → Teruskan jalannya sampai keluar (y 118 → ±128, y 24 → ±10).
+9. [SARAN] 19,0–19,8 dtk — Andi menembus Dodo, lalu Dodo berdiri di atap rumah Raka dan memudar di sana. → Dodo mundur ke jalan di kiri, atau hilang ke balik rumah.
+
+Mesin: opsi baru semuanya opsional. `indonesia-2045` Bab 3 (9:16) dan `paylater` Bab 1 (16:9), versi e77275e dan 45aa6f4, 6 cuplikan tiap video: tampilan sama (satu cuplikan hanya beda posisi kamera sesaat), 0 galat.
+Dicek: 1.860 + 1.868 bingkai (hitam 0; macet terlama 0,4 dtk), lembar 0,5 dtk, bingkai demi bingkai di perpindahan dan punchline, simulasi 390 px; posisi VO dari pencocokan rekaman (korelasi 0,96–0,98); `pace.js` Bab 2 jeda terlama 1,8 dtk; `clouds.js` 0; suara −14,0 LUFS, puncak −1,7 dBFS.
+Belum dicek: mutu suara, musik, dan bunyi bel dengan telinga.
