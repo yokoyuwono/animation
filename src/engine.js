@@ -38,7 +38,7 @@ const SKIES = {
 const MOVIE_OPTS = { format: 'h', chapter: null };
 const SFX_NAMES = ['pop', 'tick', 'notif', 'kaching', 'stamp', 'coin', 'buzz', 'scratch', 'success', 'gunting', 'tetes', 'jangkrik', 'ombak'];
 const MUSIC_VOL = 0.22, SFX_VOL = 0.55;
-const ceritaBaru = () => !!(STORY.pikiran || STORY.sekolah);   // aturan tata layar cerita bersuara asli (baca-pikiran, sekolah-libur); cerita lama tidak berubah
+const ceritaBaru = () => !!(STORY.pikiran || STORY.sekolah || STORY.paylater2);   // aturan tata layar cerita bersuara asli (baca-pikiran, sekolah-libur); cerita lama tidak berubah
 
 class Movie extends Phaser.Scene {
   constructor() { super('movie'); }
@@ -138,7 +138,7 @@ class Movie extends Phaser.Scene {
     });
     // sisanya (belum ada versi buatan tangan): HD otomatis 5x (src/sprites-hd-auto.js) — kecuali wajah/potret besar
     if (typeof autoHDCanvas !== 'function') return;
-    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_|^bpb?_|^sl_/.test(k) || done.has(k) || this.hdMap[k];
+    const skip = k => /^__|^(bg|fg)$|__lo$|_hd(_\d)?$|^face_|^bust_|^nyt?_|^bpb?_|^sl_|^pl_/.test(k) || done.has(k) || this.hdMap[k];
     const swapped = new Set();
     for (const k of this.textures.getTextureKeys()) {
       if (skip(k)) continue;
@@ -308,7 +308,7 @@ class Movie extends Phaser.Scene {
       else if (tr === 'hard' && i > 0) {
         this.ctl.forEach(c => { const z = c.z; c.z = z * 1.1; this.tweens.add({ targets: c, z, duration: 450, ease: 'Quad.easeOut' }); });
       }
-      else if (STORY.sekolah && tr === 'hard') this.curtain.setAlpha(0);   // adegan pembuka langsung terang (tanpa redup dari hitam)
+      else if ((STORY.sekolah || STORY.paylater2) && tr === 'hard') this.curtain.setAlpha(0);   // adegan pembuka langsung terang (tanpa redup dari hitam)
       else this.fade(false, i === 0 ? 250 : (quick ? 250 : 600));
       if (sc._chapter && STORY.chapters.length > 1) this.chapterCard(sc._chapter);
       if (ceritaBaru() && i === 0) for (let f = 0; f < (document.body.classList.contains('recording') ? 40 : 6); f++) await this.wait(30);   // tunggu gambar tampil (dan perekam siap) dulu, baru suara; awalnya dipangkas tools/render.sh
@@ -1659,7 +1659,7 @@ class Movie extends Phaser.Scene {
     if (!text) { this.kwObj = null; return; }
     const size = this.V ? 36 : 32;
     const parts = text.split('*');
-    const box = this.uobj(this.add.container(this.GW * (o.x || 0.5), o.y ? this.GH * o.y : this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (ceritaBaru() ? 0.93 : 0.84)).setDepth(160));
+    const box = this.uobj(this.add.container(this.GW * (o.x || 0.5), o.y ? this.GH * o.y : this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (ceritaBaru() ? (STORY.kataCue && this.draf && this.draf.active ? 0.85 : 0.93) : 0.84)).setDepth(160));
     let x = 0;
     const texts = parts.map((p, i) => [p, i % 2 === 1]).filter(([p]) => p !== '').map(([p, hi]) => {
       const t = this.add.text(x, 0, p, { fontFamily: FONT, fontSize: `${size}px`, color: hi ? o.warna || '#ffcd75' : '#ffffff', stroke: '#1a1c2c', strokeThickness: 10 }).setOrigin(0, 0.5);
@@ -1674,7 +1674,25 @@ class Movie extends Phaser.Scene {
   }
 
   // jalankan "cue" di kata tertentu dalam kalimat narasi
+  // STORY.kataCue (paylater-2): cue dijangkar ke KATA, bukan ms. { at: 'kunci', geser: 120 } -> 120 ms setelah kata itu diucapkan.
+  // Waktu kata: STORY.waktuKata['p1-1'].kunci (ms hasil ukur rekaman) bila ada, selain itu perkiraan dari panjang teks (tanda baca = jeda).
+  msKata(vo, spoken, at, totalMs) {
+    if (typeof at === 'number') return at * totalMs;
+    if (!at) return 0;
+    const k = at.toLowerCase(), ukur = ((STORY.waktuKata || {})[vo] || {})[k]; if (ukur !== undefined) return ukur;
+    const i = spoken.indexOf(k); if (i < 0) { console.warn('kata cue tidak ditemukan:', at, vo); return 0; }
+    const berat = t => [...t].reduce((n, c) => n + (/[.?!]/.test(c) ? 5 : c === ',' ? 3 : 1), 0);
+    return berat(spoken.slice(0, i)) / Math.max(1, berat(spoken.replace(/[.?!"]+$/, ''))) * Math.max(1, totalMs - 320);
+  }
   scheduleCues(st, totalMs, run) {
+    if (STORY.kataCue) {
+      const T = this.voKalimat || {}, adegan = this.actors;   // cue tidak bocor ke adegan berikutnya
+      return (st.cues || []).forEach(({ at, at_, geser, sampai, ...rest }) => {
+        if (at_) rest.at = at_; const t = this.msKata(T.vo, T.teks, at, totalMs) + (geser || 0);
+        if (sampai) rest.dur = Math.max(60, this.msKata(T.vo, T.teks, sampai, totalMs) - t);
+        this.time.delayedCall(Math.max(0, t - (st._lewat || 0)), () => { if (this.alive(run) && this.actors === adegan) this.runStep(rest, run); });
+      });
+    }
     const spoken = (st.speak || st.caption || st.hook || '').toLowerCase();
     (st.cues || []).forEach(cue => {
       const { at, at_, until, ms, ...rest } = cue;       // ms (opsional): waktu pasti dari awal suara (hasil ukur jeda rekaman), mengalahkan at
@@ -2411,7 +2429,7 @@ class Movie extends Phaser.Scene {
   // ---------- teks (kamera UI) ----------
   // Lama tampil ≈ kecepatan voice over (±16 huruf/detik)
   // tanpa VO: perkiraan tempo Fikri (1,2x) ±60 ms per huruf teks ucapan (+320 ms seperti jeda VO)
-  holdTime(text, st) { return st.dur ?? Math.max(1300, (st.speak || text).length * 60 + 320); }
+  holdTime(text, st) { if (STORY.kataCue) return (st.speak || text).length * (STORY.tempo || 59) + 320; return st.dur ?? Math.max(1300, (st.speak || text).length * 60 + 320); }
 
   async hook(st) {
     const L = this.layout();
@@ -2433,14 +2451,16 @@ class Movie extends Phaser.Scene {
       // kalimat yang belum punya suara: tampilkan teks draf di bawah (untuk review sebelum membuat VO)
       if (!vo && st.vo && STORY.audioDir && STORY.draftSubs !== false) {
         const L = this.layout();
-        const t = this.uobj(this.add.text(this.GW / 2, this.GH - (this.V ? 150 : 34), `[draf] ${st.caption}`, { fontFamily: FONT, fontSize: `${this.V ? 13 : 11}px`, color: '#ffcd75', backgroundColor: '#1a1c2ccc', padding: { x: 8, y: 6 }, align: 'center', wordWrap: { width: L.capW } }).setOrigin(0.5, 1).setDepth(190));
-        this.time.delayedCall(hold, () => t.destroy());
+        const t = this.uobj(this.add.text(this.GW / 2, STORY.kataCue ? this.GH - (this.V ? 22 : 6) : this.GH - (this.V ? 150 : 34), `[draf] ${st.caption}`, { fontFamily: FONT, fontSize: `${this.V ? 13 : 11}px`, color: '#ffcd75', backgroundColor: '#1a1c2ccc', padding: { x: 8, y: 6 }, align: 'center', wordWrap: { width: L.capW } }).setOrigin(0.5, 1).setDepth(190));
+        this.time.delayedCall(hold, () => t.destroy()); this.draf = t;
       }
+      this.voKalimat = { vo: st.vo, teks: (st.speak || st.caption).toLowerCase() };
+      const potong = Array.isArray(st.potong) ? this.msKata(st.vo, this.voKalimat.teks, st.potong[0], hold) + (st.potong[1] || 0) : st.potong;   // potong: ['ayo', -150] -> dekat sebuah kata
       this.scheduleCues(st, vo || hold, run ?? this.run);
       this.reactToName(st, vo || hold);
       this.voMulai = this.time.now; this.voLama = hold;
       if (st.punch) this.ctl.forEach(c => !this.tweens.isTweening(c) && this.tweens.add({ targets: c, z: c.z * 1.1, duration: hold + 300, ease: 'Sine.easeInOut' }));
-      await this.wait(st.potong !== undefined ? Math.min(hold, st.potong) : hold);   // potong (opsional): pindah adegan di tengah kalimat, suara jalan terus -> sambung dengan { lanjut }
+      await this.wait(potong !== undefined ? Math.min(hold, potong) : hold);   // potong (opsional): pindah adegan di tengah kalimat, suara jalan terus -> sambung dengan { lanjut }
       if (!st.keepKw) this.showKw(null);
       return;
     }

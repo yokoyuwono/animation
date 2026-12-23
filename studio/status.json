@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:50:56+00:00",
+ "updated": "2026-12-23T19:03:44+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Animasi Bab 1 Paylater vs Menabung",
+   "state": "waiting",
+   "task": "Bab 1 Paylater 2 draf 9:16 siap ditinjau",
    "video": "paylater-2",
-   "progress": null,
-   "since": "2026-12-23T18:50:56+00:00"
+   "progress": 0.11,
+   "since": "2026-12-23T19:03:44+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -199,16 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T10:02:17+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Long vertikal dan 16:9 utuh siap dicek"
-  },
-  {
-   "t": "2026-12-23T10:02:58+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek akhir: 16:9 Bab 7-12 + long utuh dua format"
-  },
   {
    "t": "2026-12-23T10:07:11+00:00",
    "agent": "checker-reviewer",
@@ -398,6 +388,16 @@
    "t": "2026-12-23T18:50:56+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Animasi Bab 1 Paylater vs Menabung"
+  },
+  {
+   "t": "2026-12-23T19:03:33+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Bab 1 Paylater 2 draf 9:16 siap ditinjau"
+  },
+  {
+   "t": "2026-12-23T19:03:44+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Bab 1 Paylater 2 draf 9:16 siap ditinjau"
   }
  ]
 }

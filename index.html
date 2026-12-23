@@ -62,6 +62,7 @@
       <option value="tanpa-nyamuk">Andaikan Semua Nyamuk Hilang dari Indonesia</option>
       <option value="baca-pikiran">Andaikan Semua Orang Bisa Baca Pikiran</option>
       <option value="sekolah-libur">Andaikan Sekolah Libur Setahun</option>
+      <option value="paylater-2">Paylater vs Menabung (versi baru)</option>
       <option value="tanpa-aturan">Andaikan Terlempar ke Dunia Tanpa Aturan (uji gaya)</option>
       <option value="layang-layang">Layang-Layang</option>
     </select>
@@ -101,7 +102,7 @@
   <script>
     // Pilihan lewat URL hash: #cerita--format--bab
     //   contoh: #motor-listrik--v--bab-2  (9:16, hanya bab 2)
-    const STORIES = ['motor-listrik', 'perang-dunia', 'paylater', 'wapres-kosong', 'mbg-berhenti', 'tanpa-gunung-api', 'ojol-libur', 'internet-mati', 'tanpa-nasi', 'tanpa-koruptor', 'genz-milenial', 'rupiah-7000', 'indonesia-2045', 'tanpa-nyamuk', 'baca-pikiran', 'sekolah-libur', 'tanpa-aturan', 'layang-layang'];
+    const STORIES = ['motor-listrik', 'perang-dunia', 'paylater', 'wapres-kosong', 'mbg-berhenti', 'tanpa-gunung-api', 'ojol-libur', 'internet-mati', 'tanpa-nasi', 'tanpa-koruptor', 'genz-milenial', 'rupiah-7000', 'indonesia-2045', 'tanpa-nyamuk', 'baca-pikiran', 'sekolah-libur', 'paylater-2', 'tanpa-aturan', 'layang-layang'];
     const [hStory, hFmt, hChap, hCut] = location.hash.slice(1).split('--');   // hCut 'long': satu bab versi long
     const wanted = hStory || new URLSearchParams(location.search).get('story');
     const storyName = STORIES.includes(wanted) ? wanted : STORIES[0];
