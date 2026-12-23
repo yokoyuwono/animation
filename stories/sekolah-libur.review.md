@@ -281,3 +281,14 @@ SARAN:
 Mesin: `musikIkut`, `y`, `besar`, `lempar`, `kuat`, dan `ukNilai` opsional. `indonesia-2045` Bab 3 dan `baca-pikiran` Bab 1 (9:16), mesin 45aa6f4 lawan 7b978b6, 6 cuplikan tiap video: tampilan sama, 0 galat. Ini menutup catatan "belum dibandingkan" di laporan Bab 3.
 Dicek: 1.311 + 1.341 + 1.655 bingkai (hitam hanya 2 bingkai penutup, tidak ada macet ≥0,3 dtk), lembar rapat dan simulasi 390 px di semua bagian yang berubah; posisi VO cocok (korelasi 0,97–0,99); −14,0 s.d. −14,1 LUFS, puncak −1,5 dBFS; `pace.js` jeda terlama 1,5 dtk; `clouds.js` 0.
 Belum dicek: mutu suara dan dengung baru dengan telinga; 16:9 (Bab 2 yang diperbarui dan Bab 3).
+
+## Gerbang B cek akhir — Bab 2 & 3, vertikal (commit 5d4e178) — 2026-12-23 — LULUS
+**Skor: Bab 2 = 9/10 · Bab 3 short = 9/10** (hook 8,5) · Bab 3 long tetap 9/10 (tidak berubah). 0 WAJIB, 0 SARAN untuk vertikal.
+- Bab 2, 12,9–16,4 dtk ✔ Badan Raka menyambung sampai tepi bawah layar, juga saat ia miring (14,6–15,3). SEKOLAH LIBUR ada di dinding di atas rambut (13,56–14,4) dan hilang sebelum kotak "Sehari saja." muncul; kotaknya utuh dan tidak menutup rambut.
+- Bab 3 short, 0–2,2 dtk ✔ Gorden melebar ke samping, batangnya diam. Bayangan tetap tidak membocorkan Jago.
+- Bab 3 short, 7,4–9,5 dtk ✔ Muka panik Raka utuh dan naik ke ±70–80% tinggi layar. KUKURUYUUUK! bersih di dinding; saat Raka melonjak (8,07–8,17) pucuk rambutnya hanya menyentuh garis tepi teks, mukanya bebas. Jago tetap muncul di 7,47.
+
+**Catatan untuk 16:9 nanti:** Bab 2, kata LIBUR menutupi dagu Raka ±0,8 dtk (32,17–32,97 di render bab1-2 lama; kode 16:9-nya belum berubah). Mata dan mulut bebas. → Geser teks ke kiri, atau pakai `y` supaya jatuh di bawah dagu.
+
+Dicek: hanya bagian yang berubah, lembar 0,1–0,17 dtk dan simulasi 330 px; kedua berkas 1.311 + 1.655 bingkai: hitam hanya 2 bingkai penutup, tidak ada macet ≥0,3 dtk, −14,0/−14,1 LUFS, puncak −1,6 dBFS.
+Belum dicek: suara dengan telinga; 16:9.
