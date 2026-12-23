@@ -198,12 +198,32 @@ pl_stempel: { blk: (G, a) => { const [x, y] = a.J([15, 1]).map(Math.round); slLa
 });
 
 // ---------- rebahan main HP: bertumpu siku (plRebahan) dan telentang (plTelentang) ----------
-function plKepalaMiring(G, key, ex, cx, cy, putar) {           // kepala digambar tegak di grid kecil lalu dimiringkan. putar: -1 = miring ke kiri +-14 derajat, 'tidur' = puncak kepala ke kiri
-  const L = SL_LOOK[key], Q = slG(48, 48); slKepala(Q, 24, 24, 1, L, 3); slMimik(Q, 24, 24, L, ex, 3); bpTepi(Q.g);
-  for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) {
-    let u, v; if (putar === 'tidur') { u = 24 - (y - 24); v = 24 + (x - 24); } else { const b = x - 24, a = y - 24, yy = a - Math.round(b * putar * 0.24); u = 24 + b - Math.round(yy * -putar * 0.24); v = 24 + yy; }
-    const c = (Q.g[v] || [])[u]; if (c) G.px(cx + x - 24, cy + y - 24, c);
+// Tengkorak & rambut diputar; mata, alis, pipi, dan mulut digambar khusus untuk sudutnya (plMukaRebah), bukan hasil putaran.
+// mode 'siku' = miring +-14 derajat ke kiri (pipi di telapak); 'tidur' = puncak kepala ke kiri, dagu sedikit menekuk ke dada, muka menoleh ke HP di atas
+function plKepalaMiring(G, key, ex, cx, cy, mode) {
+  const L = SL_LOOK[key], N = 48, c0 = 24, A = slG(N, N); slKepala(A, c0, c0, 1, L, 2); bpTepi(A.g);
+  const tidur = mode === 'tidur', t = 0.24, W = slG(N, N), taruh = (x, y, c) => W.px(c0 + x, c0 + y, c);
+  for (let y = -c0; y < c0; y++) for (let x = -c0; x < c0; x++) {   // putaran tiga geser (tanpa lubang)
+    const q = tidur ? -1 : 1; let a = x, b = y; a -= Math.round(b * q * t / 2); b += Math.round(a * q * t); a -= Math.round(b * q * t / 2);
+    const [u, v] = tidur ? [-b, a] : [a, b], c = (A.g[v + c0] || [])[u + c0]; if (c) taruh(x, y, c);
   }
+  const dagu = hdDark(L.S, 0.62), kulit = (x, y) => { const v = (W.g[y] || [])[x]; return v && v !== PL_K; };                    // garis dagu selalu tegas, terpisah dari leher
+  for (let k = 0; k < N; k++) { if (tidur) { if (Math.abs(k - c0) > 7) continue; let x = N - 1; while (x > c0 && !kulit(x, k)) x--; W.px(x + 1, k, dagu); } else { if (Math.abs(k - c0 - 2) > 7) continue; let y = N - 1; while (y > c0 && !kulit(k, y)) y--; W.px(k, y + 1, dagu); } }
+  plMukaRebah((x, y, c) => (tidur ? taruh(y, -x, c) : taruh(x, y, c)), ex, L, tidur ? { ki: [-3, 1], ka: [4, 2], mu: [0, 5] } : { ki: [-2, 1], ka: [5, -1], mu: [2, 4] });
+  W.g.forEach((r, y) => r.forEach((c, x) => { if (c) G.px(cx + x - c0, cy + y - c0, c); }));
+}
+function plMukaRebah(px, ex, L, { ki, ka, mu }) {              // ki/ka = pusat mata, mu = pusat mulut (koordinat muka tegak)
+  const K = PL_K, W = '#ffffff', S = L.S, M = hdMix(S, '#ff4a5a', 0.5), A = hdDark(L.H, 0.2), RD = '#e43b44', PK = '#ff8fa0', p = (o, x, y, c) => px(o[0] + x, o[1] + y, c), r = (o, a, b, c, d, v) => { for (let y = b; y <= d; y++) for (let x = a; x <= c; x++) p(o, x, y, v); }, dua = f => { f(ki, -1); f(ka, 1); };
+  const alis = (q, y = -4) => dua((o, s) => { for (let i = -1; i <= 1; i++) p(o, i, y + (i * s * q > 0 ? 1 : 0), A); }), pipi = () => { r(ki, -2, 3, 0, 3, M); r(ka, 0, 4, 1, 4, M); }, tetes = (x, y) => { px(x, y, SL_AIR); for (let i = -1; i <= 1; i++) { px(x + i, y + 1, SL_AIR); px(x + i, y + 2, SL_AIR); } px(x - 1, y + 1, '#e0fbff'); };
+  const lirik = () => dua(o => { r(o, -2, -1, 2, -1, K); r(o, -2, 0, 2, 1, W); r(o, 1, 0, 2, 1, K); });
+  if (ex === 'senang') { dua(o => { r(o, -1, -1, 1, -1, K); p(o, -2, 0, K); p(o, 2, 0, K); }); alis(-1); pipi(); r(mu, -3, -1, 3, -1, K); r(mu, -2, 0, 2, 0, W); p(mu, -3, 0, K); p(mu, 3, 0, K); r(mu, -1, 1, 1, 1, RD); p(mu, -2, 1, K); p(mu, 2, 1, K); r(mu, -1, 2, 1, 2, K); }
+  else if (ex === 'tergoda') { dua(o => { r(o, -2, -1, 2, 1, K); r(o, -1, -2, 1, 2, K); r(o, -2, 0, 2, 0, '#ffe14a'); r(o, 0, -2, 0, 2, '#ffe14a'); r(o, -1, -1, 1, 1, '#ffe14a'); p(o, 0, 0, W); }); alis(-1); r(mu, -2, -1, 2, -1, K); r(mu, -2, 0, 2, 1, RD); r(mu, -1, 1, 1, 1, PK); p(mu, -3, 0, K); p(mu, 3, 0, K); r(mu, -2, 2, 1, 2, K); r(mu, 2, 1, 2, 3, SL_AIR); p(mu, 2, 1, '#e0fbff'); }
+  else if (ex === 'panik') { dua(o => { r(o, -2, -2, 2, 2, K); r(o, -1, -1, 1, 1, W); p(o, 0, 0, K); }); alis(1, -4); r(mu, -2, -1, 2, 2, K); r(mu, -1, 0, 1, 0, W); r(mu, -1, 1, 1, 1, RD); tetes(-9, -9); tetes(10, -9); }
+  else if (ex === 'malu') { lirik(); alis(1, -3); r(ki, -2, 3, 1, 3, M); p(ki, -1, 3, hdLite(M, 0.45)); r(ka, 0, 3, 1, 4, M); r(mu, -1, 1, 0, 1, K); r(mu, 1, 0, 2, 0, K); }
+  else if (ex === 'lega') { dua(o => { p(o, -2, 0, K); p(o, 2, 0, K); r(o, -1, 1, 1, 1, K); }); alis(1, -3); pipi(); r(mu, -1, -1, 1, -1, K); r(mu, -1, 0, 1, 0, RD); r(mu, -1, 1, 1, 1, K); }
+  else if (ex === 'nangis') { dua(o => { r(o, -1, -1, 1, -1, K); p(o, -2, 0, K); p(o, 2, 0, K); }); r(ki, -2, 1, -1, 5, SL_AIR); r(ki, -2, 1, -2, 5, '#c8f0ff'); r(ka, 0, 1, 1, 5, SL_AIR); r(ka, 0, 1, 0, 5, '#c8f0ff'); alis(1, -3); r(mu, -1, -1, 2, 2, K); r(mu, 0, 0, 1, 1, RD); }
+  else if (ex === 'iri') { lirik(); alis(-1, -3); r(ki, -2, 3, -1, 3, M); r(mu, -1, 0, 2, 0, K); r(mu, 0, 1, 2, 1, '#a0405a'); }
+  else { dua(o => { r(o, -2, 0, 2, 0, K); r(o, -1, 2, 1, 2, hdMix(S, '#5a4a9a', 0.4)); }); alis(1, -3); r(mu, -1, 0, 2, 0, K); r(mu, 0, 1, 1, 2, PK); tetes(10, -8); }
 }
 const plKakiRebah = (G, L) => {
   const SH = L.bawah === 'pendek', S = L.S;
@@ -216,7 +236,7 @@ const plKakiRebah = (G, L) => {
   };
 };
 function plBadanRebah(G, L, pts, by, xp) {                      // badan utuh satu bidang; semua hiasan hanya mewarnai di dalam badan, xp = letak pinggang
-  const kj = L.badan || L.T, W = G.g[0].length; slLapis(G, T => T.poly(pts, kj)); const di = (x, y, c) => { const v = (G.g[y] || [])[x]; if (v && v !== PL_K && v !== HD_INK) G.px(x, y, c); };
+  const kj = L.badan || L.T, W = G.g[0].length; const pra = G.g.map(r => r.slice()); slLapis(G, T => T.poly(pts, kj)); const di = (x, y, c) => { const v = (G.g[y] || [])[x]; if (v && v !== PL_K && v !== HD_INK && v !== pra[y][x]) G.px(x, y, c); }; di.badan = (x, y) => G.g[y][x] !== pra[y][x];
   const [x0, x1] = [Math.min(...pts.map(q => q[0])), xp], yt = by - 26;
   for (let y = yt; y <= by; y++) { for (let x = Math.round(x0); x < W; x++) { const cel = L.badan ? 0 : 0; if (y > by - 4 && x < xp - 3) di(x, y, hdDark(kj, 0.16 + cel)); } }
   return di;
@@ -234,7 +254,7 @@ function plRebahan(key, ex, o = {}) {                           // miring bertum
   kaki([[56, by - 7], [66, by - 18], [73, by - 3]], false, 'datar');
   // lengan penopang: bahu -> siku menapak -> telapak di bawah pipi
   slLapis(G, T => { T.batang(24, by - 14, 16, by - 3, 6, L.T); T.batang(16, by - 3, 13, by - 16, 5, PJ ? L.T : S); T.batang(13, by - 14, 13, by - 20, 4, S); });
-  plKepalaMiring(G, key, ex, hx, hy, -1);
+  plKepalaMiring(G, key, ex, hx, hy, 'siku');
   slLapis(G, T => { T.rect(11, by - 24, 17, by - 20, S); T.rect(10, by - 28, 12, by - 22, S); T.rect(13, by - 26, 14, by - 23, S); T.rect(16, by - 23, 20, by - 21, S); }); G.rect(13, by - 23, 15, by - 23, hdDark(S, 0.2));
   // lengan depan memegang HP di depan muka
   slLapis(G, T => { T.batang(33, by - 17, 41, by - 8, 5, hdDark(L.T, 0.05)); T.batang(41, by - 8, 41, by - 16, 4, PJ ? hdDark(L.T, 0.05) : S); });
@@ -243,21 +263,22 @@ function plRebahan(key, ex, o = {}) {                           // miring bertum
   return bpTepi(G.g).slice(0, by + 2);
 }
 function plHPrebah(G, key, o, pts, layar) { slLapis(G, T => T.poly(pts, o.hp || (/arif/.test(key) ? PL_HP_ARIF : PL_HP))); G.line(...layar, '#c8f4ff', 1); if (o.retak) { const [a, b] = pts[1]; G.line(a - 2, b + 1, a - 4, b + 4, PL_K); G.line(a - 4, b + 4, a - 2, b + 7, PL_K); } }
-function plTelentang(key, ex, o = {}) {                         // telentang: kepala di bantal (kiri), muka menghadap HP yang dipegang dua tangan di atasnya
-  const L = SL_LOOK[key], G = slG(98, 58), S = L.S, by = 52, PJ = L.panjang, hx = 19, hy = by - 13, kaki = plKakiRebah(G, L);
-  if (o.bantal !== false) { slLapis(G, T => T.poly([[3, by - 6], [6, by - 9], [26, by - 8], [31, by - 4], [30, by], [5, by], [2, by - 3]], '#f7fbff'), { tepi: '#8a94b8' }); }
+function plTelentang(key, ex, o = {}) {                         // telentang: kepala di bantal (kiri), bahu membulat, HP dipegang dua tangan tepat di atas muka
+  const L = SL_LOOK[key], G = slG(98, 60), S = L.S, by = 54, PJ = L.panjang, hx = 19, hy = by - 15, kaki = plKakiRebah(G, L), kj = L.badan || L.T;
+  if (o.bantal !== false) slLapis(G, T => T.poly([[2, by - 7], [6, by - 10], [26, by - 9], [36, by - 6], [42, by - 2], [41, by], [5, by], [2, by - 3]], '#f7fbff'), { tepi: '#8a94b8' });
   kaki([[62, by - 4], [73, by - 3], [84, by - 3]], true, 'atas');
   slLapis(G, T => T.ell(61, by - 5, 6, 5, L.B));
-  const lengan = (d, x) => { const f = c => d ? hdDark(c, 0.18) : c; slLapis(G, T => { T.batang(38 + x, by - 10, 40 + x, by - 22, 5, f(L.T)); T.batang(40 + x, by - 22, 31 + x, by - 33, 4, f(PJ ? L.T : S)); }); }; lengan(true, 4);
-  const di = plBadanRebah(G, L, [[29, by - 12], [35, by - 14], [48, by - 13], [60, by - 11], [62, by - 5], [60, by], [31, by], [28, by - 5]], by, 58);
-  if (L.badan) { for (let x = 28; x < 58; x++) { for (const y of [by - 12, by - 11, by - 10]) di(x, y, '#ffffff'); di(x, by - 9, hdDark(L.badan, 0.4)); } for (let y = by - 13; y <= by; y++) { di(56, y, L.rajut); di(57, y, '#fff3d8'); di(58, y, L.rajut); di(59, y, L.rajut); } if (L.tambal) for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) di(46 + x, by - 6 + y, '#7fa8c8'); }
-  else { for (let y = by - 13; y <= by; y++) { di(55, y, '#4a2c1c'); di(56, y, '#4a2c1c'); } slLapis(G, T => T.rect(51, by - 15, 57, by - 10, '#7a4a2a'), { tepi: '#4a2c1c' }); G.rect(52, by - 13, 56, by - 13, '#ffd23f'); if (L.atas === 'kemeja') for (let x = 32; x < 55; x += 3) for (let y = by - 13; y <= by; y++) if ((G.g[y] || [])[x] === L.T) G.px(x, y, hdDark(L.T, 0.13)); }
-  slLapis(G, T => T.poly([[26, by - 17], [31, by - 13], [32, by - 5], [26, by - 6]], hdDark(S, 0.16)));
+  const lengan = (d, x) => { const f = c => d ? hdDark(c, 0.2) : c; slLapis(G, T => { if (!d) T.ell(35, by - 9, 4.6, 4.6, f(L.T)); T.batang(35 + x, by - 10, 38 + x, by - 22, 5, f(L.T)); T.batang(38 + x, by - 22, 31 + x, by - 34, 4, f(PJ ? L.T : S)); }); }; lengan(true, 4);
+  slLapis(G, T => T.poly([[22, by - 11], [27, by - 15], [33, by - 13], [33, by - 5], [26, by - 4]], hdDark(S, 0.18)));                 // leher pendek, menekuk dari bantal ke bahu
+  const di = plBadanRebah(G, L, [[29, by - 7], [30, by - 11], [33, by - 14], [38, by - 15], [48, by - 14], [60, by - 11], [62, by - 5], [60, by], [41, by], [36, by - 1], [32, by - 3], [30, by - 5]], by, 58);
+  for (let y = by - 9; y <= by; y++) for (let x = 27; x < 44; x++) if ([kj, hdDark(kj, 0.16)].includes(G.g[y][x]) || di.badan(x, y)) { if (G.g[y][x] !== PL_K) G.px(x, y, hdDark(kj, 0.5)); break; }                // tepi bahu membulat di atas bantal
+  if (L.badan) { for (let x = 30; x < 58; x++) { for (const y of [by - 14, by - 13, by - 12, by - 11]) di(x, y, '#ffffff'); di(x, by - 10, hdDark(L.badan, 0.4)); } for (let y = by - 13; y <= by; y++) { di(56, y, L.rajut); di(57, y, '#fff3d8'); di(58, y, L.rajut); di(59, y, L.rajut); } for (let y = by - 11; y <= by - 3; y++) { di(30, y, L.rajut); di(31, y, L.rajut); } if (L.tambal) for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) di(47 + x, by - 7 + y, '#7fa8c8'); }
+  else { for (let y = by - 14; y <= by; y++) { di(55, y, '#4a2c1c'); di(56, y, '#4a2c1c'); } slLapis(G, T => T.rect(51, by - 15, 57, by - 10, '#7a4a2a'), { tepi: '#4a2c1c' }); G.rect(52, by - 13, 56, by - 13, '#ffd23f'); if (L.atas === 'kemeja') for (let x = 33; x < 55; x += 3) for (let y = by - 14; y <= by; y++) if ((G.g[y] || [])[x] === L.T) G.px(x, y, hdDark(L.T, 0.13)); }
   plKepalaMiring(G, key, ex, hx, hy, 'tidur');
   kaki([[62, by - 6], [71, by - 18], [79, by - 3]], false, 'datar');
   lengan(false, 0);
-  plHPrebah(G, key, o, [[15, by - 41], [31, by - 38], [30, by - 33], [14, by - 36]], [15, by - 36, 29, by - 33]);
-  slLapis(G, T => T.rect(28, by - 37, 33, by - 32, S)); G.rect(29, by - 35, 32, by - 35, hdDark(S, 0.2));
+  plHPrebah(G, key, o, [[13, by - 40], [30, by - 38], [29, by - 33], [12, by - 35]], [13, by - 35, 28, by - 33]);
+  slLapis(G, T => T.rect(27, by - 37, 32, by - 32, S)); G.rect(28, by - 35, 31, by - 35, hdDark(S, 0.2));
   return bpTepi(G.g).slice(0, by + 2);
 }
 
