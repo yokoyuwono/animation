@@ -256,3 +256,28 @@ SARAN, urut dari yang paling berpengaruh:
 Mesin: hanya dibaca, belum dibandingkan di video lama. `lempar`, `kuat`, `ukNilai`, dan `gerak` dur 0 opsional; nilai bawaan `shake` dan kartu angka tidak berubah.
 Dicek: 1.341 + 1.655 bingkai (hitam hanya 2 bingkai penutup berkas, tidak ada macet ≥0,3 dtk), lembar 0,3–0,6 dtk, bingkai demi bingkai di punchline utama, simulasi 390 px; VO cocok (korelasi 0,92–0,99); `pace.js` jeda terlama 1,2 dtk; −14,0 LUFS, puncak −1,5 dBFS.
 Belum dicek: mutu suara dengan telinga; perbaikan 2 WAJIB Bab 2 (belum diserahkan).
+
+## Gerbang B cek ulang — Bab 2 & 3, vertikal (commit 7b978b6) — 2026-12-23 — Bab 2 PERBAIKI, Bab 3 LULUS
+**Skor: Bab 2 = 8,5/10 · Bab 3 long = 9/10 · Bab 3 short = 9/10** (hook short 8,5). 1 WAJIB baru (satu angka, Bab 2), 3 SARAN. Detik = detik di berkas masing-masing.
+
+**2 WAJIB Bab 2: keduanya beres**
+- Teks SEKOLAH LIBUR (13,56–14,4) sekarang di dada; mata, air mata, dan mulut Raka bebas. Tetapi cara memindahkannya menimbulkan cacat baru (WAJIB di bawah).
+- Pak Jaya ✔ Menoleh ke kiri di "Tidak ada" (39,6), ke kanan (40,0), lalu lunglai dengan mata sayu (40,4). Tiga sikap jelas berbeda, juga di 390 px, dan emosinya jatuh sebelum ia mengecil. Gambar barunya bersih.
+
+**Saran utama Bab 3: keduanya beres**
+- Musik p3-2 ✔ Selisih narasi terhadap musik + efek kini 13,1 dB (long) dan 12,7 dB (short), sama dengan kalimat lain (12,5–15,2); dulu 4–6.
+- Raka melonjak ✔ Kokok 7,80 → mata melotot 8,00 → terlempar bersama selimut 8,07–8,27 → gemetar.
+
+**Saran lain** ✔ Bab 2: bingkai buku tegak hilang; Dodo mundur ke kiri bersama Andi; SENIN PAGI, ADA JAWABAN, dan AGAK KEBANYAKAN tidak lagi menimpa tokoh atau gembok; ujung bab tidak bisu (±-40 sampai -53 dBFS). Bab 3: peta tetap fajar sampai masuk kamar; 3-2-1 besar; Andi utuh saat kokok; KUKURUYUUUK! bersih di dinding; pembuka short lebih jelas berkat teks PAGI PERTAMA LIBUR dan gorden yang terdorong; Jago tetap tidak bocor sebelum 7,47.
+
+WAJIB:
+1. [WAJIB] Bab 2, 12,9–16,4 dtk — badan Raka putus di tengah ruangan. Sejak `muka` naik ke y 86, tepi bawah gambar setengah badan tidak lagi tertutup tepi layar: dadanya terpotong rata di atas lantai, dan saat ia memiringkan kepala di "Sehari saja." (14,6–15,3) potongannya ikut terangkat, seperti patung dada yang melayang. Terjadi 3,5 dtk di gambar wajah terbesar bab ini. **Ini akibat usulan pertama saya di laporan lalu; usulan itu keliru.** → Pakai usulan kedua: kembalikan `muka` ke y 104 dan pindahkan teks ke dinding di atas rambut dengan opsi baru `y: ±0,6`. Teks hilang di 14,4, sebelum kotak dialog muncul di 14,6, jadi tidak bertabrakan. Bila mulutnya terasa terlalu rendah, perbesar saja gambarnya (skala 0,6 → ±0,75) asal tepi bawahnya tetap di luar layar saat miring.
+
+SARAN:
+2. [SARAN] Bab 3 short, 8,3–9,47 dtk — reaksi Raka ada di ±15% terbawah layar dan mulutnya terpotong tepi; di TikTok/Reels bagian ini tertutup caption. → Perkecil zoom ±10% atau naikkan kasur sedikit di adegan ini. Kamera jangan diturunkan: jengger Jago sudah dekat tepi atas.
+3. [SARAN] Bab 3 short, 0,3–2,1 dtk — potongan gorden yang terdorong ikut mengangkat batang gordennya, sehingga tampak seperti balok meloncat. → Pisahkan batangnya, atau dorong ke samping/miring, bukan ke atas.
+4. [SARAN, opsional] Bayangan short masih mirip botol labu. Aman untuk rahasianya, jadi tidak perlu diubah bila waktunya sempit.
+
+Mesin: `musikIkut`, `y`, `besar`, `lempar`, `kuat`, dan `ukNilai` opsional. `indonesia-2045` Bab 3 dan `baca-pikiran` Bab 1 (9:16), mesin 45aa6f4 lawan 7b978b6, 6 cuplikan tiap video: tampilan sama, 0 galat. Ini menutup catatan "belum dibandingkan" di laporan Bab 3.
+Dicek: 1.311 + 1.341 + 1.655 bingkai (hitam hanya 2 bingkai penutup, tidak ada macet ≥0,3 dtk), lembar rapat dan simulasi 390 px di semua bagian yang berubah; posisi VO cocok (korelasi 0,97–0,99); −14,0 s.d. −14,1 LUFS, puncak −1,5 dBFS; `pace.js` jeda terlama 1,5 dtk; `clouds.js` 0.
+Belum dicek: mutu suara dan dengung baru dengan telinga; 16:9 (Bab 2 yang diperbarui dan Bab 3).
