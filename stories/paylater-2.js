@@ -244,7 +244,7 @@ const pose = (id, kata, tex, geser = 0, x = {}) => [...di(kata, geser, jadi(id, 
 const muka = (kata, geser, key, o = {}) => [...di(kata, geser, { tint: 0.5, color: o.latar || '#2a1c4a', dur: 180 }), ...G('muka', kata, geser, { key: `pl_${key}`, at: o.at || [0.5, v(0.52, 0.5)], skala: o.skala || sk(8.4), masuk: o.masuk || 'naik', dur: 280, depth: 150 })];
 const mukaJadi = (kata, key, geser = 0) => [...G('muka', kata, geser, { key: `pl_${key}`, sx: 1.08, sy: 0.92, dur: 70 }), ...G('muka', kata, geser + 80, { dur: 190, ease: 'Back.easeOut' })];
 const mukaGoyang = (kata, geser, n = 3, s = 3) => [...Array.from({ length: n }, (_, i) => G('muka', kata, geser + i * 140, { sudut: i % 2 ? s : -s, dur: 130 })).flat(), ...G('muka', kata, geser + n * 140, { sudut: 0, dur: 140 })];
-const mukaPergi = (kata, geser) => [...G('muka', kata, geser, { hapus: 'turun' }), ...di(kata, geser, { tint: 0, dur: 220 })];
+const mukaPergi = (kata, geser, balik) => [...G('muka', kata, geser, { hapus: 'turun' }), ...di(kata, geser, { ...(balik || { tint: 0 }), dur: 220 })];   // balik = warna ruangan sebelum muka muncul
 const uang = (id, kata, geser, teks, o = {}) => G(id, kata, geser, { teks, sub: 'angka ilustrasi', at: [0.5, v(0.72, 0.7)], ukuran: 46, warna: '#ffcd75', masuk: 'pop', depth: 158, ...o });
 const nama = (id, kata, geser, text, color, o = {}) => di(kata, geser, { tag: id, text, color, ...o });
 const skor = (kata, geser, s, naik, label) => [...di(kata, geser, { skorMini: s, naik }), ...G('labelSkor', kata, geser + 300, { teks: `+1 ${label}`, at: [v(0.8, 0.62), v(0.16, 0.125)], ukuran: 17, warna: '#1a1c2c', bg: '#ffcd75', masuk: 'kanan', depth: 167 })];
@@ -741,6 +741,214 @@ const STORY = {
           ...[['pacar', 'PACAR', '#ff5f73'], ['ibu,', 'IBU', '#e0a030'], ['tagihan', 'TAGIHAN', '#566c86']].map(([k, t, c], i) => [G(`p${i}`, k, 0, { teks: t, at: [0.5, v(0.66 + i * 0.075, 0.55 + i * 0.13)], ukuran: 30, bg: c, masuk: i % 2 ? 'kanan' : 'kiri', depth: 162 }), di(k, 0, { sfx: 'pop' }, kw(''))]).flat(2),
           ...['p0', 'p1', 'p2', 'hp'].map(k => G(k, 'jujur', -60, { hapus: 'turun' })).flat(), ke('jujur', -60, K(162, 64, 1.3), 600), di('jujur', 0, { sfx: 'tick' }), di('bu kos', -120, { show: 'bukos', dur: 100 }, { gerak: 'bukos', dx: 12, dur: 0 }), di('bu kos', -90, { gerak: 'bukos', dur: 320, ease: 'Back.easeOut' }), pose('bukos', 'tidak menonton', 'bukos_buku_senang'), angguk('bukos', 'menonton', 0, 8), di('menonton', 0, { sfx: 'scratch', vol: 0.5 })),
       ], { only: 'short', clock: 'BULAN 12', endPause: 420, camera: K(140, 66, 1.1), actors: [org('bukos', 'pl_bukos', 170, { y: 96, hidden: true, scale: 1.7, face: 'left' })], awal: [jadi('bukos', 'pl_bukos_buku')] }), transition: 'hard' },
+    ] },
+    // ======================= BAB 7 · PINJAM TANAH =======================
+    { id: 'bab-7', title: 'Pinjam tanah', scenes: [
+      tempat('tanah_kosong', [
+        L('p7-s',
+          di('', 0, { sorak: 'reza', tinggi: 7, lama: 420 }), nama('reza', '', 40, 'REZA, 23', KORAL), ke('', 0, K(62, 92, 1.45), 1500, 'Sine.easeInOut'), G('lns', 'melunasi', 0, { key: 'pl_stiker_lunas', at: [v(0.78, 0.7), v(0.28, 0.28)], skala: sk(3), masuk: 'hantam', sudut: 8 }), di('melunasi', 120, { sfx: 'stamp' }),
+          di('hari paling', 0, { konfeti: 40 }, { sfx: 'success' }), di('bahagia', 0, kw('*PALING BAHAGIA*')), G('lns', 'hari paling', 0, { sudut: -6, dur: 260 }),
+          di('sayangnya', 0, { music: false }, { sfx: 'scratch' }, { sorak: 'reza', henti: true }, { konfeti: 0 }, { untag: 'reza' }, kw('')), pose('reza', 'sayangnya', 'reza_0', 40), G('lns', 'sayangnya', 60, { hapus: 'turun', sudut: 40 }),
+          ke('dia melunasinya', 0, K(86, 88, 0.84), 1100), di('dia melunasinya', 100, { hadap: 'reza', ke: 120 }), di('pakai utang', 0, { sfx: 'stamp' }, { shake: 240, kuat: 0.01 }, kw('*PAKAI UTANG*')), goyang('besar', 'pakai utang', 0, 3, 2), pose('reza', 'pakai utang', 'reza_panik', 80)),
+      ], { only: 'short', langit: 24, clock: 'TAHUN 2', endPause: 420, camera: K(62, 96, 1.2), actors: [org('reza', 'pl_reza', 62, { y: 110, depth: 14 })], props: [benda('tutup', 'lubang_ditutup', 62, 116, { depth: 9 }), benda('besar', 'lubang_besar', 108, 122, { scale: 0.85, depth: 9 })] }),
+      // LONG: sekop dibawa melewati gang
+      { ...peta([
+        L('p7-j',
+          di('', 0, { clock: 'TAHUN', from: 1, to: 2, dur: 420 }), jalan('reza', '', 0, 104, 3500, { toY: 64 }), ke('', 0, K(90, 62, 1.35), 3300, 'Sine.easeInOut'),
+          di('bertanya', 0, { hadap: 'bukos', ke: 'reza' }, { sfx: 'pop' }), lonjak('bukos', 'bertanya', 0, 3), di('mau ke', 0, { hadap: 'andi', ke: 'reza' }, { sfx: 'pop' }), lonjak('andi', 'mau ke', 0, 3), di('mana', 0, { hadap: 'w1', ke: 'reza' }, { sfx: 'pop' }), lonjak('w1', 'mana', 0, 3), G('q1', 'mau ke', 0, { teks: 'KE MANA?', at: [0.5, v(0.24, 0.24)], ukuran: 32, bg: '#fff3d8', warna: '#3a2416', masuk: 'pop' }),
+          G('q1', 'dan reza', -40, { hapus: 'pop' }), muka('menjawab', 0, 'reza_face_senang', { at: [0.5, v(0.52, 0.5)], latar: '#3a2a4a' }), mukaPergi('mau melunasi', -160),
+          ke('mau melunasi', -160, K(100, 62, 1.6), 300), pose('reza', 'mau melunasi', 'reza_bawa_sekop_1'), di('mau melunasi', 0, U('reza', 'Mau melunasi utang!', { lebar: 12 }), { sfx: 'pop' }), di('utang."', 200, { hadap: 'andi', ke: 'reza' }, U('andi', 'Pakai sekop?', { lebar: 12 }), { sfx: 'notif', vol: 0.6 }), angguk('andi', 'utang."', 200, 6)),
+        napas(420),
+      ], {
+        only: 'long', clock: 'TAHUN 1', endPause: 60, camera: K(76, 60, 1.6), walkers: { n: 2, sprites: WARGA, scale: 0.62 },
+        actors: [orang('reza', 'pl_reza_bawa_sekop', 72, 64, { scale: 0.95 }), orang('andi', 'andi', 112, 80, { scale: 1, face: 'left' }), orang('bukos', 'pl_bukos', 60, 74, { scale: 0.85 }), orang('w1', 'girl', 84, 78, { scale: 0.7 })],
+      }) },
+      // menggali di sebelahnya, lalu jatuh ke dalamnya
+      tepat('tanah_kosong', [
+        L('p7-1',
+          di('', 0, { move: 'reza', to: 62, dur: 700 }), ke('', 0, K(56, 98, 1.2), 900), di('lubang', 0, { sfx: 'tick' }), goyang('tagih', 'lubang', 0, 2, 2), di('tapi tidak', 0, { hadap: 'reza', ke: 20 }), di('punya tanah', 0, { hadap: 'reza', ke: 120 }), G('dp', 'tidak punya', 0, { key: 'pl_dompet_kosong', at: [0.6, v(0.3, 0.3)], skala: sk(4.4), masuk: 'pop' }), di('tidak punya', 0, { sfx: 'buzz', vol: 0.6 }), G('dp', 'jadi dia', -80, { hapus: 'naik' }),
+          ke('jadi dia', 0, K(70, 98, 1.05), 900), ...[0, 1, 2, 3, 4, 5].map(i => di('menggali', i * 230 - 120, jadi('reza', `pl_reza_gali_${i % 3}`), { gerak: 'reza', dy: i % 3 === 0 ? 1 : -1, dur: 90 }, ...(i % 3 === 0 ? [{ sfx: 'stamp', vol: 0.7 }] : []))).flat(), di('menggali', 0, { show: 'besar', dur: 60 }, { gerak: 'besar', sx: 0.3, sy: 0.3, dur: 0 }), di('menggali', 40, { gerak: 'besar', dur: 1100 }), di('sebelahnya', 0, { show: 'tanah', dur: 60 }, { gerak: 'tanah', sx: 0.4, sy: 0.4, dur: 0 }), di('sebelahnya', 40, { gerak: 'tanah', dur: 700 }),
+          di('tanahnya', 0, jadi('reza', 'pl_reza_lega')), di('pinjam online', 0, { tag: 'tanah', text: 'PINJAMAN ONLINE', color: '#7a3aa0' }, { sfx: 'notif' }), lonjak('tanah', 'pinjam online', 0, 3)),
+        L('p7-2',
+          di('', 0, { untag: 'tanah' }, jadi('reza', 'pl_reza_gali_2')), di('lubang pertama', 0, { hadap: 'reza', ke: 20 }, jadi('reza', 'pl_reza_gali_2')), di('rata', 0, { swap: 'tagih', to: 'pl_lubang_ditutup', dur: 0 }, { sfx: 'stamp' }, { gerak: 'tagih', sy: 0.7, sx: 1.1, dur: 0 }), di('rata', 20, { gerak: 'tagih', dur: 260, ease: 'Back.easeOut' }),
+          di('reza bersorak', 0, { sorak: 'reza', tinggi: 9, lama: 380 }, { konfeti: 26 }), G('lns', 'bersorak', 0, { key: 'pl_stiker_lunas', at: [0.22, v(0.3, 0.3)], skala: sk(3), masuk: 'hantam', sudut: -8 }), di('bersorak', 0, { sfx: 'success' }),
+          di('dan mundur', -40, { sorak: 'reza', henti: true }, { music: false }, { konfeti: 0 }), pose('reza', 'dan mundur', 'reza_senang'), ke('dan mundur', 0, K(76, 100, 1.05), 700), di('mundur', 100, { move: 'reza', to: 70, dur: 420, keepFacing: true }), di('mengagumi', 0, { gerak: 'reza', sudut: 4, dur: 400 }), G('lns', 'hasilnya', 0, { hapus: 'pop' }),
+          di('masuk', -60, { hadap: 'reza', ke: 20 }, jadi('reza', 'pl_reza_panik'), { lempar: 'reza', to: 90, toY: 124, tinggi: 10, putar: 90, dur: 330 }, { sfx: 'gunting' }), di('masuk', 260, { hide: 'reza', dur: 40 }, { sfx: 'stamp' }, { shake: 380, kuat: 0.018 }, kw('*MASUK*')), goyang('besar', 'masuk', 280, 5, 3, 110), di('kedua', 100, { sfx: 'kokok', vol: 0.5 })),
+      ], {
+        langit: 24, clock: 'TAHUN 2', endPause: 100, camera: K(50, 98, 1.1), actors: [org('reza', 'pl_reza_bawa_sekop', 46, { y: 110, depth: 14 })],
+        props: [benda('tagih', 'lubang_tagihan', 40, 118, { scale: 0.85, depth: 9 }), benda('besar', 'lubang_besar', 88, 128, { scale: 0.75, depth: 9.5, hidden: true }), benda('tanah', 'gundukan', 92, 101, { scale: 1.3, depth: 8, hidden: true })],
+      }),
+      // di dasar lubang
+      tempat('dasar_lubang', [
+        L('p7-3',
+          di('', 0, { music: true }, { gerak: 'reza', dy: -60, dur: 0 }), di('', 20, { gerak: 'reza', dur: 260, ease: 'Bounce.easeOut' }), di('', 260, { sfx: 'stamp' }, { shake: 160, kuat: 0.01 }), ke('lebih dalam', 0, K(96, 92, 0.98), 1000), di('lebih dalam', 0, { gerak: 'reza', sudut: -8, dur: 300 }), di('dalam', 200, { gerak: 'reza', dur: 250 }),
+          G('p1', 'pinjaman online', 0, { teks: 'PINJAMAN ONLINE\nRESMI (OJK)', at: [0.5, v(0.2, 0.2)], ukuran: 27, bg: '#7a3aa0', masuk: 'turun' }), di('pinjaman online', 0, { sfx: 'pop' }), G('p1', 'boleh menarik', 0, { skala: 1.06, dur: 200 }), G('p2', 'sampai nol', 0, { teks: 'PALING TINGGI', at: [0.5, v(0.3, 0.34)], ukuran: 24, bg: '#1a1c2c', masuk: 'kiri' }),
+          G('p3', 'nol koma', 0, { teks: '0,3% PER HARI', sub: 'OJK: konsumtif s.d. 6 bulan,\nsejak 1 Jan 2025', at: [0.5, v(0.4, 0.48)], ukuran: 38, bg: '#1a1c2c', warna: '#ffcd75', ukSub: 14, masuk: 'hantam' }), di('nol koma', 100, { sfx: 'stamp' }), G('p3', 'persen', 0, { sudut: 3, skala: 1.08, dur: 160 }), G('p3', 'sehari', 0, { sudut: 0, skala: 1, dur: 200 }), pose('reza', 'nol koma', 'reza_lumpur', 60, { sudut: 5 }),
+          ...['p1', 'p2', 'p3'].map(k => G(k, 'tiga juta', -100, { hapus: 'naik' })).flat(), uang('pk', 'tiga juta', 0, 'PINJAM 3 JUTA', { sub: undefined, at: [0.5, v(0.22, 0.22)], ukuran: 32, bg: '#7a3aa0', warna: '#ffffff', masuk: 'kiri' }), di('tiga juta', 0, { sfx: 'pop' }),
+          ...['30 HARI', '60 HARI', '90 HARI'].map((t, i) => [G('hr', 'tiga bulan', i * 230 - 300, i ? { teks: t, sx: 1.12, sy: 0.9, dur: 60 } : { teks: t, at: [0.5, v(0.31, 0.36)], ukuran: 32, bg: '#1a1c2c', masuk: 'pop' }), di('tiga bulan', i * 230 - 300, { sfx: 'tick' })]).flat(2), G('hr', 'tiga bulan', 260, { dur: 160 }),
+          uang('tb', 'delapan ratus', 0, '+810 RIBU', { sub: 'contoh hitungan biaya\ntertinggi, belum denda', at: [0.5, v(0.44, 0.54)], ukuran: 46, bg: KORAL, warna: '#ffffff', masuk: 'hantam' }), di('delapan ratus', 110, { sfx: 'buzz' }), pose('reza', 'delapan ratus', 'reza_panik', 60)),
+        { gambar: 'pk', hapus: 'naik' }, { gambar: 'hr', hapus: 'naik' }, { gambar: 'tb', hapus: 'naik' }, { gambar: 'ck', teks: 'CEK DULU:\nBERIZIN OJK?', at: [0.5, v(0.3, 0.32)], ukuran: 36, bg: TEAL, masuk: 'pop' }, { sfx: 'notif' }, napas(850),
+      ], { langit: 24, clock: 'TAHUN 2', endPause: 0, camera: K(96, 108, 1.5), actors: [org('reza', 'pl_reza', 96, { y: 122, depth: 12 })], awal: [jadi('reza', 'pl_reza_lumpur')] }),
+      tempat('dasar_lubang', [
+        L('p7-4',
+          ke('', 0, K(96, 104, 1.3), 1000), di('bertemu', -100, { show: 'hp', dur: 80 }, { lempar: 'hp', to: 108, toY: 124, tinggi: 12, putar: 0, dur: 330 }, { hadap: 'reza', ke: 'hp' }), di('bertemu', 240, { sfx: 'notif' }), goyang('hp', 'kenalan lama', -200, 5, 12, 140), pose('reza', 'cicilan ha pe', 'reza_panik'), nama('hp', 'cicilan ha pe', 0, 'CICILAN HP', KORAL),
+          di('tiap kali', -40, { untag: 'hp' }, { hide: 'hp', dur: 80 }), ...['cumi', 'nanti', 'sikat'].map((k, i) => G(k, 'tiap kali', i * 90, { key: `pl_app_${k}`, at: [0.2 + i * 0.3, v(0.35, 0.42)], skala: sk(2.7), masuk: 'pop' })).flat(), G('hpi', 'tiap kali', 200, { key: 'pl_hp_bayar', at: [0.2, v(0.21, 0.2)], skala: sk(2.4), masuk: 'turun', depth: 160 }), di('tiap kali', 0, { sfx: 'pop' }),
+          G('lt', 'lunas', 0, { teks: 'LUNAS', at: [0.2, v(0.21, 0.22)], ukuran: 27, bg: TEAL, masuk: 'hantam', sudut: -8, depth: 162 }), di('lunas', 100, { sfx: 'stamp' }), G('hpi', 'satu aplikasi', 0, { sy: 0.2, sx: 1.2, dur: 160 }),
+          G('hpi', 'dia lahir', 0, { ke: [0.5, v(0.35, 0.42)], sx: 0.2, sy: 0.2, dur: 0 }), G('hpi', 'dia lahir', 20, { ke: [0.5, v(0.21, 0.2)], dur: 300, ease: 'Back.easeOut' }), di('dia lahir', 0, { sfx: 'pop' }, kw('*LAHIR LAGI*')), G('lt', 'lahir lagi', 100, { ke: [0.5, v(0.21, 0.22)], dur: 260, ease: 'Quad.easeIn' }),
+          G('hpi', 'aplikasi sebelah', 0, { ke: [0.8, v(0.21, 0.2)], sudut: 14, dur: 260, ease: 'Back.easeOut' }), di('aplikasi sebelah', 0, { sfx: 'pop' }), G('lt', 'sebelah', 100, { ke: [0.68, v(0.24, 0.26)], sudut: 8, dur: 300 }), goyang('reza', 'sebelah', 0, 3, 5)),
+      ], { langit: 24, clock: 'TAHUN 2', endPause: 0, camera: K(96, 100, 1.1), actors: [org('reza', 'pl_reza', 84, { y: 122, depth: 12 })], awal: [jadi('reza', 'pl_reza_lumpur')], props: [benda('hp', 'hp_bayar', 124, 150, { scale: 0.62, depth: 13, hidden: true })] }),
+      // ditarik keluar
+      tempat('tanah_kosong', [
+        L('p7-5',
+          jalan('arif', '', 0, 70, 700), ke('', 0, K(86, 98, 0.98), 900), pose('arif', 'menariknya', 'arif_tarik', -60, { dx: 4 }), di('menariknya', -40, { show: 'reza', dur: 80 }, { gerak: 'reza', dy: 6, sudut: 8, dur: 0 }), di('menariknya', 0, { gerak: 'reza', dy: -4, dx: 1, dur: 260 }, { gerak: 'arif', dx: 1, sudut: -8, dur: 260 }, { sfx: 'gunting' }), di('keluar', 0, { lempar: 'reza', to: 104, toY: 106, tinggi: 18, putar: 0, dur: 380 }, { sfx: 'success', vol: 0.6 }), di('keluar', 380, jadi('reza', 'pl_reza_lumpur'), { sfx: 'stamp' }, { shake: 140, kuat: 0.008 }),
+          pose('arif', 'lalu menawarkan', 'arif_0'), goyang('arif', 'satu-satunya', 0, 5, 4, 150), di('satu-satunya', 0, { sfx: 'tick' }), di('bantuan', 0, { sfx: 'tick' }), ke('yang dia punya', 0, K(86, 98, 1.05), 600), pose('arif', 'punya', 'arif_celengan', -100), di('punya', -100, { sfx: 'pop' }), nama('arif', 'punya', 0, 'CELENGAN ARIF', TEAL),
+          di('mau pinjam', 0, { untag: 'arif' }, U('arif', 'Mau pinjam ayam?', { lebar: 12 }), { sfx: 'kokok', vol: 0.6 }), lonjak('arif', 'mau pinjam', 0, 3), G('ay', 'ayam?', 0, { key: 'pl_celengan_1_kaget', at: [0.5, v(0.72, 0.72)], skala: sk(4), masuk: 'pop' }), skor('ayam?', 100, [2, 3], 0, 'TIDAK PUNYA LUBANG')),
+        { ...L('p7-k',
+          G('labelSkor', '', 0, { hapus: 'pop' }), di('', 0, { ucap: 'arif', hapus: true }), G('ay', '', 60, { key: 'pl_celengan_1_bangga', dur: 60 }), di('menolak', 0, { gerak: 'reza', sudut: -6, dx: 2, dur: 200 }), G('ay', 'halus', 0, { sudut: 8, dur: 180 }), di('sayangnya', 0, { sfx: 'tick' }), G('ay', 'sayangnya', 0, { hapus: 'turun' })), potong: ['di parkiran', -120], only: 'long' },
+        { ...L('p7-o',
+          G('labelSkor', '', 0, { hapus: 'pop' }), G('ay', '', 0, { hapus: 'turun' }), di('', 0, { ucap: 'arif', hapus: true }, { hide: 'arif', dur: 200 }, { hide: 'reza', dur: 200 }), ke('', 0, K(92, 112, 1.45), 1300), di('sebaiknya', 0, { show: 'sekop', dur: 60 }, { lempar: 'sekop', to: 76, toY: 126, tinggi: 14, putar: 95, dur: 420 }), di('sebaiknya', 420, { sfx: 'stamp', vol: 0.6 }), G('kp', 'berhenti', 0, { teks: 'KAPAN?', at: [0.5, v(0.26, 0.26)], ukuran: 52, warna: '#ffcd75', masuk: 'hantam' }), di('berhenti', 0, { sfx: 'pop' }), G('kp', 'menggali', 0, { sudut: 4, dur: 200 }),
+          di('tulis', 0, { tint: 0.5, color: '#0b0f2a', dur: 500 }), G('kp', 'tulis', 0, { sudut: 0, skala: 0.8, dur: 250 }), di('dia membaca', 0, { show: 'hpk', dur: 200 }, { nyala: [[92, 121, 7, 4]], warna: '#8fdcf0', dur: 300 }, { sfx: 'notif' }), goyang('hpk', 'komentar', 0, 4, 8), ke('bawah sana', -300, K(92, 118, 1.9), 900), di('bawah sana', 0, kw('*DARI BAWAH SANA*'))), only: 'short' },
+      ], {
+        langit: 24, clock: 'TAHUN 2', endPause: 0, camera: K(82, 98, 1), actors: [org('arif', 'pl_arif', 54, { y: 114, depth: 13 }), org('reza', 'pl_reza', 92, { y: 122, depth: 12, hidden: true, face: 'left' })], awal: [jadi('reza', 'pl_reza_lumpur_ditarik')],
+        props: [benda('tutup', 'lubang_ditutup', 40, 104, { scale: 0.7, depth: 8 }), benda('besar', 'lubang_besar', 94, 128, { scale: 0.75, depth: 9.5 }), benda('sekop', 'sekop', 58, 96, { depth: 13, hidden: true }), benda('hpk', 'hp_bayar', 92, 125, { scale: 0.3, depth: 43, hidden: true })],
+      }),
+      { ...peta([
+        lanjut(
+          ke('di parkiran', 0, K(68, 62, 1.75), 1000, 'Sine.easeInOut'), di('motornya', 0, { sfx: 'tick' }), di('batuk', 0, { swap: 'mr', to: 'pl_motor_reza_mogok', dur: 0 }, { sfx: 'buzz' }, { shake: 160, kuat: 0.008 }), goyang('mr', 'batuk', 0, 4, 6, 90), di('batuk', 220, { move: 'ma', to: 86, dur: 420 }), di('batuk', 0, kw('*UHUK*'))),
+      ], { only: 'long', clock: 'TAHUN 2', endPause: 260, camera: K(74, 62, 1.5), props: [benda('mr', 'motor_reza', 62, 70, { scale: 0.5, depth: 11.5 }), benda('ma', 'motor_arif', 80, 70, { scale: 0.5, depth: 11.4 })] }) },
+    ] },
+    // ======================= BAB 8 · MAAF, KAK =======================
+    { id: 'bab-8', title: 'Maaf, Kak', scenes: [
+      tempat('bengkel', [
+        L('p8-s',
+          ke('', 0, K(96, 88, 1), 1000), di('dua motor', 0, { sfx: 'buzz' }), goyang('mr', 'dua motor', 0, 4, 3, 100), goyang('ma', 'dua motor', 60, 4, 3, 100), nama('reza', 'mogok', 0, 'REZA', KORAL), nama('arif', 'mogok', 60, 'ARIF', TEAL), lonjak('reza', 'hari yang', 0, 2), lonjak('arif', 'hari yang', 80, 2),
+          G('n1', 'dengan biaya', 0, { key: 'pl_nota_3juta', at: [0.28, v(0.21, 0.24)], skala: v(1.9, 2.2), masuk: 'kiri', sudut: -4 }), G('n2', 'biaya yang', 120, { key: 'pl_nota_3juta', at: [0.72, v(0.21, 0.24)], skala: v(1.9, 2.2), masuk: 'kanan', sudut: 4 }), di('dengan biaya', 0, { sfx: 'kaching' }), G('il', 'biaya yang', 200, { teks: 'angka ilustrasi', at: [0.5, v(0.335, 0.44)], ukuran: 15, bg: '#ffffff', warna: '#1a1c2c', masuk: 'pop' }),
+          ...['n1', 'n2', 'il'].map(k => G(k, 'sorenya', -60, { hapus: 'naik' })).flat(), di('sorenya', 0, { tint: 0.28, color: '#ff8a3c', dur: 500 }, { untag: 'reza' }, { untag: 'arif' }), di('hanya satu', 0, { swap: 'ma', to: 'pl_motor_arif', dur: 0 }, { move: 'ma', to: 160, dur: 1300 }, { move: 'arif', to: 164, dur: 1250 }, { sfx: 'success', vol: 0.7 }, kw('*HANYA SATU*')), di('dibawa pulang', 0, { swap: 'mr', to: 'pl_motor_terpal', dur: 0 }, { gerak: 'mr', sy: 0.6, dur: 0 }, { sfx: 'stamp' }), di('dibawa pulang', 20, { gerak: 'mr', dur: 260, ease: 'Back.easeOut' }), pose('reza', 'dibawa pulang', 'reza_malu')),
+      ], { only: 'short', clock: 'TAHUN 3', endPause: 420, camera: K(96, 92, 1.25), actors: [org('reza', 'pl_reza', 82, { y: 98, depth: 10 }), org('arif', 'pl_arif', 114, { y: 98, depth: 10, face: 'left' })], awal: [jadi('reza', 'pl_reza_panik'), jadi('arif', 'pl_arif_panik')], props: [benda('mr', 'motor_reza_mogok', 80, 114, { scale: 0.75, depth: 12 }), benda('ma', 'motor_arif_mogok', 113, 118, { scale: 0.75, depth: 12.5 })] }),
+      // batuknya menular
+      { ...peta([
+        L('p8-j',
+          goyang('mr', '', 0, 5, 5, 110), di('menular', 0, { swap: 'ma', to: 'pl_motor_arif_mogok', dur: 0 }, { sfx: 'buzz' }, { shake: 160, kuat: 0.008 }), goyang('ma', 'menular', 0, 5, 6, 100), ke('sampai', -100, K(84, 62, 1.35), 900), di('di tahun', -100, { clock: 'TAHUN', from: 2, to: 3, dur: 500 }),
+          di('sampai', -60, { show: 'reza', dur: 120 }, { show: 'arif', dur: 120 }), di('tahun ketiga', -200, { move: 'mr', to: 86, dur: 1500, kostum: true }, { move: 'ma', to: 106, dur: 1500, kostum: true }, { move: 'reza', to: 84, dur: 1500 }, { move: 'arif', to: 104, dur: 1500 }), di('dua-duanya', 0, { sfx: 'buzz' }), di('mogok', 0, { sfx: 'buzz' }, { shake: 200, kuat: 0.01 }), goyang('mr', 'mogok', 0, 4, 7, 100), goyang('ma', 'mogok', 70, 4, 7, 100), pose('reza', 'hari yang', 'reza_panik'), pose('arif', 'hari yang', 'arif_panik', 100),
+          G('st', 'adil', 0, { teks: '1 : 1', at: [0.5, v(0.28, 0.28)], ukuran: 64, warna: '#ffcd75', bg: '#1a1c2c', masuk: 'hantam' }), di('adil', 100, { sfx: 'stamp' }), ke('nasib', 0, K(95, 62, 1.6), 700)),
+      ], { only: 'long', transition: 'sambung', clock: 'TAHUN 2', endPause: 0, camera: K(68, 62, 1.75), actors: [orang('reza', 'pl_reza', 60, 76, { hidden: true, depth: 12.4 }), orang('arif', 'pl_arif', 82, 76, { hidden: true, depth: 12.4 })], props: [benda('mr', 'motor_reza_mogok', 62, 70, { scale: 0.5, depth: 11.5 }), benda('ma', 'motor_arif_mogok', 86, 70, { scale: 0.5, depth: 11.4 })] }) },
+      // mendorong dua kali
+      peta([
+        L('p8-1',
+          di('', 0, { move: 'mr', to: 152, dur: 1300, ease: 'Linear' }, { move: 'reza', to: 144, dur: 1300 }, { sfx: 'tick' }), ke('', 0, K(140, 62, 1.45), 1400), pose('reza', 'lalu balik', 'reza_0'), di('lalu balik', 0, { move: 'reza', to: 104, dur: 640 }), ke('lalu balik', 0, K(112, 62, 1.45), 700), di('mendorong motor arif', 0, { swap: 'reza', to: 'pl_reza_dorong_0', dur: 0 }, { hadap: 'reza', ke: 150 }), di('mendorong motor arif', 100, { move: 'ma', to: 136, dur: 2300 }, { move: 'arif', to: 135, dur: 2300 }, { move: 'reza', to: 127, dur: 2300 }), ke('mendorong motor arif', 100, K(130, 62, 1.5), 2100, 'Sine.easeInOut'), goyang('arif', 'motor arif', 0, 6, 3, 200),
+          G('dp', 'dompetnya', -60, { key: 'pl_dompet_kosong', at: [0.5, v(0.28, 0.28)], skala: sk(4.4), masuk: 'pop' }), di('dompetnya', 0, { sfx: 'pop' }), G('dp', 'kosong', 0, { sudut: 10, dur: 180 }), G('dp', 'tapi', 0, { hapus: 'turun' }), pose('reza', 'tenaganya', 'reza_lega'), G('bn', 'selalu', 0, { teks: 'BUNGA 0%', at: [0.5, v(0.28, 0.28)], ukuran: 48, bg: TEAL, masuk: 'hantam' }), di('selalu', 100, { sfx: 'success' }), lonjak('reza', 'dipinjam', 0, 3)),
+      ], { clock: 'TAHUN 3', endPause: 0, camera: K(126, 62, 1.5), walkers: { n: 1, sprites: WARGA, scale: 0.62 }, actors: [orang('reza', 'pl_reza_dorong', 118, 70, { scale: 0.95, depth: 12.5 }), orang('arif', 'pl_arif', 113, 65, { scale: 0.7, depth: 12.2 })], awal: [jadi('arif', 'pl_arif_duduk_kursi_malu')], props: [benda('mr', 'motor_reza_mogok', 127, 70, { scale: 0.5, depth: 12 }), benda('ma', 'motor_arif_mogok', 114, 70, { scale: 0.5, depth: 11.9 })] }),
+      // vonis dokter mesin
+      tepat('bengkel', [
+        L('p8-2',
+          nama('montir', 'montir', 0, 'MONTIR', '#c8641e'), pose('montir', 'membuka', 'montir_0', 0, { dy: 1 }), di('membuka', 0, { sfx: 'tick' }), di('keduanya', 0, { hadap: 'montir', ke: 120 }, { sfx: 'tick' }), di('melihat lama', -60, { untag: 'montir' }, { music: true, tipis: 0.35 }), ...[1.3, 1.65, 2.1].map((z, i) => [ke('melihat lama', i * 480 - 60, K(97, 88 - i * 3, z), 110), di('melihat lama', i * 480 - 60, { sfx: 'stamp' })]).flat(2), di('lalu menggeleng', -60, { sfx: 'dengung', vol: 0.4 }), ke('lalu menggeleng', 0, K(97, 80, 2.3), 1200, 'Sine.easeInOut'), goyang('montir', 'menggeleng', 0, 6, 4, 190), pose('montir', 'dokter', 'montir_pasrah'), di('sinetron', 0, kw('*DOKTER SINETRON*')),
+          di('tiga juta', -100, kw('')), ke('tiga juta', -60, K(96, 90, 1.02), 160), di('tiga juta', 0, U('montir', 'Tiga juta.', { lebar: 12 }), { sfx: 'stamp' }), G('n1', 'tiga juta', 0, { key: 'pl_nota_3juta', at: [0.28, v(0.78, 0.76)], skala: v(1.9, 2), masuk: 'naik', sudut: -4 }), di('masing-masing', 0, U('montir', 'Masing-masing.', { lebar: 14 }), { sfx: 'stamp' }, { shake: 220, kuat: 0.012 }), G('n2', 'masing-masing', 0, { key: 'pl_nota_3juta', at: [0.72, v(0.78, 0.76)], skala: v(1.9, 2), masuk: 'naik', sudut: 4 }), pose('reza', 'masing-masing', 'reza_panik', 60), pose('arif', 'masing-masing', 'arif_panik', 60)),
+        potong('pulang', -100, L('p8-3',
+          G('n1', '', 0, { hapus: 'kiri' }), G('n2', '', 0, { hapus: 'kanan' }), di('', 0, { ucap: 'montir', hapus: true }, { music: true, tipis: 1 }), pose('arif', '', 'arif_pasrah', 60), ke('', 0, K(112, 96, 1.5), 500))),
+      ], {
+        clock: 'TAHUN 3', endPause: 0, camera: K(96, 90, 1.05), actors: [org('montir', 'pl_montir', 97, { y: 98, depth: 9 }), org('reza', 'pl_reza', 76, { y: 98, depth: 10 }), org('arif', 'pl_arif', 118, { y: 98, depth: 10, face: 'left' })], awal: [jadi('montir', 'pl_montir_pas')],
+        props: [benda('mr', 'motor_reza_mogok', 80, 114, { scale: 0.75, depth: 12 }), benda('ma', 'motor_arif_mogok', 113, 118, { scale: 0.75, depth: 12.5 })],
+      }),
+      tepat('kamar_arif_b6', [
+        potong('sorenya', -120, lanjut(
+          jalan('arif', 'pulang', 0, 112, 500), ke('pulang', 0, K(96, 72, 1.2), 700), di('kembali membawa', 0, jadi('arif', 'pl_arif_lega')), ...[0, 1, 2].map(i => di('membawa uang', i * 170, { show: `k${i}`, dur: 20 }, { lempar: `k${i}`, to: 110, toY: 92, tinggi: 12, putar: 540, dur: 380 }, { sfx: 'coin', vol: 0.8 })).flat(), pose('ayam', 'bendahara', 'celengan_3_bangga'), G('dd', 'bendahara', 0, { teks: 'DANA DARURAT', at: [0.5, v(0.24, 0.24)], ukuran: 34, bg: TEAL, masuk: 'pop' }), di('bendahara', 0, { sfx: 'success', vol: 0.6 }), lonjak('ayam', 'celengan', 0, 4), uang('tb', 'celengan', -60, '34 > 31 JUTA', { sub: 'tabungan Arif (ilustrasi)', at: [0.5, v(0.78, 0.78)], ukuran: 36, bg: '#1a1c2c', masuk: 'naik' }), G('dd', 'ayamnya', 0, { skala: 1.08, dur: 200 }))),
+      ], { clock: 'TAHUN 3', endPause: 0, camera: K(100, 76, 1.05), actors: [org('arif', 'pl_arif', 150, { face: 'left' })], awal: [jadi('arif', 'pl_arif_panik')], props: [benda('ayam', 'celengan_3_biasa', 94, 67.5, { scale: 1.1 }), ...[0, 1, 2].map(i => ({ id: `k${i}`, sprite: 'coin', x: 94, y: 58, scale: 2, depth: 20, hidden: true }))] }),
+      tepat('bengkel', [
+        lanjut(
+          ke('sorenya', 0, K(104, 90, 1.1), 700), lonjak('ma', 'motor itu', 0, 3), pose('montir', 'motor itu', 'montir_senang'), di('bernyanyi', 0, { sfx: 'success' }, { konfeti: 26 }, kw('*BERNYANYI LAGI*')), loncat('ma', 'bernyanyi', 0, 3, 3, 260), pose('arif', 'bernyanyi', 'arif_senang'), angguk('andi', 'lagi', 0, 7)),
+        L('p8-4',
+          di('', 0, kw(''), { konfeti: 0 }, { move: 'arif', to: 190, dur: 1300 }, { move: 'ma', to: 186, dur: 1300 }, { move: 'andi', to: 186, dur: 1500 }, { hide: 'imut', dur: 200 }, { hide: 'ban', dur: 200 }), ke('', 0, K(84, 92, 1.2), 900), pose('reza', 'reza membuka', 'reza_hp'),
+          ...['cumi', 'nanti', 'sikat'].map((k, i) => [G(k, 'aplikasinya', i * 260 - 150, { key: `pl_app_${k}`, at: [0.2 + i * 0.3, v(0.26, 0.26)], skala: sk(2.7), masuk: 'pop' }), G(`x${i}`, 'satu per satu', i * 230 + 80, { key: 'pl_silang', at: [0.2 + i * 0.3, v(0.26, 0.26)], skala: sk(3.4), masuk: 'hantam', depth: 161 }), di('satu per satu', i * 230 + 180, { sfx: 'buzz', vol: 0.8 })]).flat(2), pose('reza', 'per satu', 'reza_hp_panik', 100),
+          ...['cumi', 'nanti', 'sikat', 'x0', 'x1', 'x2'].map(k => G(k, 'tombol bayar', -60, { hapus: 'naik' })).flat(), G('ti', 'tombol bayar', 0, { key: 'pl_tombol_imut_ramah', at: [0.5, v(0.28, 0.28)], skala: sk(6), masuk: 'pop' }), G('tn', 'bayar nanti', 0, { teks: 'BAYAR NANTI', at: [0.5, v(0.42, 0.46)], ukuran: 26, bg: KORAL, masuk: 'naik' }), di('bayar nanti', 0, { sfx: 'pop' }), G('ti', 'biasanya', 0, { sudut: 8, dur: 180 }), G('tn', '"bisa', 0, { teks: '"BISA, KAK!"', bg: undefined, sx: 1.12, dur: 90 }), di('"bisa', 0, { sfx: 'success', vol: 0.6 }), G('ti', '"bisa', 0, { key: 'pl_tombol_imut_merayu', sudut: -6, dur: 160 }),
+          G('ti', 'hari ini', -60, { hapus: 'pop' }), G('tn', 'hari ini', -60, { hapus: 'pop' }), ke('hari ini', -40, K(92, 80, 0.98), 500), di('hari ini', 0, { hide: 'montir', dur: 150 }, { show: 'raksasa', dur: 160 }, { gerak: 'raksasa', dy: 40, dur: 0 }), di('hari ini', 20, { gerak: 'raksasa', dur: 480, ease: 'Back.easeOut' }, { sfx: 'dengung', vol: 0.5 }), di('kata baru', 0, { music: false }, { swap: 'raksasa', to: 'pl_tombol_raksasa_menunduk', dur: 0 }, { gerak: 'raksasa', sy: 0.94, dur: 260 }), di('kata baru', 100, { hadap: 'reza', ke: 'raksasa' }),
+          di('maaf', 0, U('raksasa', 'Maaf, Kak.', { lebar: 12 }), { sfx: 'stamp' }, { shake: 160, kuat: 0.008 }), G('dt', 'maaf', 60, { key: 'pl_stempel_ditolak', at: [0.5, v(0.72, 0.74)], skala: sk(4.2), masuk: 'hantam', sudut: -6 }), pose('reza', 'maaf', 'reza_malu', 120)),
+        napas(420),
+      ], {
+        clock: 'TAHUN 3', endPause: 0, camera: K(106, 94, 1.25), awal: [{ tint: 0.2, color: '#ff8a3c', dur: 0 }, jadi('reza', 'pl_reza_malu')],
+        actors: [org('montir', 'pl_montir', 98, { y: 97, depth: 9 }), org('reza', 'pl_reza', 76, { y: 126, depth: 14 }), org('arif', 'pl_arif', 122, { y: 98, depth: 10, face: 'left' }), org('andi', 'andi', 136, { y: 112, depth: 13, face: 'left' })],
+        props: [benda('mr', 'motor_reza_mogok', 78, 110, { scale: 0.75, depth: 12 }), benda('ma', 'motor_arif', 113, 114, { scale: 0.75, depth: 12.5 }), benda('ban', 'ban', 128, 120, { scale: 0.45, depth: 13.5 }), benda('imut', 'tombol_imut_ramah', 116, 128, { scale: 0.8, depth: 13.6 }), benda('raksasa', 'tombol_raksasa_menoleh', 92, 88, { scale: 0.46, depth: 8.5, hidden: true })],
+      }),
+      // tombolnya ikut hilang
+      { ...tempat('bengkel', [
+        L('p8-5',
+          di('', 0, { gerak: 'raksasa', dx: 70, dur: 2000, ease: 'Sine.easeIn' }), ke('', 0, K(90, 88, 1.05), 1800), pose('reza', 'tidak ada', 'reza_duduk_kursi_malu', 0, { dy: 1 }), di('tombolnya ikut', 0, { sfx: 'gunting', vol: 0.4 }), di('tidak ada, dan', 0, { hide: 'raksasa', dur: 200 }, { sfx: 'jangkrik', vol: 0.7 }), G('ly', 'dan di daftar', 0, { key: 'pl_layar_kontak_0', at: [0.5, v(0.44, 0.45)], skala: v(2.6, 3.6), masuk: 'naik' }), G('ly', 'kontak', 0, { key: 'pl_layar_kontak_1', sudut: 2, dur: 160 }), di('kontak', 0, { sfx: 'tick' }), G('ly', 'reza tinggal', 0, { skala: v(2.8, 3.8), sudut: 0, dur: 300 }), di('reza tinggal', 0, { sfx: 'tick' }), skor('daftar kontak', -300, [3, 3], 0, 'BERES SORE ITU JUGA'), G('labelSkor', 'satu nama', -100, { hapus: 'pop' }),
+          G('ly', 'ibu.', 0, { key: 'pl_layar_kontak_ibu', skala: v(3, 4.1), dur: 300, ease: 'Back.easeOut' }), di('ibu.', 0, { sfx: 'notif', vol: 0.5 })),
+        { ...napas(420), only: 'long' },
+        { ...L('p8-o',
+          G('ly', '', 0, { hapus: 'turun' }), di('', 0, { music: true }, { hide: 'reza', dur: 200 }), G('nt', '', 60, { key: 'pl_nota_3juta', at: [0.5, v(0.3, 0.3)], skala: v(3, 3.6), masuk: 'pop' }), G('nt', 'tiga juta', 0, { sudut: 4, skala: v(3.2, 3.8), dur: 200 }), di('tiga juta', 0, { sfx: 'kaching' }), G('nt', 'siapa', 0, { ke: [0.5, v(0.24, 0.24)], skala: v(2, 2.6), sudut: 0, dur: 260 }), di('siapa', 0, kw('*SIAPA?*')),
+          ...[['tabunganmu', 'TABUNGAN', TEAL], ['tombol itu', 'TOMBOL', KORAL], ['ibumu', 'IBU', '#e0a030']].map(([k, t, c], i) => [G(`c${i}`, k, 0, { teks: t, at: [0.5, v(0.46 + i * 0.09, 0.48 + i * 0.14)], ukuran: 36, bg: c, masuk: i % 2 ? 'kanan' : 'kiri' }), di(k, 0, { sfx: 'pop' }, kw(''))]).flat(2), G('c2', 'ibumu', 300, { skala: 1.25, dur: 300 }), G('c0', 'ibumu', 300, { skala: 0.85, dur: 300 }), G('c1', 'ibumu', 300, { skala: 0.85, dur: 300 })), only: 'short' },
+      ], { clock: 'TAHUN 3', endPause: 200, camera: K(92, 80, 0.98), awal: [{ tint: 0.3, color: '#ff8a3c', dur: 0 }, jadi('reza', 'pl_reza_malu')], actors: [org('reza', 'pl_reza', 76, { y: 126, depth: 14 })], props: [benda('mr', 'motor_reza_mogok', 78, 110, { scale: 0.75, depth: 12 }), benda('raksasa', 'tombol_raksasa_menunduk', 92, 88, { scale: 0.46, depth: 8.5 })] }) },
+    ] },
+    // ======================= BAB 9 · AMPLOP IBU (lembut, tanpa skor) =======================
+    { id: 'bab-9', title: 'Amplop Ibu', scenes: [
+      ...(() => {
+        const SORE = { tint: 0.26, color: '#ff8a3c', dur: 0 }, ALASAN = [[0.24, 0.2], [0.74, 0.22], [0.2, 0.31], [0.78, 0.33], [0.24, 0.42], [0.74, 0.44], [0.5, 0.26]];
+        const tujuh = (kata, geser, jarak) => ALASAN.map(([x, y], i) => [G(`a${i}`, kata, geser + i * jarak, { teks: `ALASAN ${i + 1}`, at: [x, v(y, y * 1.05)], ukuran: 19, bg: '#fff3d8', warna: '#3a2416', masuk: 'pop' }), di(kata, geser + i * jarak, { sfx: 'tick', vol: 0.6 })]).flat(2);
+        const IBU = { clock: 'TAHUN 3', langit: 0 };
+        const pulang = (id, x) => tepat('kamar_reza_b6_malam', [
+          L(id,
+            di('', 0, { music: true, tipis: 0.5 }), ke('', 0, K(50, 72, 1), 1300, 'Sine.easeInOut'), jalan('reza', '', 0, 66, 1000), di('sudah menunggu', 0, { gerak: 'tombol', sudut: 3, sy: 1.03, dur: 300 }, { sfx: 'notif', vol: 0.6 }), nama('tombol', x, 0, 'BAYAR NANTI', KORAL), di('dengan ramah', 0, { gerak: 'tombol', dur: 300 }),
+            pose('tombol', '"kak', 'tombol_lemari_merayu'), di('"kak', 0, { untag: 'tombol' }, U('tombol', 'Kak, ada promo!', { lebar: 12 }), { sfx: 'success', vol: 0.5 }), goyang('tombol', 'ada promo', 0, 3, 2, 150),
+            muka('reza menjawab', 0, 'reza_face_biasa', { at: [0.5, v(0.62, 0.6)], latar: '#141c48' }), di('reza menjawab', 0, { ucap: 'tombol', hapus: true }), G('muka', 'kata andalan', 0, { sx: 1.04, sy: 1.04, dur: 700, ease: 'Sine.easeInOut' }), G('muka', 'itu sendiri', 0, { dur: 700, ease: 'Sine.easeInOut' }), mukaPergi('sendiri', 100), ke('sendiri', 100, K(52, 80, 1.15), 400),
+            di('"nanti', 0, U('reza', 'Nanti.', { lebar: 10 }), jadi('reza', 'pl_reza_lega')), pose('tombol', '"nanti', 'tombol_lemari_kempis', 260), di('"nanti', 300, { sfx: 'tetes', vol: 0.6 })),
+          { gerak: 'tombol', sx: 0.86, sy: 0.82, dur: 700, ease: 'Sine.easeInOut' }, napas(600),
+          { ...L('p9-k',
+            di('', 0, { ucap: 'reza', hapus: true }), di('mengecil', -300, { gerak: 'tombol', sx: 0.72, sy: 0.7, dur: 900, ease: 'Sine.easeInOut' }), ke('sayangnya', -100, K(58, 104, 1.5), 900), di('catatan', 0, { show: 'kal', dur: 100 }, { lempar: 'kal', to: 44, toY: 134, tinggi: 12, putar: 0, dur: 500 }), di('catatan', 480, { sfx: 'tick' }), di('telat', 200, { hadap: 'reza', ke: 40 }), ke('tidak ikut', 0, K(50, 122, 1.9), 1100, 'Sine.easeInOut'), di('tidak ikut', 0, { sfx: 'tick' }, kw('*TIDAK IKUT MENGECIL*')), angguk('kal', 'ikut mengecil.', 200, 3)), only: 'long' },
+        ], { only: x === 'tombol itu' ? 'long' : 'short', clock: 'TAHUN 3', endPause: 320, camera: K(60, 74, 1.15), actors: [org('reza', 'pl_reza', 98, { y: 116, depth: 14, face: 'left' })], awal: [jadi('reza', 'pl_reza_amplop'), { music: true, tipis: 0.5 }], props: [benda('tombol', 'tombol_lemari_ramah', 36, 100, { scale: 1.12, depth: 10 }), benda('kal', 'kalender_telat_3', 50, 96, { scale: 0.55, depth: 13, hidden: true })] });
+        return [
+          // SHORT
+          { ...peta([
+            potong('soalnya', -60, L('p9-s',
+              di('', 0, { move: 'reza', to: 30, dur: 5200 }), ke('', 0, K(48, 62, 1.35), 5000, 'Sine.easeInOut'), G('mr', '', 0, { teks: 'MOTOR RUSAK: 3 JUTA', sub: 'angka ilustrasi', at: [0.5, v(0.14, 0.14)], ukuran: 27, bg: '#1a1c2c', masuk: 'turun' }), di('', 0, { sfx: 'pop' }), G('bg', 'bunganya nol', 0, { teks: 'BUNGA 0%', at: [0.5, v(0.225, 0.26)], ukuran: 34, bg: TEAL, masuk: 'pop' }), di('bunganya nol', 0, { sfx: 'success', vol: 0.6 }), G('jt', 'tidak ada', 0, { teks: 'TANPA JATUH TEMPO', at: [0.5, v(0.29, 0.36)], ukuran: 24, bg: TEAL, masuk: 'pop' }), di('tidak ada', 0, { sfx: 'pop' }),
+              ...['mr', 'bg', 'jt'].map(k => G(k, 'tapi', 0, { hapus: 'naik' })).flat(), nama('reza', 'tapi reza', 100, 'REZA', KORAL), pose('reza', 'menyiapkan', 'reza_malu'), ...tujuh('menyiapkan', 0, 150))),
+          ], { only: 'short', clock: 'TAHUN 3', endPause: 0, camera: K(70, 62, 1.6), actors: [orang('reza', 'pl_reza', 74, 64, { scale: 0.95 })], awal: [SORE, { music: true, tipis: 0.55 }] }) },
+          { ...tepat('rumah_ibu', [
+            lanjut(jalan('reza', 'soalnya', 0, 112, 900), ke('soalnya', 0, K(100, 84, 1.05), 1600, 'Sine.easeInOut'), di('ibunya', 0, { sfx: 'tick' }), G('rm', 'ibunya', 0, { teks: 'RUMAH IBU', at: [0.5, v(0.24, 0.24)], ukuran: 38, bg: '#e0a030', masuk: 'pop' }), pose('reza', 'ibunya', 'reza_malu')),
+          ], { only: 'short', ...IBU, endPause: 420, camera: K(108, 86, 1.2), actors: [org('reza', 'pl_reza', 140, { y: 112, depth: 14, face: 'left' }), org('ibu', 'pl_ibu', 95, { y: 90, depth: 10, hidden: true })], awal: [SORE] }) },
+          // LONG: berjalan kaki
+          { ...tepat('bengkel', [
+            potong('reza berjalan', -100, L('p9-j', di('', 0, { music: true, tipis: 0.55 }), ke('', 0, K(82, 92, 1.3), 1500, 'Sine.easeInOut'), di('masih', 0, { swap: 'mr', to: 'pl_motor_terpal', dur: 0 }, { gerak: 'mr', sy: 0.6, dur: 0 }, { sfx: 'stamp', vol: 0.4 }), di('masih', 20, { gerak: 'mr', dur: 300, ease: 'Back.easeOut' }))),
+          ], { only: 'long', clock: 'TAHUN 3', endPause: 0, camera: K(90, 88, 1.05), awal: [{ tint: 0.3, color: '#ff8a3c', dur: 0 }], props: [benda('mr', 'motor_reza', 78, 110, { scale: 0.75, depth: 12 })] }), transition: 'hard' },
+          { ...peta([
+            potong('semuanya', -80, lanjut(di('reza berjalan', 0, { move: 'reza', to: 34, dur: 3500 }), ke('reza berjalan', 0, K(48, 62, 1.35), 3400, 'Sine.easeInOut'), di('ke rumah', 0, { hadap: 'andi', ke: 'reza' }), lonjak('andi', 'ke rumah', 100, 3), angguk('andi', 'menyiapkan', 0, 7), ...tujuh('menyiapkan', 0, 150))),
+          ], { only: 'long', clock: 'TAHUN 3', endPause: 0, camera: K(76, 62, 1.6), actors: [orang('reza', 'pl_reza', 82, 64, { scale: 0.95 }), orang('andi', 'andi', 56, 78, { scale: 1 })], awal: [SORE] }) },
+          { ...tepat('rumah_ibu', [
+            lanjut(jalan('reza', 'semuanya', -60, 114, 500), di('bagus', 0, { gerak: 'reza', sy: 1.05, dur: 160 }), di('bagus', 180, { gerak: 'reza', dur: 180 }), G('ok', 'bagus', 0, { key: 'pl_centang', at: [0.72, v(0.36, 0.36)], skala: sk(4), masuk: 'pop' })),
+          ], { only: 'long', ...IBU, endPause: 0, camera: K(108, 86, 1.2), actors: [org('reza', 'pl_reza', 128, { y: 112, depth: 14, face: 'left' })], awal: [SORE] }) },
+          // pintu dibuka
+          tempat('rumah_ibu', [
+            L('p9-1',
+              di('pintu dibuka', -200, { show: 'ibu', dur: 260 }, { sfx: 'pop', vol: 0.5 }), nama('ibu', 'ibu melihat', 0, 'IBU', '#e0a030'), jalan('ibu', 'ibu melihat', 0, 90, 600, { toY: 100 }), ke('sepatunya', -150, K(114, 104, 2.2), 600, 'Sine.easeInOut'), di('sepatunya', 0, { sfx: 'tick', vol: 0.5 }), di('melihat matanya', 0, { untag: 'ibu' }), muka('melihat matanya', 60, 'reza_face_malu', { at: [0.5, v(0.62, 0.6)], latar: '#5a2a1a' }), ke('melihat matanya', 0, K(102, 86, 1.15), 500),
+              ...ALASAN.map(([a, b], i) => [G(`a${i}`, 'ketujuh', i * 40 - 300, { teks: `ALASAN ${i + 1}`, at: [a, v(b, b * 1.05)], ukuran: 19, bg: '#fff3d8', warna: '#3a2416', masuk: 'pop' }), G(`a${i}`, 'hilang', i * 90 - 260, { hapus: 'pudar', dur: 260 })]).flat(2), di('hilang', 0, { sfx: 'tetes', vol: 0.5 }),
+              mukaPergi('"kamu', -260, SORE), pose('ibu', '"kamu', 'ibu_senang'), di('"kamu', 0, U('ibu', 'Kamu sudah makan?', { lebar: 12 })), ke('"kamu', -200, K(100, 88, 1.3), 900, 'Sine.easeInOut'), di('makan?', 0, { gerak: 'reza', sudut: 3, sy: 0.96, dur: 400 })),
+            napas(260),
+          ], { ...IBU, endPause: 60, camera: K(106, 86, 1.15), actors: [org('reza', 'pl_reza', 114, { y: 112, depth: 14, face: 'left' }), org('ibu', 'pl_ibu', 95, { y: 88, depth: 10, hidden: true })], awal: [SORE, jadi('reza', 'pl_reza_malu')] }),
+          // amplop untuk atap
+          tepat('rumah_ibu', [
+            L('p9-2',
+              ke('', 0, K(100, 90, 1.2), 1000, 'Sine.easeInOut'), di('makan', -100, { gerak: 'reza', sy: 0.95, dur: 200 }), di('ibu masuk', 0, { hide: 'duduk', dur: 160 }), angguk('reza', 'sebentar', 0, 4), di('lalu keluar', 0, { show: 'ibu', dur: 200 }, { move: 'ibu', to: 98, toY: 102, dur: 700 }), pose('ibu', 'membawa amplop', 'ibu_amplop', 0), G('am', 'amplop', 0, { key: 'pl_amplop_putih_isi', at: [0.5, v(0.26, 0.28)], skala: sk(4), masuk: 'pop' }), di('amplop', 0, { sfx: 'tick', vol: 0.6 }), uang('tj', 'tiga juta', 0, '3 JUTA', { at: [0.5, v(0.36, 0.44)], ukuran: 36, bg: '#1a1c2c', masuk: 'naik' }), pose('reza', 'tiga juta', 'reza_0'),
+              G('am', 'tabungannya', -40, { hapus: 'pudar' }), G('tj', 'tabungannya', -40, { hapus: 'pudar' }), ke('memperbaiki', -260, K(98, v(46, 42), 1.32), 1200, 'Sine.easeInOut'), di('atap', 0, { sfx: 'tetes' }, kw('*TABUNGAN ATAP*'))),
+            napas(380),
+          ], { ...IBU, langit: 24, endPause: 60, camera: K(100, 92, 1), actors: [org('duduk', 'pl_ibu', 88, { y: 110, depth: 13 }), org('ibu', 'pl_ibu', 94, { y: 88, depth: 10, hidden: true }), org('reza', 'pl_reza', 116, { y: 110, depth: 13, face: 'left' })], awal: [{ tint: 0.32, color: '#ff7a3c', dur: 0 }, jadi('duduk', 'pl_ibu_duduk_senang'), jadi('reza', 'pl_reza_duduk_senang')], props: [benda('pr', 'piring_kosong', 101, 114, { scale: 0.7, depth: 14 })] }),
+          tempat('rumah_ibu_malam', [
+            L('p9-3',
+              muka('', 0, 'ibu_face_senang', { at: [0.5, v(0.56, 0.54)], latar: '#141c48', masuk: 'pudar' }), G('muka', 'tidak bertanya', 0, { sudut: -3, dur: 400 }), G('muka', 'untuk apa', 0, { sudut: 0, sx: 1.04, sy: 1.04, dur: 500 }), mukaPergi('waktu reza', -120), ke('waktu reza', -120, K(104, 90, 1.05), 900, 'Sine.easeInOut'), jalan('reza', 'pamit', -200, 122, 900), di('pesannya', 0, { hadap: 'reza', ke: 'ibu' }), di('hanya satu', 0, { gerak: 'ibu', sudut: 3, dur: 300 }), ke('"jangan', -300, K(106, 92, 1.25), 1200, 'Sine.easeInOut'), pose('ibu', '"jangan', 'ibu_senang', -40), di('"jangan', 0, U('ibu', 'Jangan telat makan, ya.', { lebar: 13 })), di('makan, ya', 0, { gerak: 'reza', sudut: 3, dur: 300 })),
+            napas(500),
+          ], { ...IBU, endPause: 60, camera: K(96, 88, 1.15), actors: [org('ibu', 'pl_ibu', 92, { y: 102, depth: 12 }), org('reza', 'pl_reza', 108, { y: 112, depth: 14 })], awal: [jadi('reza', 'pl_reza_amplop')] }),
+          // telat yang satu itu
+          { ...petaMalam([
+            L('p9-4',
+              di('', 0, { move: 'reza', to: 82, dur: 6200 }), ke('', 0, K(54, 62, 1.5), 3000, 'Sine.easeInOut'), ...[0, 1, 2, 3, 4].map(i => [G(`t${i}`, 'mendengar', i * 210, { teks: 'TELAT', at: [[0.24, 0.72, 0.36, 0.7, 0.26][i], v([0.24, 0.29, 0.36, 0.2, 0.44][i], [0.22, 0.3, 0.4, 0.18, 0.48][i])], ukuran: 24, warna: '#ff8a9a', bg: '#2a1c3a', masuk: 'pudar' }), G(`t${i}`, 'tapi baru', i * 60 - 100, { hapus: 'pudar', dur: 260 })]).flat(2),
+              pose('reza', 'yang satu itu', 'reza_amplop'), di('yang satu itu', 0, { gerak: 'reza', sy: 0.96, dur: 260 }), di('membuatnya', 0, { swap: 'reza', to: 'pl_reza_belakang', dur: 0 }), ke('menangis', -300, K(70, 60, 2), 1900, 'Sine.easeInOut'), di('menangis', 0, { gerak: 'reza', sudut: 3, sy: 0.95, dur: 420 }), di('menangis', 440, { gerak: 'reza', sudut: -2, sy: 1, dur: 420 }), di('jalan pulang', 0, { gerak: 'reza', sudut: 2, sy: 0.96, dur: 420 }), di('pulang', 200, { sfx: 'tetes', vol: 0.4 })),
+            napas(400),
+          ], { gelap: 0.3, clock: 'TAHUN 3', endPause: 60, camera: K(44, 60, 1.35), actors: [orang('reza', 'pl_reza', 36, 64, { scale: 0.95 })], awal: [{ nyala: [[58, 48, 2.4, 2], [82, 48, 2.4, 2], [96, 54, 3, 3]], dur: 0 }] }) },
+          pulang('p9-5', 'tombol itu'), pulang('p9-5s', 'tombol bayar'),
+          { ...petaMalam([
+            L('p9-o',
+              ke('', 0, K(66, 62, 1.7), 2200, 'Sine.easeInOut'), di('menelepon', 0, { sfx: 'notif', vol: 0.5 }), G('ib', 'menelepon', 0, { key: 'pl_ibu_telepon', at: [0.74, v(0.3, 0.32)], skala: sk(5), masuk: 'pop' }), G('tp', 'tanpa ada', 0, { teks: 'TANPA ADA PERLU', at: [0.5, v(0.74, 0.76)], ukuran: 30, bg: '#1a1c2c', warna: '#ffcd75', masuk: 'naik' }), pose('reza', 'hari ini', 'reza_hp_senang'), G('ib', 'hari ini', 0, { key: 'pl_ibu_telepon', sudut: 5, dur: 260 }), di('yang pertama', 0, { emote: 'reza', icon: 'heart' }), G('ib', 'yang pertama', 0, { sudut: -3, dur: 260 }), ke('yang pertama', -200, K(64, 62, 1.95), 900)),
+          ], { only: 'short', gelap: 0.3, clock: 'TAHUN 3', endPause: 500, camera: K(72, 60, 1.4), actors: [orang('reza', 'pl_reza', 62, 66, { scale: 1, depth: 42 })], awal: [jadi('reza', 'pl_reza_hp')] }) },
+        ];
+      })(),
     ] },
   ],
 };

@@ -696,7 +696,25 @@ function plRumahIbu(P, malam) {                                 // teras rumah I
   P.rect(142, 134, 38, 7, '#8a5a8a'); P.rect(144, 136, 34, 3, '#b07ab0'); P.rect(186, 146, 9, 3, '#ff6b57'); P.rect(184, 151, 9, 3, '#ff6b57');
   if (malam) { plGelap(P, [[110, 62, 80], [160, 92, 74], [150, 140, 100]], []); for (let y = 30; y < 74; y++) for (let x = 0; x < 58; x++) if (x < 50 && y < 66 && (x * 7 + y * 13) % 211 === 0) P.px(x, y, '#ffffff'); P.rect(107, 42, 7, 4, '#fffbe0'); P.rect(88, 57, 26, 34, '#ffe08a'); for (let i = 1; i < 5; i++) P.rect(81 + i * 6.7, 57, 1, 34, '#8a6a4a'); P.rect(88, 73, 26, 1, '#8a6a4a'); }
 }
-const PL_LATAR = { rumah_ibu: P => plRumahIbu(P), rumah_ibu_malam: P => plRumahIbu(P, true), konter: plKonter, bengkel: plBengkel, bank: plBank, rumah_baru: P => plRumahBaru(P), rumah_baru_malam: P => plRumahBaru(P, true) };
+function plTanahKosong(P) {                                     // tanah kosong di ujung gang: langit, pohon, dinding tetangga, tanah berumput
+  slLangit(P, 118, '#74cbee', '#e8f8f4'); slAwan(P, 60, 24); slAwan(P, 210, 14, 1); slAwan(P, 286, 34);
+  for (const [x, w, h, q] of [[-12, 70, 34, '#d8c4a4'], [250, 90, 40, '#c4d0dc'], [150, 56, 24, '#e4c8b8']]) { P.rect(x, 116 - h, w, h, q); for (let i = 0; i < 16; i++) P.rect(x + w / 2 - (i + 1) * (w / 2 + 5) / 16, 100 - h + i, (i + 1) * (w + 10) / 16, 1, i % 4 === 3 ? '#8a8494' : '#a49eae'); P.rect(x + w / 2 - 7, 122 - h, 14, 12, '#6a5a7a'); P.rect(x + w / 2 - 5, 124 - h, 10, 8, '#8fdcf0'); }
+  for (let x = 0; x < 320; x++) P.rect(x, 104 - Math.round(Math.sin(x / 9) * 3 + Math.sin(x / 23) * 4), 1, 26, '#4aa868'); for (let x = 0; x < 320; x++) P.rect(x, 110 - Math.round(Math.sin(x / 7 + 2) * 3), 1, 18, '#38985a');
+  slPohon(P, 24, 118, 17); slPohon(P, 226, 116, 20); slPohon(P, 306, 122, 15);
+  P.rect(0, 118, 320, 62, '#c89a62'); P.noise(0, 118, 320, 62, '#c89a62', '#b88a54', 0.16, 5); P.noise(0, 118, 320, 62, '#c89a62', '#dcb27c', 0.06, 9); P.rect(0, 118, 320, 2, '#38985a');
+  for (const [x, y] of [[12, 128], [70, 124], [118, 126], [196, 126], [250, 130], [300, 126], [20, 164], [286, 168]]) { P.ell(x, y, 11, 3, '#5cc070'); for (let i = -8; i <= 8; i += 4) P.rect(x + i, y - 6 + Math.abs(i) / 3, 2, 6, '#7ad48a'); }
+}
+function plDasarLubang(P) {                                     // irisan tanah: langit & rumput di atas, lubang di tengah x 104..216, lantai lubang di sambungan bawah (y ~201 sel)
+  slLangit(P, 60, '#74cbee', '#e8f8f4'); slAwan(P, 96, 22); slAwan(P, 214, 34, 1); for (let x = 0; x < 320; x++) P.rect(x, 48 - Math.round(Math.sin(x / 11) * 4), 1, 14, '#4aa868');
+  P.rect(0, 58, 320, 122, '#a8743f'); P.noise(0, 58, 320, 122, '#a8743f', '#98662f', 0.18, 5); P.noise(0, 58, 320, 122, '#a8743f', '#bc8850', 0.07, 9); P.rect(0, 58, 320, 5, '#5cc070'); for (let x = 0; x < 320; x += 5) P.rect(x, 63, 3, 2 + (x * 7) % 3, '#38985a');
+  for (const [a, b, c] of [[82, 98, '#98662f'], [118, 132, '#8a5a2a'], [150, 180, '#7a4e26']]) for (let y = a; y < b; y++) for (let x = (y % 2); x < 320; x += 2) P.px(x, y, c);
+  for (let y = 58; y < 180; y++) { const g = Math.round(Math.sin(y / 9) * 2 + Math.sin(y / 4)); P.rect(103 + g, y, 114 - g, 1, '#5a3820'); P.rect(107 + g, y, 105 - g, 1, hdMix('#6a4428', '#3a2214', (y - 58) / 122)); }
+  for (let y = 60; y < 130; y++) { const w = Math.round(34 - (y - 60) * 0.2); for (let x = 160 - w; x < 160 + w; x++) if ((x + y) % 2 === 0) P.px(x, y, hdMix('#a8b8a8', '#4a2e1c', (y - 60) / 70)); }
+  for (const [x, y, a] of [[84, 84, 6], [92, 128, 5], [230, 96, 7], [238, 150, 6], [78, 160, 7], [126, 96, 3], [196, 118, 4], [130, 150, 4], [188, 168, 3]]) { P.ell(x, y, a, a * 0.6, '#7a6a5a'); P.ell(x - 1, y - 1, a * 0.6, a * 0.3, '#a49484'); }
+  for (const [x, y, n] of [[116, 64, 16], [204, 64, 13], [112, 110, 10]]) for (let i = 0; i < n; i++) P.rect(x + Math.sin(i / 2) * 3, y + i, 2, 1, '#c89a62');
+  P.rect(224, 40, 3, 20, '#8b5a2b'); P.rect(210, 28, 32, 14, '#8b5a2b'); P.rect(211, 29, 30, 12, '#fff3d8'); slTeks(P, 'TAGIHAN', 226, 33, '#c81e44');
+}
+const PL_LATAR = { tanah_kosong: plTanahKosong, dasar_lubang: plDasarLubang, rumah_ibu: P => plRumahIbu(P), rumah_ibu_malam: P => plRumahIbu(P, true), konter: plKonter, bengkel: plBengkel, bank: plBank, rumah_baru: P => plRumahBaru(P), rumah_baru_malam: P => plRumahBaru(P, true) };
 for (const [n, s] of [['reza', 'd'], ['arif', 'a']]) for (const [m, v] of [['b1', 1], ['b6', 6], ['t5', 't5']]) { PL_LATAR[`kamar_${n}_${m}`] = P => plKamar(P, s, v); PL_LATAR[`kamar_${n}_${m}_malam`] = P => plKamar(P, s, v, true); }
 
 // ============================================================
@@ -894,6 +912,8 @@ function buildPaylaterTextures(scene) {
   const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } }), gl = c => hdMix(c, '#141c48', 0.44);
   const lantai = { konser: ['#3a2a68', '#33245e'], konter: ['#d8d0ec', '#c4b8de'], bengkel: ['#a8a49c', '#9a968e'], bank: ['#efe8dc', '#e2d8c8'], rumah_ibu: ['#e8c8a8', '#dcb48c'], rumah_ibu_malam: [gl('#e8c8a8'), gl('#dcb48c')] }; for (const m of ['b1', 'b6', 't5']) for (const s of ['', '_malam']) { const f = s ? gl : c => c; lantai[`kamar_reza_${m}${s}`] = [f('#c99a78'), f('#ba8a68')]; lantai[`kamar_arif_${m}${s}`] = [f('#cbb28a'), f('#bca37a')]; }
   Object.entries(lantai).forEach(([k, [a, b]]) => { if (ada(`pl_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), 130, a, b, 180 + EXT); P.toTexture(scene, `pl_latar_${k}_ext`); });
+  for (const [k, a, b, c] of [['tanah_kosong', '#c89a62', '#b88a54', '#dcb27c'], ['dasar_lubang', '#8a5c30', '#7a4e26', '#9a6a3a']]) { if (ada(`pl_latar_${k}_ext`)) continue; const P = hdPainter(320, EXT); P.rect(0, 0, 320, EXT, a); P.noise(0, 0, 320, EXT, a, b, 0.16, 5); P.noise(0, 0, 320, EXT, a, c, 0.06, 9); if (k === 'dasar_lubang') { for (let y = 0; y < 22; y++) P.rect(105, y, 109, 1, y < 16 ? '#3a2214' : '#54341c'); P.rect(105, 16, 109, 1, '#6e4628'); for (const [x, y] of [[112, 17], [190, 18], [150, 19]]) { P.rect(x, y, 14, 6, '#fff8e8'); P.rect(x, y, 14, 2, '#e0405a'); } } P.toTexture(scene, `pl_latar_${k}_ext`); }
+  if (!ada('pl_meja_bank')) { const P = hdPainter(320, 180), Q = hdPainter(168, 42); plBank(P); for (let y = 0; y < 42; y++) for (let x = 0; x < 168; x++) { const c = P.g[115 + y][76 + x]; if (c) Q.px(x, y, c); } dariP('pl_meja_bank', Q); }   // meja di depan petugas
   for (const s of ['', '_malam']) { const f = s ? gl : c => c, k = `pl_latar_rumah_baru${s}_ext`; if (ada(k)) continue; const P = hdPainter(320, EXT), h = f('#5cc070'); P.rect(0, 0, 320, EXT, h); P.noise(0, 0, 320, EXT, h, f('#4cb060'), 0.16, 5); for (let y = 0; y < EXT; y++) { const w = 17 + Math.round((y + 52) * 0.62); P.rect(160 - w, y, w * 2, 1, f((y + 52) % 9 === 8 ? '#c8b48c' : '#e4d4ac')); } P.toTexture(scene, k); }
 }
 if (typeof module !== 'undefined') module.exports = { PL_CAST, PL_PAL, PL_PETA, PL_PROP, PL_STIKER_NAMA, buildPaylaterTextures };
