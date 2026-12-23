@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ACC = os.environ.get('R2_ACCOUNT', '3cd730446f523e2a242904e564f6a0c7')
 BUCKET = os.environ.get('R2_BUCKET', 'pixel-movie')
-PUBLIK = 'https://pub-961d7354d1034f67b14741503adb1a25.r2.dev'
+PUBLIK = 'https://video.penguinarmy.my.id'
 API = f'https://api.cloudflare.com/client/v4/accounts/{ACC}/r2/buckets/{BUCKET}/objects'
 
 def curl(*a):
