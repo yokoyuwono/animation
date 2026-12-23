@@ -536,6 +536,21 @@ Object.assign(SL_PROP, {
   hp_genteng: [48, 82, P => slHP(P, Q => { Q.rect(4, 7, 40, 30, '#8fd6f4'); slGenteng(Q, 8, 17, 32, 20); Q.rect(8, 15, 32, 2, '#8f2f2a'); Q.ell(24, 25, 6, 6, '#ffffff'); Q.line(22, 22, 26, 25, '#c8432f', 2); Q.line(22, 28, 26, 25, '#c8432f', 2); Q.rect(4, 37, 40, 2, '#dfe6f0'); Q.rect(4, 37, 29, 2, '#e43b44'); slTeks(Q, 'GENTENG', 24, 43, SL_NAVY); slTeks(Q, 'BAG. 12', 24, 52, '#c8324a'); Q.rect(8, 62, 24, 2, '#c0c8d6'); Q.rect(8, 66, 16, 2, '#c0c8d6'); })],
   papan_naya: [78, 66, P => slPapanNaya(P, [])], papan_hitung: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 25, 2]])], papan_jawab: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 22, 2], ['21 KOKOK', 38, 1, '#ffd23f']])], papan_pudar1: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 22, 2], ['21 KOKOK', 38, 1, '#ffd23f']], 0.5)], papan_pudar2: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 22, 2], ['21 KOKOK', 38, 1, '#ffd23f']], 0.8)],
 });
+// ---------- Bab 7-9 ----------
+const slKartu = (P, w, h, c) => { P.rect(1, 1, w - 1, h - 1, 'rgba(20,24,50,0.35)'); P.rect(0, 0, w - 1, h - 1, SL_NAVY); P.rect(2, 2, w - 5, h - 5, '#fffdf2'); P.rect(2, 2, w - 5, 3, c); };
+const slBiaya = (P, f, ket) => {                              // kartu porsi pengeluaran sekolah; f = isi batang 0..1, ket = keterangan di bawah batang
+  slKartu(P, 128, 66, '#ff6b57'); slTeks(P, 'PENGELUARAN', 63, 9, SL_NAVY); slTeks(P, 'SEKOLAH ANAK, SD-SMA', 63, 17, SL_NAVY); P.rect(9, 27, 108, 13, SL_NAVY); P.rect(11, 29, 104, 9, '#d6deec');
+  const w = Math.round(104 * f); if (w) { P.rect(11, 29, w, 9, '#ffb02e'); P.rect(11, 29, w, 2, '#ffd97a'); P.rect(11, 36, w, 2, '#d98a1e'); } if (ket) slTeks(P, 'UANG SAKU + ONGKOS', 63, 44, '#c8324a'); slTeks(P, 'BPS 2024, DIOLAH KATADATA', 63, 55, '#7a8296');
+};
+Object.assign(SL_PROP, {
+  biaya_0: [128, 66, P => slBiaya(P, 0)], biaya_1: [128, 66, P => slBiaya(P, 0.2)], biaya_2: [128, 66, P => slBiaya(P, 0.4)], biaya_3: [128, 66, P => slBiaya(P, 0.6)], biaya_4: [128, 66, P => slBiaya(P, 0.744)], biaya_5: [128, 66, P => slBiaya(P, 0.744, 1)],
+  kartu_bank: [118, 48, P => { slKartu(P, 118, 48, '#4f7fd0'); slTeks(P, 'BANK DUNIA,', 58, 9, SL_NAVY, 2); slTeks(P, '2024', 58, 22, SL_NAVY, 2); slTeks(P, 'TES 2023 DIBANDING 2019', 58, 37, '#7a8296'); }],
+  ilustrasi: [48, 9, P => { P.rect(0, 0, 48, 9, 'rgba(26,28,44,0.78)'); slTeks(P, 'ILUSTRASI', 24, 2, '#dfe6f0'); }],
+  daun: [9, 6, P => { P.ell(4, 3, 4, 2, '#c8702e'); P.line(1, 3, 8, 3, '#8b4a1e'); P.px(4, 1, '#e8a04a'); P.px(5, 1, '#e8a04a'); }],
+  koin: [9, 9, P => { P.ell(4, 4, 4, 4, '#d98a1e'); P.ell(4, 4, 3, 3, '#ffd23f'); P.rect(4, 2, 1, 5, '#d98a1e'); }],
+  buku_buka: [66, 38, P => { P.rect(2, 6, 62, 30, SL_NAVY); P.rect(4, 4, 28, 29, '#fffdf2'); P.rect(34, 4, 28, 29, '#fffdf2'); P.rect(32, 4, 2, 30, '#c9b98a'); for (let y = 11; y < 31; y += 4) { P.rect(7, y, 21, 1, '#b8c2d2'); P.rect(38, y, 21, 1, '#b8c2d2'); } slTeks(P, 'PR', 18, 5, '#c8324a'); P.rect(38, 7, 12, 1, '#8b96b0'); slJaring(P, 62, 4, -1, 13); slJaring(P, 4, 33, 1, 9); }],
+  meja_soal: [94, 60, P => { P.rect(6, 4, 82, 52, SL_NAVY); P.rect(9, 2, 36, 50, '#fffdf2'); P.rect(49, 2, 36, 50, '#fffdf2'); P.rect(45, 2, 4, 51, '#c9b98a'); slTeks(P, '7X8', 27, 9, SL_NAVY, 2); slTeks(P, '=?', 27, 24, '#c8324a', 2); slTeks(P, 'X+Y', 67, 9, SL_NAVY, 2); slTeks(P, '=?', 67, 24, '#c8324a', 2); for (const x of [13, 53]) { P.rect(x, 40, 28, 1, '#b8c2d2'); P.rect(x, 45, 22, 1, '#b8c2d2'); } }],
+});
 function slCilok(P, m) { P.ell(31, 43, 30, 6, '#8a94a8'); P.ell(31, 41, 29, 5, '#dfe6f0'); P.ell(31, 41, 25, 3, '#b8442f'); [[8, 38], [18, 40], [28, 41], [38, 40], [50, 38], [13, 31], [23, 33], [34, 33], [45, 31], [18, 24], [29, 25], [40, 24], [23, 17], [35, 17], [29, 9]].forEach(([x, y], i) => slBola(P, x, y, m ? (i % 3 === 1 ? 2 : 1) : 0)); P.line(33, 7, 42, 0, '#b07a42', 1); if (!m) { P.ell(29, 5, 3, 1, '#c8432f'); P.rect(31, 6, 1, 3, '#c8432f'); } }
 function slSpanduk(P, x, y, lusuh) {                          // spanduk LIBUR 1 TAHUN 136x30 (pojok kiri atas x,y)
   const A = lusuh ? '#e8cf7a' : '#ffd23f', B = lusuh ? '#c8705a' : '#ff6b57';

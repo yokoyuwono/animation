@@ -211,8 +211,8 @@ class Movie extends Phaser.Scene {
     const ms = this.voDur[st.vo] * 1000; this.voHabis = this.time.now + ms;
     if (this.music && !this.musicOff) {   // musik mengecil saat narasi
       this.tweens.killTweensOf(this.music);
-      this.tweens.add({ targets: this.music, volume: MUSIC_VOL * 0.45, duration: 150 });
-      this.time.delayedCall(ms, () => this.music && !this.musicOff && this.tweens.add({ targets: this.music, volume: MUSIC_VOL, duration: 500 }));
+      this.tweens.add({ targets: this.music, volume: MUSIC_VOL * 0.45 * (this.tipis ?? 1), duration: 150 });
+      this.time.delayedCall(ms, () => this.music && !this.musicOff && this.tweens.add({ targets: this.music, volume: MUSIC_VOL * (this.tipis ?? 1), duration: 500 }));
     }
     return ms;
   }
@@ -356,10 +356,10 @@ class Movie extends Phaser.Scene {
     if ('unlink' in st) return this.unlink(st);
     // { music: false } -> musik berhenti; { music: true } -> musik kembali
     if ('music' in st) {
-      this.musicOff = !st.music;
+      this.musicOff = !st.music; if (st.tipis !== undefined) this.tipis = st.tipis;   // { music: true, tipis: 0.4 } (opsional): musik lebih tipis sampai diubah lagi
       if (this.music) { this.tweens.killTweensOf(this.music); const sisa = STORY.musikIkut && st.music ? (this.voHabis || 0) - this.time.now : 0;   // STORY.musikIkut (opsional): musik yang dinyalakan di tengah narasi tetap kecil, baru penuh setelah kalimat selesai
-        this.tweens.add({ targets: this.music, volume: st.music ? MUSIC_VOL * (sisa > 0 ? 0.45 : 1) : 0, duration: st.dur ?? (st.music ? 700 : 120) });
-        if (sisa > 0) this.time.delayedCall(sisa, () => this.music && !this.musicOff && (this.voHabis || 0) <= this.time.now + 1 && this.tweens.add({ targets: this.music, volume: MUSIC_VOL, duration: 500 })); }
+        this.tweens.add({ targets: this.music, volume: st.music ? MUSIC_VOL * (this.tipis ?? 1) * (sisa > 0 ? 0.45 : 1) : 0, duration: st.dur ?? (st.music ? 700 : 120) });
+        if (sisa > 0) this.time.delayedCall(sisa, () => this.music && !this.musicOff && (this.voHabis || 0) <= this.time.now + 1 && this.tweens.add({ targets: this.music, volume: MUSIC_VOL * (this.tipis ?? 1), duration: 500 })); }
       return this.wait(0);
     }
     // { spin: id, dur } -> benda berputar terus (kincir); { spin: id, stop: true }
@@ -1821,6 +1821,7 @@ class Movie extends Phaser.Scene {
   }
   // label sisi untuk adegan tidak terbelah: { sisi: 'A'|'B' } (nama & warna dari STORY.sisi)
   labelSisi(k, diam) {
+    if (!k) { if (this.sisiTag) { this.sisiTag.destroy(); this.sisiTag = null; } return; }   // { sisi: null }: hapus label sisi
     const [t, w] = STORY.sisi[k === 'B' ? 1 : 0];
     if (this.sisiTag) this.sisiTag.destroy();
     const o = this.sisiTag = this.uobj(this.add.text(this.GW / 2, this.V ? 90 : 14, t, { fontFamily: FONT, fontSize: `${this.layout().tagSize}px`, color: '#ffffff', backgroundColor: w, padding: { x: 16, y: 10 } }).setOrigin(0.5, 0).setDepth(140));
