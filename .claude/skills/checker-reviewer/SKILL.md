@@ -32,6 +32,11 @@ Bacaan wajib: `CLAUDE.md` (preferensi & etika), `STUDIO.md` (alur & file serah-t
 6. **Ucapan:** angka dan singkatan punya catatan cara ucap.
 7. **Durasi:** perkiraan total masuk akal dibanding target di `plan.md`.
 
+## Cek lembar aset (`renders/aset_<nama>*.png`, sebelum naskah)
+- Lihat TIAP pose diperbesar 4×, bukan hanya lembarnya. Kepala–leher–bahu–pinggang harus menyambung; latar terlihat di antara dagu dan dada, anggota badan lepas, atau pose tidak terbaca = WAJIB.
+- Uji siluet: isi sprite satu warna; pose rebahan, duduk, dan memanjat harus tetap terbaca sebagai satu orang.
+- Tokoh khas dan beda dari video lain, nama tidak bentrok, momen inti di konsep punya aset, tanpa merek asli.
+
 ## Gerbang B — Animasi tanpa suara (`stories/<nama>.js`, sprite)
 Jalankan server dulu: `(python3 -m http.server 8123 >/dev/null 2>&1 &)`. Matikan setelah selesai: `pkill -f "http.server 8123"`.
 1. `node tools/pace.js stories/<nama>.js`: jeda visual lebih dari 4 detik = temuan. Langkah label/chart/kartu juga dihitung sebagai perubahan.
