@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T04:04:53+00:00",
+ "updated": "2026-12-23T04:49:52+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "waiting",
-   "task": "Perbaikan kecil Bab 2 & short Bab 3 selesai, menunggu cek",
+   "task": "Bab 4-6 vertikal jadi, menunggu cek Cakra",
    "video": "sekolah-libur",
    "progress": 1,
-   "since": "2026-12-23T04:03:26+00:00"
+   "since": "2026-12-23T04:49:52+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
    "stage": "gerbang-b",
-   "note": "Bab 1 disetujui; Bab 2-3 vertikal LULUS (9/10), menunggu persetujuan pemilik; 16:9 Bab 3 belum",
-   "since": "2026-12-23T04:04:53+00:00"
+   "note": "Bab 4-6 vertikal (long dan short) siap dicek",
+   "since": "2026-12-23T04:49:52+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,16 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T22:39:29+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — Draf 2 LULUS Gerbang A (hook 8/10), menunggu persetujuan pemilik"
-  },
-  {
-   "t": "2026-12-22T22:56:46+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: suara — Naskah disetujui; VO Gemini Charon (fal) 79 kalimat jadi, menunggu pendapat pemilik"
-  },
   {
    "t": "2026-12-22T23:02:05+00:00",
    "agent": "sutradara",
@@ -391,6 +381,16 @@
    "t": "2026-12-23T04:04:53+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 1 disetujui; Bab 2-3 vertikal LULUS (9/10), menunggu persetujuan pemilik; 16:9 Bab 3 belum"
+  },
+  {
+   "t": "2026-12-23T04:49:52+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Bab 4-6 vertikal jadi, menunggu cek Cakra"
+  },
+  {
+   "t": "2026-12-23T04:49:52+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 4-6 vertikal (long dan short) siap dicek"
   }
  ]
 }

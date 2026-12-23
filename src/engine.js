@@ -1540,8 +1540,8 @@ class Movie extends Phaser.Scene {
     }).setOrigin(0.5).setDepth(190).setAngle(st.angle ?? -10).setScale(2.6).setAlpha(0));
     const border = this.uobj(this.add.rectangle(t.x, t.y, t.width + 10, t.height + 10).setStrokeStyle(8, Phaser.Display.Color.HexStringToColor(col).color).setDepth(191).setAngle(t.angle).setScale(2.6).setAlpha(0));
     await this.tween({ targets: [t, border], scale: 1, alpha: 1, duration: 140, ease: 'Quad.easeIn' });
-    this.sfx('stamp');
-    this.time.delayedCall(180, () => this.sfx(st.color && st.color !== '#e43b44' ? 'success' : 'buzz', 0.7));
+    this.sfx('stamp', st.vol ?? 1);
+    this.time.delayedCall(180, () => this.sfx(st.color && st.color !== '#e43b44' ? 'success' : 'buzz', 0.7 * (st.vol ?? 1)));
     this.ctl.forEach(c => c.cam.shake(220, 0.012));
     this.time.delayedCall(st.life ?? 1600, () => {
       if (t.active) this.tweens.add({ targets: [t, border], alpha: 0, duration: 200, onComplete: () => { t.destroy(); border.destroy(); } });

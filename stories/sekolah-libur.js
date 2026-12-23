@@ -570,7 +570,7 @@ const STORY = {
           pada(60, kw('KALIMAT *BERBAHAYA*')), pada(0, { gerak: 'raka', sudut: -1.6, dur: 200 }), pada(220, { gerak: 'raka', sudut: 1.4, dur: 260 }), pada(520, { gerak: 'raka', sudut: -1.4, dur: 260 }), pada(820, { gerak: 'raka', sudut: 1.2, dur: 260 }),
           pada(350, { tag: 'raka', text: 'RAKA, 16', color: TEAL }, { sfx: 'pop' }),
           pada(1180, jadi('raka', 'sl_raka_rebahan_bosan'), { gerak: 'raka', sudut: 0, sy: 1.05, dur: 120 }, { untag: 'raka' }),
-          pada(1670, kw('CUMA *DUA KATA*'), { sfx: 'tick' }, jadi('raka', 'sl_raka_rebahan_panik'), { gerak: 'raka', dy: -5, sy: 1.08, dur: 100 }), pada(1780, { gerak: 'raka', dur: 130, ease: 'Quad.easeIn' }), goyang('raka', 1920, 6, 2.4, 95),
+          pada(1670, kw('CUMA *DUA KATA*'), { sfx: 'tick', vol: 0.45 }, jadi('raka', 'sl_raka_rebahan_panik'), { gerak: 'raka', dy: -5, sy: 1.08, dur: 100 }), pada(1780, { gerak: 'raka', dur: 130, ease: 'Quad.easeIn' }), goyang('raka', 1920, 6, 2.4, 95),
           pada(1700, { gerak: 'byg', sx: 1.62, sy: 1.62, dx: -9, sudut: -7, dur: 160 }), pada(1900, { gerak: 'byg', sx: 1.62, sy: 1.62, dx: -9, sudut: 6, dur: 180 }), pada(2120, { gerak: 'byg', sx: 1.66, sy: 1.66, dx: -9, sudut: -5, dur: 200 }))),
       ], {
         only: 'short', clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[44, 58, 1.6], [38, 55, 1.02]]),
@@ -646,10 +646,10 @@ const STORY = {
       // tiga baris CUCI PIRING menyala satu per satu
       tempat('ruang', [
         lanjut(
-          pada(4880, { gerak: 'dft', sudut: -1.5, dur: 160 }), pada(5060, { gerak: 'dft', dur: 200 }), pada(5290, { ...kw('CUCI *PIRING*'), ...v({}, { y: 0.895 }) }, { show: 'b1', dur: 60 }, { sfx: 'tick' }, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 80 }), pada(5390, { gerak: 'b1', dur: 120 }),
+          pada(4880, { gerak: 'dft', sudut: -1.5, dur: 160 }), pada(5060, { gerak: 'dft', dur: 200 }), pada(5290, { ...kw('CUCI *PIRING*'), ...v({}, { y: 0.895 }) }, { show: 'b1', dur: 60 }, { sfx: 'tick', vol: 0.45 }, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 80 }), pada(5390, { gerak: 'b1', dur: 120 }),
           pada(5500, cam([100, 78, 2.3], [100, 63, 1.31], 1300)),
-          pada(6380, { show: 'b2', dur: 60 }, { sfx: 'tick' }, { gerak: 'b2', sx: 1.05, sy: 1.25, dur: 80 }), pada(6480, { gerak: 'b2', dur: 120 }),
-          pada(6960, { ...kw('*3x* CUCI PIRING'), ...v({}, { y: 0.895 }) }, { show: 'b3', dur: 60 }, { sfx: 'tick' }, { shake: 120 }, { gerak: 'b3', sx: 1.05, sy: 1.25, dur: 80 }), pada(7060, { gerak: 'b3', dur: 120 }),
+          pada(6380, { show: 'b2', dur: 60 }, { sfx: 'tick', vol: 0.45 }, { gerak: 'b2', sx: 1.05, sy: 1.25, dur: 80 }), pada(6480, { gerak: 'b2', dur: 120 }),
+          pada(6960, { ...kw('*3x* CUCI PIRING'), ...v({}, { y: 0.895 }) }, { show: 'b3', dur: 60 }, { sfx: 'tick', vol: 0.45 }, { shake: 120 }, { gerak: 'b3', sx: 1.05, sy: 1.25, dur: 80 }), pada(7060, { gerak: 'b3', dur: 120 }),
           pada(7060, jadi('raka', 'sl_raka_lelah'), { gerak: 'raka', sy: 0.94, dur: 160 })),
         napas(300),
       ], {
@@ -660,7 +660,7 @@ const STORY = {
       // nomor tujuh: jaga adik
       tempat('ruang', [
         potong(1770, L('p4-2',
-          pada(0, { show: 'b1', dur: 60 }, { sfx: 'tick' }, cam([100, 74, 2.6], [100, 63, 1.32], 1600)), pada(40, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 90 }), pada(140, { gerak: 'b1', dur: 120 }), pada(60, { ...kw('NOMOR *TUJUH*'), ...v({}, { y: 0.895 }) }),
+          pada(0, { show: 'b1', dur: 60 }, { sfx: 'tick', vol: 0.45 }, cam([100, 74, 2.6], [100, 63, 1.32], 1600)), pada(40, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 90 }), pada(140, { gerak: 'b1', dur: 120 }), pada(60, { ...kw('NOMOR *TUJUH*'), ...v({}, { y: 0.895 }) }),
           pada(790, { ...kw('PALING *BERAT*'), ...v({}, { y: 0.895 }) }, { gerak: 'dft', sudut: 1.4, dur: 160 }), pada(980, { gerak: 'dft', sudut: -1.2, dur: 160 }), pada(1180, { gerak: 'dft', dur: 160 }), pada(1250, { gerak: 'b1', sx: 1.05, sy: 1.3, dur: 100 }), pada(1370, { gerak: 'b1', dur: 120 }))),
       ], {
         clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 70, 2.2], [100, 61, 1.22]]),
@@ -689,7 +689,7 @@ const STORY = {
       // nomor sembilan: tugas untuk tamu yang sedang liburan
       tempat('ruang', [
         potong(1290, L('p4-3',
-          pada(0, { show: 'b1', dur: 60 }, { sfx: 'tick' }, cam([100, 82, 2.6], [100, 63, 1.32], 1300)), pada(40, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 90 }), pada(140, { gerak: 'b1', dur: 120 }), pada(60, { ...kw('NOMOR *SEMBILAN*'), ...v({}, { y: 0.895 }) }),
+          pada(0, { show: 'b1', dur: 60 }, { sfx: 'tick', vol: 0.45 }, cam([100, 82, 2.6], [100, 63, 1.32], 1300)), pada(40, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 90 }), pada(140, { gerak: 'b1', dur: 120 }), pada(60, { ...kw('NOMOR *SEMBILAN*'), ...v({}, { y: 0.895 }) }),
           pada(500, { gerak: 'dft', sudut: 1.2, dur: 160 }), pada(700, { gerak: 'dft', dur: 160 }), pada(900, { gerak: 'b1', sx: 1.05, sy: 1.3, dur: 100 }), pada(1020, { gerak: 'b1', dur: 120 }))),
       ], {
         clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 78, 2.2], [100, 61, 1.22]]),
@@ -718,7 +718,7 @@ const STORY = {
         potong(3690, L('p4-4',
           pada(0, { gerak: 'raka', dy: -4, sy: 1.08, dur: 110 }, { sfx: 'pop' }, cam([98, 74, 1.9], [98, 70, 1.12], 2600)), pada(130, { gerak: 'raka', dur: 120, ease: 'Quad.easeIn' }), pada(420, jadi('raka', 'sl_raka_teriak'), { gerak: 'raka', sudut: 6, dur: 150 }), pada(700, { gerak: 'raka', sudut: -5, dur: 180 }),
           pada(1140, U('raka', 'PR saja ada akhirnya!', { lebar: 12, ukuran: 24 }), { gerak: 'raka', dy: -3, sudut: 4, dur: 120 }), pada(1270, { gerak: 'raka', sudut: 4, dur: 120 }), pada(1700, { gerak: 'raka', sudut: -6, dur: 160 }), pada(2050, { gerak: 'raka', sudut: 6, dur: 180 }),
-          pada(2570, { gerak: 'pr', dy: -5, sudut: -10, dur: 130 }, { sfx: 'tick' }), pada(2710, { gerak: 'pr', dur: 140, ease: 'Bounce.easeOut' }), pada(2800, { gerak: 'raka', sudut: 12, dx: 1, dur: 180 }), pada(3200, { gerak: 'raka', sudut: 4, dur: 200 }))),
+          pada(2570, { gerak: 'pr', dy: -5, sudut: -10, dur: 130 }, { sfx: 'tick', vol: 0.45 }), pada(2710, { gerak: 'pr', dur: 140, ease: 'Bounce.easeOut' }), pada(2800, { gerak: 'raka', sudut: 12, dx: 1, dur: 180 }), pada(3200, { gerak: 'raka', sudut: 4, dur: 200 }))),
       ], {
         clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 70, 1.7], [98, 67, 1.04]]),
         props: [...daftar('sl_daftar_tugas', v(128, 108), 100, 0.98), { id: 'pr', sprite: 'sl_buku_pr', x: v(98, 100), y: 107, scale: 0.62, depth: 16 }],
@@ -730,9 +730,9 @@ const STORY = {
           pada(3700, cam([100, 60, 2], [100, 60, 1.24], 1900)), pada(3960, { gerak: 'muka', sudut: -2.5, dur: 260 }), pada(4410, { gerak: 'muka', sudut: 2.5, dur: 300 }), pada(4920, { gerak: 'muka', sudut: 0, dur: 240 }),
           pada(5190, { swap: 'muka', to: 'sl_lastri_face_senang', dur: 0 }, { gerak: 'muka', sy: 1.04, dy: -1, dur: 140 }), pada(5350, { gerak: 'muka', dur: 200 }),
           pada(5640, { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, dur: 260, ease: 'Cubic.easeInOut' }, { gerak: 'dft', dur: 260, ease: 'Back.easeOut' }, { sfx: 'pop' }, cam([100, 66, 1.75], [100, 64, 1.1], 300)),
-          pada(6170, { sfx: 'scratch' }, { gerak: 'dft', sx: 0.03, dy: -3, dur: 170, ease: 'Quad.easeIn' }),
+          pada(6170, { sfx: 'scratch', vol: 0.45 }, { gerak: 'dft', sx: 0.03, dy: -3, dur: 170, ease: 'Quad.easeIn' }),
           pada(6345, { swap: 'dft', to: 'sl_daftar_2', dur: 0 }, { gerak: 'dft', dy: -3, sx: 0.03, dur: 0 }), pada(6355, { gerak: 'dft', dur: 190, ease: 'Back.easeOut' }, { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, sudut: -4, dur: 160 }),
-          pada(6670, { stamp: 'HALAMAN 2\nDARI 5', at: v([0.5, 0.62], [0.42, 0.66]), life: 1500 }, { gerak: 'dft', sudut: 1.4, dur: 90 }, jadi('raka', 'sl_raka_haru'), { gerak: 'raka', dy: -1, dur: 150 }), pada(6780, { gerak: 'dft', dur: 120 }),
+          pada(6540, { stamp: 'HALAMAN 2\nDARI 5', vol: 0.5, at: v([0.5, 0.62], [0.42, 0.66]), life: 1500 }, { gerak: 'dft', sudut: 1.4, dur: 90 }, jadi('raka', 'sl_raka_haru'), { gerak: 'raka', dy: -1, dur: 150 }), pada(6780, { gerak: 'dft', dur: 120 }),
           pada(6950, { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, sudut: 4, dur: 240 }, { gerak: 'raka', sudut: -8, dy: 1, sy: 0.95, dur: 260 }),
           pada(7250, { stiker: 'menyerah', at: v([0.82, 0.5], [0.8, 0.47]), size: 0.95, life: 2400 }, { sfx: 'pop' }), pada(7450, { gerak: 'raka', sudut: 6, dy: 1, sy: 0.93, dur: 300 })),
         { skorMini: [1, 2], ...v({}, { y: 100 }), naik: 0, bunyi: 'tick' },
@@ -852,10 +852,10 @@ const STORY = {
       }),
       // skrol sampai mentok
       tempat('kamar', [
-        potong(4480, L('p5-2',
+        potong(4370, L('p5-2',
           pada(0, { music: true }), Array.from({ length: 13 }, (_, i) => pada(i * 105, { swap: 'hp', to: `sl_hp_${[0, 1, 2][i % 3]}`, dur: 0 }, { gerak: 'hp', sudut: i % 2 ? 3.5 : 1.5, dy: i % 2 ? -0.8 : 0, dur: 90 }, ...(i % 2 ? [] : [{ sfx: 'tick', vol: 0.35 }]))).flat(),
           pada(60, kw('*SKROL...*'), { gerak: 'raka', sudut: -2, dur: 240 }, cam([60, 62, 1.7], [46, 60, 1.12], 1500)), pada(700, { gerak: 'raka', sudut: 1.5, dur: 260 }),
-          pada(1480, { swap: 'hp', to: 'sl_hp_habis', dur: 0 }, kw('VIDEO SUDAH *HABIS*'), { sfx: 'buzz' }, { shake: 180 }, { gerak: 'hp', sudut: -5, sx: 1.08, sy: 1.08, dur: 90 }, jadi('raka', 'sl_raka_rebahan_panik'), { gerak: 'raka', dy: -3, dur: 110 }), pada(1600, { gerak: 'hp', dur: 160 }, { gerak: 'raka', dur: 130 }), goyang('hp', 1800, 4, 3, 110),
+          pada(1480, { swap: 'hp', to: 'sl_hp_habis', dur: 0 }, kw('VIDEO SUDAH *HABIS*'), { sfx: 'buzz', vol: 0.45 }, { shake: 180 }, { gerak: 'hp', sudut: -5, sx: 1.08, sy: 1.08, dur: 90 }, jadi('raka', 'sl_raka_rebahan_panik'), { gerak: 'raka', dy: -3, dur: 110 }), pada(1600, { gerak: 'hp', dur: 160 }, { gerak: 'raka', dur: 130 }), goyang('hp', 1800, 4, 3, 110),
           pada(2520, kw(''), jadi('raka', 'sl_raka_rebahan_bosan'), { gerak: 'raka', sudut: -1.5, dur: 220 }), pada(2890, { gerak: 'raka', sudut: 1.5, dur: 220 }),
           pada(3330, { swap: 'hp', to: 'sl_hp_genteng', dur: 0 }, { sfx: 'pop' }, { gerak: 'hp', sudut: 3, sx: 1.1, sy: 1.1, dur: 110 }), pada(3450, { gerak: 'hp', sudut: 2, dur: 150 }), pada(3540, kw('CARA PASANG *GENTENG*')), pada(3900, { gerak: 'hp', sudut: -2, dur: 220 }), pada(3950, { gerak: 'raka', sy: 1.04, dur: 160 }))),
       ], {
@@ -878,7 +878,7 @@ const STORY = {
       peta([
         L('p5-3',
           pada(0, cam([139, 24, 2.7], [139, 22, 1.72], 2600)), pada(820, kw('PERMAINAN *HABIS*')), pada(3300, kw('')), pada(200, { gerak: 'a1', sudut: -4, dur: 300 }), pada(500, { gerak: 'a3', sudut: 5, dur: 300 }), pada(900, { gerak: 'a2', sy: 0.95, dur: 300 }), pada(1300, { gerak: 'a4', sudut: -5, dur: 300 }), pada(1950, { gerak: 'bola', dx: 3, sudut: 200, dur: 500 }), pada(2300, { gerak: 'a1', dur: 200 }, { gerak: 'a2', dur: 200 }, { gerak: 'a3', dur: 200 }, { gerak: 'a4', dur: 200 }),
-          pada(3630, { stamp: 'LOMBA DIAM', at: v([0.5, 0.2], [0.5, 0.605]), life: 1100, angle: -5, color: '#2a8a8f' }),
+          pada(3480, { stamp: 'LOMBA DIAM', vol: 0.6, at: v([0.5, 0.2], [0.5, 0.605]), life: 1100, angle: -5, color: '#2a8a8f' }),
           pada(4750, { move: 'jago', to: v(180, 168), dur: 3900, ease: 'Linear' }),
           pada(4700, { clock: 'SENIN?' }), pada(5150, { clock: 'RABU?' }), pada(5600, { clock: 'JUMAT?' }), pada(6050, { clock: 'ENTAH' }),
           [4700, 5450, 6200].flatMap(t => pada(t, { tint: 0.5, color: '#0d1440', dur: 330 }, { sfx: 'tick', vol: 0.4 }).concat(pada(t + 370, { tint: 0, color: '#0d1440', dur: 330 }, { sfx: 'tick', vol: 0.4 }))),
@@ -928,7 +928,7 @@ const STORY = {
           pada(0, { pop: 'kal' }, cam([100, 50, 2], [100, 50, 1.24], 2600)), pada(300, { gerak: 'kal', sudut: 2.5, dur: 160 }), pada(560, { gerak: 'kal', sudut: -2, dur: 180 }), pada(800, { gerak: 'kal', dur: 180 }), pada(840, { ...kw('JANGAN *LIHAT HP!*'), ...v({}, { y: 0.74 }) }, { sfx: 'buzz', vol: 0.4 }),
           pada(1700, { show: 'kotak', dur: 60 }), [2000, 2400].flatMap(t => pada(t, { gerak: 'kotak', sx: 1.12, sy: 1.2, dur: 120 }).concat(pada(t + 140, { gerak: 'kotak', dur: 160 }))),
           pada(2180, { ...kw('TANGGAL *BERAPA?*'), ...v({}, { y: 0.74 }) }, { sfx: 'pop' }),
-          pada(3340, { ...kw('*3*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick' }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(3440, { gerak: 'kal', dur: 140 }), pada(3740, { ...kw('*2*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick' }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(3840, { gerak: 'kal', dur: 140 }), pada(4140, { ...kw('*1*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick' }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(4240, { gerak: 'kal', dur: 140 }))),
+          pada(3340, { ...kw('*3*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick', vol: 0.45 }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(3440, { gerak: 'kal', dur: 140 }), pada(3740, { ...kw('*2*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick', vol: 0.45 }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(3840, { gerak: 'kal', dur: 140 }), pada(4140, { ...kw('*1*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick', vol: 0.45 }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(4240, { gerak: 'kal', dur: 140 }))),
       ], {
         only: 'short', transition: 'swipe', clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[100, 52, 1.8], [100, 52, 1.14]]),
         props: [{ id: 'kal', sprite: 'sl_kalender_tanya', x: 100, y: 68, scale: 1.02, depth: 14 }, { id: 'kotak', sprite: 'sl_sorot_kotak', ...(({ to, toY }) => ({ x: to, y: toY }))(selKal(1, 1, 100, 68, 1.02)), scale: 1.02, depth: 15, hidden: true }],
@@ -968,7 +968,7 @@ const STORY = {
       // LONG, jembatan: orang-orang linglung di peta, tinggal satu rumah yang tertib
       { ...peta([
         potong(3780, L('p6-j',
-          pada(0, { clock: 'BULAN 1' }, cam([72, 74, 1.7], [70, 76, 1.22], 2600)), pada(340, { clock: 'BULAN 2' }, { sfx: 'tick' }, kw('BULAN *KEDUA*')),
+          pada(0, { clock: 'BULAN 1' }, cam([72, 74, 1.7], [70, 76, 1.22], 2600)), pada(340, { clock: 'BULAN 2' }, { sfx: 'tick', vol: 0.4 }, kw('BULAN *KEDUA*')),
           pada(0, { move: 'w1', to: 78, dur: 1100 }, { move: 'w2', to: 50, dur: 1300 }, { move: 'andi', to: 62, dur: 1200 }, { move: 'w3', to: 88, dur: 1200 }), pada(1200, { move: 'w1', to: 58, dur: 1300 }), pada(1350, { move: 'w2', to: 76, dur: 1300 }), pada(1300, { move: 'andi', to: 96, dur: 1400 }), pada(1300, { move: 'w3', to: 104, dur: 1300 }),
           pada(1500, { stiker: 'gabut', at: v([0.3, 0.3], [0.3, 0.3]), size: 0.8, life: 1000 }), pada(1780, kw('SEMUA *LUPA HARI*')),
           pada(2690, cam([66, 88, 4.6], [66, 86, 2.5], 1000, 'Cubic.easeIn')), pada(3060, kw('RUMAH *NAYA*'), { sfx: 'pop', vol: 0.5 }))),
@@ -980,7 +980,7 @@ const STORY = {
         lanjut(
           pada(3780, cam([83, 44, 2.4], [83, 46, 1.32], 1500)), pada(3940, { gerak: 'pj', sx: 1.05, sy: 1.05, dur: 110 }, { sfx: 'stamp', vol: 0.5 }), pada(4060, { gerak: 'pj', dur: 150 }), pada(3960, { ...kw('JADWAL *MASIH JALAN*'), ...v({}, { y: 0.8 }) }),
           pada(5230, kw(''), cam([112, 22, 5], [112, 22, 3.1], 560, 'Cubic.easeInOut')),
-          [5400, 5820, 6120].flatMap((t, i) => pada(t, { gerak: 'jM', sudut: 6 * (i + 1), dur: 70 }, { gerak: 'jam', sx: 1.04, sy: 1.04, dur: 60 }, { sfx: 'tick' }).concat(pada(t + 80, { gerak: 'jam', dur: 120 }))), pada(5820, kw('SAMPAI KE *MENITNYA*'))),
+          [5400, 5820, 6120].flatMap((t, i) => pada(t, { gerak: 'jM', sudut: 6 * (i + 1), dur: 70 }, { gerak: 'jam', sx: 1.04, sy: 1.04, dur: 60 }, { sfx: 'tick', vol: 0.4 }).concat(pada(t + 80, { gerak: 'jam', dur: 120 }))), pada(5820, kw('SAMPAI KE *MENITNYA*'))),
         napas(350),
       ], {
         clock: 'BULAN 2', endPause: 0, camera: awalKam([[83, 50, 2], [83, 50, 1.12]]),
@@ -990,11 +990,11 @@ const STORY = {
       tempat('ruang', [
         L('p6-1',
           pada(0, { music: true }, cam([86, 58, 1.85], [83, 58, 1.12], 2600)), pada(190, kw('JADWAL *NAYA*')), pada(700, { gerak: 'naya', sudut: -4, dur: 220 }), pada(500, { move: 'jago', to: v(118, 103), dur: 700 }),
-          pada(1240, kw('JAM *5 PAGI*'), { move: 'sr', ...barisJ(0), dur: 1, keepFacing: true }, { show: 'sr', dur: 60 }, { sfx: 'tick' }),
+          pada(1240, kw('JAM *5 PAGI*'), { move: 'sr', ...barisJ(0), dur: 1, keepFacing: true }, { show: 'sr', dur: 60 }, { sfx: 'tick', vol: 0.4 }),
           pada(1450, jadi('naya', 'sl_naya_bosan'), { gerak: 'naya', sudut: 4, dur: 200 }), berkokok('jago', 2300, 700), pada(2300, { sfx: 'kokok', vol: 0.45 }), pada(2330, jadi('naya', 'sl_naya_senang'), { gerak: 'naya', dy: -6, sudut: 0, dur: 130 }), pada(2470, { gerak: 'naya', sy: 0.92, dur: 110 }), pada(2590, { gerak: 'naya', dur: 120 }),
-          pada(3340, kw('*BELAJAR*'), jadi('naya', 'sl_naya_papan'), { move: 'sr', ...barisJ(2), dur: 110, keepFacing: true }, { sfx: 'tick' }, { gerak: 'naya', sudut: 5, dur: 120 }), pada(3700, { gerak: 'naya', sudut: -4, dur: 160 }), pada(3500, { move: 'jago', to: v(150, 128), dur: 1100 }),
-          pada(4210, kw('*BELAJAR LAGI*'), { move: 'sr', ...barisJ(3), dur: 110, keepFacing: true }, { sfx: 'tick' }, { gerak: 'naya', sudut: 5, dur: 120 }), pada(4600, { gerak: 'naya', sudut: -4, dur: 160 }), pada(4950, jadi('naya', 'sl_naya_papan_lelah'), { gerak: 'naya', sudut: 0, sy: 0.95, dur: 200 }),
-          pada(5690, kw('REHAT *5 MENIT*'), jadi('naya', 'sl_naya_duduk_senang'), { move: 'sr', ...barisJ(4), dur: 110, keepFacing: true }, { sfx: 'success', vol: 0.45 }, { gerak: 'naya', sy: 0.92, dur: 110 }), pada(5820, { gerak: 'naya', dur: 160 }), pada(6300, { gerak: 'naya', sudut: -4, dur: 200 }),
+          pada(3340, kw('*BELAJAR*'), jadi('naya', 'sl_naya_papan'), { move: 'sr', ...barisJ(2), dur: 110, keepFacing: true }, { sfx: 'tick', vol: 0.4 }, { gerak: 'naya', sudut: 5, dur: 120 }), pada(3700, { gerak: 'naya', sudut: -4, dur: 160 }), pada(3500, { move: 'jago', to: v(150, 128), dur: 1100 }),
+          pada(4210, kw('*BELAJAR LAGI*'), { move: 'sr', ...barisJ(3), dur: 110, keepFacing: true }, { sfx: 'tick', vol: 0.4 }, { gerak: 'naya', sudut: 5, dur: 120 }), pada(4600, { gerak: 'naya', sudut: -4, dur: 160 }), pada(4950, jadi('naya', 'sl_naya_papan_lelah'), { gerak: 'naya', sudut: 0, sy: 0.95, dur: 200 }),
+          pada(5690, kw('REHAT *5 MENIT*'), jadi('naya', 'sl_naya_duduk_senang'), { move: 'sr', ...barisJ(4), dur: 110, keepFacing: true }, { sfx: 'success', vol: 0.3 }, { gerak: 'naya', sy: 0.92, dur: 110 }), pada(5820, { gerak: 'naya', dur: 160 }), pada(6300, { gerak: 'naya', sudut: -4, dur: 200 }),
           pada(6780, jadi('naya', 'sl_naya_duduk_panik'), { gerak: 'naya', sudut: 0, dur: 100 }), pada(7000, cam([84, 74, 2.8], [83, 70, 1.6], 520, 'Cubic.easeInOut'), kw('')),
           pada(7570, kw('MERASA *BERSALAH*'), jadi('naya', 'sl_naya_panik'), { sfx: 'buzz', vol: 0.5 }, { gerak: 'naya', dy: -5, sy: 1.08, dur: 100 }), pada(7680, { gerak: 'naya', dur: 110 }), goyang('naya', 7800, 4, 3, 70)),
         napas(350),
@@ -1021,7 +1021,7 @@ const STORY = {
       tempat('ruang', [
         lanjut(
           pada(5000, { music: false, dur: 150 }, cam([150, 80, 3.4], [150, 78, 2], 2100)), pada(5250, { sfx: 'jangkrik', vol: 0.35 }), pada(5300, { gerak: 'daun', dx: v(56, 46), sudut: 300, dur: 1900, ease: 'Linear' }),
-          pada(7330, kw('MURID *TELADAN*'), { sfx: 'success' }, { konfeti: 16 }, { gerak: 'beruang', dy: -4, sy: 1.08, dur: 110 }, cam([150, 82, 3.9], [150, 79, 2.25], 260, 'Cubic.easeOut')), pada(7450, { gerak: 'beruang', sy: 0.92, dur: 110 }), pada(7570, { gerak: 'beruang', dur: 120 }), goyang('beruang', 7750, 4, 3, 130)),
+          pada(7330, kw('MURID *TELADAN*'), { sfx: 'success', vol: 0.55 }, { konfeti: 16 }, { gerak: 'beruang', dy: -4, sy: 1.08, dur: 110 }, cam([150, 82, 3.9], [150, 79, 2.25], 260, 'Cubic.easeOut')), pada(7450, { gerak: 'beruang', sy: 0.92, dur: 110 }), pada(7570, { gerak: 'beruang', dur: 120 }), goyang('beruang', 7750, 4, 3, 130)),
         napas(450),
       ], {
         clock: 'BULAN 2', endPause: 0, camera: awalKam([[150, 78, 2.8], [150, 76, 1.6]]),
@@ -1031,7 +1031,7 @@ const STORY = {
       tempat('ruang', [
         potong(3560, L('p6-3',
           pada(0, { music: true }, cam([92, 70, 2], [92, 66, 1.18], 3400)), pada(500, kw('BELAJAR *BERHITUNG*')), pada(300, { gerak: 'dodo', sudut: 4, dur: 200 }), pada(800, { gerak: 'dodo', dur: 200 }),
-          [[1710, '7'], [2140, '14'], [2570, '21']].flatMap(([t, n]) => pada(t, { ...kw(`*${n}*`), besar: 2.4, ...v({}, { y: 0.4 }) }, jadi('jago', 'sl_jago_kokok'), { gerak: 'jago', sy: 1.14, dy: -3, sudut: -5, dur: 90 }, { gerak: 'dodo', dy: -9, sy: 1.08, dur: 140, ease: 'Quad.easeOut' }, jadi('dodo', 'sl_dodo_angkat'), { sfx: 'tick' }).concat(pada(t + 150, { gerak: 'dodo', sy: 0.9, dur: 130, ease: 'Quad.easeIn' }, { gerak: 'jago', sy: 0.96, dur: 110 }), pada(t + 290, { gerak: 'dodo', dur: 90 }, { gerak: 'jago', dur: 90 }, { swap: 'jago', to: 'sl_jago', dur: 0 }))),
+          [[1710, '7'], [2140, '14'], [2570, '21']].flatMap(([t, n]) => pada(t, { ...kw(`*${n}*`), besar: 2.4, ...v({}, { y: 0.4 }) }, jadi('jago', 'sl_jago_kokok'), { gerak: 'jago', sy: 1.14, dy: -3, sudut: -5, dur: 90 }, { gerak: 'dodo', dy: -9, sy: 1.08, dur: 140, ease: 'Quad.easeOut' }, jadi('dodo', 'sl_dodo_angkat'), { sfx: 'tick', vol: 0.4 }).concat(pada(t + 150, { gerak: 'dodo', sy: 0.9, dur: 130, ease: 'Quad.easeIn' }, { gerak: 'jago', sy: 0.96, dur: 110 }), pada(t + 290, { gerak: 'dodo', dur: 90 }, { gerak: 'jago', dur: 90 }, { swap: 'jago', to: 'sl_jago', dur: 0 }))),
           pada(3200, jadi('dodo', 'sl_dodo_senang'), kw('')))),
       ], {
         clock: 'BULAN 2', endPause: 0, camera: awalKam([[92, 66, 1.8], [92, 63, 1.08]]),
@@ -1058,7 +1058,7 @@ const STORY = {
       tempat('ruang', [
         lanjut(
           pada(7300, cam([92, 74, 2.2], [92, 66, 1.24], 1900)),
-          pada(7440, U('dodo', '21 kokok!', { ukuran: 32 }), jadi('dodo', 'sl_dodo_angkat'), { sfx: 'success' }, { gerak: 'dodo', dy: -8, sy: 1.08, dur: 130 }, { swap: 'pn', to: 'sl_papan_jawab', dur: 0 }), pada(7580, { gerak: 'dodo', sy: 0.9, dur: 120, ease: 'Quad.easeIn' }), pada(7710, { gerak: 'dodo', dur: 110 }), pada(7940, { gerak: 'dodo', dy: -6, dur: 120 }), pada(8070, { gerak: 'dodo', sy: 0.92, dur: 110 }), pada(8190, { gerak: 'dodo', dur: 100 }),
+          pada(7440, U('dodo', '21 kokok!', { ukuran: 32 }), jadi('dodo', 'sl_dodo_angkat'), { sfx: 'success', vol: 0.55 }, { gerak: 'dodo', dy: -8, sy: 1.08, dur: 130 }, { swap: 'pn', to: 'sl_papan_jawab', dur: 0 }), pada(7580, { gerak: 'dodo', sy: 0.9, dur: 120, ease: 'Quad.easeIn' }), pada(7710, { gerak: 'dodo', dur: 110 }), pada(7940, { gerak: 'dodo', dy: -6, dur: 120 }), pada(8070, { gerak: 'dodo', sy: 0.92, dur: 110 }), pada(8190, { gerak: 'dodo', dur: 100 }),
           pada(8250, { face: 'jago', dir: 'right' }, jadi('jago', 'sl_jago_kesal'), { gerak: 'jago', dy: -3, dur: 110 }), pada(8370, { gerak: 'jago', dur: 110 }), pada(8800, { gerak: 'jago', sudut: 6, dur: 160 }, { sfx: 'buzz', vol: 0.35 }), pada(9100, { gerak: 'jago', sudut: -3, dur: 180 })),
         { gerak: 'jago', sudut: 4, dur: 180 }, napas(550),
       ], {
@@ -1098,9 +1098,9 @@ const STORY = {
       tempat('ruang', [
         L('p6-o',
           pada(0, { music: true }, cam([92, 66, 2], [86, 62, 1.2], 3200)), pada(250, { gerak: 'naya', dy: -4, sy: 1.05, dur: 130 }), pada(390, { gerak: 'naya', sy: 0.94, dur: 110 }), pada(510, { gerak: 'naya', dur: 130 }), pada(300, kw('TEMANMU *YANG INI?*')), pada(1200, { gerak: 'naya', sudut: -4, dur: 200 }),
-          pada(2060, kw('LIBUR TETAP *BIKIN JADWAL*'), { gerak: 'naya', sudut: 4, dur: 150 }, { gerak: 'pj', sudut: 2, dur: 110 }, { sfx: 'tick' }), pada(2200, { gerak: 'pj', dur: 180 }), pada(2500, { gerak: 'naya', sudut: 0, dur: 180 }),
-          pada(3130, { ...kw('KIRIM *KE DIA*'), besar: 1.15 }, { sfx: 'notif' }, { gerak: 'naya', dy: -5, dur: 130 }), pada(3270, { gerak: 'naya', sy: 0.94, dur: 110 }), pada(3390, { gerak: 'naya', dur: 120 }),
-          pada(3870, { pop: 'weker' }, { sfx: 'tick' }), pada(4060, { gerak: 'weker', sudut: 6, dur: 100 }), goyang('weker', 4180, 6, 6, 70),
+          pada(2060, kw('LIBUR TETAP *BIKIN JADWAL*'), { gerak: 'naya', sudut: 4, dur: 150 }, { gerak: 'pj', sudut: 2, dur: 110 }, { sfx: 'tick', vol: 0.4 }), pada(2200, { gerak: 'pj', dur: 180 }), pada(2500, { gerak: 'naya', sudut: 0, dur: 180 }),
+          pada(3130, { ...kw('KIRIM *KE DIA*'), besar: 1.15 }, { sfx: 'notif', vol: 0.5 }, { gerak: 'naya', dy: -5, dur: 130 }), pada(3270, { gerak: 'naya', sy: 0.94, dur: 110 }), pada(3390, { gerak: 'naya', dur: 120 }),
+          pada(3870, { pop: 'weker' }, { sfx: 'tick', vol: 0.4 }), pada(4060, { gerak: 'weker', sudut: 6, dur: 100 }), goyang('weker', 4180, 6, 6, 70),
           pada(4600, { move: 'jago', to: v(118, 105), dur: 650, run: true }), berkokok('jago', 5400, 900), pada(5400, { sfx: 'kokok', vol: 0.5 }, { shake: 420, kuat: 0.004 }, kw('PASTI *SUDAH BANGUN*')), pada(5450, { gerak: 'weker', dy: -3, sudut: 8, dur: 90 }), goyang('weker', 5560, 6, 6, 70), pada(5430, { gerak: 'naya', dy: -5, dur: 120 }), pada(5560, { gerak: 'naya', dur: 130 })),
         napas(550),
       ], {
