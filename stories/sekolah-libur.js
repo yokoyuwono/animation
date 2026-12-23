@@ -220,7 +220,7 @@ const STORY = {
         lanjut(
           pada(3800, cam([49, 39, 2.3], [36, 54, 1.2], 3300, 'Sine.easeOut')),
           pada(4140, { gerak: 'muka', sudut: -3, dur: 300 }),
-          pada(4560, kw('SEKOLAH *LIBUR*'), { gerak: 'muka', sudut: 2, dy: -1, dur: 260 }),
+          pada(4560, { ...kw('SEKOLAH *LIBUR*'), ...v({}, { y: 0.6 }) }, { gerak: 'muka', sudut: 2, dy: -1, dur: 260 }),
           pada(5400, kw('')),
           pada(5620, U('muka', 'Sehari saja.', { lebar: 14, ...v({ ukuran: 24 }, { ukuran: 26 }) }), { gerak: 'muka', sudut: -5, dy: -1.6, dur: 160, ease: 'Back.easeOut' }, { sfx: 'pop' }),
           pada(5980, { gerak: 'muka', sudut: 4, dy: -0.6, dur: 220 }),
@@ -228,7 +228,7 @@ const STORY = {
           pada(6420, { gerak: 'muka', sudut: 0, dur: 260 })),
       ], {
         clock: 'HARI 0', endPause: 0, camera: awalKam([[50, 38, 2.08], [36, 52, 1.1]]),
-        props: [{ id: 'muka', sprite: 'sl_raka_face_haru', x: v(68, 36), y: v(68, 86), scale: 0.6, depth: 12 }, ...[0.7, 0.45, 0.3].map((scale, i) => ({ id: `bintang${i}`, sprite: 'spark', x: 14.5, y: 17.5, scale, center: true, depth: 11 - i * 0.1, hidden: true }))],
+        props: [{ id: 'muka', sprite: 'sl_raka_face_haru', x: v(68, 36), y: v(68, 104), scale: 0.6, depth: 12 }, ...[0.7, 0.45, 0.3].map((scale, i) => ({ id: `bintang${i}`, sprite: 'spark', x: 14.5, y: 17.5, scale, center: true, depth: 11 - i * 0.1, hidden: true }))],
       }),
       // HARI 1, pagi: gerbang digembok; spanduk masih digulung sampai "Libur satu tahun"
       tempat('gerbang_gembok', [
@@ -327,7 +327,7 @@ const STORY = {
       tempat('kamar_subuh', [
         L('p3-s',
           Array.from({ length: 12 }, (_, i) => pada(i * 300, { gerak: 'bayang', dx: i % 2 ? -3 : 3, dy: -5.5, sy: 1.1, sudut: i % 2 ? -10 : 10, dur: 140, ease: 'Quad.easeOut' }).concat(pada(i * 300 + 145, { gerak: 'bayang', dx: i % 2 ? -3 : 3, sy: 0.9, sx: 1.06, dur: 130, ease: 'Quad.easeIn' }))).flat(),
-          Array.from({ length: 6 }, (_, i) => pada(i * 300 + 20, { gerak: i % 2 ? 'gL' : 'gR', sx: 1.09, sy: 1.05, dur: 100 })).flat(), Array.from({ length: 6 }, (_, i) => pada(i * 300 + 150, { gerak: i % 2 ? 'gL' : 'gR', dur: 140, ease: 'Back.easeOut' })).flat(),
+          Array.from({ length: 6 }, (_, i) => pada(i * 300 + 20, { gerak: i % 2 ? 'gL' : 'gR', sx: 1.09, dx: i % 2 ? -0.7 : 0.7, dur: 100 })).flat(), Array.from({ length: 6 }, (_, i) => pada(i * 300 + 150, { gerak: i % 2 ? 'gL' : 'gR', dur: 140, ease: 'Back.easeOut' })).flat(),
           bernapas(0, 5600),
           pada(30, kw('PAGI PERTAMA *LIBUR*')), pada(1700, kw('')),
           pada(1960, cam([80, 62, 3], [83, 62, 2.2], 260, 'Cubic.easeInOut')),
@@ -342,10 +342,11 @@ const STORY = {
           pada(6820, cam([29, 35, 2.5], [30, 38, 1.58], 360, 'Cubic.easeInOut'), { gerak: 'bayang', dx: 0, dy: 2, sy: 0.92, dur: 330 }),
           pada(7262, { hide: 'bayang', dur: 30 }, ...gorden(true, 85, 'Quad.easeOut'), { alpha: 'muka', to: 1, dur: 1 }, { gerak: 'muka', sx: 1.12, sy: 1.12, dur: 130, ease: 'Back.easeOut' }, { shake: 260, kuat: 0.004 }, { sfx: 'stamp', vol: 0.6 }),
           pada(7420, { gerak: 'muka', sudut: -4, sx: 1.05, sy: 1.05, dur: 110 }),
-          pada(7600, { sfx: 'kokok' }, { shake: 900, kuat: 0.004 }, { ...kw('*KUKURUYUUUK!*'), y: v(0.93, 0.715) }, cam([31, 36, 2.2], [30.6, 36.6, 1.52], 260)),
+          pada(7600, { sfx: 'kokok' }, { shake: 900, kuat: 0.004 }, { ...kw('*KUKURUYUUUK!*'), y: v(0.93, 0.64) }, cam([31, 36, 2.2], [30.6, 42.2, 1.3], 260)),
           Array.from({ length: 10 }, (_, i) => pada(7600 + i * 125, { gerak: 'muka', sudut: i % 2 ? 4 : -4, sx: i % 2 ? 1.02 : 1.12, sy: i % 2 ? 1 : 1.14, dur: 115 })).flat(),
-          pada(7820, jadi('raka', 'sl_raka_tidur_panik'), { gerak: 'raka', dy: -5, sudut: -5, sy: 1.08, dur: 110, ease: 'Quad.easeOut' }, { gerak: 'selimut', dy: -7, sudut: 8, dur: 120, ease: 'Quad.easeOut' }),
-          pada(7940, { gerak: 'raka', dur: 140, ease: 'Quad.easeIn' }, { gerak: 'selimut', dx: 4, dur: 220, ease: 'Quad.easeIn' }), goyang('raka', 8100, 10, 4, 100)),
+          pada(7820, jadi('raka', 'sl_raka_tidur_panik'), { gerak: 'raka', dy: -4.4, sudut: -5, sy: 1.08, dur: 110, ease: 'Quad.easeOut' }, { gerak: 'selimut', dy: -7, sudut: 8, dur: 120, ease: 'Quad.easeOut' }),
+          pada(7940, { gerak: 'raka', dy: -2.4, dur: 140, ease: 'Quad.easeIn' }, { gerak: 'selimut', dx: 4, dy: -1.2, dur: 220, ease: 'Quad.easeIn' }),
+          Array.from({ length: 13 }, (_, i) => pada(8100 + i * 100, { gerak: 'raka', dy: -2.4, sudut: (i % 2 ? -1 : 1) * 4 * (1 - i / 16), dur: 90 })).flat()),
         napas(1150),
       ], {
         only: 'short', clock: 'LIBUR 1 TAHUN', endPause: 0, ...gelap(0.36), camera: awalKam([[36, 54, 1.75], [31, 49, 1.16]]),

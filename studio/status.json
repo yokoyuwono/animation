@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T03:59:09+00:00",
+ "updated": "2026-12-23T04:03:26+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "waiting",
-   "task": "Bab 2 + saran Bab 3 vertikal selesai, menunggu cek",
+   "task": "Perbaikan kecil Bab 2 & short Bab 3 selesai, menunggu cek",
    "video": "sekolah-libur",
    "progress": 1,
-   "since": "2026-12-23T03:54:11+00:00"
+   "since": "2026-12-23T04:03:26+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
    "stage": "gerbang-b",
-   "note": "Bab 3 vertikal LULUS (9); Bab 2 tinggal 1 wajib kecil (badan Raka terpotong, 12,9 dtk); 16:9 Bab 3 belum",
-   "since": "2026-12-23T03:59:09+00:00"
+   "note": "Perbaikan kecil Bab 2 & short Bab 3 (9:16) menunggu cek",
+   "since": "2026-12-23T04:03:26+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,21 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T22:32:11+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-a — PERBAIKI: fakta Unisef, kembalinya Bimo, pembuka short Bab 3. Menunggu Rina"
-  },
-  {
-   "t": "2026-12-22T22:32:25+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Gerbang A Sekolah Libur PERBAIKI: 3 temuan wajib"
-  },
-  {
-   "t": "2026-12-22T22:33:19+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Revisi naskah Sekolah Libur draf 2"
-  },
   {
    "t": "2026-12-22T22:37:28+00:00",
    "agent": "riset-naskah",
@@ -391,6 +376,21 @@
    "t": "2026-12-23T03:59:09+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 3 vertikal LULUS (9); Bab 2 tinggal 1 wajib kecil (badan Raka terpotong, 12,9 dtk); 16:9 Bab 3 belum"
+  },
+  {
+   "t": "2026-12-23T04:00:07+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Perbaikan kecil: Raka memohon (Bab 2) + short Bab 3"
+  },
+  {
+   "t": "2026-12-23T04:03:26+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Perbaikan kecil Bab 2 & short Bab 3 selesai, menunggu cek"
+  },
+  {
+   "t": "2026-12-23T04:03:26+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Perbaikan kecil Bab 2 & short Bab 3 (9:16) menunggu cek"
   }
  ]
 }
