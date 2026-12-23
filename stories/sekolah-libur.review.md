@@ -223,3 +223,36 @@ SARAN, urut dari yang paling berpengaruh:
 Mesin: opsi baru semuanya opsional. `indonesia-2045` Bab 3 (9:16) dan `paylater` Bab 1 (16:9), versi e77275e dan 45aa6f4, 6 cuplikan tiap video: tampilan sama (satu cuplikan hanya beda posisi kamera sesaat), 0 galat.
 Dicek: 1.860 + 1.868 bingkai (hitam 0; macet terlama 0,4 dtk), lembar 0,5 dtk, bingkai demi bingkai di perpindahan dan punchline, simulasi 390 px; posisi VO dari pencocokan rekaman (korelasi 0,96–0,98); `pace.js` Bab 2 jeda terlama 1,8 dtk; `clouds.js` 0; suara −14,0 LUFS, puncak −1,7 dBFS.
 Belum dicek: mutu suara, musik, dan bunyi bel dengan telinga.
+
+## Gerbang B — Bab 3, vertikal saja (commit ef5af12) — 2026-12-23 — LULUS
+**Skor long 8,5/10 · short 8,5/10** (hook short 8). 0 WAJIB, 7 SARAN. 16:9 tidak dinilai.
+**Dibanding Bab 1–2:** gerak dan detail setara Bab 1 dan lebih baik daripada Bab 2 vertikal (8). Lebih kaya lelucon gambar (weker pecah berkeping, bantal, piring kosong bertahap) dan tidak ada tokoh yang membeku di punchline. Yang lebih lemah: campuran musik di satu kalimat dan kesinambungan cahaya.
+
+**1. Resep gerak hidup** ✔ Raka bernapas, menggeliat, mengintip; Jago mendongak bergantian; emosi ganti di kata. Benda masuk dan keluar lewat gerak atau pudar.
+
+**2. Hook short** ✔ Sampai 7,433 dtk hanya gumpalan tanpa jengger, ekor, atau paruh; Jago muncul di 7,467, tepat di "paruh". Bayangan bergerak sejak bingkai 0, kamera pindah ke weker di 2,2 dtk. Yang menahan nilai di 8: rasa "ada yang demo" baru terbaca di ±4 dtk (butir 2).
+
+**3. Sinkron** ✔ (detik versi long; short = +2,63)
+| Kejadian | Ucapan | Gambar |
+|---|---|---|
+| Weker dilempar | "membanting" ±7,2–7,9 | 7,50, pecah 8,15 |
+| Hitungan 3 | "Selama tiga detik" ±14,1 | 14,1; 2 di 15,1; 1 di 16,1 |
+| Kokok pertama | sesudah hening, narasi selesai 15,6 | 17,10 |
+| Raka ambruk, CAPEK | "Capek" 40,75 | 40,73 |
+
+**4. Tata layar dan aset** ✔ Kartu penelitian dan sumbernya terbaca di 390 px. Teks tidak menutupi mata atau mulut siapa pun. Sprite turunan (tidur panik, mengintip, menggeliat, Jago mendongak, weker rusak, gorden) serasi, tanpa cacat. Jarum weker benar menunjuk jam lima.
+
+**5. Suara** — Weker saat narasi ±8 dB di bawah suara, aman. Dua kokok (long 17,1 dan 26,0) jatuh di jeda narasi; kokok short (7,80) hanya menyentuh ekor kata "paruh". Yang mengganggu justru musik (butir 1).
+
+SARAN, urut dari yang paling berpengaruh:
+1. [SARAN, utama] long 20,4–25,7 dtk; short 23,1–28,3 dtk — musik dan efek hanya ±4–6 dB di bawah narasi, padahal kalimat lain ±15 dB. Sebabnya `{ music: true }` di p3-2 (1060 ms) menaikkan musik ke volume penuh di tengah kalimat, melewati pengecilan otomatis. → Nyalakan musik sebelum kalimat mulai, atau buat `music: true` mengikuti volume kecil bila narasi sedang jalan. Kecilkan juga lima `tick` ketukan (vol 0,8 → ±0,45).
+2. [SARAN] short 0–3 dtk — bayangan mirip boneka salju dan teks PAGI PERTAMA belum memancing. → Teks pembuka PAGI PERTAMA LIBUR, dan bayangan mengentak gorden lebih keras sejak bingkai 0.
+3. [SARAN] short 7,80–9,47 dtk — Raka tidak bereaksi pada kokok, sikapnya sama sejak 6,7. → Ganti ke `sl_raka_tidur_panik` dan melonjak di 7,9.
+4. [SARAN] short 7,8–8,5 dtk — KUKURUYUUUK! menimpa pucuk rambut Raka. Mukanya bebas, jadi tidak merusak. → Naikkan teks ±25 px, ke dinding di bawah jendela.
+5. [SARAN] long 2–4,4 dtk — peta sudah terang seperti siang, lalu kamar kembali fajar berbintang. → Sisakan tint fajar ±0,3 di peta.
+6. [SARAN] 14,1–17,1 dtk — angka 3, 2, 1 kecil untuk lelucon utama bab. → Besarkan ±2×.
+7. [SARAN] long 26,0–26,4 dan 27,2–27,5 dtk — Andi masih terpotong tepi kanan saat kokok dimulai, dan lengannya menempel tepi sesudahnya. → Mulai masuk ±250 ms lebih awal, berhenti di x ±177.
+
+Mesin: hanya dibaca, belum dibandingkan di video lama. `lempar`, `kuat`, `ukNilai`, dan `gerak` dur 0 opsional; nilai bawaan `shake` dan kartu angka tidak berubah.
+Dicek: 1.341 + 1.655 bingkai (hitam hanya 2 bingkai penutup berkas, tidak ada macet ≥0,3 dtk), lembar 0,3–0,6 dtk, bingkai demi bingkai di punchline utama, simulasi 390 px; VO cocok (korelasi 0,92–0,99); `pace.js` jeda terlama 1,2 dtk; −14,0 LUFS, puncak −1,5 dBFS.
+Belum dicek: mutu suara dengan telinga; perbaikan 2 WAJIB Bab 2 (belum diserahkan).
