@@ -407,3 +407,38 @@ Belum dicek: 16:9, suara dengan telinga manusia, perubahan mesin (`tipis`, `warn
 
 Dicek: 7 video hasil render (lembar 0,5 dtk, bingkai rapat di momen penting, 390 px), layar beku (terlama 0,6 dtk selain kartu pesan 2,3 dtk), layar hitam, −14,0/−14,1 LUFS dan puncak −1,4 s.d. −1,8 dBFS, narasi rata-rata 13,7–27 dB di atas efek, dan rekaman sambungan. Usulan diuji di salinan terpisah.
 Belum dicek: suara dengan telinga manusia (termasuk di sambungan), 16:9 Bab 3 ke atas, berkas long gabungan hasil render (belum ada), perubahan mesin pada video lama, sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
+
+## Gerbang B — cek akhir Bab 10 dan 12, long vertikal utuh Bab 1–12 (commit 75330fc) — 2026-12-23 — LULUS
+
+| Video | Hasil | Skor | Hook short |
+|---|---|---|---|
+| Bab 10 long / short | LULUS / LULUS | 9 / 9 | 8,5 |
+| Bab 12 long | LULUS | 9 | – |
+| Long utuh 9:27 | LULUS | 9 | – |
+
+**A. Tiga WAJIB: beres**
+1. Bab 10 long: hanya Raka sampai ±5,9; Naya masuk saat kamera melebar (±5,93–6,07), bersama "memanjat".
+2. Bab 10 balon "Aku cuma lewat." (long dan short): Bimo besar di tengah, ekor tepat di atas kepalanya. Siswi belakang merunduk di balik kursi, jadi balon tidak lagi menempel di dagunya; balon hilang sebelum kamera melebar.
+3. Bab 12: Mang Ujang hilang sebelum kamera mendekat; layar tinggal piring dan satu cilok.
+- Saran yang diterapkan juga baik: TAHUN DEPAN bebas label, HABIS! di atas topi, lengan seragam utuh di 39,5–40,2.
+
+**B. Long utuh (17.011 bingkai, 567,0 dtk)**
+- Sambungan bab ada di 18,8 · 61,6 · 105,4 · 148,4 · 194,2 · 239,2 · 286,0 · 327,0 · 377,6 · 422,6 · 485,9 dtk. Ke-11-nya bersih: tidak ada bingkai hitam, ganda, atau kosong, narasi tidak terpotong, tidak terdengar klik pada gelombang suara.
+- Tiga titik potong rekaman: letaknya tidak disebut dalam serah-terima dan tidak terlacak dari berkas. Seluruh berkas dibandingkan dengan 12 video per bab: suara bergeser paling banyak 0,1 dtk (Bab 11, gambar ikut bergeser), tidak ada bagian hilang atau terulang.
+- Volume per bab −13,5 sampai −14,4 LUFS (selisih 0,9); keseluruhan −14,1 LUFS, puncak −1,4 dBFS.
+- Skor runtut 0:1, 0:2, 1:2, 2:2, 2:3, 3:3, 4:3, 5:3, 5:4, lalu 5:4 dan 5:5 SERI.
+- Hitam hanya di akhir (565,2–567,0). Gambar beku terlama 2,3 dtk (kartu pesan, disengaja).
+- Lompatan satu bingkai yang terdeteksi dan dilihat adalah getaran layar yang disengaja. Kilat Bab 5 dan 7 yang sedang diperbaiki tidak tertangkap alat saya, jadi tidak bisa saya pastikan letaknya di long.
+
+**C. Penilaian alur** (penilaian saya, bukan data penonton)
+- Paling kuat: **Bab 11** (7:03–8:06). Kelucuan memanjat pagar dibayar perasaan: peluit diturunkan, bel istirahat dibunyikan, lalu "Kalau berhenti, saya takut kalian tidak kembali." menjawab bel misterius di Bab 2. Bab 10 ke 11 bersambung tanpa lompatan waktu, dorongan terbaik di seluruh video.
+- Paling rawan ditinggal: **Bab 6** (3:14–3:59), terutama 15 dtk pertamanya. Alasannya: Bab 5 baru melambat dan gelap, lalu Bab 6 membuka dengan membaca jadwal; ini daftar kedua setelah Bab 4, di ruang keluarga yang mirip; ceritanya belum maju karena belum ada yang ingin atau takut kehilangan sesuatu. Setelah "HADIR!" (3:32) bab ini pulih.
+- Rawan kedua: Bab 4 bagian tengah (1:57–2:20), daftar tugas dan dinding kosong bergantian.
+- Bab 7–12 terus naik: demo, cilok, Bimo, pagar, bel, Senin. Hook "kenapa memeluk seragam" terjawab di Bab 12.
+
+**Temuan**
+1. [SARAN] Long 199–210 dtk: ringkas jadwal Naya, misalnya langsung ke REHAT 5 MENIT dan muka bersalahnya, supaya "HADIR!" datang ±5 dtk lebih cepat. Perlu memotong atau mengganti kalimat VO p6-1 (belum diuji).
+2. [SARAN] Long 373,3–377,6 (akhir Bab 9): suara benar-benar nol 4,3 dtk sementara skor berganti. Haru, tetapi dalam tontonan panjang bisa dikira suara mati. → Isi `jangkrik` atau angin pelan ±−40 dB (belum diuji).
+
+Dicek: Bab 10 long/short dan Bab 12 di bagian yang berubah; long utuh dari berkas commit 75330fc: semua bingkai lewat alat, dilihat per 2 dtk, dan rapat di tiap sambungan.
+Belum dicek: suara dengan telinga manusia; Bab 5 dan 7 yang sedang direkam ulang beserta long yang memuatnya; 16:9 Bab 3 ke atas; perubahan mesin pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
