@@ -53,6 +53,7 @@ Pilih satu prompt. Unggah juga `renders/cast_sekolah-libur.png` (tokoh) dan `ren
 **A · Sorak vs demo (utama):**
 ```
 Left title: "LIBUR" (bright yellow). Right title: "SETAHUN" (white).
+Color override for this video: left half tinted purple (#3b1f5c), right half tinted teal (#0f5c5a).
 Left character: Raka, Indonesian teenage boy, 16, messy black bed-hair sticking up to one side, loose yellow t-shirt, red plaid sarong slung across his chest, cheering with both fists raised, eyes closed, huge open-mouth laugh.
 Right character: Bu Lastri, his mother, Indonesian woman, dark hair in a bun with a yellow hairpin, green floral house dress, yellow apron, crying comically with big blue tears, holding a big yellow protest sign with both hands. The sign says exactly: "AMBIL ANAK KAMI".
 Background: top-down pixel-art map of a small Indonesian town with a white-and-blue school, a padlocked gate, and a small food stall with a yellow-and-coral striped awning.
@@ -62,7 +63,7 @@ Keep the bottom right corner free of text. Closed fists only, no pointing finger
 
 **B · Raka lawan dirinya sendiri (twist):** ganti tokoh kanan menjadi
 ```
-Right character: the SAME boy Raka (same hair, same yellow t-shirt), sitting hugging his school uniform on a hanger tightly against his cheek: white shirt, navy vest, light blue tie. Big sparkling teary eyes, wobbly embarrassed smile.
+Right character: the SAME boy Raka (same hair, same yellow t-shirt, same red plaid sarong slung across his chest), sitting hugging his school uniform on a hanger tightly against his cheek: white shirt, navy vest, light blue tie. Big sparkling teary eyes, wobbly embarrassed smile.
 ```
 
 **C · Dengan Andi (tokoh tetap channel):** tambahkan ke prompt A atau B

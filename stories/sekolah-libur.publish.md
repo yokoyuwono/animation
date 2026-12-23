@@ -34,7 +34,7 @@ SEKOLAH atau LIBUR, siapa yang menang? Skornya baru selesai di detik-detik terak
 
 Kamu Tim LIBUR atau Tim SEKOLAH? Kuat libur berapa lama sebelum kangen? Tulis di komentar 👇
 
-⚠️ Ini cerita andaian untuk hiburan dan edukasi, bukan prediksi atau rencana kebijakan. Tokoh, tempat, dan skor hanya fiksi; angka di dalam cerita hanya ilustrasi. Narasi memakai suara AI.
+⚠️ Ini cerita andaian untuk hiburan dan edukasi, bukan prediksi atau rencana kebijakan. Tokoh, tempat, dan skor hanya fiksi; angka di dalam cerita hanya ilustrasi, kecuali data di bagian Sumber. Narasi memakai suara AI.
 
 📚 Sumber fakta yang disebut di video
 • Sekitar 40 juta murid tercatat di Dapodik: siaran pers Kemendikdasmen, 3 Februari 2026.
@@ -82,7 +82,7 @@ Kamu Tim LIBUR atau Tim SEKOLAH? Kuat libur berapa lama sebelum kangen? Tulis di
 - Semua short: `Cerita andaian, angka cerita = ilustrasi.`
 - Bab 3: `Sumber: Shimmura & Yoshimura (2013), Current Biology.`
 - Bab 8: `Sumber: BPS 2024, diolah Katadata (uang saku + transportasi, SD–SMA).`
-- Bab 9: `Sumber: Bank Dunia (2024), murid kelas 4 SD, tes 2023 dibanding 2019.`
+- Bab 9: `Sumber: Bank Dunia (2024), murid kelas 4 SD, ±11 bulan untuk matematika, tes 2023 dibanding 2019; saat itu ada belajar dari rumah.`
 - Bab 10: `Sumber: jajak pendapat U-Report UNICEF Indonesia, Juni 2020 (peserta sukarela).`
 
 ---

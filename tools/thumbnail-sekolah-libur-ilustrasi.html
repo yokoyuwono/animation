@@ -45,7 +45,7 @@
       if (L.ekstra === 'sarung') slLapis(G, A => A.poly([[22, 53], [37, 47], [80, 82], [80, 93], [66, 93]], (x, y) => (x + y * 2) % 11 < 2 ? '#fff3c4' : (x - y + 200) % 10 < 2 ? '#9a2f45' : '#f0594a'), K);
       // kepala persis dari video
       const kepala = slWajah(key, ex); kepala.forEach((r, y) => r.forEach((v, x) => { if (v && y < 45 && !(y > 41 && (x < 13 || x > 30))) G.px(x + cx - 22, y + 4, v); }));
-      if (gestur === 'sorak') { lengan(26, 58, 13, 62, 11, 40); lengan(74, 58, 87, 62, 89, 40); kepal(11, 33); kepal(89, 33); }
+      if (gestur === 'sorak') { lengan(26, 58, 14, 60, 12, 32); lengan(74, 58, 84, 60, 84, 32); kepal(12, 25); kepal(84, 25); }   // sisi kanan lebih rapat: bebas dari lencana VS
       if (gestur === 'papan') { lengan(26, 58, 11, 78, 14, 60); lengan(74, 58, 89, 78, 86, 60); }
       if (gestur === 'peluk') {
         // seragam di gantungan, miring di samping pipi (seperti di video): kait dan lengannya terlihat, jadi jelas dipeluk, bukan dipakai
@@ -88,8 +88,8 @@
         mask([[700, 0], [1280, 0], [1280, 720], [580, 720]], 0x0f5c5a, 0.62);    // teal = bulan ketiga
         mask([[690, 0], [710, 0], [590, 720], [570, 720]], 0xf4f4f4, 1);
         const SK = 6.4;
-        this.star(66, 214, 30); this.star(590, 226, 22);
-        this.badan(['raka', 'senang', 'sorak'], 312, SK);
+        this.star(150, 190, 24); this.star(612, 192, 20);
+        this.badan(['raka', 'senang', 'sorak'], 300, SK);
         if (VAR === 'a') {
           this.badan(['lastri', 'nangis', 'papan'], 965, SK);
           this.add.image(965, 552, 'sl_papan_demo_ambil_hd').setScale(4.6);
