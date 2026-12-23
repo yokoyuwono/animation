@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:24:58+00:00",
+ "updated": "2026-12-23T09:36:45+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,21 +15,21 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Gerbang B 16:9 Bab 1-6 LULUS (8,5-9), 0 wajib",
+   "state": "blocked",
+   "task": "Gerbang B PERBAIKI: 1 temuan wajib (Bab 12 16:9)",
    "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-23T09:06:28+00:00"
+   "since": "2026-12-23T09:36:45+00:00"
   },
   {
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "16:9 Bab 7-12 dan 7 saran selesai, menunggu cek",
+   "state": "working",
+   "task": "Rekam ulang long vertikal utuh",
    "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-23T09:24:58+00:00"
+   "since": "2026-12-23T09:26:10+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
    "stage": "gerbang-b",
-   "note": "16:9 Bab 1-12 lengkap, Bab 7-12 siap dicek",
-   "since": "2026-12-23T09:24:58+00:00"
+   "note": "16:9 Bab 1-11 LULUS; Bab 12 PERBAIKI (1 wajib: Naya bocor di tepi)",
+   "since": "2026-12-23T09:36:45+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,26 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T04:00:07+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Perbaikan kecil: Raka memohon (Bab 2) + short Bab 3"
-  },
-  {
-   "t": "2026-12-23T04:03:26+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Perbaikan kecil Bab 2 & short Bab 3 selesai, menunggu cek"
-  },
-  {
-   "t": "2026-12-23T04:03:26+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Perbaikan kecil Bab 2 & short Bab 3 (9:16) menunggu cek"
-  },
-  {
-   "t": "2026-12-23T04:03:56+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek akhir Gerbang B Bab 2 & 3 vertikal"
-  },
   {
    "t": "2026-12-23T04:04:44+00:00",
    "agent": "checker-reviewer",
@@ -391,6 +371,26 @@
    "t": "2026-12-23T09:24:58+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — 16:9 Bab 1-12 lengkap, Bab 7-12 siap dicek"
+  },
+  {
+   "t": "2026-12-23T09:25:53+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B 16:9 Bab 7-12 + SARAN Bab 2-6"
+  },
+  {
+   "t": "2026-12-23T09:26:10+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Rekam ulang long vertikal utuh"
+  },
+  {
+   "t": "2026-12-23T09:36:45+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang B PERBAIKI: 1 temuan wajib (Bab 12 16:9)"
+  },
+  {
+   "t": "2026-12-23T09:36:45+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — 16:9 Bab 1-11 LULUS; Bab 12 PERBAIKI (1 wajib: Naya bocor di tepi)"
   }
  ]
 }

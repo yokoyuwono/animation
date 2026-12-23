@@ -478,3 +478,36 @@ Belum dicek: suara dengan telinga manusia; Bab 5 dan 7 yang sedang direkam ulang
 
 Dicek: 10 video dari commit 0156d94; 16:9 per 0,5 dtk dan rapat di momen penting; hitam hanya di penutup berkas; −14,0/−14,1 LUFS, puncak −1,6 s.d. −1,8 dBFS. Usulan diuji di salinan terpisah.
 Belum dicek: suara dengan telinga manusia; 16:9 Bab 7–12; long utuh yang memuat Bab 6 dan 9 baru; perubahan mesin (`x` pada teks kata kunci, opsional) pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
+
+## Gerbang B — 16:9 Bab 7–12, bagian yang berubah Bab 2, 3, 4, 6 (commit 47a4f08) — 2026-12-23 — PERBAIKI (hanya Bab 12: 1 wajib)
+
+| Video 16:9 | Hasil | Skor |
+|---|---|---|
+| Bab 7 | LULUS | 9 |
+| Bab 8 | LULUS | 8,5 |
+| Bab 9 | LULUS | 8,5 |
+| Bab 10 | LULUS | 9 |
+| Bab 11 | LULUS | 9,5 |
+| Bab 12 | PERBAIKI | 8,5 |
+| Bab 2 / 3 / 4 / 6 (yang berubah) | LULUS semua | 9 / 9 / 9 / 9 |
+
+**A. Pemeriksaan khusus**
+- Bab 7, Raka memeluk seragam: tidak bocor. Selama BARISAN BELAKANG (sampai ±42,6) ia tidak ada di layar; masuk ±42,7 dari tepi kanan, utuh ±42,8, teks MEMELUK SERAGAM ±43,3. Ia hanya terpotong selama kamera bergeser (±0,1 dtk).
+- Bab 10, Naya: sampai ±5,9 hanya Raka; ujung sepatu Naya ±5,93, utuh ±6,07, bersama "memanjat". Balon "Aku cuma lewat." menunjuk Bimo. Balon menyentuh mulut murid di belakang, bukan tokoh utama: tidak perlu diubah. Rambut Raka ±5,3–5,8 hanya menyentuh tepi atas, muka utuh: aman.
+- Bab 11: cermin Bab 2 terasa (lapangan, lonceng, jarak, gerak mundur sama; kini berumput dan berdua). Lima kepala, peluit, dan kalimat Pak Jaya terbaca utuh. Tanpa stiker lucu dan tanpa skor.
+- Bab 12: kaki Mang Ujang tidak ada lagi; tinggal piring dan satu cilok. Pilihan 1 MINGGU/1 BULAN/1 TAHUN (±58–62) menutup bingkai bawah papan tulis, tetapi IYA, KAMU JUGA tetap terbaca dan muka bebas: aman. Penutup 5:5 SERI, gelap, hening: lengkap.
+- Pudar akhir Bab 3, 7, 9: 20 bingkai terakhir dibuka satu per satu. Gelap turun merata sampai satu bingkai hitam di ujung berkas; tidak ada kilat atau gambar asing.
+- Tepi latar: tidak terlihat (semua bingkai diperiksa alat; yang tertangkap adalah jalan, lantai, rumput, dan langit).
+
+**B. Tujuh SARAN lama**: semua beres. Raka, Bu Lastri, dan Dodo terlihat di gerbang dan teks bebas dari gembok (Bab 2); Jago bebas dari kartu dan kartu utuh (Bab 3); Raka dan Andi mengisi sisi kertas (Bab 4); Naya keluar penuh, RANKING 1 DARI 1 berjarak dari tepi (Bab 6). Sisa kecil Bab 4 ±17,0–17,9 dan ±26,9: siku mereka menyentuh tepi kanan, muka utuh, boleh dibiarkan.
+
+**Temuan** (detik = berkas per bab)
+1. [WAJIB] Bab 12, 12,5–14,2: separuh muka Naya yang panik sudah tampak di pojok kiri bawah selama JAGO MEMILIH LIBUR, ±1,8 dtk sebelum "Naya terlambat". Lelucon berikutnya bocor dan mukanya terbelah tepi. → `demo('naya', 'naya_srg_lari_panik', 8, 107, 1.6)` menjadi `v(-8, 8)` untuk x. Sudah diuji: Jago sendirian, Naya berlari masuk saat namanya disebut, TERLAMBAT! dan PERTAMA KALINYA tetap pas.
+2. [SARAN, utama] Bab 9, ±37,0–38,0 dan ±40,5–41,6; Bab 12, ±22,0: teks menimpa papan ANGKOT, terbaca "ANGKOTEMAN SEBANGKU" dan "ANGKOTPAGI SEKOLAH". → TEMAN SEBANGKU `x: 0.77, besar: 0.82`; MEMBANTU IBUNYA `x: 0.77, besar: 0.8`; PAGI SEKOLAH, `x: 0.76, besar: 0.88`. Ketiganya sudah diuji: papan ANGKOT terbaca utuh dan teks tidak menyentuh tepi kanan. JAGA WARNET masih menyentuh huruf T: samakan ke x 0.77 (belum diuji).
+3. [SARAN] Bab 8, ±27,3–29,1: paruh lalu jengger Jago mengintip di tepi kiri sebelum "seekor ayam". → `cam([108, 74, 1.7]…)` menjadi `[114, 74, 1.7]`. Sudah diuji: Jago baru muncul di kalimatnya, sopir dan angkot tetap utuh.
+4. [SARAN] Bab 12, ±7,2–8,8: tinggal topi Pak Jaya di tepi bawah, tertimpa TIDAK MELARANG, dan nama sekolah terpotong atas. → `cam([96, 46, 2.2]…)` menjadi `[96, 41, 2.2]`. Sudah diuji: BANGUN PAGI dan spanduk utuh; ujung topi masih muncul sedikit di ±1 dtk terakhir, jadi sembunyikan Pak Jaya setelah kamera mendekat (bagian ini belum diuji).
+5. [SARAN] Bab 12, ±49,1–49,3: label ANDI terpotong tepi atas saat muncul. → Label 380 menjadi `v(620, 380)` dan `cam([98, 31, 3.2]…)` menjadi `[98, 27, 3.2]`. Sudah diuji: label utuh.
+6. [SARAN] Bab 7, ±35,2–37,3: papan KAMI MENYERAH menempel tepi kanan. → `cam([97, 60, 1.15], [97, 58, 0.82], 380…)` menjadi `[98.5, 60, 1.1]` di nilai pertama. Sudah diuji: tiga papan berjarak dari kedua tepi.
+
+Dicek: 10 video dari commit 47a4f08, semua 1280x720; Bab 7–12 dilihat per 0,5 dtk dan rapat di momen penting; Bab 2, 3, 4, 6 di bagian yang berubah; −14,0/−14,1 LUFS, puncak −1,2 s.d. −1,7 dBFS; hitam hanya di ujung berkas dan penutup Bab 12. Usulan diuji di salinan terpisah.
+Belum dicek: suara dengan telinga manusia; long utuh vertikal yang sedang direkam dan long 16:9; perubahan mesin (`x` pada teks kata kunci, opsional) pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
