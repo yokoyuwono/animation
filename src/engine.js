@@ -208,7 +208,7 @@ class Movie extends Phaser.Scene {
   playVO(st) {
     if (!st.vo || this.voDur[st.vo] === undefined) return 0;
     if (this.cache.audio.exists(`vo-${st.vo}`)) this.sound.play(`vo-${st.vo}`);
-    const ms = this.voDur[st.vo] * 1000;
+    const ms = this.voDur[st.vo] * 1000; this.voHabis = this.time.now + ms;
     if (this.music && !this.musicOff) {   // musik mengecil saat narasi
       this.tweens.killTweensOf(this.music);
       this.tweens.add({ targets: this.music, volume: MUSIC_VOL * 0.45, duration: 150 });
@@ -357,7 +357,9 @@ class Movie extends Phaser.Scene {
     // { music: false } -> musik berhenti; { music: true } -> musik kembali
     if ('music' in st) {
       this.musicOff = !st.music;
-      if (this.music) { this.tweens.killTweensOf(this.music); this.tweens.add({ targets: this.music, volume: st.music ? MUSIC_VOL : 0, duration: st.dur ?? (st.music ? 700 : 120) }); }
+      if (this.music) { this.tweens.killTweensOf(this.music); const sisa = STORY.musikIkut && st.music ? (this.voHabis || 0) - this.time.now : 0;   // STORY.musikIkut (opsional): musik yang dinyalakan di tengah narasi tetap kecil, baru penuh setelah kalimat selesai
+        this.tweens.add({ targets: this.music, volume: st.music ? MUSIC_VOL * (sisa > 0 ? 0.45 : 1) : 0, duration: st.dur ?? (st.music ? 700 : 120) });
+        if (sisa > 0) this.time.delayedCall(sisa, () => this.music && !this.musicOff && (this.voHabis || 0) <= this.time.now + 1 && this.tweens.add({ targets: this.music, volume: MUSIC_VOL, duration: 500 })); }
       return this.wait(0);
     }
     // { spin: id, dur } -> benda berputar terus (kincir); { spin: id, stop: true }
@@ -432,7 +434,7 @@ class Movie extends Phaser.Scene {
     if ('label' in st && /!/.test(st.label)) this.sfx('notif', 0.7);
     if ('mono' in st) { this.ctl.forEach(c => { if (!c.cam.postFX) return; c.cam.postFX.clear(); if (st.mono) c.cam.postFX.addColorMatrix().grayscale(); }); return this.wait(st.dur ?? 50); }
     if ('pop' in st) return this.popProp(st);
-    if ('kw' in st) { this.showKw(st.kw); return this.wait(st.dur ?? 0); }
+    if ('kw' in st) { this.showKw(st.kw, st); return this.wait(st.dur ?? 0); }
     if ('block' in st) return this.blockRoute(st);
     if ('ping' in st) return this.ping(st);
     if ('chart' in st) return this.chart(st);
@@ -1651,12 +1653,12 @@ class Movie extends Phaser.Scene {
   }
 
   // teks kata kunci besar (gaya referensi). *kata* = sorotan kuning
-  showKw(text) {
+  showKw(text, o = {}) {   // o.y = tinggi layar 0..1, o.besar = pengali ukuran (keduanya opsional)
     if (this.kwObj && this.kwObj.active) this.kwObj.destroy();
     if (!text) { this.kwObj = null; return; }
     const size = this.V ? 36 : 32;
     const parts = text.split('*');
-    const box = this.uobj(this.add.container(this.GW / 2, this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (ceritaBaru() ? 0.93 : 0.84)).setDepth(160));
+    const box = this.uobj(this.add.container(this.GW / 2, o.y ? this.GH * o.y : this.V ? this.GH * (STORY.vTeks ?? 0.66) : this.GH * (ceritaBaru() ? 0.93 : 0.84)).setDepth(160));
     let x = 0;
     const texts = parts.map((p, i) => [p, i % 2 === 1]).filter(([p]) => p !== '').map(([p, hi]) => {
       const t = this.add.text(x, 0, p, { fontFamily: FONT, fontSize: `${size}px`, color: hi ? '#ffcd75' : '#ffffff', stroke: '#1a1c2c', strokeThickness: 10 }).setOrigin(0, 0.5);
@@ -1664,7 +1666,7 @@ class Movie extends Phaser.Scene {
       return t;
     });
     texts.forEach(t => { t.x -= x / 2; box.add(t); });
-    const fit = Math.min(1, (this.GW - 40) / x);
+    const fit = Math.min(o.besar || 1, (this.GW - 40) / x);
     box.setScale(fit * 0.6);
     this.tweens.add({ targets: box, scale: fit, duration: 170, ease: 'Back.out' });
     this.kwObj = box;

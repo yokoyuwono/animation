@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T03:43:19+00:00",
+ "updated": "2026-12-23T03:54:11+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "waiting",
-   "task": "Sekolah Libur Bab 3 vertikal jadi, menunggu cek",
+   "task": "Bab 2 + saran Bab 3 vertikal selesai, menunggu cek",
    "video": "sekolah-libur",
    "progress": 1,
-   "since": "2026-12-23T03:40:34+00:00"
+   "since": "2026-12-23T03:54:11+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
    "stage": "gerbang-b",
-   "note": "Bab 3 vertikal LULUS (8,5, 7 saran); Bab 2 masih PERBAIKI; 16:9 Bab 3 belum",
-   "since": "2026-12-23T03:43:19+00:00"
+   "note": "Bab 2 (2 wajib + 7 saran) dan 7 saran Bab 3 selesai, vertikal; menunggu cek ulang Cakra",
+   "since": "2026-12-23T03:54:11+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,21 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-22T22:19:29+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset selesai, menulis naskah 12 bab"
-  },
-  {
-   "t": "2026-12-22T22:24:50+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: Naskah Sekolah Libur draf 1 siap Gerbang A"
-  },
-  {
-   "t": "2026-12-22T22:24:50+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: naskah — Riset + skema + naskah draf 1 jadi (12 bab, ±8 mnt, 9 short), siap Gerbang A"
-  },
   {
    "t": "2026-12-22T22:25:57+00:00",
    "agent": "checker-reviewer",
@@ -391,6 +376,21 @@
    "t": "2026-12-23T03:43:19+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 3 vertikal LULUS (8,5, 7 saran); Bab 2 masih PERBAIKI; 16:9 Bab 3 belum"
+  },
+  {
+   "t": "2026-12-23T03:44:08+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Perbaikan Bab 2 + saran Bab 3"
+  },
+  {
+   "t": "2026-12-23T03:54:11+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Bab 2 + saran Bab 3 vertikal selesai, menunggu cek"
+  },
+  {
+   "t": "2026-12-23T03:54:11+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 2 (2 wajib + 7 saran) dan 7 saran Bab 3 selesai, vertikal; menunggu cek ulang Cakra"
   }
  ]
 }

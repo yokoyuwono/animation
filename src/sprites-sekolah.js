@@ -146,6 +146,9 @@ function slMimik(G, cx, cy, L, ex, hd = 0) {
   } else if (ex === 'lirik_ki' || ex === 'lirik_ka') {       // takut ketahuan: mata terbuka, bola mata di sudut, mulut terkatup miring
     const g = ex === 'lirik_ki' ? 0 : 3, t = ex === 'lirik_ki' ? -1 : 1; dua(s => { const a = s < 0 ? -6 : 2; r(a, -1, a + 4, 3, K); r(a, 0, a + 4, 2, W); r(a + g, 0, a + g + 1, 2, K); });
     alis([[2, -3], [3, -4], [4, -4], [5, -3]]); r(-1 + t, 6 + m, 2 + t, 6 + m, K); p(t < 0 ? -2 + t : 3 + t, 5 + m, K);
+  } else if (ex === 'sayu') {                                 // sedih yang ditahan: kelopak turun, mata ke bawah, pangkal alis naik, mulut melengkung ke bawah
+    dua(s => { const a = s < 0 ? -6 : 2; r(a, 0, a + 4, 1, hdDark(S, 0.16)); r(a, 2, a + 4, 2, K); r(a, 3, a + 4, 3, W); r(a + 1, 3, a + 3, 3, K); r(a + 1, 4, a + 3, 4, S2); [[2, -1], [3, -1], [4, 0], [5, 0], [6, 1]].forEach(([x, y]) => p(s * x, y - 1, A)); });
+    r(-2, 6 + m, 2, 6 + m, K); p(-3, 7 + m, K); p(3, 7 + m, K);
   } else if (ex === 'panik') {
     dua(s => { const a = s < 0 ? -6 : 2; r(a, -1, a + 4, 3, kc ? W : K); r(a + (kc ? 0 : 1), kc ? -1 : 0, a + (kc ? 4 : 3), kc ? 3 : 2, W); p(a + 2, 1, K); if (kc) p(a + 2, 2, K); });
     alis([[2, -4], [3, -4], [4, -3], [5, -3], [6, -2]]); r(-3, 5 + m, 3, 8, K); r(-2, 5 + m, 2, 5 + m, W); r(-2, 6 + m, 2, 7, RD); if (L.rambut !== 'kerudung') { tetes(-12 - hd, -7); } tetes(10 - hd, -7);
@@ -744,6 +747,7 @@ function buildSekolahTextures(scene) {
   add('sl_raka_face_tidur', kanvas(slWajah('raka', 'lelah')));
   ['haru', 'bosan'].forEach(ex => pasang(`sl_raka_peluk_${ex}`, slRakit('raka', 'peluk', ex, { tanpaSarung: true, w: 53, h: 41 })));
   [['lirik_ki', 0, 1], ['lirik_ka', 4, 1]].forEach(([ex, hx, hy]) => pasang(`sl_raka_peluk_${ex}`, slRakit('raka', 'peluk', ex, { tanpaSarung: true, w: 53, h: 41, pose: { hx, hy } })));   // melirik kiri/kanan, kepala ikut menoleh
+  [['toleh_ki', null, 'diam', { hx: -3, hy: 1, hadap: -2 }], ['toleh_ka', null, 'diam', { hx: 3, hy: 1, hadap: 2 }], ['sayu', 'sayu', 'lelah', { hy: 3 }]].forEach(([a, ex, ps, pose]) => pasang(`sl_jaya_${a}`, slRakit('jaya', ps, ex, { w: 41, h: 41, pose })));   // menunggu murid: menoleh kiri, kanan, lalu bahunya turun
   jalan('sl_raka_srg_lesu', F.map(f => slRakit('raka_srg', P0[f], 'lelah', { w: 35, h: 41 })));                    // Senin pagi: berjalan lemas
   jalan('sl_ortu_c_nangis_jalan', F.map(f => slRakit('ortu_c', P0[f], 'nangis', { w: 35, h: 41 })));                // berjalan sambil menangis
   for (const k of ['naya', 'naya_srg']) [['', null], ['_senang', 'senang'], ['_panik', 'panik'], ['_lelah', 'lelah']].forEach(([a, ex]) => pasang(`sl_${k}_papan${a}`, slRakit(k, 'papan', ex, { w: 41, h: 41 })));
