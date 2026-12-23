@@ -511,3 +511,33 @@ Belum dicek: suara dengan telinga manusia; 16:9 Bab 7–12; long utuh yang memua
 
 Dicek: 10 video dari commit 47a4f08, semua 1280x720; Bab 7–12 dilihat per 0,5 dtk dan rapat di momen penting; Bab 2, 3, 4, 6 di bagian yang berubah; −14,0/−14,1 LUFS, puncak −1,2 s.d. −1,7 dBFS; hitam hanya di ujung berkas dan penutup Bab 12. Usulan diuji di salinan terpisah.
 Belum dicek: suara dengan telinga manusia; long utuh vertikal yang sedang direkam dan long 16:9; perubahan mesin (`x` pada teks kata kunci, opsional) pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
+
+## Cek akhir — 16:9 Bab 7, 8, 9, 12 (yang berubah) dan long utuh 9:16 + 16:9 (commit dffa049) — 2026-12-23 — LULUS
+
+| Video | Hasil | Skor |
+|---|---|---|
+| Bab 7 / 8 / 9, 16:9 | LULUS | 9 / 9 / 9 |
+| Bab 12, 16:9 | LULUS | 9 |
+| Long utuh 9:16 (562,6 dtk) | LULUS | 9 |
+| Long utuh 16:9 (562,4 dtk) | LULUS | 9 |
+
+**A. 16:9 yang berubah**
+- WAJIB Bab 12 beres: selama JAGO MEMILIH LIBUR hanya ada Jago; Naya masuk ±14,2 saat namanya disebut.
+- Lima SARAN beres: papan ANGKOT terbaca utuh (Bab 9, 12), Jago tidak lagi mengintip (Bab 8), topi Pak Jaya hilang dan BANGUN PAGI utuh (Bab 12), label ANDI utuh (Bab 12), tiga papan demo berjarak dari tepi (Bab 7). Satu akibat samping kecil: SARAN 1.
+
+**B. Long utuh, kedua format**
+- 11 sambungan bab: berganti bersih, tanpa kilat, bingkai hitam, atau bingkai ganda. Suara bab baru masuk ±0,2 dtk setelah gambar berganti.
+- 3 titik potong (156,23/288,70/425,80 dan 156,47/288,93/426,03): tepat di pergantian adegan, tanpa bingkai ganda. Suara tidak meletup; kalimat berikutnya masuk utuh.
+- Suara dan gambar: selisih terhadap video per bab paling besar ±0,13 dtk (Bab 11), dan gambar bergeser searah dengan suara, jadi tetap pas.
+- Isi: urutan dan adegan ke-12 bab sama dengan video per bab yang lulus. Skor berjalan 0:1, 0:2, 1:2, 2:2, 2:3, 3:3, 4:3, 5:3, 5:4, lalu 5:5 SERI.
+- Volume: −14,1 LUFS, puncak −1,6 dBFS; selisih long dan per bab paling besar 0,8 dB (Bab 1). Hitam hanya ±1,8 dtk di akhir.
+
+**Alur**
+- Bab 5 ke 6: 9 (sebelumnya titik terlemah). "Mencari hari Senin" langsung disambut "orang-orang lupa hari, tinggal rumah Naya"; dari awal Bab 6 ke HADIR! kini ±14 dtk dengan lelucon REHAT 5 MENIT di tengahnya. Tidak perlu dipotong lagi.
+- Akhir Bab 9: 9. Setelah kalimat Bimo ada ±0,5 dtk nyaris hening, lalu suara malam ±−40 dB sampai skor. Sepi yang disengaja, tidak lagi terkesan suara mati.
+
+**Temuan**
+1. [SARAN] Bab 12 16:9, 50,9–53,4 (long 16:9 ±532–534,5): kamera naik terlalu tinggi (y 19), Andi terdorong ke tepi bawah, kakinya terpotong, dan TUTUP TEKO menyentuh bahunya; muka tetap bebas. → `cam([98, 19, 3.2]…)` menjadi `[98, 27, 3.2]`. Sudah diuji di cek sebelumnya: badan utuh dan label ANDI tetap utuh. Boleh menunggu rekam ulang berikutnya.
+
+Dicek: 4 video 16:9 di bagian yang berubah; kedua long: semua bingkai lewat alat, dilihat per 2 dtk, rapat di 11 sambungan dan 3 titik potong; suara dicocokkan dengan 24 berkas per bab.
+Belum dicek: suara dengan telinga manusia; perubahan mesin (`x` pada teks kata kunci, opsional) pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
