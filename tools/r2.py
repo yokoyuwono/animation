@@ -48,7 +48,7 @@ def main():
         for o in L: print(f"{int(o['size'])/1e6:8.1f} MB  {o['key']}")
         print(len(L), 'file,', round(sum(int(o['size']) for o in L)/1e9, 2), 'GB')
     elif cmd == 'link':
-        for o in ls(*args[:1]): print(f"{PUBLIK}/{urllib.parse.quote(o['key'])}")
+        for o in ls(*args[:1]): print(f"{PUBLIK}/{urllib.parse.quote(o['key'])}?v={o.get('etag', '').strip(chr(34))[:6]}")   # ?v= berubah saat isi berubah: Cloudflare & browser menyimpan versi lama 4 jam
     elif cmd == 'put':
         ada = {o['key']: (int(o['size']), o.get('etag', '').strip('"')) for o in ls()}
         bad = 0
