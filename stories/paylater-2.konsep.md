@@ -1,12 +1,12 @@
 # Konsep: Paylater vs Menabung (versi baru)
-Status: dibuat ulang dari `stories/paylater.js` atas permintaan pemilik (23 Des 2026). Konsep disetujui. Tahap sekarang: ASET. Video dan berkas lama tidak diubah.
+Status: dibuat ulang dari `stories/paylater.js` atas permintaan pemilik. Konsep dan ASET disetujui pemilik (24 Des 2026). Tokoh utama bernama **Reza** (di video lama: Dimas; diganti karena nama itu dipakai Baca Pikiran). Pemilik minta lanjut naskah lalu animasi. Video dan berkas lama tidak diubah.
 
 **Penonton:** 17–28 tahun (akhir SMA, kuliah, kerja pertama, anak kos). Lucu dan dekat dulu, pelajarannya terasa sendiri.
 
 ## Premis & taruhan
 Dua teman kos, gaji sama persis. Lima tahun kemudian yang satu memegang kunci rumah, yang satu masih mencicil HP yang layarnya sudah retak. Bedanya satu tombol.
 Tombol **BAYAR NANTI** adalah tokoh: awalnya kecil, imut, sangat ramah. Tiap dipencet ia membesar, sampai memenuhi kamar.
-Bukan cerita "Dimas bodoh, Arif pintar". Dimas lucu, murah hati, dan mudah disukai; Arif juga tergoda dan kadang iri. Pesannya: paylater tidak jahat, yang mahal itu memakai uang yang belum dipunya untuk hal yang belum dibutuhkan.
+Bukan cerita "Reza bodoh, Arif pintar". Reza lucu, murah hati, dan mudah disukai; Arif juga tergoda dan kadang iri. Pesannya: paylater tidak jahat, yang mahal itu memakai uang yang belum dipunya untuk hal yang belum dibutuhkan.
 
 ## Dua sisi
 A `NABUNG` (teal) vs B `BAYAR NANTI` (koral/merah muda). Penanda waktu: BULAN 1 → TAHUN 5.
@@ -18,11 +18,11 @@ Gang Tanggal Tua (peta): kos dua kamar bersebelahan, konter HP, warung, bengkel,
 | Tokoh | Ciri | Sumber lucu |
 |---|---|---|
 | Andi | sprite tetap `andi` | menjelajah, ikut tergoda tombolnya |
-| Dimas, 23 | rambut belah tengah bergelombang, jaket kekinian, sepatu mencolok | selalu punya alasan "cuma"; gaya naik, saldo turun |
+| Reza, 23 | rambut belah tengah bergelombang, jaket kekinian, sepatu mencolok | selalu punya alasan "cuma"; gaya naik, saldo turun |
 | Arif, 23 | rambut cepak, kaos polos pudar, sandal jepit, tas pinggang | pelit yang lucu: makan mi, celengan diberi nama |
 | Tombol Bayar Nanti | tombol bulat koral bermuka, tangan kecil | sopan dan imut; makin besar makin menagih |
 | Celengan Arif (ayam tanah liat) | retak kecil di sayap | menatap curiga tiap Arif melirik HP baru |
-| Ibu Dimas | daster, kerudung instan | utang ke keluarga: bunganya rasa malu |
+| Ibu Reza | daster, kerudung instan | utang ke keluarga: bunganya rasa malu |
 | Bu Kos | sanggul/rol rambut, buku tagihan | hafal tanggal tua semua orang |
 | Petugas bank | kemeja rapi, stempel | hanya melihat catatan, ramah |
 

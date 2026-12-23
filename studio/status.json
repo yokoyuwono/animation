@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:42:23+00:00",
+ "updated": "2026-12-23T18:29:21+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "paylater-2",
    "title": "paylater-2",
-   "stage": "animasi",
-   "note": "Versi baru: aset HD sedang dibuat",
-   "since": "2026-12-23T13:43:29+00:00"
+   "stage": "naskah",
+   "note": "Aset disetujui; naskah sedang ditulis (tokoh: Reza & Arif)",
+   "since": "2026-12-23T18:29:21+00:00"
   },
   {
    "id": "sekolah-libur",
@@ -199,11 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T08:16:50+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — Bab 1-12 + long utuh vertikal LULUS (9/10), menunggu persetujuan pemilik"
-  },
   {
    "t": "2026-12-23T08:30:49+00:00",
    "agent": "sutradara",
@@ -398,6 +393,11 @@
    "t": "2026-12-23T14:42:23+00:00",
    "agent": "visual-animasi",
    "msg": "Menunggu: Aset Paylater rapi (5 saran), menunggu pemilik"
+  },
+  {
+   "t": "2026-12-23T18:29:21+00:00",
+   "agent": "sutradara",
+   "msg": "paylater-2: naskah — Aset disetujui; naskah sedang ditulis (tokoh: Reza & Arif)"
   }
  ]
 }
