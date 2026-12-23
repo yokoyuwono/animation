@@ -423,7 +423,7 @@ Belum dicek: suara dengan telinga manusia (termasuk di sambungan), 16:9 Bab 3 ke
 - Saran yang diterapkan juga baik: TAHUN DEPAN bebas label, HABIS! di atas topi, lengan seragam utuh di 39,5–40,2.
 
 **B. Long utuh (17.011 bingkai, 567,0 dtk)**
-- Sambungan bab ada di 18,8 · 61,6 · 105,4 · 148,4 · 194,2 · 239,2 · 286,0 · 327,0 · 377,6 · 422,6 · 485,9 dtk. Ke-11-nya bersih: tidak ada bingkai hitam, ganda, atau kosong, narasi tidak terpotong, tidak terdengar klik pada gelombang suara.
+- Sambungan bab ada di 18,8 · 61,6 · 105,4 · 148,4 · 194,2 · 239,2 · 286,0 · 327,0 · 377,6 · 422,6 · 485,9 dtk. Ke-11-nya bersih: tidak ada bingkai hitam, ganda, atau kosong, narasi tidak terpotong, tidak tampak klik pada gelombang suara (diukur, bukan didengar).
 - Tiga titik potong rekaman: letaknya tidak disebut dalam serah-terima dan tidak terlacak dari berkas. Seluruh berkas dibandingkan dengan 12 video per bab: suara bergeser paling banyak 0,1 dtk (Bab 11, gambar ikut bergeser), tidak ada bagian hilang atau terulang.
 - Volume per bab −13,5 sampai −14,4 LUFS (selisih 0,9); keseluruhan −14,1 LUFS, puncak −1,4 dBFS.
 - Skor runtut 0:1, 0:2, 1:2, 2:2, 2:3, 3:3, 4:3, 5:3, 5:4, lalu 5:4 dan 5:5 SERI.
