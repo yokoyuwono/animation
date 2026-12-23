@@ -256,3 +256,79 @@ Belum dicek: ketepatan kata terhadap suara (rekaman belum ada), gerak 16:9 penuh
 
 Dicek: versi long dibaca sekali jalan, Bagian B, jembatan dan pancingan di naskah, skrip pemicu/jeda/balon, angka dibanding draf 2, durasi perkiraan ±9,6 menit. Panjang dan pemicu kalimat pengganti dicek; pengganti belum dianimasikan.
 Belum dicek: bunyi Charon, isi lengkap baris LAYAR yang berubah.
+
+## Gerbang B — Bab 1–12, 9:16 bersuara (Bab 1–6 commit e25b275, Bab 7–9 1d14e26, Bab 10–12 fa0bfdc) — 2026-12-23 — PERBAIKI
+**Nilai keseluruhan 8,4/10.** Ceritanya sudah terasa satu alur, lucu, dan tamat dengan utuh. Yang menahan nilai adalah kerapian: kartu menutup wajah di titik lucu, papan «Cuma» terbuka sebelum katanya, dan beberapa tokoh berdiri di tempat yang salah. Setelah 7 WAJIB beres: ±9,2.
+
+Waktu "long" = detik di video long utuh (±8,6 menit). Tanda ✔ = usulan sudah kucoba di salinan terpisah.
+
+**WAJIB**
+1. [WAJIB] **Punchline «Cuma» bocor 0,45 dtk** — Bab 12 baris 8 (long 510,6). Papan CUMA terbuka dan stempel berbunyi di tengah hening, suaranya baru 511,0. Sebabnya jangkar waktu kata meleset. Tiga baris lain di tabel yang sama juga meleset (gambar telat 0,4–0,7 dtk, atau mendahului). Ganti di `WAKTU_KATA`:
+   - ✔ `'p12-8': [[0,0],[43,2220],[45,2663],[99,4705],[100,5610],[105,5865]]`
+   - ✔ `'p12-4': [[0,0],[31,1345],[32,1646],[64,2941],[65,3216],[81,3813],[82,4165],[131,5956]]` (kotak 977 RIBU sekarang jatuh saat narator sudah bicara genteng)
+   - ✔ `'p12-7': [[0,0],[11,493],[12,654],[62,2232],[63,2905],[81,3556],[82,3939],[99,4571]]`
+   - `'p5-5'`: ganti `[71,4421]` menjadi `[70,3961],[71,4800]` · `'p12-2'`: ganti `[22,1460]` menjadi `[20,798],[22,1006]` (belum dicoba)
+2. [WAJIB] **Suara `kokok` (7 tempat) dan `dengung` (3 tempat) tidak pernah berbunyi**, termasuk reaksi Bendahara di detik penutup dan dengung sinetron Bab 8. Kedua nama tidak ada di daftar mesin. ✔ Tambah `sfxTambah: ['kokok', 'dengung']` di STORY.
+3. [WAJIB] **Kartu atau kata kunci menutup wajah tepat di titik lucunya.** Pindahkan ke dinding/langit kosong di atas (±0,16–0,25) atau lantai bawah (±0,75), atau geser tokohnya:
+   - Bab 4 baris 3 «menjumlahkannya» (long ±114, short 25,6–26,8): tumpukan +220/+280/+300 di wajah Reza
+   - Bab 4 baris 4 «sisa gajinya» (short 33,4–35,3): SISA GAJI 1 JUTA menutup seluruh kepala Reza
+   - Bab 5 baris 4 «tunai» (long ±167, short 40–40,9): TUNAI 2 JUTA di wajah Arif
+   - Bab 6 baris 1 «dua ratus» (long 186,8–187,4): KURANG 200 RIBU di wajah Reza
+   - Bab 6 baris 5 «sudah ada yang pakai» (long 217–218): kata kunci di kepala Reza yang tidur
+   - Bab 7 baris 3 «delapan ratus» (long 248,4–249,3): label kecil +810 RIBU di wajah Reza
+   - Bab 8 baris 3 (long 292–294): koin menempel ±2 dtk di wajah Arif, DANA DARURAT menutup mahkota Bendahara
+   - Bab 8 baris 4 «Maaf, Kak» (long 304,3–305,8): stempel DITOLAK di wajah Reza. Turunkan ke badan, reaksinya justru lucunya
+   - Bab 9 jembatan (long 316,4–317,8): ALASAN 5 di wajah Reza
+   - Bab 9 baris 2 «tiga juta» (long 331–331,7): 3 JUTA di wajah Ibu
+   - Bab 11 baris 2 «jajan» (long ±425,7): JAJAN 2,7 di wajah Arif
+   - Bab 12 baris 4 «muat» (long 482,2–483,6): SISA GAJI 1 JUTA di wajah Reza dan setengah wajah Arif
+4. [WAJIB] **Tokoh berdiri di tempat yang salah:**
+   - Bab 2 baris 4 (long 40,2–41,6): Andi berjalan ke atas atap rumah nomor 7, matanya tertutup WARGA BARU → arahkan ke jalan (x ±134, y ±80)
+   - Bab 5 jembatan «foto konser» (long 134,4–135): Andi kecil berdiri di bingkai HP, di luar fotonya
+   - Bab 6 baris 5 «sewa sendiri» (long 215,8–216,9, short 38,7–39,9): kepala Arif yang tidur terpotong tepi kiri → kamera lebih kiri atau lebih lebar
+   - Bab 8 jembatan (long 270–274): Reza dan Arif berdiri di pucuk pohon
+   - Bab 9 jembatan (long 315,5–317,5): Andi berdiri di atap bank
+   - Bab 10 baris 1 (long 371,6–372,9): Arif dan Reza menembus atap dan papan bank → turun lewat sisi kanan bank, masuk dari bawah
+   - Bab 12 baris 6 (long 494,7–500): tiang lampu tepat di bawah Reza, dia terlihat seperti boneka di atas tongkat justru saat POIN PENENTU → geser Reza ±8 ke kanan atau sembunyikan lampunya
+5. [WAJIB] **Pembuka short 11 gelap dan datar** (0–3 dtk). Kamar gelap, Reza tersenyum, tidak ada senter dan tidak ada wajah panik seperti di naskah. Skor hook 6,5. → Lingkaran cahaya menyapu lantai sejak detik 0 (pakai cahaya penutup short 7), wajah besar Reza `panik` di «uang Reza», ujung struk tersorot di «bukti».
+6. [WAJIB] Bab 5 baris 2 «hanya dia yang belum diajak» (long ±146–150, short 17,6–23) — jendela kamar Arif ikut menyala koral, jadi gambarnya membantah kalimatnya. → Matikan cahaya di jendela Arif, satu-satunya yang gelap.
+7. [WAJIB, kecil] Latar tanah kosong dan dasar lubang (Bab 7) habis di bawah: pita biru tua muncul sekejap tiap layar berguncang (long 236,8 · 239,9–240,3 · 241,2 · 244,8 · 248,6 · 254,6; short 7 ±10 kali). → Perpanjang tanahnya ±8 satuan ke bawah.
+
+**SARAN utama**
+1. [SARAN] Bab 10 baris 4 (long 395,2–396,9) — Petugas tertawa lebar saat menjatuhkan DITOLAK, terasa mengejek. Pakai wajah biasa atau prihatin; tawanya cocok untuk DISETUJUI.
+2. [SARAN] Bab 9 baris 3 «tidak bertanya uangnya untuk apa» (long 334–336) — wajah besar Ibu tertawa terbuka, terlalu ramai untuk momen paling lembut. Senyum tertutup, mata lembut.
+3. [SARAN] Bab 9 (long 319–328, 336–341) — sandal merah di lantai terbaca seperti benda di atas kepala Reza. Geser sandal atau Reza.
+4. [SARAN] Bab 12 baris 8 (long 505–516) — wajah Reza terpotong separuh di tepi kanan sampai video habis. Geser Reza ke x ±114.
+5. [SARAN] Bab 12 baris 8 «paling mahal» — papan CUMA 400 terbaca jelas ±2 dtk sebelum punchline. Tampilkan hanya angka 400-nya, atau kata CUMA tertutup, supaya nama ayamnya tetap kejutan.
+6. [SARAN] Bab 12 baris 5 (long 489,7–492,2) — ada dua Tombol bertumpuk, yang belakang redup. Sembunyikan yang di latar. Jari Reza yang "maju pelan-pelan" juga tidak terlihat (sama dengan Bab 6).
+7. [SARAN] Bab 10 baris 5 «dua tangan» (long 400–401,7) — berkasnya nyaris tidak kelihatan. Majukan map di atas meja ke arah Reza.
+8. [SARAN] Bab 7 baris 5 «menariknya keluar» (long ±258) — Arif diam, Reza melompat sendiri. Dekatkan tangan mereka. Bab 8 baris 2 «membuka mesin»: Montir hanya berdiri.
+9. [SARAN] Bab 7 baris 2 «lubang pertama rata» (long 235–239) — lubang pertama dan papan LUNAS? hampir keluar layar di kiri. Geser kamera ke kiri dulu.
+10. [SARAN] Bab 11 jembatan (long 409,7–413,7) — Reza dan Andi terpotong di dua tepi, lampu meja melayang besar. Kamera ±10% lebih lebar.
+
+**SARAN kecil**
+- Short 3: hati menutup BAYAR NANTI (17,4–19); 4 JUTA dan +1 UKURAN di badan Reza (41,6–43). Tag REZA tertinggal tanpa Reza di short 3 (6,6–7,3) dan short 4 (3,2–4,2); tertutup HP di short 6 dan tertutup stempel LUNAS di short 7 (1–4), jadi namanya nyaris tidak terbaca.
+- Bab 5: tiga baris papan 35,5 JUTA terlalu rapat dan mepet tepi. Bab 4: rincian KOS + MAKAN terlalu kecil di HP; Reza membeku dalam pose melangkah ±3 dtk.
+- Bab 6: centang di mulut Tombol; JANGAN LUPA AKU di dahi Reza; jam HP 18.00 saat narator bilang "paginya".
+- Bab 8: BERNYANYI LAGI menutup Tombol kecil; spanduk bengkel tertutup jam. Bab 9: Reza tersenyum tepat setelah menangis (long 347,5).
+- Bab 10: iDebKu OJK menutup wajah Petugas (short 45–46). Bab 11: DENDA menutup Tombol; CICILAN HP: 1 LAGI dan +1 BAN ANDI… menyentuh tepi. Bab 12: kartu 977 RIBU masih lewat di wajah Arif (long 478,7).
+
+**Skor hook (3 dtk pertama)**
+| Bab 1 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 | S11 |
+|---|---|---|---|---|---|---|---|---|---|
+| 9 | 8,5 | 8 | 8,5 | 8,5 | 9 | 8,5 | 8 | 8 | **6,5** |
+
+**Per bab:** 1: 9 · 2: 8,5 · 3: 8,8 · 4: 8 · 5: 8 · 6: 8 · 7: 8,3 · 8: 8 · 9: 8,5 · 10: 8,5 · 11: 8,3 · 12: 8,3
+
+**Yang ditanyakan Sutradara**
+- **Satu alur:** ya. Kesebelas sambungan (1→2 sampai 11→12) tanpa layar kosong atau gelap; benda terakhir satu bab membuka bab berikutnya. Bagus sekali: 9→10 (Tombol mengecil sambil jam berputar TAHUN 3 → 5) dan 10→11 (stempel BELUM ikut pulang).
+- **Jeda sebelum «Cuma»:** terasa sengaja, bukan macet. Musik berhenti, kamera mendekat, papan masih tertutup kain. Yang merusaknya hanya papan yang terbuka terlalu cepat (WAJIB 1); setelah dibetulkan jedanya bekerja. ±5 dtk sesudahnya aman karena Bendahara melirik, asal suaranya berbunyi (WAJIB 2).
+- **Janji terjawab:** semua. Ha pe lunas lalu mati, kata paling mahal, catatan telat → bank, uang Ibu kembali, struk Arif → dua puluh tahun, poin penentu dari Reza.
+- **Angka:** layar = narasi di semua bab (60 = ±39 + ±21; 9,7 + 26,3 + 2,7; 977 ribu < 1 juta; skor 4:3 → 6:5) dan berlabel ilustrasi. Kartu OJK menyebut sumbernya.
+- **MASIH DICICIL (Bab 1):** sudah beres, utuh di dalam bingkai.
+- **Pose, zoom 4x:** rebahan, telentang, meringkuk, berselimut, duduk (kasur, kursi, lantai), mendorong motor, menggendong ayam — semua menyambung.
+- **Bab 9:** lembut. Tanpa stiker dan skor, tangis Reza dilihat dari belakang. Sisa: SARAN 2 dan 3.
+- **Cerita lama:** aman. 18 cerita dibuka dengan mesin lama dan baru, 20 bingkai per cerita: tanpa galat dan gambar sama. Tiga cerita sempat berbeda tipis, saat diulang identik.
+
+Dicek: rekaman long utuh Bab 1–9 dan 9–12, sembilan short, ucapan = narasi, jangkar kata dibanding hening di audio, `pace.js` (jeda terlama 2,4 dtk, yang disengaja), galat konsol, perbaikan WAJIB 1–2.
+Belum dicek: bunyi suara didengar langsung (hanya diukur), 16:9, usulan tanpa tanda ✔.

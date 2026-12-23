@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:45:55+00:00",
+ "updated": "2026-12-23T23:56:57+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -16,20 +16,20 @@
    "name": "Cakra",
    "role": "Checker & Reviewer",
    "state": "blocked",
-   "task": "Gerbang A paylater-2 draf 3: alur 8,5/10, 3 WAJIB kalimat",
+   "task": "Gerbang B paylater-2 Bab 1-12 (9:16): 8,4/10, PERBAIKI — 7 WAJIB untuk Vino",
    "video": "paylater-2",
    "progress": 1,
-   "since": "2026-12-23T22:45:55+00:00"
+   "since": "2026-12-23T23:56:57+00:00"
   },
   {
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "Bab 1 Paylater 2 diperbaiki, menunggu pemilik",
+   "state": "working",
+   "task": "Merekam long 9:16 paylater-2",
    "video": "paylater-2",
-   "progress": 0.11,
-   "since": "2026-12-23T19:12:30+00:00"
+   "progress": 0.85,
+   "since": "2026-12-23T23:37:33+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -199,26 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T12:33:54+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang D LULUS: cover, judul, caption (0 wajib)"
-  },
-  {
-   "t": "2026-12-23T12:33:54+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: render — Gerbang D LULUS; render final 1080p berjalan, lalu Gerbang C"
-  },
-  {
-   "t": "2026-12-23T12:46:59+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Render final jadi (long 2 format + 9 short), menunggu Gerbang C"
-  },
-  {
-   "t": "2026-12-23T12:47:33+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang C: render final 1080p"
-  },
   {
    "t": "2026-12-23T12:53:56+00:00",
    "agent": "checker-reviewer",
@@ -398,6 +378,26 @@
    "t": "2026-12-23T22:45:55+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Gerbang A paylater-2 draf 3: alur 8,5/10, 3 WAJIB kalimat"
+  },
+  {
+   "t": "2026-12-23T23:08:47+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Bersuara + animasi Bab 1-3"
+  },
+  {
+   "t": "2026-12-23T23:21:35+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B paylater-2 Bab 1-6 vertikal bersuara"
+  },
+  {
+   "t": "2026-12-23T23:37:33+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Merekam long 9:16 paylater-2"
+  },
+  {
+   "t": "2026-12-23T23:56:57+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang B paylater-2 Bab 1-12 (9:16): 8,4/10, PERBAIKI — 7 WAJIB untuk Vino"
   }
  ]
 }
