@@ -292,3 +292,42 @@ Belum dicek: mutu suara dan dengung baru dengan telinga; 16:9 (Bab 2 yang diperb
 
 Dicek: hanya bagian yang berubah, lembar 0,1–0,17 dtk dan simulasi 330 px; kedua berkas 1.311 + 1.655 bingkai: hitam hanya 2 bingkai penutup, tidak ada macet ≥0,3 dtk, −14,0/−14,1 LUFS, puncak −1,6 dBFS.
 Belum dicek: suara dengan telinga; 16:9.
+
+## Gerbang B — Bab 4, 5, 6 vertikal (commit 70a8436) — 2026-12-23 — Bab 4 LULUS, Bab 5 & 6 PERBAIKI
+| Video | Hasil | Skor | Hook short |
+|---|---|---|---|
+| Bab 4 long | LULUS | 9 | |
+| Bab 4 short | LULUS | 9 | 9 |
+| Bab 5 long | LULUS | 8,5 | |
+| Bab 5 short | PERBAIKI (1) | 8,5 | 8 |
+| Bab 6 long | PERBAIKI (1) | 8 | |
+| Bab 6 short | PERBAIKI (1) | 8 | 9 |
+
+16:9 tidak dinilai. Semua WAJIB soal tata letak, bukan gerak atau cerita. Detik = detik di berkas masing-masing.
+
+**Yang sudah baik** ✔ Resep gerak hidup jalan: Dodo berputar mengelilingi Raka, Jago lewat di tengah lomba diam, beruang diam justru jadi leluconnya. LAYAR naskah diikuti; tambahan (Raka mengintip di balik atap, anak yang ketiduran) memperkuat. Lelucon tidak bocor:
+| Punchline | Ucapan | Gambar |
+|---|---|---|
+| Mumpung libur (B4 long) | 5,85 | kotak 5,90 |
+| Halaman 2 (B4 long) | "membalik" ±40 | dibalik 40,2–40,3 |
+| Siang (B5 long) | 17,89 | kotak 17,93–17,97 |
+| Murid teladan (B6 long) | 23,60 | teks 23,60 |
+| 21 kokok (B6 long) | 33,17 | kotak 33,20–33,23 |
+
+WAJIB:
+1. [WAJIB] Bab 5 short, 51,8–55,2 dtk — label LIBUR 1 TAHUN menutup kata SANTAI di gapura, padahal gapura itu isi leluconnya ("selamat datang di kampung ini"). Di gambar yang sama Andi tampak berdiri di atas pohon. → Hapus `clock` di adegan gapura ini saja, dan buang pohon di kakinya dengan opsi `buang` pada `peta`. *Sudah diuji: tanpa `clock`, SANTAI JAYA terbaca utuh dan tidak ada yang bergeser. Opsi `buang` baru dibaca, belum dicoba.*
+2. [WAJIB] Bab 6 long, 0,6–2,8 dtk — BULAN KEDUA lalu SEMUA LUPA HARI melintang di kepala dan mata Andi. → Beri kedua teks `y: 0.4`. *Sudah diuji: teks jatuh di halaman sekolah, di atas kepala warga; muka Andi bebas.*
+3. [WAJIB] Bab 6, papan tulis — long 26–29 dan 30,5–42,3; short 27–30 dan 31,5–43,3 — label BULAN 2 menutup SEKOLAH NAYA, dan di punchline "21 kokok" soal 7 x 3 terpotong tepi atas sekaligus tertutup label. Di penutup short (46,6–53,5) LIBUR 1 TAHUN menutup judul JADWAL NAYA. → (a) `papan(...)` y 53 → 62 di adegan 7x3, muka Dodo, 21 kokok, malam, dan ranking; penghapus `lap` ikut +9. (b) Adegan berhitung 7-14-21: jangan digeser, cukup hapus `clock` di sana, sebab papan yang turun bertumpuk dengan angka. (c) Penutup short: hapus `clock`. *Sudah diuji (a) dan (c): judul terbaca di adegan 7x3 dan malam, 7 x 3 = 21 KOKOK terlihat, muka tidak tertutup. Judul tetap keluar layar di adegan 21 kokok; itu tidak masalah karena isi papannya yang penting. (b) belum dicoba.*
+
+SARAN, urut dari yang paling berpengaruh:
+4. [SARAN, utama] Bab 5 long, 6,85–7,2 dtk — bunyi `scratch` menelan kata "rusak": efek setara bahkan 1–2 dB lebih keras dari suaranya. → Beri `vol` ±0,35.
+5. [SARAN] Bab 4, "Cari tutup teko" (long 31,3–32; short 31,9–32,5) — `scratch` + tik jam hanya 0–6 dB di bawah narasi tepat di kata leluconnya. → `scratch` 0,6 → 0,3 dan lewati dua tik pertama. Titik −6 s.d. −9 dB lainnya jatuh di jeda atau sangat singkat, aman.
+6. [SARAN] Bab 4 long, 23,8–24,3 dtk (short juga) — Dodo lewat di depan muka Raka tepat setelah ia tumbang. → Mulai putaran terakhir di belakang Raka (depth lebih kecil).
+7. [SARAN] Bab 5 long, 0,6–1,8 dtk — GENAP SEBULAN menyentuh pipi dan dagu Andi. Mata bebas. → Turunkan teks sedikit atau geser Andi.
+8. [SARAN] Bab 5 long 43,2–46 dan short 44–47 dtk — SENIN? menempel di rambut Raka dan berwarna kuning; naskah meminta biru. → Warnai biru seperti kotak pencarinya, naikkan ±10 px.
+9. [SARAN] Bab 5 short, 0–3,5 dtk — tulisan MINGGU di kalender kecil untuk 390 px dan separuh bawah layar kosong. → Mulai dari zoom lebih dekat ke dua baris kalender, lalu mundur.
+10. [SARAN] Bab 6 short, 50,4–53,5 dtk — weker terpotong tepi kiri. → x 66 → 71 (sudah diuji: utuh, tetap menutup sebagian baris PR SENDIRI).
+11. [SARAN] Bab 4, 40,8–43 dtk — bendera menyerah menutup ujung judul HALAMAN 2. → Geser ke kanan bawah.
+
+Dicek: 8.954 bingkai (hitam hanya penutup berkas; macet terlama 0,33 dtk), lembar 0,5 dtk seluruh video, bingkai rapat di punchline, contoh 390 px; posisi VO dan selisih narasi–efek per kata; −14,0/−14,1 LUFS, puncak −1,6/−1,7 dBFS. Usulan diuji di salinan terpisah, bukan di folder kerja Vino.
+Belum dicek: suara dengan telinga; 16:9; perubahan mesin terhadap video lama.
