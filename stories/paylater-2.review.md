@@ -156,3 +156,31 @@ Twist 60 juta adil: keduanya mendapat sisa gaji yang sama, uang Ibu dihitung ter
 Lolos: 90 baris naskah = narasi; semua kata pemicu ada dan urut; baris terpanjang 148 huruf; semua balon ≤8 kata; jembatan, pembuka, dan penutup lengkap; benang tanam–bayar semuanya terbayar; nama Reza dan Arif tidak dipakai cerita lain.
 Dicek: naskah, narasi, skema, riset, konsep, naskah `paylater.js` lama, kode sprite, skrip hitung ulang, 3 pencarian fakta (F1, F3, F5).
 Belum dicek: halaman asli OJK/Bisnis.com; bunyi Gemini Charon; F4, F6–F9 tidak dicari ulang.
+
+## Gerbang A cek ulang (naskah draf 2, commit 3627a51) — 2026-12-23 — LULUS
+**Skor hook Bab 1: 9/10** (draf 1: 8,5). Kejadian ada di kalimat pertama, ±15 dtk, dan pertanyaannya tetap terbuka sampai Bab 11.
+
+**WAJIB lama**
+- 1 ✔ Tombol bayar nanti disebut lengkap di short 4, 6, 8, 9, 11; Andi dikenalkan sebagai "teman mereka" di 11-4s.
+- 2 ✔ Short 5 kini memperlihatkan foto Reza lebih dulu, dan pembuka short 9 menyebut tujuh alasannya.
+- 3 ✔ Penolakan bank bersandar pada riwayat telat dan uang muka. Sisa 400 ribu tidak lagi jadi alasan, dan kartu tidak merinci batas Rp1 juta.
+
+**Dua versi satu baris** ✔ p9-5/p9-5s dan p11-4/p11-4s: isi dan urutan sama, semua kata pemicu LAYAR ada di kedua versi, aturan pemakaiannya jelas.
+
+**Short berdiri sendiri** ✔ kesembilannya. Nilai pembuka yang berubah: Bab 5 **9**, Bab 6 **9** (sebelumnya 7,5), Bab 9 **8,5**, Bab 10 **8,5**, Bab 11 **8,5** (sebelumnya 7,5).
+
+**Saran yang tidak diambil utuh:** saya setuju dengan keempatnya. Pembuka short 6 milik Rina lebih baik dari usul saya: tidak membocorkan baris 2–3, dan "pacar" terbayar lagi di penutupnya. Menghapus "sama banyak" dari hook membuat "Enam puluh juta juga" benar-benar kejutan.
+
+**Bab 2** naik ke 8: ±36 dtk, tidak lagi mengulang hook. Kini tidak ada bab di bawah 8.
+
+**Angka** ✔ Struk 9,7 + 26,3 + 2,7 = 38,7 juta, sisanya 21,3 juta, jumlah 60 juta. Utang awal Bulan 6 dihitung ulang dari tabel cicilan (sepatu mulai Bulan 4) = ±6,9 juta, dan jajan tunai ±2,7 juta. Durasi 8.221 huruf → ±9,1 menit.
+
+0 WAJIB. SARAN kecil, boleh diterapkan langsung:
+1. [SARAN] Bab 9 baris 5 dan 5s — "yang dia pelajari darinya" terdengar kaku, dan "darinya" kabur bila hanya didengar, padahal ini puncak bab. → **"… "Kak, ada promo." Reza menjawab dengan kata andalan tombol itu sendiri. "Nanti.""**
+2. [SARAN] Bab 10 baris 2 — "melihat tabungan Arif lima puluh lima juta dan catatannya bersih" kurang mengalir. → **"Tabungan Arif lima puluh lima juta dan catatannya bersih, jadi petugas hanya bertanya awalnya ditabung di mana. "Di ayam, Bu.""** Pemicu LAYAR tetap berlaku.
+3. [SARAN] Short Bab 9 tidak menyebut kenapa Reza butuh tiga juta. Cukup di layar, pembuka short «Reza»: TEKS **MOTOR RUSAK: 3 JUTA**.
+4. [SARAN, untuk Vino] Titik visual masih berjarak ±4,3 dtk di pembuka short 6 «pacar» dan Bab 11 baris 1 «Reza menghitung». Tambah satu gerak kecil di tengah.
+
+Masih terbuka: F1, F4, F5, F6 perlu dibuka sekali di halaman aslinya sebelum video diunggah (F3 dilaporkan cocok oleh Sutradara; saya tidak membuka PDF-nya).
+Dicek: diff draf 1 → draf 2 (naskah, skema, riset), semua baris ucapan dibaca ulang, narasi = naskah, pemicu ada dan urut, balon ≤8 kata, baris terpanjang 159 huruf, hitungan ulang.
+Belum dicek: bunyi Gemini Charon, terutama "Nanti.", "Cuma.", dan "wai fai".
