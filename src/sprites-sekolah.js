@@ -738,8 +738,8 @@ const SL_PETA = {
     ['pohon_top', 5, 80], ['pohon_top', 44, 88], ['pohon_top', 88, 86], ['pohon_top', 108, 80], ['pohon_top', 185, 78], ['pohon_top', 184, 106], ['pohon_top', 134, 106], ['pohon_top', 110, 38], ['pohon_top', 170, 42], ['pohon_top', 186, 52]],
   tempat: [['SMA TUNAS BANGUN PAGI', 44, 62], ['KANTIN MANG UJANG', 119, 62], ['LAPANGAN', 139, 35], ['WARNET', 177, 28], ['PANGKALAN ANGKOT', 166, 62], ['RUMAH RAKA', 24, 98], ['RUMAH NAYA', 66, 98]],
 };
-function slSekolahTop(scene, tutup, depan) {                  // kompleks sekolah: gedung, lapangan upacara, pagar, gerbang (180x138); depan = hanya pagar+gerbang, untuk ditaruh di depan orang yang ada di halaman
-  const W = 180, P = hdPainter(W, 138), key = `sl_${depan ? 'pagar' : 'sekolah'}_${tutup ? 'tutup' : 'buka'}_top_hd`;
+function slSekolahTop(scene, tutup, depan, istirahat) {                  // kompleks sekolah: gedung, lapangan upacara, pagar, gerbang (180x138); depan = hanya pagar+gerbang, untuk ditaruh di depan orang yang ada di halaman
+  const W = 180, P = hdPainter(W, 138), key = `sl_${depan ? 'pagar' : 'sekolah'}_${istirahat ? 'istirahat' : tutup ? 'tutup' : 'buka'}_top_hd`;
   if (!depan) {
   P.shadow(5, 134, 172, 4, 0.3);
   P.rect(5, 56, 170, 72, tutup ? '#b4bca4' : '#ccd4e0'); P.noise(5, 56, 170, 72, tutup ? '#b4bca4' : '#ccd4e0', tutup ? '#9aa88a' : '#bcc6d4', 0.13, 3); for (const y of [80, 104]) P.rect(7, y, 166, 1, '#ffffff'); for (const x of [48, 132]) P.rect(x, 62, 1, 62, '#ffffff');
@@ -756,13 +756,14 @@ function slSekolahTop(scene, tutup, depan) {                  // kompleks sekola
   // pagar + gerbang
   if (!depan) for (const x of [2, 173]) { P.rect(x, 58, 5, 76, '#ffffff'); P.rect(x, 58, 5, 1, SL_NAVY); P.rect(x + 4, 58, 1, 76, '#c8d4e8'); }
   for (const [a, w] of [[2, 68], [110, 68]]) { P.rect(a, 120, w, 14, '#ffffff'); P.rect(a, 118, w, 3, SL_NAVY); P.rect(a, 129, w, 5, '#4f7fd0'); }
-  const jer = (x0, x1) => { P.rect(x0, 118, x1 - x0, 1, '#1f3468'); P.rect(x0, 131, x1 - x0, 1, '#1f3468'); for (let x = x0; x < x1; x += 3) P.rect(x, 116, 1, 17, SL_NAVY); }; if (tutup) { jer(75, 105); P.rect(87, 122, 7, 6, '#eeb036'); P.rect(88, 119, 1, 3, '#dfe6f0'); P.rect(92, 119, 1, 3, '#dfe6f0'); P.rect(90, 124, 1, 2, SL_K); } else { jer(75, 80); jer(101, 106); }
+  const jer = (x0, x1) => { P.rect(x0, 118, x1 - x0, 1, '#1f3468'); P.rect(x0, 131, x1 - x0, 1, '#1f3468'); for (let x = x0; x < x1; x += 3) P.rect(x, 116, 1, 17, SL_NAVY); }; if (tutup && !istirahat) { jer(75, 105); P.rect(87, 122, 7, 6, '#eeb036'); P.rect(88, 119, 1, 3, '#dfe6f0'); P.rect(92, 119, 1, 3, '#dfe6f0'); P.rect(90, 124, 1, 2, SL_K); } else { jer(75, 80); jer(101, 106); }
   for (const x of [68, 106]) { P.rect(x, 104, 6, 31, '#ffffff'); P.rect(x + 5, 104, 1, 31, '#c8d4e8'); P.rect(x - 1, 102, 8, 3, SL_NAVY); P.ell(x + 2.5, 100, 2, 2, '#ffd23f'); }
   if (tutup) { for (let x = 0; x < 72; x++) { const d = Math.round(Math.sin(x / 71 * 3.14) * 2); P.rect(54 + x, 103 + d, 1, 12, x % 16 < 8 ? '#ffd23f' : '#ffdd6a'); P.rect(54 + x, 103 + d, 1, 1, '#ff6b57'); P.rect(54 + x, 114 + d, 1, 1, '#ff6b57'); } slTeks(P, 'LIBUR 1 TAHUN', 90, 108, SL_NAVY); }
   P.outline(); P.toTexture(scene, key);
 }
 function slPetaTekstur(scene) {
   for (const t of [true, false]) { slSekolahTop(scene, t); slSekolahTop(scene, t, true); }
+  slSekolahTop(scene, true, false, true); slSekolahTop(scene, true, true, true);   // istirahat: masih libur (spanduk tetap), pagarnya terbuka
   hdGedung(scene, 'sl_rumah_raka_top', 27, 21, '#ff6b57', '#fff3d0', {}, (P, d) => { hdWindow(P, 6, d.rh + 7, 11, 10, { curtain: '#ffd23f' }); hdWindow(P, 50, d.rh + 7, 11, 10, { curtain: '#ffd23f' }); hdDoor(P, 27, d.rh + 6, 12, d.wh - 8, '#e8a020'); P.rect(23, d.rh + 3, 20, 2, '#c8432f'); hdBush(P, 5, d.H - 5); for (let x = 0; x < 8; x++) for (let y = 0; y < 12; y++) P.px(43 + x, d.H - 14 + y, (x + y) % 5 === 0 ? '#fff3c4' : '#f0594a'); });   // sarung dijemur
   hdGedung(scene, 'sl_rumah_naya_top', 27, 21, '#2f4c92', '#ffffff', {}, (P, d) => { hdWindow(P, 6, d.rh + 7, 11, 10, { curtain: '#ff8a6b' }); hdWindow(P, 50, d.rh + 7, 11, 10, { curtain: '#ff8a6b' }); hdDoor(P, 27, d.rh + 6, 12, d.wh - 8, '#4f7fd0'); P.rect(23, d.rh + 3, 20, 2, '#1f3468'); for (let i = 0; i < 4; i++) for (const s of [0, 1]) { const x = (s ? 44 : 5) + i * 5; P.rect(x, d.H - 6, 3, 3, '#c8604a'); P.rect(x + 1, d.H - 9, 1, 3, '#38985a'); P.px(x + 1, d.H - 10, '#ffd23f'); } });   // pot berbaris rapi
   hdGedung(scene, 'sl_warnet_top', 26, 20, '#3f9a7a', '#e2f1ee', { roofStyle: 'seng' }, (P, d) => { P.rect(10, d.rh - 5, 45, 11, '#1f2c54'); P.rect(10, d.rh - 5, 45, 1, '#ffd23f'); P.rect(10, d.rh + 5, 45, 1, '#ffd23f'); slTeks(P, 'WARNET', 32.5, d.rh - 2, '#ffd23f'); hdWindow(P, 5, d.rh + 9, 18, 9, { glass: '#73d8f0' }); hdWindow(P, 43, d.rh + 9, 18, 9, { glass: '#73d8f0' }); hdDoor(P, 27, d.rh + 8, 11, d.wh - 10, '#24407f'); });
@@ -774,7 +775,7 @@ function slPetaTekstur(scene) {
   for (const x of [1, 100]) { P.rect(x, 22, 5, 20, 'rgba(255,255,255,0.4)'); P.rect(x, 21, 5, 1, '#ffffff'); P.rect(x, 42, 5, 1, '#ffffff'); P.rect(x === 1 ? 1 : 104, 21, 1, 22, '#ffffff'); } P.ell(66, 28, 2, 2, '#ffffff'); P.px(66, 28, SL_K); P.outline(); P.toTexture(scene, 'sl_lapangan_top_hd');
   P = hdPainter(96, 44); P.shadow(3, 40, 14, 3, 0.3); P.shadow(82, 40, 13, 3, 0.3); for (const x of [2, 81]) { P.rect(x, 12, 12, 30, '#fff3d8'); P.rect(x + 9, 12, 3, 30, '#e4cfa0'); P.rect(x, 36, 12, 6, '#ff6b57'); P.rect(x - 1, 9, 14, 3, '#ff6b57'); P.ell(x + 6, 7, 2, 2, '#ffd23f'); } for (let x = 8; x < 88; x++) { const y = 12 - Math.round(Math.sin((x - 8) / 80 * 3.14) * 5); P.rect(x, y - 5, 1, 17, '#ffd23f'); P.rect(x, y - 5, 1, 1, '#ff6b57'); P.rect(x, y + 11, 1, 1, '#ff6b57'); } slTeks(P, 'SANTAI JAYA', 48, 8, SL_NAVY); P.outline(); P.toTexture(scene, 'sl_gapura_top_hd');
 }
-const SL_PETA_KUNCI = ['sl_sekolah_buka_top', 'sl_sekolah_tutup_top', 'sl_pagar_buka_top', 'sl_pagar_tutup_top', 'sl_rumah_raka_top', 'sl_rumah_naya_top', 'sl_warnet_top', 'sl_kantin_buka_top', 'sl_kantin_tutup_top', 'sl_angkot_top', 'sl_pangkalan_top', 'sl_lapangan_top', 'sl_gapura_top'];
+const SL_PETA_KUNCI = ['sl_sekolah_buka_top', 'sl_sekolah_tutup_top', 'sl_pagar_buka_top', 'sl_pagar_tutup_top', 'sl_sekolah_istirahat_top', 'sl_pagar_istirahat_top', 'sl_rumah_raka_top', 'sl_rumah_naya_top', 'sl_warnet_top', 'sl_kantin_buka_top', 'sl_kantin_tutup_top', 'sl_angkot_top', 'sl_pangkalan_top', 'sl_lapangan_top', 'sl_gapura_top'];
 
 // ---------- Andi: piksel sprite tetap, hanya mimik & lengan pose yang diganti ----------
 function slAndi(ex, o = {}) {
