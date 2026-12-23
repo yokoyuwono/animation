@@ -442,3 +442,39 @@ Belum dicek: suara dengan telinga manusia (termasuk di sambungan), 16:9 Bab 3 ke
 
 Dicek: Bab 10 long/short dan Bab 12 di bagian yang berubah; long utuh dari berkas commit 75330fc: semua bingkai lewat alat, dilihat per 2 dtk, dan rapat di tiap sambungan.
 Belum dicek: suara dengan telinga manusia; Bab 5 dan 7 yang sedang direkam ulang beserta long yang memuatnya; 16:9 Bab 3 ke atas; perubahan mesin pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
+
+## Gerbang B — Bab 6 dan 9 vertikal (bagian yang berubah), 16:9 Bab 1–6 (commit 0156d94) — 2026-12-23 — LULUS
+
+| Video | Hasil | Skor |
+|---|---|---|
+| Bab 6 long / short, 9:16 | LULUS / LULUS | 9 / 9 |
+| Bab 9 long / short, 9:16 | LULUS / LULUS | 9 / 9 |
+| Bab 1, 16:9 | LULUS | 9 (hook 9) |
+| Bab 2, 16:9 | LULUS | 8,5 |
+| Bab 3, 16:9 | LULUS | 8,5 |
+| Bab 4, 16:9 | LULUS | 9 |
+| Bab 5, 16:9 | LULUS | 9 |
+| Bab 6, 16:9 | LULUS | 8,5 |
+
+**A. Vertikal**
+- Bab 6: HADIR! kini ±13,9 dtk (long) dan ±14,9 dtk (short). Jembatan "…jadwalnya masih jalan sampai ke menitnya" langsung disambut "Jam istirahatnya cuma lima menit": nyambung. Short juga nyambung, dan penutup "jam lima pagi" masih didukung baris 05 di papan.
+- Bab 9: suara malam terukur −42 sampai −50 dB, 26–30 dB di bawah narasi. Tidak lagi nol, tetap sepi.
+
+**B. 16:9, pemeriksaan khusus**
+- Ukuran tokoh: cukup besar; tokoh kecil hanya di adegan peta. Sisi kiri–kanan terisi, kecuali SARAN 5.
+- Lelucon: tidak ada yang bocor di sisi layar. Spanduk masih tergulung, kalender masih normal sampai "rusak", boneka beruang baru terlihat pada gilirannya.
+- Teks: tidak ada mata atau mulut tokoh utama yang tertutup teks. Pengecualian: kartu penelitian di Bab 3 (SARAN 3).
+- Tepi latar: tidak terlihat, termasuk saat guncangan (tepi semua bingkai diperiksa alat; garis tipis yang tertangkap adalah karpet, jalan, atau lemari).
+- Catatan 16:9 lama: LIBUR tidak lagi menutup dagu Raka, jam lebih besar, gulungan spanduk utuh. Belum tuntas: SARAN 1 dan 4.
+
+**Temuan** (detik = berkas per bab; semua 16:9)
+1. [SARAN, utama] Bab 2, 19,9–21,9: Raka tinggal gumpalan rambut di tepi bawah dan menutup mulut siswi di belakangnya. → `cam([96, 53, 1.8]…)` menjadi `[96, 61, 1.7]`, `cam([96, 52, 1.95]…)` menjadi `[96, 62, 1.75]`. Sudah diuji: muka Raka, Bu Lastri, dan Dodo terlihat, gulungan tetap utuh. Akibat samping: teks jatuh di atas gembok, jadi naikkan `y: 0.55` ke ±0,45 (belum diuji); Raka masih menutup dagu siswi.
+2. [SARAN, utama] Bab 6, 13,4–14,7: muka Naya terbelah tepi kiri selama "HADIR!". → `cam([104, 74, 2.3]…)` menjadi `[116, 74, 2.3]`. Sudah diuji: Naya keluar penuh, Dodo dan Jago utuh.
+3. [SARAN] Bab 3, 32,0–32,9: kartu penelitian menutup jengger dan ujung paruh saat Jago berkokok. → Kecilkan kartu. Uji dengan `besar: 1.05` dan y 0.17: Jago bebas, tetapi tepi atas kartu terpotong. Pakai ±`besar: 0.95`, y 0.2 (nilai ini belum diuji).
+4. [SARAN] Bab 2, 8,0–8,2: rambut Raka terpotong tepi atas dan menyentuh HARI 0 (catatan lama). Lalu ±27,9: satu murid terpotong tepi atas. → Turunkan Raka sedikit di layar; teruskan jalan murid sampai keluar (belum diuji).
+5. [SARAN] Bab 4, 16,0–17,8 dan 26,0–26,9: hanya kertas di tengah, kiri–kanan kosong. → Biarkan Raka (nomor tujuh) dan Andi (nomor sembilan) mengintip dari samping kertas (belum diuji).
+6. [SARAN] Bab 6, 36,5–37,9: RANKING 1 DARI 1 menempel tepi kanan. → x 0.71 menjadi 0.68 (sudah diuji: ada jarak ke tepi).
+7. [SARAN] Bab 3, 11,2–11,5: muka Raka di luar layar saat ia merebahkan diri. → Geser kamera ±300 ms lebih awal (belum diuji).
+
+Dicek: 10 video dari commit 0156d94; 16:9 per 0,5 dtk dan rapat di momen penting; hitam hanya di penutup berkas; −14,0/−14,1 LUFS, puncak −1,6 s.d. −1,8 dBFS. Usulan diuji di salinan terpisah.
+Belum dicek: suara dengan telinga manusia; 16:9 Bab 7–12; long utuh yang memuat Bab 6 dan 9 baru; perubahan mesin (`x` pada teks kata kunci, opsional) pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
