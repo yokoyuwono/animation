@@ -174,6 +174,12 @@ Object.assign(SL_POSE, {
   pl_gali0:   { L: [[-3, 6], [4, 6]], R: [[10, 5], [9, 10]], benda: 'pl_sekop0', atas: true, hadap: 3, lean: 3, hy: 1, kL: [[-4, 3], [-5, 6], 'd'], kR: [[5, 3], [5, 6], 'd'] },
   pl_gali1:   { L: [[-3, 7], [2, 9]], R: [[10, 5], [11, 5]], benda: 'pl_sekop1', atas: true, hadap: 3, kL: [[-4, 3], [-5, 6], 'd'], kR: [[5, 3], [5, 6], 'd'] },
   pl_gali2:   { L: [[-3, 4], [4, 4]], R: [[11, 1], [12, -3]], benda: 'pl_sekop2', atas: true, hadap: 3, lean: -1, kL: [[-4, 3], [-5, 6], 'd'], kR: [[5, 3], [5, 6], 'd'] },
+  pl_peluk:   { L: [[-9, 6], [-5, 9]], R: [[9, 6], [5, 9]], benda: 'pl_hp_peluk', atas: true, hy: 1 },
+  pl_putih:   { L: [[-9, 6], [-4, 7]], R: [[9, 6], [4, 7]], benda: 'pl_amplop_putih', atas: true, hy: 1 },
+  pl_dorong0: { L: [[3, 5], [11, 3]], R: [[8, 5], [14, 4]], atas: true, hadap: 3, lean: 4, hx: 1, kL: [[-6, 3], [-9, 5], 'b'], kR: [[4, 2], [4, 6], 'd'] },
+  pl_dorong1: { L: [[3, 5], [11, 3]], R: [[8, 5], [14, 4]], atas: true, hadap: 3, lean: 4, hx: 1, kL: [[2, 3], [1, 6], 'd'], kR: [[-1, 3], [-6, 5], 'b'] },
+  pl_tarik:   { L: [[2, 6], [10, 7]], R: [[8, 7], [13, 8]], atas: true, hadap: 3, lean: -3, hx: 1, kL: [[-5, 3], [-7, 6], 'd'], kR: [[4, 2], [6, 6], 'd'] },
+  pl_ditarik: { L: [[-9, 5], [-10, 0]], R: [[9, 3], [14, -2]], telapakR: true, atas: true, hadap: 3, lean: 2 },
   pl_lap:     { L: [[-8, 6], [-1, 6]], R: [[9, 6], [3, 6]], benda: 'pl_lap', atas: true, hx: -1, hy: 1 },
 });
 const PL_HP = '#ffd23f', PL_HP_ARIF = '#9aa4b8';                 // HP baru Reza berbingkai kuning, HP lama Arif abu-abu
@@ -182,11 +188,14 @@ const plHPkecil = (T, x, y, isi = '#8fe0ff') => { T.rect(x, y, x + 6, y + 10, PL
 const plSekopPegang = (a, b, tanah) => ({ blk: (G, t) => { const [x0, y0] = t.J(a), [x1, y1] = t.J(b), n = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / n, uy = (y1 - y0) / n; slLapis(G, T => T.batang(x0, y0, x1, y1, 2, '#c08a50')); slLapis(G, T => T.batang(x0 - uy * 2, y0 + ux * 2, x0 + uy * 2, y0 - ux * 2, 2, '#8b5a2b'));
   slLapis(G, T => T.poly([[x1 - uy * 4, y1 + ux * 4], [x1 + uy * 4, y1 - ux * 4], [x1 + ux * 7 + uy * 3.4, y1 + uy * 7 - ux * 3.4], [x1 + ux * 10, y1 + uy * 10], [x1 + ux * 7 - uy * 3.4, y1 + uy * 7 + ux * 3.4]], '#b8c2d4')); if (tanah) { slLapis(G, T => T.ell(x1 + ux * 5, y1 + uy * 5 - 4, 6, 4, '#8a5a34')); G.rect(x1 + ux * 5 - 3, y1 + uy * 5 - 6, x1 + ux * 5 - 1, y1 + uy * 5 - 6, '#b07a4a'); } } });
 Object.assign(SL_PEGANG, {
+  pl_hp_peluk: { dpn: (G, a) => { const x = a.sx - 4, y = a.sy; slLapis(G, T => T.rect(x, y, x + 9, y + 13, '#d8ac34')); G.rect(x + 1, y + 2, x + 8, y + 11, '#7a78b0'); for (const l of [[3, 2, 5, 5], [5, 5, 2, 8], [5, 5, 8, 7], [2, 8, 4, 11], [5, 5, 7, 2]]) G.line(x + l[0], y + l[1], x + l[2], y + l[3], '#ffffff'); for (const x of [-6, 5]) { slLapis(G, T => T.rect(a.sx + x, a.sy + 6, a.sx + x + 2, a.sy + 8, a.S), { tepi: PL_K }); } } },
+  pl_amplop_putih: { dpn: (G, a) => { const x = a.sx - 7, y = a.sy + 2; slLapis(G, T => T.rect(x, y, x + 14, y + 9, '#fffdf6'), { tepi: PL_K }); G.line(x + 1, y + 1, x + 7, y + 5, '#a8987a'); G.line(x + 7, y + 5, x + 13, y + 1, '#a8987a'); for (const x of [-9, 7]) { slLapis(G, T => T.rect(a.sx + x, a.sy + 6, a.sx + x + 2, a.sy + 8, a.S), { tepi: PL_K }); } } },
+  pl_sekop_bahu: { blk: (G, a) => { const x0 = a.sx + 5, y0 = a.sy + 9, x1 = a.sx - 12, y1 = a.sy - 9; slLapis(G, T => T.batang(x0, y0, x1, y1, 2, '#c08a50')); slLapis(G, T => T.poly([[x1 + 2, y1 - 3], [x1 + 3, y1 + 2], [x1 - 3, y1 + 4], [x1 - 9, y1 - 1], [x1 - 9, y1 - 7], [x1 - 3, y1 - 7]], '#b8c2d4')); } },
   pl_sekop0: plSekopPegang([-5, 3], [13, 13]), pl_sekop1: plSekopPegang([-9, 12], [16, 4], true), pl_sekop2: plSekopPegang([-5, 11], [15, -7], true),
   pl_hp: { blk: (G, a) => slLapis(G, T => { T.poly([[a.sx - 2, a.sy + 1], [a.sx + 5, a.sy + 1], [a.sx + 6, a.sy + 9], [a.sx - 2, a.sy + 9]], '#2b2f4a'); }), dpn: (G, a, o) => { slLapis(G, T => T.rect(a.sx - 2, a.sy + 2, a.sx + 5, a.sy + 9, o.hp || PL_HP)); G.rect(a.sx - 1, a.sy + 2, a.sx + 4, a.sy + 2, '#c8f4ff'); G.rect(a.sx, a.sy + 4, a.sx + 1, a.sy + 5, PL_K); } },
   pl_hp_atas: { blk: (G, a) => { const [x, y] = a.J([12, -6]); slLapis(G, T => plHPkecil(T, Math.round(x) - 3, Math.round(y) - 11), { datar: true }); } },
   pl_kantong: { dpn: (G, a) => { for (const [s, c] of [[-1, '#ff9ab0'], [1, '#ffd23f']]) { const [x, y] = a.J([s * 12, 8]), X = Math.round(x); slLapis(G, T => { T.rect(X - 4, y + 2, X + 4, y + 11, c); T.rect(X - 4, y + 2, X + 4, y + 3, hdLite(c, 0.4)); }); G.rect(X - 2, y, X - 2, y + 2, PL_K); G.rect(X + 2, y, X + 2, y + 2, PL_K); G.rect(X - 1, y + 6, X + 1, y + 7, '#ffffff'); } } },
-  pl_celengan: { dpn: (G, a) => { const c = plCelengan({ isi: 1, muka: 'biasa', mini: true }), W = c[0].length, x0 = a.sx - Math.floor(W / 2) + 2, y0 = a.sy + 20 - c.length; c.forEach((r, y) => r.forEach((v, x) => { if (v) G.px(x0 + x, y0 + y, v); }));   // ayam utuh di depan dada, jari menahan dari dua sisi
+  pl_celengan: { dpn: (G, a, o) => { const c = plCelengan({ isi: 1, muka: 'biasa', mini: true, ekor: o && o.ekor }), W = c[0].length, x0 = a.sx - Math.floor(W / 2) + 2, y0 = a.sy + 20 - c.length; c.forEach((r, y) => r.forEach((v, x) => { if (v) G.px(x0 + x, y0 + y, v); }));   // ayam utuh di depan dada, jari menahan dari dua sisi
     for (const [x, y] of [[-8, 11], [10, 11]]) { slLapis(G, T => T.rect(a.sx + x - 1, a.sy + y - 1, a.sx + x + 2, a.sy + y + 2, a.S), { tepi: PL_K }); G.rect(a.sx + x, a.sy + y + 1, a.sx + x + 1, a.sy + y + 1, hdDark(a.S, 0.25)); } } },
   pl_kunci: { blk: (G, a) => { const [x, y] = a.J([12, -8]).map(Math.round); slLapis(G, T => { T.ell(x, y - 4, 3, 3, '#ffd23f'); T.rect(x + 3, y - 5, x + 12, y - 3, '#ffd23f'); T.rect(x + 8, y - 2, x + 9, y - 1, '#ffd23f'); T.rect(x + 11, y - 2, x + 12, y, '#ffd23f'); }); G.rect(x - 1, y - 5, x, y - 4, '#9a6a10'); slLapis(G, T => { T.poly([[x + 1, y - 13], [x + 6, y - 18], [x + 11, y - 13]], '#ff7a6b'); T.rect(x + 2, y - 13, x + 10, y - 8, '#fff3d8'); }); G.rect(x + 5, y - 11, x + 7, y - 8, '#1f8a80'); G.line(x + 2, y - 7, x + 1, y - 6, '#8a94a8'); } },
   pl_dompet: { blk: (G, a) => { slLapis(G, T => T.poly([[a.sx - 6, a.sy + 2], [a.sx, a.sy + 4], [a.sx + 6, a.sy + 2], [a.sx + 6, a.sy + 9], [a.sx, a.sy + 11], [a.sx - 6, a.sy + 9]], '#a8683a')); G.rect(a.sx - 4, a.sy + 2, a.sx + 4, a.sy + 3, '#fff3d8'); G.line(a.sx, a.sy + 4, a.sx, a.sy + 10, '#5a3a20'); G.line(a.sx - 5, a.sy + 4, a.sx - 1, a.sy + 5, '#3a2a20'); G.line(a.sx + 1, a.sy + 5, a.sx + 5, a.sy + 4, '#3a2a20'); } },
@@ -223,6 +232,7 @@ function plMukaRebah(px, ex, L, { ki, ka, mu }) {              // ki/ka = pusat 
   else if (ex === 'panik') { dua(o => { r(o, -1, -2, 1, -2, K); r(o, -2, -1, 2, 1, W); p(o, 0, 0, K); r(o, -1, 2, 1, 2, hdDark(S, 0.3)); }); alis(1, -5); r(mu, -1, 0, 1, 2, K); r(mu, 0, 1, 0, 1, RD); }
   else if (ex === 'malu') { lirik(); alis(1, -3); r(ki, -2, 3, 1, 3, M); p(ki, -1, 3, hdLite(M, 0.45)); r(ka, 0, 3, 1, 4, M); r(mu, -1, 1, 0, 1, K); r(mu, 1, 0, 2, 0, K); }
   else if (ex === 'lega') { dua(o => { p(o, -2, 0, K); p(o, 2, 0, K); r(o, -1, 1, 1, 1, K); }); alis(1, -3); pipi(); r(mu, -1, -1, 1, -1, K); r(mu, -1, 0, 1, 0, RD); r(mu, -1, 1, 1, 1, K); }
+  else if (ex === 'tidur') { dua(o => { p(o, -2, 0, K); p(o, 2, 0, K); r(o, -1, 1, 1, 1, K); }); alis(1, -3); r(mu, -1, 0, 1, 0, K); }
   else if (ex === 'nangis') { dua(o => { r(o, -1, -1, 1, -1, K); p(o, -2, 0, K); p(o, 2, 0, K); }); r(ki, -2, 1, -1, 5, SL_AIR); r(ki, -2, 1, -2, 5, '#c8f0ff'); r(ka, 0, 1, 1, 5, SL_AIR); r(ka, 0, 1, 0, 5, '#c8f0ff'); alis(1, -3); r(mu, -1, -1, 2, 2, K); r(mu, 0, 0, 1, 1, RD); }
   else if (ex === 'iri') { lirik(); alis(-1, -3); r(ki, -2, 3, -1, 3, M); r(mu, -1, 0, 2, 0, K); r(mu, 0, 1, 2, 1, '#a0405a'); }
   else { dua(o => { r(o, -2, 0, 2, 0, K); r(o, -1, 2, 1, 2, hdMix(S, '#5a4a9a', 0.4)); }); alis(1, -3); r(mu, -1, 0, 2, 0, K); r(mu, 0, 1, 1, 2, PK); tetes(10, -8); }
@@ -277,15 +287,22 @@ function plHPrebah(G, key, o, pts, layar) { slLapis(G, T => T.poly(pts, o.hp || 
 function plTelentang(key, ex, o = {}) {                         // telentang: kepala di bantal (kiri), bahu membulat, HP dipegang dua tangan tepat di atas muka
   const L = SL_LOOK[key], G = slG(98, 60), S = L.S, by = 54, PJ = L.panjang, hx = 19, hy = by - 15, kaki = plKakiRebah(G, L), kj = L.badan || L.T;
   if (o.bantal !== false) slLapis(G, T => T.poly([[2, by - 7], [6, by - 10], [26, by - 9], [36, by - 6], [42, by - 2], [41, by], [5, by], [2, by - 3]], o.malam ? '#a4abc8' : '#f7fbff'), { tepi: o.malam ? '#4a5280' : '#8a94b8' });
-  kaki([[62, by - 4], [73, by - 3], [84, by - 3]], true, 'atas');
+  if (!o.ringkuk) kaki([[62, by - 4], [73, by - 3], [84, by - 3]], true, 'atas');
   slLapis(G, T => T.ell(61, by - 5, 6, 5, L.B));
-  const lengan = (d, x) => { const f = c => d ? hdDark(c, 0.2) : c; slLapis(G, T => { if (!d) T.ell(35, by - 9, 4.6, 4.6, f(L.T)); T.batang(35 + x, by - 10, 38 + x, by - 22, 5, f(L.T)); T.batang(38 + x, by - 22, 31 + x, by - 34, 4, f(PJ ? L.T : S)); }); }; lengan(true, 4);
+  const lengan = (d, x) => { const f = c => d ? hdDark(c, 0.2) : c; slLapis(G, T => { if (!d) T.ell(35, by - 9, 4.6, 4.6, f(L.T)); T.batang(35 + x, by - 10, 38 + x, by - 22, 5, f(L.T)); T.batang(38 + x, by - 22, 31 + x, by - 34, 4, f(PJ ? L.T : S)); }); }; if (!o.tidur) lengan(true, 4);
   slLapis(G, T => T.poly([[22, by - 11], [27, by - 15], [33, by - 13], [33, by - 5], [26, by - 4]], hdDark(S, 0.18)));                 // leher pendek, menekuk dari bantal ke bahu
   const di = plBadanRebah(G, L, [[29, by - 7], [30, by - 11], [33, by - 14], [38, by - 15], [48, by - 14], [60, by - 11], [62, by - 5], [60, by], [41, by], [36, by - 1], [32, by - 3], [30, by - 5]], by, 58);
   for (let y = by - 9; y <= by; y++) for (let x = 27; x < 44; x++) if ([kj, hdDark(kj, 0.16)].includes(G.g[y][x]) || di.badan(x, y)) { if (G.g[y][x] !== PL_K) G.px(x, y, hdDark(kj, 0.5)); break; }                // tepi bahu membulat di atas bantal
   if (L.badan) { for (let x = 30; x < 58; x++) { for (const y of [by - 14, by - 13, by - 12, by - 11]) di(x, y, '#ffffff'); di(x, by - 10, hdDark(L.badan, 0.4)); } for (let y = by - 13; y <= by; y++) { di(56, y, L.rajut); di(57, y, '#fff3d8'); di(58, y, L.rajut); di(59, y, L.rajut); } for (let y = by - 11; y <= by - 3; y++) { di(30, y, L.rajut); di(31, y, L.rajut); } if (L.tambal) for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) di(47 + x, by - 7 + y, '#7fa8c8'); }
   else { for (let y = by - 14; y <= by; y++) { di(55, y, '#4a2c1c'); di(56, y, '#4a2c1c'); } slLapis(G, T => T.rect(51, by - 15, 57, by - 10, '#7a4a2a'), { tepi: '#4a2c1c' }); G.rect(52, by - 13, 56, by - 13, '#ffd23f'); if (L.atas === 'kemeja') for (let x = 33; x < 55; x += 3) for (let y = by - 14; y <= by; y++) if ((G.g[y] || [])[x] === L.T) G.px(x, y, hdDark(L.T, 0.13)); }
   plKepalaMiring(G, key, ex, hx, hy, 'tidur');
+  if (o.tidur) {                                                // tanpa HP: tangan di perut; ringkuk = lutut ditarik ke perut, kedua lengan memeluk badan
+    if (o.ringkuk) { kaki([[61, by - 5], [46, by - 15], [66, by - 4]], true, 'datar'); kaki([[61, by - 5], [43, by - 9], [64, by - 2]], false, 'datar'); }
+    else kaki([[62, by - 5], [73, by - 4], [83, by - 3]], false, 'atas');
+    const T1 = f => hdDark(L.T, f), A = o.ringkuk ? [35, by - 8, 40, by - 3, 33, by - 5] : [35, by - 9, 43, by - 5, 50, by - 13];
+    slLapis(G, T => { T.ell(35, by - 9, 4.6, 4.6, T1(0)); T.batang(A[0], A[1], A[2], A[3], 5, T1(0)); T.batang(A[2], A[3], A[4], A[5], 4, PJ ? T1(0) : S); }); slLapis(G, T => T.rect(A[4] - 2, A[5] - 2, A[4] + 2, A[5] + 1, S));
+    return plTepiRebah(G.g, by);
+  }
   kaki([[62, by - 6], [71, by - 18], [79, by - 3]], false, 'datar');
   lengan(false, 0);
   plHPrebah(G, key, o, [[13, by - 40], [30, by - 38], [29, by - 33], [12, by - 35]], [13, by - 35, 28, by - 33]);
@@ -330,7 +347,7 @@ function plWajah(key, ex) {
 //  pl_tombol_<imut|sedang|lemari|raksasa>_<ramah|merayu|menagih|kempis|pencet>
 // ============================================================
 const PL_TOMBOL = { imut: { W: 40, H: 36, rx: 13, c: '#ff8494' }, sedang: { W: 74, H: 64, rx: 24, c: '#ff6b7f' }, lemari: { W: 140, H: 142, rx: 48, c: '#f5506a', badan: 40 }, raksasa: { W: 316, H: 176, rx: 134, ry: 100, c: '#e23a5c' }, tegak: { W: 316, H: 200, rx: 134, ry: 100, c: '#e23a5c', tegak: true } };   // tegak = raksasa untuk 9:16: tulisan dua baris di tengah, selalu utuh
-const PL_MOOD = ['ramah', 'merayu', 'menagih', 'kempis', 'pencet'];
+const PL_MOOD = ['ramah', 'merayu', 'menagih', 'kempis', 'pencet'], PL_MOOD2 = ['tidur', 'menoleh', 'menunduk'];   // PL_MOOD2: tidur pulas | pura-pura melihat ke arah lain | menunduk sambil menyembunyikan struk
 const plHati = (P, x, y, r, c) => { P.ell(x - r * 0.55, y, Math.round(r * 0.6), Math.round(r * 0.6), c); P.ell(x + r * 0.55, y, Math.round(r * 0.6), Math.round(r * 0.6), c); for (let i = 0; i <= r * 1.3; i++) { const h = Math.round(r * 1.12 * (1 - i / (r * 1.35))); P.rect(Math.round(x - h), Math.round(y + i), h * 2 + 1, 1, c); } P.rect(Math.round(x - r * 0.7), Math.round(y - r * 0.3), Math.max(1, Math.round(r * 0.35)), Math.max(1, Math.round(r * 0.35)), '#ffffff'); };
 function plTombol(uk, mood) {
   const O = PL_TOMBOL[uk], P = hdPainter(O.W, O.H), K = PL_K, cx = Math.floor(O.W / 2), s = O.rx / 24, S = v => Math.max(1, Math.round(v * s)), rk = uk === 'raksasa' || uk === 'tegak', im = uk === 'imut', f = rk ? 4.3 : s, u2 = rk ? 2.6 : s, U = v => Math.max(1, Math.round(v * u2));       // f = skala muka
@@ -338,6 +355,7 @@ function plTombol(uk, mood) {
   const dasarH = O.tegak ? 58 : rk ? 34 : S(13), badan = O.badan || 0, yd = O.H - 2 - dasarH - badan - (badan ? 8 : 0), rx = O.rx, ryN = O.ry || Math.round(rx * 0.9), ry = Math.round(ryN * (kem ? 0.62 : pen ? 0.66 : 1)), cy = yd + S(1) - Math.round(ry * (kem ? 0.28 : 0.32)) + (pen ? S(3) : 0);
   // kaki & badan lemari
   if (badan) { for (const q of [-1, 1]) { P.rect(cx + q * 24 - 9, O.H - 12, 18, 10, '#5a2448'); P.rect(cx + q * 24 - 9, O.H - 12, 18, 2, '#8a4a70'); } P.rect(cx - rx + 2, yd + dasarH - 4, rx * 2 - 4, badan + 6, '#6a2c54'); P.rect(cx - rx + 2, yd + dasarH - 4, 4, badan + 6, '#8f4a78'); P.rect(cx + rx - 8, yd + dasarH - 4, 6, badan + 6, '#4a1c3c'); P.rect(cx - 38, yd + dasarH + 2, 76, badan - 6, '#fff3d8'); P.rect(cx - 38, yd + dasarH + 2, 76, 2, '#ffffff'); P.rect(cx - 38, yd + dasarH + badan - 6, 76, 2, '#d8bf94'); bpTulis(P, 'BAYAR', cx, yd + dasarH + 6, '#c81e44', 2); bpTulis(P, 'NANTI', cx, yd + dasarH + 20, '#c81e44', 2); }
+  if (mood === 'menunduk') { const X = cx + rx - S(9), Y = cy - S(7); P.rect(X, Y, S(17), S(24), '#fffdf2'); P.rect(X + S(9), Y + S(2), S(7), S(2), '#e43b44'); for (let i = 0; i < 4; i++) P.rect(X + S(9), Y + S(6) + i * S(4), S(6) - (i % 2) * S(2), S(1), '#8a94a8'); }   // struk disembunyikan di belakang badan
   // alas tombol: cincin plum + pelat krem
   const lb = rx + S(3), al = (y0, h, lebar, c) => { for (let y = 0; y < h; y++) { const g = Math.min(S(3), Math.min(y, h - 1 - y)) - S(3); P.rect(cx - lebar - g * 0 - (g < 0 ? g : 0) * -1 * 0 + (g < 0 ? -g : 0), y0 + y, lebar * 2 - (g < 0 ? -g : 0) * 2 + 1, 1, y < S(1.5) ? hdLite(c, 0.25) : y > h - S(3) ? hdDark(c, 0.3) : c); } };
   al(yd, dasarH, Math.min(lb, cx - 2), '#6a2c54');
@@ -356,13 +374,17 @@ function plTombol(uk, mood) {
   if (mood === 'menagih') { dua(q => { e(q * d, -F(1), F(4), F(3.4), K); e(q * d, -F(1), F(3.1), F(2.5), '#ffffff'); e(q * (d - F(1)), -F(0.4), F(1.3), F(1.5), K); for (let i = 0; i <= F(10); i++) { const x = q * (F(4) + i); r(x, -F(5) - Math.round(i * 0.5) + (rk ? 0 : 0), 1, F(3), hdMix(C, '#8a1030', 0.25)); r(x, -F(4) - Math.round(i * 0.5) + F(1), 1, F(1.8), K); } }); r(-F(7), F(5), F(14), F(6), K); r(-F(6), F(6), F(12), F(4), '#ffffff'); for (const x of [-3, 0, 3]) r(F(Math.abs(x)) * Math.sign(x), F(6), Math.max(1, F(0.5)), F(4), K); r(-F(6), F(7.6), F(12), Math.max(1, F(0.5)), K); }
   if (kem) { dua(q => { e(q * d, 0, F(3.4), F(2.6), K); e(q * d, F(0.4), F(2.5), F(1.7), '#ffffff'); r(q * d - F(3.4), -F(3), F(6.8), F(2.6), hdDark(C, 0.12)); r(q * d - F(1), F(0.2), F(1.6), F(1.4), K); l(q * F(5), -F(5), q * F(12), -F(3), K, F(1)); }); for (let i = 0; i <= F(8); i++) r(-F(4) + i, F(6) - Math.round(Math.sin(i / F(8) * 3.14) * F(1.6)), 1, F(1.1), K); e(F(13), F(2), F(1), F(1.6), SL_AIR); }
   if (pen) { dua(q => { l(q * F(12), -F(4), q * F(6), -F(1), K, F(1.2)); l(q * F(6), -F(1), q * F(12), F(1.6), K, F(1.2)); }); senyum(F(4), F(3.4), F(2)); pipi(); }
+  if (mood === 'tidur') { dua(q => { for (let i = -F(4); i <= F(4); i++) r(q * d + i, Math.round(Math.cos(i / F(4) * 1.4) * F(2.4)), 1, F(1.2), K); }); pipi(); e(0, F(6), F(2), F(1.6), K); e(0, F(6.4), F(1), F(0.7), '#ff9aa8'); }
+  if (mood === 'menoleh') { const x0 = F(8); for (const [x, w] of [[x0 - F(6), 3.2], [x0 + F(7), 2.6]]) { e(x, -F(2), F(w), F(3.6), K); e(x, -F(2), F(w - 0.9), F(2.7), '#ffffff'); e(x + F(1), -F(2.6), F(1.1), F(1.6), K); r(x - F(3), -F(9), F(6), F(1.2), K); } e(x0 + F(3), F(5), F(1.8), F(1.8), K); e(x0 + F(3), F(5), F(0.8), F(0.8), '#7d2038'); e(x0 - F(9), F(4), F(2.6), F(1.6), hdMix(C, '#ffd0c0', 0.5)); }
+  if (mood === 'menunduk') { dua(q => { r(q * d - F(3.4), 0, F(6.8), F(1.3), K); e(q * d, F(2), F(2.6), F(1.6), '#ffffff'); e(q * d, F(2.8), F(1.3), F(1.2), K); r(q * d - F(3.4), -F(0.6), F(6.8), F(1.6), K); l(q * F(5), -F(6), q * F(12), -F(4), K, F(1.2)); }); r(-F(3), F(7), F(6), F(1.1), K); r(F(2.4), F(6.2), F(1.4), F(1.1), K); pipi(); }
   // tangan
   const lengan = (q, x, y, telunjuk) => { const X0 = cx + q * Math.min(rx - S(3), cx - S(8)), Y0 = yd - S(2), X = Math.round(cx + x), Y = Math.round(y), R = rk ? 16 : S(im ? 4.4 : 4.6); P.line(X0, Y0, X, Y, '#5a2448', rk ? 7 : S(2)); P.ell(X, Y, R, R, hdDark('#fff3d8', 0.22)); P.ell(X, Y - 1, R, R - 1, '#fff3d8'); if (!im) for (const u of [-0.5, 0.1]) P.line(X + R * u, Y - R * 0.7, X + R * u, Y - R * 0.1, '#c9a878', Math.max(1, Math.round(s * 0.7))); };
   const ux = cx - (rk ? 18 : S(6));
   if (mood === 'ramah') { lengan(-1, -ux, yd - S(2)); lengan(1, ux, rk ? 22 : cy - ry * 0.55); }
   if (mood === 'merayu') { lengan(-1, -ux, yd); lengan(1, ux, rk ? 46 : cy - ry * 0.1); if (!im) for (const [x, y, z] of rk ? [[-126, 20, 12], [118, 12, 10], [-104, 44, 7]] : [[-rx + S(1), S(8), S(4)], [rx - S(1), S(5), S(3.4)], [-rx - S(3), S(17), S(2.4)]]) plHati(P, cx + x, y, z, '#ffd23f'); else { plHati(P, 6, 6, 4, '#ffd23f'); } }
   if (mood === 'menagih') { lengan(-1, -ux, yd + S(1)); const X = cx + ux - (rk ? 8 : im ? 2 : S(4)), w = rk ? 40 : im ? 9 : S(11), h = rk ? 58 : im ? 14 : S(20), y = rk ? 4 : Math.max(2, Math.round(cy - ry * 0.9)); const q0 = Math.round(X - w / 2); P.rect(q0, y, w, h, '#fffdf2'); for (let i = 0; i < w; i += U(2)) P.rect(q0 + i, y + h, Math.max(1, U(1)), U(1), '#fffdf2'); P.rect(q0 + U(1.5), y + U(2), w - U(3), U(2), '#e43b44'); for (let i = 0; i < 4; i++) P.rect(q0 + U(1.5), y + U(6) + i * U(im ? 2.6 : 3), Math.round((w - U(3)) * [1, 0.7, 0.9, 0.5][i]), Math.max(1, U(0.8)), '#8a94a8'); lengan(1, ux - (rk ? 2 : 0), y + h + (rk ? 8 : -S(2))); }
-  if (kem) { lengan(-1, -ux + S(1), yd + dasarH - S(3)); lengan(1, ux - S(1), yd + dasarH - S(3)); }
+  if (kem || mood === 'tidur' || mood === 'menoleh') { lengan(-1, -ux + S(1), yd + dasarH - S(3)); lengan(1, ux - S(1), yd + dasarH - S(3)); }
+  if (mood === 'menunduk') { lengan(-1, -ux + S(1), yd + dasarH - S(3)); lengan(1, Math.min(rx + S(3), cx - S(6)), cy + S(9)); }
   if (pen) { lengan(-1, -ux, yd - S(5)); lengan(1, ux, yd - S(5)); const t = cy - ry; for (const [a, b] of [[-0.6, -0.5], [0, -0.62], [0.6, -0.5]]) if (t > S(6)) P.line(cx + a * rx, t - U(3) + Math.abs(a) * S(9), cx + a * rx * 1.2, t - U(8) + Math.abs(a) * S(9), '#ffd23f', U(1.4)); }
   P.outline(K); return P;
 }
@@ -374,7 +396,7 @@ function plCelengan(o = {}) {
   const isi = o.isi || 0, mini = o.mini, z = mini ? 0.62 : 1, W = mini ? 32 : 52, H = mini ? 32 : 54, G = slG(W, H), C = '#cf7344', K = PL_K, w = [15, 16.5, 18, 20][isi] * z, h = [12, 13, 14.5, 16][isi] * z, cx = Math.floor(W / 2) - (mini ? 0 : 1), by = H - Math.round(5 * z) - 1, cy = by - h + 1, V = v => v * z;
   const E = (x, y, a, b, c, oo) => slLapis(G, T => T.ell(Math.round(x), Math.round(y), a, b, c), oo), po = (pts, c) => slLapis(G, T => T.poly(pts, c));
   for (const s of [-1, 1]) slLapis(G, T => { T.rect(Math.round(cx + s * V(6)) - 1, by - 1, Math.round(cx + s * V(6)) + (mini ? 0 : 1), by + V(3), '#e8a83a'); T.rect(Math.round(cx + s * V(6)) - (mini ? 1 : 3), Math.round(by + V(3)), Math.round(cx + s * V(6)) + (mini ? 1 : 3), Math.round(by + V(4)), '#e8a83a'); });
-  po([[cx - w + V(5), cy - V(1)], [cx - w - V(2), cy - h * 0.8], [cx - w - V(6), cy - h * 1.05], [cx - w - V(5), cy - V(2)], [cx - w - V(2), cy + V(6)]], '#1f8a80');                 // ekor dicat teal
+  po([[cx - w + V(5), cy - V(1)], [cx - w - V(2), cy - h * 0.8], [cx - w - V(6), cy - h * 1.05], [cx - w - V(5), cy - V(2)], [cx - w - V(2), cy + V(6)]], o.ekor || '#1f8a80');                 // ekor dicat teal
   if (isi && !mini) for (let i = 0; i < isi + 1; i++) { const x = cx - V(5) + i * V(3.4) - (isi > 2 ? 2 : 0), y = cy - h - [1, 3, 2, 4][i % 4] + 1; slLapis(G, T => T.ell(Math.round(x), Math.round(y), 3, 4, '#ffd23f')); G.rect(Math.round(x), Math.round(y) - 1, Math.round(x), Math.round(y) + 1, '#b8801a'); }
   slLapis(G, T => T.ell(cx, Math.round(cy), w, h, C)); const isi1 = (x, y) => (G.g[Math.round(y)] || [])[Math.round(x)];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (G.g[y][x] === C) { const a = (x - cx) / w, b = (y - cy) / h; if (a + b > 0.85) G.g[y][x] = hdDark(C, 0.16); else if (a + b < -0.72) G.g[y][x] = hdLite(C, 0.2); }
@@ -382,11 +404,12 @@ function plCelengan(o = {}) {
   // kepala menempel di kanan atas, menghadap penonton
   const hx = Math.round(cx + w * 0.62), hy = Math.round(cy - h * 0.62), R = V(8.5);
   slLapis(G, T => { for (const [a, b, q] of [[-4.6, -9.4, 2], [0, -11.4, 2.4], [4.6, -9.4, 2]]) T.ell(hx + V(a), hy + V(b), Math.max(1, V(q)), Math.max(1, V(q)), '#e43b52'); }); E(hx, hy, R, R, hdLite(C, 0.1));
-  slLapis(G, T => { T.poly([[hx - V(3), hy + V(1)], [hx + V(3), hy + V(1)], [hx, hy + V(5)]], '#ffc23a'); }); slLapis(G, T => T.ell(hx, Math.round(hy + V(6.4)), Math.max(1, V(1.6)), Math.max(1, V(2)), '#e43b52'), { garis: false });
+  if (o.muka !== 'belakang') slLapis(G, T => { T.poly([[hx - V(3), hy + V(1)], [hx + V(3), hy + V(1)], [hx, hy + V(5)]], '#ffc23a'); }); if (o.muka !== 'belakang') slLapis(G, T => T.ell(hx, Math.round(hy + V(6.4)), Math.max(1, V(1.6)), Math.max(1, V(2)), '#e43b52'), { garis: false });
   // sayap + bunga cat
   const sx = Math.round(cx - w * 0.34), sy = Math.round(cy + h * 0.12); slLapis(G, T => T.poly([[sx - V(8), sy - V(3)], [sx, sy - V(6)], [sx + V(7), sy - V(2)], [sx + V(4), sy + V(5)], [sx - V(3), sy + V(6.4)], [sx - V(8), sy + V(3)]], '#b85c34'));
   if (!mini) { for (const q of [-4, 0, 4]) G.line(sx + q - 1, sy + 2, sx + q, sy + 4, '#fff3d8', 1); G.line(sx - 6, sy - 3, sx - 2, sy - 1, K); G.line(sx - 2, sy - 1, sx - 4, sy + 1, K); G.line(sx - 4, sy + 1, sx + 1, sy + 3, K); const fx = Math.round(cx + w * 0.42), fy = Math.round(cy + h * 0.56); for (const [a, b] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) G.rect(fx + a, fy + b, fx + a + 1, fy + b + 1, '#fff3d8'); G.rect(fx, fy, fx + 1, fy + 1, '#ffd23f'); }
   else G.line(sx - 3, sy - 2, sx, sy + 1, K);
+  if (o.muka === 'belakang') { for (const x of [-3, 1]) { G.line(hx + x, hy - 2, hx + x + 1, hy + 1, hdDark(C, 0.2)); G.px(hx + x + 2, hy, hdDark(C, 0.2)); } return bpTepi(G.g); }
   const m = o.muka || 'biasa', p = (x, y, c) => G.px(hx + x, hy + y, c), r = (a, b, c, d, v) => G.rect(hx + a, hy + b, hx + c, hy + d, v);
   if (mini) { for (const s of [-1, 1]) { r(s * 3 - (s > 0 ? 1 : 0), -2, s * 3 + (s > 0 ? 0 : 1), 0, K); } return bpTepi(G.g); }
   if (m === 'curiga') { for (const s of [-1, 1]) { const a = s * 4; r(a - 2, -4, a + 2, -3, hdDark(C, 0.14)); r(a - 2, -2, a + 2, -2, K); r(a - 2, -1, a + 2, 1, '#ffffff'); r(a - 2, -1, a - 1, 1, K); } G.line(hx - 6, hy - 6, hx - 2, hy - 5, K, 1); G.line(hx + 2, hy - 7, hx + 6, hy - 8, K, 1); }
@@ -667,6 +690,148 @@ const PL_LATAR = { rumah_ibu: P => plRumahIbu(P), rumah_ibu_malam: P => plRumahI
 for (const [n, s] of [['reza', 'd'], ['arif', 'a']]) for (const [m, v] of [['b1', 1], ['b6', 6], ['t5', 't5']]) { PL_LATAR[`kamar_${n}_${m}`] = P => plKamar(P, s, v); PL_LATAR[`kamar_${n}_${m}_malam`] = P => plKamar(P, s, v, true); }
 
 // ============================================================
+//  ASET TAMBAHAN NASKAH (layar HP besar, selimut, struk panjang, berkas bank, panggung konser)
+// ============================================================
+const plTulis = (P, t, x, y, c, k = 1, b) => { BP_HURUF['%'] = ['#..#', '...#', '.##.', '#...', '#..#']; try { slTeks(P, t, x, y, c, k, b); } finally { delete BP_HURUF['%']; } };
+const plTempel = (P, g, x0, y0, k = 1, klip) => g.forEach((r, y) => r.forEach((v, x) => { if (v) for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) { const X = x0 + x * k + i, Y = y0 + y * k + j; if (!klip || (X >= klip[0] && X < klip[2] && Y >= klip[1] && Y < klip[3])) P.px(X, Y, v); } }));
+const plLubangi = (P, f) => P.g.forEach((r, y) => r.forEach((v, x) => { r[x] = f(v, x, y); }));
+Object.defineProperty(SL_LOOK, 'pl_penyanyi', { enumerable: false, value: { pl: true, umur: 'dewasa', S: '#f0b890', H: '#3a5ac8', rambut: 'belah', helai: '#8ab0ff', atas: 'kaos', T: '#ffffff', bawah: 'celana', B: '#2a2a40', alas: 'sepatu', panjang: true } });   // penyanyi rekaan di foto konser
+const plSorot = (P, x0, y0, W, H, l) => { for (const [x, m, c] of l) for (let y = 0; y < H; y++) { const w = 2 + y * 0.2, X = x + y * m; for (let i = -w; i <= w; i++) { const a = Math.round(X + i); if (a >= 0 && a < W) P.px(x0 + a, y0 + y, hdMix(P.get(x0 + a, y0 + y) || '#241a50', c, 0.34 * (1 - y / H * 0.6))); } } };
+const plMik = (P, x, y, k = 1) => { P.line(x, y, x + 9 * k, y + 16 * k, '#2b2f4a', 4 * k); P.ell(x, y, 5 * k, 5 * k, '#aab4c6'); P.ell(x - k, y - k, 2 * k, 2 * k, '#ffffff'); P.line(x - 3 * k, y + 2 * k, x + 4 * k, y - 2 * k, '#5a6478', k); };
+// layar HP besar 100x170; bingkai: kuning (HP Reza) | abu (HP lama Arif) | biru (HP bekas Arif). Ruang isi 88x144 di (6, 12)
+const PL_BINGKAI = { kuning: PL_HP, abu: PL_HP_ARIF, biru: '#5f86a8' }, PL_ISI = [6, 12, 94, 156];
+function plLayar(P, bingkai, isi, retak) {
+  const B = PL_BINGKAI[bingkai]; P.rect(3, 0, 94, 170, B); P.rect(0, 3, 100, 164, B); P.rect(1, 1, 98, 168, B); P.rect(0, 5, 2, 160, hdLite(B, 0.45)); P.rect(98, 5, 2, 160, hdDark(B, 0.25)); P.rect(4, 6, 92, 156, '#171a30');
+  isi(P); P.ell(50, 9, 2, 1, '#4a5070'); P.rect(40, 159, 20, 1, '#8a94b0');
+  if (retak) for (const l of [[94, 22, 80, 34], [80, 34, 84, 50], [80, 34, 64, 30], [84, 50, 94, 58], [84, 50, 74, 60], [6, 140, 18, 132], [18, 132, 24, 142], [18, 132, 14, 120]].slice(0, retak > 1 ? 8 : 3)) P.line(...l, retak > 1 || P.get(12, 140) === '#f4f1fa' ? '#5a6080' : '#e8f0fa');
+}
+const plStatus = (P, t, c = '#ffffff') => { P.rect(6, 12, 88, 13, 'rgba(10,12,40,0.45)'); plTulis(P, t, 50, 16, c); };
+function plFotoBening(P) {                                      // foto Reza: penyanyi sangat dekat dan tajam sampai keringatnya terlihat
+  for (let y = 12; y < 156; y++) P.rect(6, y, 88, 1, hdMix('#2a1a68', '#c03a8a', (y - 12) / 144)); plSorot(P, 6, 12, 88, 144, [[14, 0.25, '#ffe07a'], [74, -0.3, '#6fe0ff']]);
+  for (const [x, y] of [[14, 32], [84, 38], [22, 52], [78, 60], [88, 78], [12, 74]]) { P.rect(x - 2, y, 5, 1, '#ffffff'); P.rect(x, y - 2, 1, 5, '#ffffff'); }
+  plTempel(P, slWajah('pl_penyanyi', 'senang'), 6, 34, 2, PL_ISI); plMik(P, 38, 122, 2);
+  for (const [x, y] of [[24, 72], [72, 66], [78, 88], [20, 94]]) { P.rect(x, y - 3, 2, 3, SL_AIR); P.ell(x + 1, y + 1, 2, 2, SL_AIR); P.rect(x, y, 1, 2, '#ffffff'); }
+  P.rect(6, 143, 88, 13, '#ffffff'); plHati(P, 15, 148, 4, '#ff4f6f'); plTulis(P, 'KONSER!', 56, 147, '#4a1f6a');
+}
+function plFotoJemuran(P) {                                     // foto Arif: buram kotak-kotak, penyanyinya seperti baju di tali jemuran
+  const Q = hdPainter(44, 72); for (let y = 0; y < 72; y++) Q.rect(0, y, 44, 1, hdMix('#3a2a5a', '#7a4a78', y / 72)); plSorot(Q, 0, 0, 44, 72, [[8, 0.25, '#ffe07a'], [36, -0.3, '#6fe0ff']]);
+  for (let x = 0; x < 44; x++) Q.rect(x, 18 + Math.round(Math.sin(x / 43 * 3.14) * 4), 1, 1, '#e8dcc8');
+  const baju = (x, y, c, w) => { Q.rect(x - w, y, w * 2 + 1, 17, c); Q.rect(x - w - 3, y + 1, 3, 7, c); Q.rect(x + w + 1, y + 1, 3, 7, c); Q.rect(x + w - 1, y, 2, 17, hdDark(c, 0.18)); Q.rect(x - 1, y, 3, 2, hdDark(c, 0.35)); for (const q of [-w, w]) Q.rect(x + q, y - 2, 1, 3, '#ffd23f'); };
+  baju(9, 21, '#7cc4b8', 3); baju(35, 21, '#d8b070', 3); baju(22, 23, '#f4f0ff', 5); Q.rect(18, 41, 3, 9, '#4a4a70'); Q.rect(24, 41, 3, 9, '#4a4a70'); Q.rect(30, 30, 1, 25, '#2b2f4a'); Q.ell(30, 29, 1, 1, '#c8d0e0');
+  for (let x = 0; x < 44; x += 5) { Q.ell(x + 1, 62 + (x % 3), 2, 3, '#1f1838'); Q.rect(x, 64, 5, 8, '#1f1838'); }
+  for (let y = 0; y < 72; y += 2) for (let x = 0; x < 44; x += 2) { const c = hdMix(Q.g[y][x], Q.g[Math.min(71, y + 1)][Math.min(43, x + 1)], 0.5), d = hdMix(c, '#8a7a98', 0.16 + ((x * 7 + y * 5) % 9) / 90); P.rect(6 + x * 2, 12 + y * 2, 4, 4, d); }
+  P.rect(6, 143, 88, 13, '#e4e0ec'); plTulis(P, 'KONSER?', 50, 147, '#5a5470');
+}
+function plKontak(P, tahap) {                                   // daftar kontak: 0 semua, 1 yang lain memudar, 2 tinggal IBU
+  P.rect(6, 12, 88, 144, '#f4f1fa'); P.rect(6, 12, 88, 17, '#4a4a78'); plTulis(P, 'KONTAK', 50, 18, '#ffffff');
+  if (tahap === 2) { P.ell(50, 74, 21, 21, '#ffe3a8'); P.ell(50, 74, 18, 18, '#f5b83c'); P.ell(50, 76, 11, 11, '#efb98c'); P.rect(44, 74, 3, 3, PL_K); P.rect(54, 74, 3, 3, PL_K); P.rect(47, 81, 7, 1, PL_K); P.px(46, 80, PL_K); P.px(54, 80, PL_K); P.ell(43, 79, 2, 1, '#f08a7a'); P.ell(58, 79, 2, 1, '#f08a7a'); plTulis(P, 'IBU', 50.5, 103, '#5a2c54', 3); P.ell(50, 137, 9, 9, '#2fb070'); P.line(46, 133, 53, 140, '#ffffff', 2); P.rect(45, 132, 4, 3, '#ffffff'); P.rect(52, 139, 4, 3, '#ffffff'); return; }
+  [['BOS', '#5f8fc8'], ['BU KOS', '#e88a3a'], ['GRUP KONSER', '#9a6ac0'], ['MANTAN', '#ff9ab0'], ['IBU', '#f5b83c']].forEach(([t, c], i) => { const y = 33 + i * 24, pudar = tahap === 1 && t !== 'IBU', w = (a, k) => pudar ? hdMix(a, '#f4f1fa', k) : a; if (t === 'IBU' && tahap) P.rect(6, y - 2, 88, 24, '#fff3c8'); P.ell(18, y + 9, 7, 7, w(c, 0.72)); P.ell(18, y + 7, 3, 3, w('#fff3e0', 0.5)); P.rect(14, y + 11, 9, 3, w('#fff3e0', 0.5)); bpTulisKiri(P, t, 30, y + 7, w('#3a3458', 0.7)); P.rect(28, y + 21, 62, 1, '#dcd6ea'); if (pudar) P.line(10, y + 16, 25, y + 2, '#e07a88', 1); });
+}
+const bpTulisKiri = (P, t, x, y, c, k = 1) => plTulis(P, t, x + Math.floor(bpLebar(t, k) / 2) + 0.5, y, c, k);
+const PL_SELIMUT = ['#ff9ab0', '#ffc4d0', '#e0708a'];            // sama dengan selimut kasur Reza
+function plSelimut(P, o = {}) {                                 // gundukan: Reza bersembunyi, dua sepatu hijau keluar. intip = sepasang mata di celah; f = getaran
+  const f = o.f || 0, by = 45; if (!o.tanpaKaki) for (const [x, y] of [[99, by - 9], [106, by - 1]]) { P.rect(x - 14, y - 5, 16, 6, '#5f8fc8'); P.rect(x - 14, y - 5, 16, 1, '#8fb4e4'); P.rect(x, y - 12, 7, 13, '#c8f03a'); P.rect(x + 1, y - 13, 5, 1, '#c8f03a'); P.rect(x + 7, y - 13, 2, 14, '#ffffff'); P.rect(x + 1, y - 7, 5, 2, '#ff5f73'); }
+  const kubah = (x, c, r, h) => Math.abs(x - c) < r ? h * (1 - Math.abs((x - c) / r) ** 2.4) : 0, atas = x => by - Math.max(kubah(x, 28, 24, 37), kubah(x, 60, 32, 27), kubah(x, 82, 12, 15), 3) + (Math.floor(x / 5) + f) % 2;
+  for (let x = 4; x < 93; x++) { const y0 = Math.round(atas(x)), g = Math.floor((x + Math.sin(x / 9) * 3) / 9) % 2; for (let y = y0; y <= by; y++) { const t = (y - y0) / Math.max(1, by - y0); P.px(x, y, y - y0 < 2 ? '#ffe4ea' : t > 0.82 ? PL_SELIMUT[2] : g ? PL_SELIMUT[1] : PL_SELIMUT[0]); } }
+  for (const [a, b, c, d] of [[46, 22, 49, 40], [72, 26, 70, 40], [14, 26, 11, 40]]) P.line(a, b, c, d, PL_SELIMUT[2]);
+  if (o.intip) { P.ell(28, 27, 12, 6, PL_K); for (const x of [23, 33]) { P.ell(x, 27, 3, 3, '#ffffff'); P.rect(x, 27, 2, 2, PL_K); } }
+}
+function plTombolKasur(f) {                                      // Tombol memenuhi kasur: bertopi tidur, berselimut, dua tangan memegang tepi selimut
+  const P = hdPainter(140, 122), T = plTombol('lemari', 'tidur'), n = f ? 1 : 0; P.rect(6, 58, 128, 34, '#dfe6f4'); P.rect(3, 62, 134, 26, '#dfe6f4'); P.rect(6, 58, 128, 5, '#ffffff');
+  T.g.forEach((r, y) => { if (y > 74) return; r.forEach((v, x) => { if (v && x > 18 && x < 122) P.px(x, y + 14 - n, v); }); });
+  P.line(82, 23 - n, 112, 12, '#6a4a9a', 9); P.line(106, 14, 122, 30, '#6a4a9a', 7); P.line(88, 20 - n, 110, 11, '#8a6ac0', 3); P.ell(125, 37, 6, 6, '#fff3d8'); for (let i = 0; i < 40; i++) P.rect(54 + i, 24 - Math.round(Math.sin(i / 39 * 3.14) * 9) - n + Math.round(i * 0.06), 1, 7, '#fff3d8'); for (let i = 4; i < 38; i++) { const y = 24 - Math.round(Math.sin(i / 39 * 3.14) * 9) - n, h = Math.round(Math.sin(i / 39 * 3.14) * 9) + 2; P.rect(54 + i, y - h, 1, h, i < 10 ? '#8a6ac0' : '#6a4a9a'); }
+  for (let x = 2; x < 138; x++) { const y0 = 86 - n + Math.round(Math.sin(x / 11) * 1.6 + Math.abs(x - 70) * 0.05), g = Math.floor(x / 12) % 2; for (let y = y0; y < 121; y++) P.px(x, y, y - y0 < 5 ? '#ffffff' : y - y0 === 5 ? '#d8c0cc' : y > 116 ? PL_SELIMUT[2] : g ? PL_SELIMUT[1] : PL_SELIMUT[0]); } for (const x of [30, 62, 98, 118]) P.line(x, 96, x + (x < 70 ? -4 : 4), 116, PL_SELIMUT[2]);
+  for (const x of [34, 106]) { P.ell(x, 87 - n, 8, 7, '#d8c8a8'); P.ell(x, 86 - n, 8, 6, '#fff3d8'); for (const q of [-3, 1]) P.rect(x + q, 86 - n, 1, 5, '#c9a878'); }
+  plTulis(P, 'Z', 128, 4 + n, '#ffffff', 2); P.outline(PL_K); return P;
+}
+function plStrukLantai(P, W, f) {                               // struk tergelar di lantai, gulungannya terus berjalan ke kanan
+  const xr = W - 17; for (let x = 0; x < xr; x++) { const g = Math.round(Math.sin(x / 13) * 1.2); P.rect(x, 17 + g, 1, 12, '#ffffff'); P.rect(x, 28 + g, 1, 1, '#c8d0e0'); if (x > 5) { if (x % 8 < 2) P.rect(x, 19 + g, 1, 4 + (x * 7) % 4, '#8a94a8'); if (x % 8 === 4) P.rect(x, 20 + g, 1, 7, x % 5 ? '#4a5266' : '#e43b44'); } }
+  for (let y = 0; y < 12; y += 3) P.rect(0, 17 + y, 2, 2, null); P.ell(xr, 17, 14, 13, '#ffffff'); P.ell(xr + 3, 17, 11, 12, '#e8edf6'); P.ell(xr, 17, 10, 9, '#ffffff'); for (const r of [10, 6]) for (let a = 0; a < 60; a++) P.px(xr + Math.cos(a / 60 * 6.283) * r, 17 + Math.sin(a / 60 * 6.283) * (r - 1), '#a8b2c8'); P.ell(xr + (f ? 2 : -1), 17 + (f ? 1 : -1), 2, 2, '#c81e44');
+}
+function plKalenderBesar(P, telat, rapi, judul = 'TANGGAL BAYAR') {
+  P.rect(0, 6, 104, 100, '#ffffff'); P.rect(103, 6, 1, 100, '#d4dbe8'); P.rect(0, 6, 104, 18, '#7a4a86'); plTulis(P, judul, 52, 13, '#ffffff'); for (const x of [18, 50, 82]) { P.rect(x, 0, 4, 11, '#8a94a8'); P.rect(x, 0, 1, 11, '#d8dce4'); }
+  const U = [2, 9, 4, 16, 11, 20, 6, 18, 23, 13, 0, 25, 8, 15, 21]; for (let n = 0; n < 35; n++) { const x = 4 + (n % 7) * 14, y = 28 + Math.floor(n / 7) * 15, t = U.indexOf(n), T = t >= 0 && t < telat, H = rapi && n > 26; P.rect(x, y, 12, 12, H ? '#d8f4e0' : T ? '#ffe0dc' : '#e8ecf5'); if (T) { for (let a = 0; a < 40; a++) P.rect(x + 5 + Math.cos(a / 40 * 6.283) * 5, y + 5 + Math.sin(a / 40 * 6.283) * 5, 2, 2, '#e43b44'); } else if (H) { P.line(x + 2, y + 6, x + 5, y + 8, '#1f9a5a', 2); P.line(x + 5, y + 8, x + 9, y + 3, '#1f9a5a', 2); } else P.rect(x + 4, y + 5, 4, 2, '#c0c8d8'); }
+}
+const plCentang = (P, x, y, c = '#1f9a5a') => { P.line(x, y + 4, x + 3, y + 7, c, 2); P.line(x + 3, y + 7, x + 9, y, c, 2); }, plSilang = (P, x, y, c = '#e43b44') => { P.line(x, y, x + 7, y + 7, c, 2); P.line(x + 7, y, x, y + 7, c, 2); };
+const plBerkas = (P, baris) => { P.rect(0, 4, 80, 84, '#a86a3a'); P.rect(0, 4, 80, 2, '#d09058'); P.rect(4, 9, 72, 75, '#fffdf6'); P.rect(28, 0, 24, 9, '#aab4c6'); P.rect(28, 0, 24, 2, '#e8eef8'); baris.forEach(([t, ok], i) => { const y = 18 + i * 22; bpTulisKiri(P, t, 9, y + 3, '#3a3458'); P.rect(9, y + 12, 40, 1, '#d8d2c4'); (ok ? plCentang : plSilang)(P, 61, y + 1); }); };
+const plNama = (P, W, t, c = '#5a2c54') => { P.rect(4, 19, 7, 6, '#6a4424'); P.rect(W - 11, 19, 7, 6, '#6a4424'); P.rect(0, 2, W, 18, '#8b5a2b'); P.rect(0, 2, W, 2, '#c08a50'); P.rect(3, 5, W - 6, 12, '#ffe9a8'); if (t) plTulis(P, t, W / 2, 9, c); for (const x of [5, W - 6]) P.px(x, 7, '#b8801a'); };
+const plKoinTumpuk = (P, x, y, n) => { for (let i = 0; i < n; i++) { const Y = y - i * 4, X = x + [0, 1, 0, -1][i % 4]; P.ell(X, Y, 11, 3, '#b8801a'); P.rect(X - 11, Y - 2, 23, 2, '#dc9f24'); P.ell(X, Y - 2, 11, 3, '#ffd23f'); if (i === n - 1) { P.ell(X, Y - 2, 7, 1, '#ffe98a'); } else P.rect(X - 8, Y, 3, 1, '#ffe98a'); } };
+const plBalok = (P, W, t, c) => { P.rect(0, 0, W, 44, c); P.rect(0, 0, W, 3, hdLite(c, 0.4)); P.rect(0, 41, W, 3, hdDark(c, 0.3)); P.rect(W - 3, 0, 3, 44, hdDark(c, 0.2)); plTulis(P, t, W / 2, 17, '#ffffff', 2, hdDark(c, 0.5)); };
+const plStrukBesar = (P, W, H, isi) => { P.rect(0, 2, W, H - 5, '#ffffff'); for (let x = 0; x < W; x += 4) { P.rect(x, 0, 2, 2, '#ffffff'); P.rect(x, H - 3, 2, 3, '#ffffff'); } P.rect(W - 1, 2, 1, H - 5, '#d4dbe8'); if (isi) isi(P); };
+const plTitik = (P, x0, x1, y) => { for (let x = x0; x < x1; x += 3) P.rect(x, y, 2, 1, '#8a94a8'); };
+const plHPwarna = (P, mode, C, tambah) => { const Q = hdPainter(49, 82); plHP(Q, mode); const B = [PL_HP, '#d8ac34'].flatMap(b => [[b, C], [hdLite(b, 0.45), hdLite(C, 0.45)], [hdDark(b, 0.22), hdDark(C, 0.22)], [hdDark(b, 0.4), hdDark(C, 0.4)]]), m = Object.fromEntries(B); Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.px(x, y, (x < 3 || x > 44 || y < 4 || y > 77) && m[v] || v); })); if (tambah) tambah(P); };
+const plJamHP = (P, jam, bg = '#3a5a78') => { P.rect(4, 5, 40, 72, bg); for (let y = 0; y < 72; y++) P.rect(4, 5 + y, 40, 1, hdMix('#4a7a98', '#a8c8c0', y / 72)); P.ell(24, 8, 2, 1, '#1f2440'); plTulis(P, jam, 24.5, 20, '#ffffff'); for (let i = 0; i < 4; i++) P.rect(10 + (i % 2) * 17, 42 + (i >> 1) * 15, 11, 10, ['#fff3d8', '#4fc9b8', '#e0a04a', '#c9d2e0'][i]); };
+Object.assign(PL_PROP, {
+  // --- HP besar
+  layar_foto_bening: [100, 170, P => plLayar(P, 'kuning', plFotoBening)], layar_foto_bening_arif: [100, 170, P => plLayar(P, 'abu', plFotoBening)], layar_foto_jemuran: [100, 170, P => plLayar(P, 'abu', plFotoJemuran)],
+  layar_kontak_0: [100, 170, P => plLayar(P, 'kuning', Q => plKontak(Q, 0), 1)], layar_kontak_1: [100, 170, P => plLayar(P, 'kuning', Q => plKontak(Q, 1), 1)], layar_kontak_ibu: [100, 170, P => plLayar(P, 'kuning', Q => plKontak(Q, 2), 1)],
+  layar_goda: [100, 170, P => plLayar(P, 'abu', Q => { for (let y = 12; y < 156; y++) Q.rect(6, y, 88, 1, hdMix('#fff3d8', '#ffc8c0', (y - 12) / 144)); plStatus(Q, '02.00'); Q.rect(17, 33, 66, 30, '#ffffff'); plTulis(Q, 'HP BARU', 50, 38, '#4a1f6a'); plTulis(Q, 'CUMA...', 50, 50, '#c81e44'); plTempel(Q, plTombol('sedang', 'merayu').g, 13, 72, 1, PL_ISI); Q.rect(16, 139, 68, 12, '#1f9a5a'); plTulis(Q, 'PENCET AKU', 50, 143, '#ffffff'); })],
+  layar_cicilan_akhir: [100, 170, P => plLayar(P, 'kuning', Q => { Q.rect(6, 12, 88, 144, '#fffaf0'); plTulis(Q, 'CICILAN', 50, 34, '#5a2c54', 2); plTulis(Q, 'TERAKHIR', 50, 50, '#5a2c54', 2); plTulis(Q, '400', 50, 72, '#c81e44', 4); plTulis(Q, 'RIBU', 50, 97, '#c81e44', 2); Q.rect(18, 118, 64, 20, '#1f9a5a'); Q.rect(18, 136, 64, 2, '#14703f'); plTulis(Q, 'BAYAR', 50.5, 123, '#ffffff', 2); }, 2)],
+  // --- HP kecil
+  hp_retak1: [49, 82, P => { plHP(P, 'baru'); for (const l of [[44, 14, 34, 22], [34, 22, 38, 34], [34, 22, 24, 20], [38, 34, 44, 38]]) P.line(...l, '#ffffff'); }],
+  hp_telungkup: [82, 14, P => { P.rect(2, 3, 78, 9, PL_HP); P.rect(0, 5, 82, 5, PL_HP); P.rect(2, 3, 78, 2, hdLite(PL_HP, 0.45)); P.rect(2, 10, 78, 2, '#1f2440'); P.rect(8, 0, 18, 3, '#b8801a'); P.ell(13, 1, 2, 1, '#2b2f4a'); P.ell(21, 1, 2, 1, '#2b2f4a'); }],
+  hp_arif: [49, 82, P => plHPwarna(P, 'baru', PL_HP_ARIF, Q => { plJamHP(Q, '02.00'); Q.line(38, 60, 43, 72, '#e8f0fa'); })], hp_bekas: [49, 82, P => plHPwarna(P, 'baru', '#5f86a8', Q => { plJamHP(Q, '18.00'); Q.rect(3, 1, 11, 4, '#e8d8b0'); Q.rect(36, 77, 10, 4, '#e8d8b0'); })], hp_bekas_mati: [49, 82, P => plHPwarna(P, 'baru', '#5f86a8', Q => { Q.rect(4, 5, 40, 72, '#14172a'); Q.line(8, 40, 20, 8, '#2a3052', 3); Q.rect(16, 34, 15, 9, '#4a5070'); Q.rect(17, 35, 13, 7, '#14172a'); Q.rect(31, 37, 2, 3, '#4a5070'); Q.rect(18, 36, 2, 5, '#ff5f73'); Q.rect(3, 1, 11, 4, '#e8d8b0'); Q.rect(36, 77, 10, 4, '#e8d8b0'); })],
+  // --- selimut
+  selimut_0: [118, 48, P => plSelimut(P, { f: 0 })], selimut_1: [118, 48, P => plSelimut(P, { f: 1 })], selimut_intip: [118, 48, P => plSelimut(P, { intip: true })],
+  // --- uang & kertas
+  amplop_putih: [56, 36, P => { P.rect(0, 0, 56, 36, '#fffdf6'); P.rect(0, 34, 56, 2, '#ddd2bc'); P.line(0, 0, 28, 19, '#cfc0a2', 2); P.line(55, 0, 28, 19, '#cfc0a2', 2); P.line(0, 35, 21, 17, '#e6dcc6'); P.line(55, 35, 34, 17, '#e6dcc6'); }],
+  amplop_putih_isi: [56, 50, P => { for (const [x, y, c] of [[9, 4, '#e87a7a'], [6, 8, '#d85f68']]) { P.rect(x, y, 44, 24, c); P.rect(x + 3, y + 3, 38, 1, '#ffd0c8'); P.ell(x + 22, y + 9, 5, 5, '#ffd0c8'); } P.rect(0, 16, 56, 34, '#fffdf6'); P.rect(0, 48, 56, 2, '#ddd2bc'); for (let i = 0; i < 28; i++) P.rect(i, 14 + Math.round(i * 0.5), 1, 2, '#e6dcc6'); for (let i = 0; i < 28; i++) P.rect(55 - i, 14 + Math.round(i * 0.5), 1, 2, '#e6dcc6'); P.line(0, 49, 22, 31, '#e6dcc6'); P.line(55, 49, 33, 31, '#e6dcc6'); }],
+  nota_3juta: [106, 106, P => { plStrukBesar(P, 106, 106, Q => { Q.rect(0, 2, 105, 17, '#3a3f56'); plTulis(Q, 'BENGKEL SEHAT', 53, 8, '#ffe98a'); [['MESIN'], ['OLI'], ['NASIB']].forEach(([t], i) => { bpTulisKiri(Q, t, 8, 27 + i * 11, '#4a5266'); Q.rect(76, 28 + i * 11, 21, 2, '#8a94a8'); }); plTitik(Q, 6, 100, 61); plTulis(Q, '3 JUTA', 53, 70, '#c81e44', 3); }); P.ell(92, 93, 5, 4, '#6a6478'); P.ell(84, 97, 2, 2, '#6a6478'); P.rect(8, 93, 36, 2, '#8a94a8'); }],
+  struk_parkir: [40, 32, P => plStrukBesar(P, 40, 32, Q => { plTulis(Q, 'PARKIR', 20, 7, '#4a5266'); plTulis(Q, '2 RIBU', 20, 18, '#c81e44'); })],
+  struk_andi: [82, 62, P => plStrukBesar(P, 82, 62, Q => { bpTulisKiri(Q, 'BAN 200 RIBU', 6, 8, '#3a3458'); plTitik(Q, 5, 77, 17); ['BUTUH', 'MUAT', 'PAS GAJIAN'].forEach((t, i) => { bpTulisKiri(Q, t, 6, 23 + i * 11, '#4a5266'); plCentang(Q, 65, 21 + i * 11); }); })],
+  struk_mini: [16, 14, P => { P.rect(0, 0, 16, 14, '#ffffff'); P.rect(3, 3, 9, 2, '#8a94a8'); P.rect(3, 8, 6, 2, '#1f9a5a'); }],
+  struk_rincian: [112, 150, P => plStrukBesar(P, 112, 150, Q => { plTulis(Q, 'LIMA TAHUN', 56, 8, '#5a2c54', 2); plTitik(Q, 6, 106, 23); [['BARANG AWAL', '9,7'], ['BELANJA LAGI', '26,3'], ['JAJAN', '2,7']].forEach(([t, n], i) => { bpTulisKiri(Q, t, 7, 30 + i * 12, '#4a5266'); bpTulisKiri(Q, n, 104 - bpLebar(n), 30 + i * 12, '#3a3458'); }); Q.rect(4, 67, 104, 40, '#ffe3dc'); ['BUNGA', 'BIAYA', 'DENDA'].forEach((t, i) => bpTulisKiri(Q, t, 7, 72 + i * 12, '#c81e44')); plTulis(Q, '21,3', 83, 80, '#c81e44', 3); plTitik(Q, 6, 106, 112); plTulis(Q, '60 JUTA', 56, 119, '#3a3458', 3); })],
+  struk_kosong: [92, 150, P => plStrukBesar(P, 92, 150, Q => { plTulis(Q, 'STRUK', 46, 8, '#8a94a8', 2); plTitik(Q, 6, 86, 24); for (let i = 0; i < 7; i++) { Q.rect(8, 33 + i * 14, 30 + (i * 11) % 18, 3, '#dfe4ee'); Q.rect(68, 33 + i * 14, 16, 3, '#dfe4ee'); } plTulis(Q, '?', 46, 130, '#c81e44', 2); })],
+  struk_lantai_1: [74, 32, P => plStrukLantai(P, 74, 0)], struk_lantai_2: [130, 32, P => plStrukLantai(P, 130, 1)], struk_lantai_3: [190, 32, P => plStrukLantai(P, 190, 0)], struk_lantai_4: [250, 32, P => plStrukLantai(P, 250, 1)],
+  stempel_belum_lunas: [128, 26, P => plStempel(P, 'BELUM LUNAS', '#d8283c')], stempel_belum: [72, 26, P => plStempel(P, 'BELUM', '#d88a1a')],
+  koin_tumpuk_1: [26, 16, P => plKoinTumpuk(P, 13, 12, 2)], koin_tumpuk_2: [26, 32, P => plKoinTumpuk(P, 13, 28, 6)], koin_tumpuk_3: [26, 64, P => plKoinTumpuk(P, 13, 60, 14)],
+  // --- hitungan
+  kotak_sisa: [104, 48, P => { P.rect(0, 0, 104, 48, '#1f8a80'); P.rect(0, 0, 104, 3, '#4fc9b8'); P.rect(0, 45, 104, 3, '#14605a'); P.rect(5, 7, 94, 34, '#e4faf4'); plTulis(P, 'SISA GAJI', 52, 11, '#1f8a80'); plTulis(P, '1 JUTA', 52, 22, '#14605a', 3); }],
+  balok_12juta: [120, 44, P => plBalok(P, 120, '1,2 JUTA', '#e0405a')], balok_977: [96, 44, P => plBalok(P, 96, '977 RIBU', '#2f9a6a')],
+  batang_gaji: [200, 40, P => { P.rect(0, 14, 200, 26, '#4a5a8a'); P.rect(2, 16, 196, 22, '#8fb0e0'); P.rect(2, 16, 196, 3, '#c8dcf8'); P.rect(2, 16, 47, 22, '#e0405a'); P.rect(2, 16, 47, 3, '#ff9aa8'); plTulis(P, '24%', 25.5, 23, '#ffffff', 2); for (let y = 8; y < 40; y += 4) P.rect(60, y, 2, 3, '#fff3d8'); P.rect(50, 0, 24, 9, '#fff3d8'); plTulis(P, '30%', 62, 2, '#5a2c54'); plTulis(P, 'GAJI 5 JUTA', 132, 23, '#24346a', 2); }],
+  batang_gaji_potong: [200, 40, P => { P.rect(0, 14, 158, 26, '#5a5f74'); P.rect(2, 16, 154, 22, '#a8aec0'); plTulis(P, 'KOS + MAKAN 4 JUTA', 79, 24, '#3a3f56', 1); P.rect(162, 14, 38, 26, '#1f8a80'); P.rect(164, 16, 34, 22, '#4fc9b8'); plTulis(P, 'SISA', 181, 19, '#0f4a44'); plTulis(P, '1 JUTA', 181, 28, '#0f4a44'); }],
+  silang: [30, 30, P => { P.line(2, 2, 23, 23, '#e43b44', 5); P.line(23, 2, 2, 23, '#e43b44', 5); }], centang: [34, 28, P => { P.line(1, 13, 10, 21, '#2fb070', 5); P.line(10, 21, 27, 2, '#2fb070', 5); }],
+  // --- bank
+  kalender_kosong: [104, 106, P => plKalenderBesar(P, 0)], kalender_telat_1: [104, 106, P => plKalenderBesar(P, 4)], kalender_telat_2: [104, 106, P => plKalenderBesar(P, 9)], kalender_telat_3: [104, 106, P => plKalenderBesar(P, 15)], kalender_rapi: [104, 106, P => plKalenderBesar(P, 15, true)],
+  berkas_arif: [80, 88, P => plBerkas(P, [['GAJI', 1], ['CATATAN', 1], ['UANG MUKA', 1]])], berkas_reza: [80, 88, P => plBerkas(P, [['GAJI', 1], ['CATATAN', 0], ['UANG MUKA', 0]])],
+  // --- papan nama
+  papan_bendahara: [70, 25, P => plNama(P, 70, 'BENDAHARA')], papan_cuma: [48, 25, P => plNama(P, 48, 'CUMA', '#c81e44')], papan_tutup: [48, 27, P => { plNama(P, 48, ''); for (let x = 0; x < 48; x++) P.rect(x, 0, 1, 19 + Math.round(Math.sin(x / 3.2) * 2), x % 12 < 6 ? '#9a6ac0' : '#8a5ab0'); P.rect(0, 0, 48, 2, '#c8a0e8'); }],
+  // --- benda
+  ban: [46, 46, P => { P.ell(22, 23, 21, 21, '#26283a'); P.ell(22, 23, 17, 17, '#3a3f56'); P.ell(22, 23, 11, 11, '#c9d2e0'); P.ell(22, 23, 8, 8, '#6a7488'); for (let i = 0; i < 6; i++) P.line(22, 23, 22 + Math.cos(i * 1.047) * 9, 23 + Math.sin(i * 1.047) * 9, '#c9d2e0'); P.ell(22, 23, 2, 2, '#26283a'); P.line(36, 8, 43, 2, '#aab4c6', 2); P.rect(41, 0, 5, 3, '#dfe6f0'); P.line(31, 11, 36, 16, '#ff8a5a'); }],
+  kardus_baru: [56, 44, P => { P.rect(0, 0, 56, 44, '#d0a066'); P.rect(0, 0, 56, 7, '#e4bc86'); P.rect(51, 7, 5, 37, '#a87a44'); P.rect(24, 0, 8, 44, '#f0d8a8'); P.rect(11, 18, 34, 13, '#fffdf2'); plTulis(P, 'BARU', 28.5, 22, '#c81e44'); }], kardus_cuma: [48, 36, P => { P.rect(0, 0, 48, 36, '#c8945a'); P.rect(0, 0, 48, 6, '#e0b078'); P.rect(43, 6, 5, 30, '#9a6c3a'); P.rect(20, 0, 8, 36, '#f0d8a8'); P.rect(8, 14, 32, 12, '#fffdf2'); plTulis(P, 'CUMA', 24.5, 18, '#c81e44'); }],
+  monitor: [84, 66, P => { P.rect(0, 0, 84, 52, '#26283a'); P.rect(0, 0, 84, 2, '#5a6080'); for (let y = 0; y < 44; y++) P.rect(4, 4 + y, 76, 1, hdMix('#5a4ad8', '#c86ae8', y / 44)); P.ell(26, 20, 8, 8, '#ffd23f'); for (let x = 0; x < 76; x++) { const h = Math.round(12 + Math.sin(x / 11) * 6); P.rect(4 + x, 48 - h, 1, h, '#ff7ab8'); } P.rect(34, 52, 16, 9, '#3a3f56'); P.rect(24, 61, 36, 4, '#26283a'); }],
+  lampu_meja: [44, 58, P => { P.ell(18, 54, 14, 3, '#3a3f56'); P.line(18, 53, 8, 30, '#ff8a3c', 3); P.line(8, 30, 26, 12, '#ff8a3c', 3); for (let i = 0; i < 12; i++) P.line(24 + i, 4 + i * 0.4, 20 + i * 1.8, 18 + i * 0.7, '#ff5f73', 2); P.ell(33, 23, 7, 3, '#fff3b0'); }],
+  piring_kosong: [40, 14, P => { P.ell(20, 8, 19, 5, '#c9d2e0'); P.ell(20, 6, 19, 5, '#ffffff'); P.ell(20, 6, 13, 3, '#e4eaf4'); P.rect(16, 6, 2, 1, '#c89a5a'); P.rect(22, 7, 2, 1, '#e07a5a'); P.line(27, 8, 36, 1, '#aab4c6', 1); }],
+  motor_terpal: [96, 62, P => { const M = hdPainter(92, 61), at = []; plMotor(M, '#ff5f73', false); for (let x = 0; x < 92; x++) { let y = 0; while (y < 60 && !M.g[y][x]) y++; at.push(y); } M.g.forEach((r, y) => r.forEach((v, x) => { if (v && y > 46) P.px(x + 2, y, v); })); for (let x = 0; x < 92; x++) { let a = 0, n = 0; for (let i = -11; i <= 11; i++) if (at[x + i] !== undefined && at[x + i] < 58) { a += at[x + i]; n++; } if (!n) continue; const y0 = Math.round(a / n) - 1, y1 = 50 + Math.round(Math.sin(x / 4) * 1.6); for (let y = y0; y < y1; y++) P.px(x + 2, y, y - y0 < 2 ? '#a8b8d8' : y > y1 - 3 ? '#4f608a' : (x + Math.floor(y / 5)) % 17 < 2 ? '#5a6c98' : '#7688b0'); } }],
+});
+function plKonser(P) {                                          // panggung konser (kenangan Bab 4 dan 11): sorot lampu, penyanyi kecil di tengah, tangan penonton
+  for (let y = 0; y < 180; y++) P.rect(0, y, 320, 1, hdMix('#1a1448', '#6a2a7a', Math.min(1, y / 130))); plSorot(P, 0, 20, 320, 94, [[40, 0.7, '#ffe07a'], [100, 0.35, '#ff7ab8'], [220, -0.35, '#6fe0ff'], [282, -0.7, '#ffe07a']]);
+  P.rect(0, 8, 320, 5, '#2b2f4a'); for (let x = 0; x < 320; x += 10) P.line(x, 8, x + 5, 12, '#5a6080'); for (const x of [40, 100, 160, 220, 282]) { P.rect(x - 7, 11, 14, 8, '#14172a'); P.ell(x, 20, 5, 2, '#fff8d8'); }
+  P.rect(96, 26, 128, 60, '#14172a'); P.rect(99, 29, 122, 54, '#3a2a8a'); for (let i = 0; i < 12; i++) { const h = 8 + (i * 17) % 32; P.rect(104 + i * 10, 82 - h, 6, h, ['#ff5f93', '#ffd23f', '#4fc9f8'][i % 3]); } plTulis(P, 'KONSER GALAU', 160, 34, '#ffffff', 2, '#14172a');
+  for (const x of [18, 262]) { P.rect(x, 52, 40, 62, '#14172a'); for (const y of [66, 94]) { P.ell(x + 20, y, 13, 12, '#3a3f56'); P.ell(x + 20, y, 6, 6, '#1f2440'); } }
+  P.rect(0, 112, 320, 5, '#c86ae8'); P.rect(0, 114, 320, 16, '#2a1c56'); for (let x = 6; x < 320; x += 22) P.rect(x, 120, 12, 2, '#ffd23f');
+  const s = slRakit('pl_penyanyi', 'pl_pamer', 'senang', { pose: { benda: null }, w: 41, h: 48 }); plTempel(P, s, 140, 64, 1); P.line(172, 82, 173, 90, '#2b2f4a', 2); P.ell(172, 79, 3, 3, '#c9d2e0'); P.px(171, 78, '#ffffff');
+  bpLantai(P, 130, '#3a2a68', '#33245e'); for (let i = 0; i < 26; i++) { const x = 4 + i * 12.6, y = 126 + (i * 7) % 6; P.ell(x, y, 5, 5, '#120e30'); P.rect(x - 6, y + 5, 13, 9, '#120e30'); if (i % 3 !== 1) { P.rect(x + 5, y - 13, 2, 15, '#120e30'); P.ell(x + 6, y - 14, 2, 2, '#120e30'); } if (i % 5 === 2) { P.rect(x + 4, y - 19, 5, 7, '#8fe0ff'); } }
+}
+PL_LATAR.konser = plKonser;
+const plLumpur = g => { g.forEach((r, y) => r.forEach((v, x) => { if (!v || v === PL_K || y < 6 || (y > g.length * 0.24 && y < g.length * 0.56 && Math.abs(x - g[0].length / 2) < 9)) return; const n = Math.sin(x * 0.9 + y * 0.35) + Math.sin(y * 0.8 - x * 0.45); if (n > (y > g.length * 0.55 ? 0.75 : 1.3)) r[x] = (x + y) % 5 ? '#8a5a34' : '#b07a4a'; })); return g; };
+function plTambahan({ pasang, jalan, dariP, R, F }) {
+  [...Object.keys(PL_TOMBOL)].forEach(u => PL_MOOD2.forEach(m => dariP(`pl_tombol_${u}_${m}`, plTombol(u, m)))); [0, 1].forEach(f => dariP(`pl_tombol_kasur_${f}`, plTombolKasur(f)));
+  { const P = plTombol('imut', 'ramah'); const A = P.g.map(r => r.slice()), luar = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !(A[y + b] || [])[x + a]); plLubangi(P, (v, x, y) => v && (v === PL_K ? (luar(x, y) ? '#1c0a20' : '#4a1638') : ['#fff3d8', hdDark('#fff3d8', 0.22)].includes(v) ? (y > 14 && x > 10 && x < 30 ? '#4a1638' : '#a8485a') : '#4a1638')); dariP('pl_tombol_imut_siluet', P); }
+  [0, 1, 2, 3].forEach(i => pasang(`pl_celengan_${i}_belakang`, plCelengan({ isi: i, muka: 'belakang' }))); ['biasa', 'bangga', 'kaget'].forEach(m => pasang(`pl_celengan_cuma_${m}`, plCelengan({ isi: 0, muka: m, ekor: '#ff5f73' })));
+  { const g = plCelengan({ isi: 2, muka: 'curiga' }); const b = g.findIndex(r => r.filter(v => v === '#ffffff').length > 4); pasang('pl_celengan_mata', g.map((r, y) => r.map((v, x) => (y >= b && y <= b + 2 && (v === '#ffffff' || (v === PL_K && (r[x + 1] === '#ffffff' || r[x + 2] === '#ffffff' || r[x - 1] === '#ffffff'))) ? v : null)))); }
+  for (const k of ['reza', 'reza5', 'arif', 'arif5']) {
+    const n = `pl_${k}`; for (const ex of ['tidur', 'lega', 'senang']) pasang(`${n}_tidur${ex === 'tidur' ? '' : `_${ex}`}`, plTelentang(n, ex, { tidur: true })); for (const ex of ['tidur', 'lega', 'senang']) pasang(`${n}_tidur_malam${ex === 'tidur' ? '' : `_${ex}`}`, plTelentang(n, ex, { tidur: true, malam: true })); pasang(`${n}_meringkuk`, plTelentang(n, 'tidur', { tidur: true, ringkuk: true, bantal: false }));
+    jalan(`${n}_belakang_jalan`, F.map(f => R(k, ['diam', 'jalan1', 'jalan2'][f], null, { balik: true }))); jalan(`${n}_dorong`, [0, 0, 1].map((f, i) => R(k, `pl_dorong${f}`, 'lega', { w: 57 })));
+  }
+  for (const k of ['reza', 'reza5']) { pasang(`pl_${k}_amplop`, R(k, 'pl_putih', 'malu')); pasang(`pl_${k}_amplop_lega`, R(k, 'pl_putih', 'lega')); }
+  for (const ex of ['malu', 'panik', 'senang', 'pasrah']) pasang(`pl_reza5_peluk_hp${ex === 'malu' ? '' : `_${ex}`}`, R('reza5', 'pl_peluk', ex));
+  jalan('pl_reza_bawa_sekop', F.map(f => R('reza', ['diam', 'jalan1', 'jalan2'][f], 'senang', { w: 57, h: 52, pose: { benda: 'pl_sekop_bahu', R: [[9, 6], [5, 8]], atas: true } })));
+  pasang('pl_reza_lumpur', plLumpur(R('reza', 'pl_malu', 'malu', { h: 50 }))); pasang('pl_reza_lumpur_ditarik', plLumpur(R('reza', 'pl_ditarik', 'panik', { w: 57 }))); pasang('pl_arif_tarik', R('arif', 'pl_tarik', 'panik', { w: 57 }));
+  pasang('pl_reza5_celengan', R('reza5', 'pl_celengan', 'senang', { w: 57, h: 52, ekor: '#ff5f73' })); pasang('pl_arif5_celengan', R('arif5', 'pl_celengan', 'senang', { w: 57, h: 52 }));
+}
+
+// ============================================================
 //  PENDAFTARAN TEKSTUR
 // ============================================================
 const PL_DUDUK = {
@@ -709,12 +874,13 @@ function buildPaylaterTextures(scene) {
   Object.keys(PL_TOMBOL).forEach(u => PL_MOOD.forEach(m => dariP(`pl_tombol_${u}_${m}`, plTombol(u, m))));
   [0, 1, 2, 3].forEach(i => ['biasa', 'curiga', 'bangga', 'kaget'].forEach(m => pasang(`pl_celengan_${i}_${m}`, plCelengan({ isi: i, muka: m })))); pasang('pl_celengan_pecah', plCelenganPecah());
   Object.entries(PL_PROP).forEach(([k, [w, h, d]]) => { const Q = hdPainter(w, h), P = hdPainter(w + 2, h + 2); d(Q); Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.g[y + 1][x + 1] = v; })); P.outline(); dariP(`pl_${k}`, P); }); PL_STIKER_NAMA.forEach(k => dariP(`pl_stiker_${k}`, plStiker(k)));
+  plTambahan({ pasang, jalan, dariP, R, F });
   if (typeof buildPetaHDTextures === 'function') buildPetaHDTextures(scene);
   plPetaTekstur(scene); PL_PETA_KUNCI.forEach(k => ['top', 'malam_top'].forEach(s => { const n = `pl_${k}_${s}`; if (ada(`${n}_hd`)) kecil(n, scene.textures.get(`${n}_hd`).getSourceImage()); }));
   Object.entries(PL_LATAR).forEach(([k, d]) => { if (ada(`pl_latar_${k}`)) return; const P = hdPainter(320, 180); d(P); P.toTexture(scene, `pl_latar_${k}`); });
   // sambungan ke bawah untuk 9:16 (67 sel)
   const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } }), gl = c => hdMix(c, '#141c48', 0.44);
-  const lantai = { konter: ['#d8d0ec', '#c4b8de'], bengkel: ['#a8a49c', '#9a968e'], bank: ['#efe8dc', '#e2d8c8'], rumah_ibu: ['#e8c8a8', '#dcb48c'], rumah_ibu_malam: [gl('#e8c8a8'), gl('#dcb48c')] }; for (const m of ['b1', 'b6', 't5']) for (const s of ['', '_malam']) { const f = s ? gl : c => c; lantai[`kamar_reza_${m}${s}`] = [f('#c99a78'), f('#ba8a68')]; lantai[`kamar_arif_${m}${s}`] = [f('#cbb28a'), f('#bca37a')]; }
+  const lantai = { konser: ['#3a2a68', '#33245e'], konter: ['#d8d0ec', '#c4b8de'], bengkel: ['#a8a49c', '#9a968e'], bank: ['#efe8dc', '#e2d8c8'], rumah_ibu: ['#e8c8a8', '#dcb48c'], rumah_ibu_malam: [gl('#e8c8a8'), gl('#dcb48c')] }; for (const m of ['b1', 'b6', 't5']) for (const s of ['', '_malam']) { const f = s ? gl : c => c; lantai[`kamar_reza_${m}${s}`] = [f('#c99a78'), f('#ba8a68')]; lantai[`kamar_arif_${m}${s}`] = [f('#cbb28a'), f('#bca37a')]; }
   Object.entries(lantai).forEach(([k, [a, b]]) => { if (ada(`pl_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), 130, a, b, 180 + EXT); P.toTexture(scene, `pl_latar_${k}_ext`); });
   for (const s of ['', '_malam']) { const f = s ? gl : c => c, k = `pl_latar_rumah_baru${s}_ext`; if (ada(k)) continue; const P = hdPainter(320, EXT), h = f('#5cc070'); P.rect(0, 0, 320, EXT, h); P.noise(0, 0, 320, EXT, h, f('#4cb060'), 0.16, 5); for (let y = 0; y < EXT; y++) { const w = 17 + Math.round((y + 52) * 0.62); P.rect(160 - w, y, w * 2, 1, f((y + 52) % 9 === 8 ? '#c8b48c' : '#e4d4ac')); } P.toTexture(scene, k); }
 }

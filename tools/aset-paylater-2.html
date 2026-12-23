@@ -10,10 +10,11 @@
 <script>
 // Lembar aset "Paylater vs Menabung" versi baru. Server: python3 -m http.server 8123
 //   node tools/thumbnail.js tools/aset-paylater-2.html tokoh renders/aset_paylater-2_tokoh.png 1920 1080
+//   node tools/thumbnail.js tools/aset-paylater-2.html tambahan renders/aset_paylater-2_tambahan.png 1920 1080
 //   node tools/thumbnail.js tools/aset-paylater-2.html tempat renders/aset_paylater-2_tempat.png 1920 1080
 (async () => {
   try { await document.fonts.load('20px VT323'); await document.fonts.load('16px "Press Start 2P"'); } catch (e) {}
-  const kv = document.getElementById('c'), cv = document.createElement('canvas'); cv.width = 1920; cv.height = 9000; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
+  const kv = document.getElementById('c'), cv = document.createElement('canvas'); cv.width = 1920; cv.height = 14000; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
   const T = {}, scene = { textures: { exists: k => !!T[k], createCanvas: (k, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; T[k] = { cv: c, getContext: () => c.getContext('2d'), refresh() {}, getSourceImage: () => c }; return T[k]; }, get: k => T[k] }, anims: { exists: () => true, create() {} } };
   buildPetaHDTextures(scene); buildPaylaterTextures(scene); window.JUMLAH = Object.keys(T).filter(k => /^pl_/.test(k)).length;
   [0, 1, 2].forEach(f => { const c = nyGridToCanvas(makeTokohHD('andi', f)); T[`andi_hd_${f}`] = { cv: c, getSourceImage: () => c }; });
@@ -30,12 +31,37 @@
     for (const inti of [0, 1]) for (let y = ay; y < ty; y += 4) { const k = (y - ay) / (ty - ay), l = Math.round(26 * (1 - k) / 4) * 4, x0 = Math.round((ax + (tx - ax) * k - l / 2) / 4) * 4; if (inti && l < 4) continue; x.fillStyle = inti ? '#fff3d8' : '#8b5a2b'; x.fillRect(inti ? x0 : x0 - 4, y, inti ? l : l + 8, 4); }
     x.fillStyle = '#fff3d8'; x.fillRect(Math.round((ax - 13) / 4) * 4, ay - 4, 24, 8); x.fillStyle = '#1a1c2c'; b.forEach((v, i) => x.fillText(v, X + 16, Y + 16 + fs + i * (fs + 8) - 2)); };
   const adegan = (latar, X, Y, ox, oy, s, w, h, g) => { x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); const c = src(latar), e = T[`${latar}_ext`]; x.drawImage(c, X - ox * s, Y - oy * s, 320 * s, 180 * s); if (e) x.drawImage(e.cv, X - ox * s, Y + (180 - oy) * s, 320 * s, 67 * s); if (g) g(a => X + (a - ox) * s, b => Y + (b - oy) * s, s); x.restore(); x.strokeStyle = '#f4f7fc'; x.lineWidth = 4; x.strokeRect(X, Y, w, h); };
-  const gr = x.createLinearGradient(0, 0, 1920, 0); gr.addColorStop(0, '#2c2458'); gr.addColorStop(1, '#1b2a50'); x.fillStyle = gr; x.fillRect(0, 0, 1920, 9000);
+  const gr = x.createLinearGradient(0, 0, 1920, 0); gr.addColorStop(0, '#2c2458'); gr.addColorStop(1, '#1b2a50'); x.fillStyle = gr; x.fillRect(0, 0, 1920, 14000);
   const kepala = (a, b) => { txt(a, 40, 80, B(48), '#ffd23f'); txt(b, 40, 136, V(40), '#dfe8f8'); for (const [t, X, c] of [['NABUNG', 1130, '#1f8a80'], ['BAYAR NANTI', 1440, '#e0405a']]) { x.font = B(30); const w = x.measureText(t).width + 48; kotak(X - 4, 34, w + 8, 72, '#ffffff'); kotak(X, 38, w, 64, c); txt(t, X + w / 2, 86, B(30), '#ffffff', 'center'); } };
   const TEAL = '#2c7f86', KORAL = '#a84a68', BIRU = '#4d74b4', panel = 'rgba(255,255,255,.08)';
+  // aset tambahan naskah: dipakai di kedua lembar dan di lembar kecil #tambahan
+  const alir = (l, W, h0 = 0) => { const g = 26; let b = [], w = 0; const baris = [];                 // [kunci, keterangan, skala]: susun otomatis, rata tengah
+    x.font = V(34); l.forEach(([k, t, s]) => { const c = src(`pl_${k}`), q = Math.max(c.width * s, x.measureText(t).width) + g; if (b.length && w + q > 1850) { baris.push([b, w]); b = []; w = 0; } b.push([k, t, s, q, c.height * s]); w += q; }); baris.push([b, w]);
+    baris.forEach(([b, w]) => { const h = Math.max(h0, ...b.map(v => v[4])) + 82; kotak(20, y, 1880, h, W); const r = (1880 - w) / (b.length + 1); let X = 20 + r; b.forEach(([k, t, s, q]) => { kaki(`pl_${k}`, X + q / 2, y + h - 54, s); ket(t, X + q / 2, y + h - 18, 34); X += q + r; }); y += h + 12; }); };
+  const tambahTokoh = () => {
+    judul('POSE TAMBAHAN', 'untuk adegan di naskah', y + 34); y += 58;
+    alir([['reza5_peluk_hp', 'memeluk HP retak', 4], ['reza5_peluk_hp_senang', 'senang', 4], ['reza_amplop', 'amplop Ibu', 4], ['reza_bawa_sekop_1', 'memikul sekop', 4], ['reza_lumpur', 'berlumur tanah', 4], ['reza_lumpur_ditarik', 'ditarik', 4], ['arif_tarik', 'Arif menarik', 4], ['reza_dorong_0', 'mendorong', 4], ['reza_dorong_2', 'mendorong', 4]], KORAL);
+    alir([['reza_belakang_jalan_1', 'jalan menjauh', 4], ['arif_belakang_jalan_2', 'jalan menjauh', 4], ['reza5_celengan', 'celengan CUMA', 4], ['arif5_celengan', 'Bendahara', 4], ['arif_tidur', 'tidur pulas', 4], ['reza_meringkuk', 'tidur di lantai', 4]], TEAL);
+    judul('TOMBOL DAN CELENGAN', 'tidur, menoleh, menyembunyikan struk', y + 34); y += 58;
+    alir([['tombol_kasur_0', 'menguasai kasur', 3], ['tombol_sedang_tidur', 'tidur', 4], ['tombol_sedang_menoleh', 'pura-pura tidak tahu', 4], ['tombol_sedang_menunduk', 'menyembunyikan struk', 4], ['tombol_imut_siluet', 'siluet warga baru', 4]], '#5a4a8a');
+    alir([['celengan_2_belakang', 'Bendahara membelakangi', 4], ['celengan_cuma_biasa', 'celengan CUMA milik Reza', 4], ['celengan_cuma_bangga', 'CUMA bangga', 4], ['selimut_0', 'Reza sembunyi', 4], ['selimut_intip', 'mengintip', 4]], KORAL);
+  };
+  const tambahTempat = () => {
+    judul('Adegan tambahan', '', y + 30); y += 56;
+    adegan('pl_latar_kamar_reza_b6_malam', 40, y, 0, 22, 4, 912, 600, (X, Y, s) => { kaki('pl_tombol_kasur_0', X(71), Y(152), s); kaki('pl_reza_meringkuk', X(176), Y(168), s); }); adegan('pl_latar_konser', 968, y, 46, 22, 4, 912, 600, (X, Y, s) => { kaki('pl_reza_senang', X(130), Y(168), s); kaki('pl_arif_senang', X(182), Y(170), s); }); y += 616;
+    adegan('pl_latar_kamar_reza_t5', 40, y, 0, 60, 5.75, 1840, 640, (X, Y, s) => { kaki('pl_struk_lantai_4', X(170), Y(162), s); kaki('pl_reza5_duduk_panik', X(48), Y(162), s); }); y += 660;
+    judul('Layar HP besar', '', y + 30); y += 56; alir([['layar_foto_bening', 'foto HP Reza', 3], ['layar_foto_jemuran', 'foto HP lama Arif', 3], ['layar_kontak_1', 'kontak menyusut', 3], ['layar_kontak_ibu', 'tinggal IBU', 3], ['layar_goda', 'godaan jam dua', 3]], '#3a4a80');
+    alir([['layar_cicilan_akhir', 'cicilan terakhir', 2], ['hp_retak1', 'retak pertama', 3], ['hp_arif', 'HP lama Arif', 3], ['hp_bekas', 'HP bekas', 3], ['hp_bekas_mati', 'habis baterai', 3], ['hp_telungkup', 'ditelungkupkan', 3]], '#3a4a80');
+    judul('Kertas dan uang', '', y + 30); y += 56; alir([['amplop_putih', 'amplop Ibu', 3], ['amplop_putih_isi', 'berisi uang', 3], ['nota_3juta', 'nota bengkel', 3], ['struk_parkir', 'struk parkir', 3], ['struk_andi', 'struk Andi', 3], ['struk_rincian', 'rincian lima tahun', 3], ['struk_kosong', 'struk kosong', 2]], '#5a4a8a');
+    alir([['struk_lantai_1', 'struk menggelinding', 3], ['struk_lantai_2', 'makin panjang', 3], ['stempel_belum_lunas', 'stempel hook', 3], ['stempel_belum', 'stempel bank', 3], ['koin_tumpuk_1', 'koin', 3], ['koin_tumpuk_2', 'koin', 3], ['koin_tumpuk_3', 'koin', 3]], '#5a4a8a');
+    judul('Hitungan dan bank', 'angka cerita diberi label ilustrasi di video', y + 30); y += 56; alir([['kotak_sisa', 'sisa gaji', 3], ['balok_12juta', 'tidak muat', 3], ['balok_977', 'muat', 3], ['batang_gaji', 'terlihat aman', 3], ['batang_gaji_potong', 'kenyataannya', 3]], TEAL);
+    alir([['kalender_kosong', 'kalender', 2.6], ['kalender_telat_3', 'telat bayar', 2.6], ['kalender_rapi', 'mulai rapi', 2.6], ['berkas_arif', 'berkas Arif', 3], ['berkas_reza', 'berkas Reza', 3], ['silang', 'silang', 3], ['centang', 'centang', 3]], TEAL);
+    judul('Benda', '', y + 30); y += 56; alir([['papan_bendahara', 'papan nama', 3], ['papan_cuma', 'papan nama', 3], ['papan_tutup', 'tertutup kain', 3], ['ban', 'ban pecah Andi', 3], ['kardus_baru', 'kardus', 3], ['kardus_cuma', 'kardus kecil', 3], ['monitor', 'monitor', 3], ['lampu_meja', 'lampu meja', 3], ['piring_kosong', 'piring habis', 3], ['motor_terpal', 'motor ditutup', 3]], KORAL);
+  };
   let y = 176;
-  if (location.hash === '#tokoh') {
-    kepala('LEMBAR TOKOH', 'Paylater vs Menabung, versi baru. Menunggu persetujuan pemilik');
+  if (location.hash === '#tambahan') { kepala('ASET TAMBAHAN', 'Paylater vs Menabung: khusus yang baru dibuat'); tambahTokoh(); tambahTempat(); }
+  else if (location.hash === '#tokoh') {
+    kepala('LEMBAR TOKOH', 'Paylater vs Menabung, versi baru');
     const utama = (k, nama, umur, note, W, baris) => { const n = `pl_${k}`; kotak(20, y, 1880, 806, panel); kotak(20, y, 12, 806, W); txt(nama, 52, y + 58, B(40), '#ffd23f'); lipat(note, 52, lipat(umur, 52, y + 104, '#8fe8dc', 330) + 10, '#e8eef8', 330);
       kotak(400, y + 14, 1486, 246, BIRU); baris.forEach(([p, l, X, s, f]) => { kaki(`${n}${p}`, 400 + X, y + 214, s || 4, f); ket(l, 400 + X, y + 248); });
       kotak(400, y + 272, 1486, 246, W); const E = [['senang', 'senang'], ['tergoda', 'tergoda'], ['panik', 'panik'], ['malu', 'malu'], ['lega', 'lega'], ['nangis', 'nangis lucu']]; E.forEach(([e, l], i) => { const X = 400 + 124 + i * 248; kaki(`${n}_${e}`, X, y + 472, 4); ket(l, X, y + 506); });
@@ -55,8 +81,9 @@
     kotak(20, y, 1880, 420, '#5a4a8a'); kaki('pl_reza_tergoda', 90, y + 400, 2.2); kaki('pl_tombol_imut_ramah', 236, y + 400, 2.2); kaki('pl_tombol_sedang_merayu', 410, y + 400, 2.2); kaki('pl_reza_panik', 580, y + 400, 2.2); kaki('pl_tombol_lemari_menagih', 830, y + 400, 2.2); kaki('pl_tombol_raksasa_menagih', 1470, y + 400, 2.2); kaki('pl_reza_nangis', 1100, y + 408, 2.2); txt('Perbandingan ukuran dengan Reza', 44, y + 46, V(38), '#ffffff'); y += 432;
     kotak(20, y, 1880, 990, KORAL); ['ramah', 'merayu', 'menagih', 'kempis', 'terpencet'].forEach((l, i) => ket(l, 412 + i * 322, y + 44, 42, '#ffe98a')); [['imut', 4, 218, 'imut'], ['sedang', 3, 440, 'sedang'], ['lemari', 2, 760, 'sebesar|lemari'], ['raksasa', 1, 960, 'memenuhi|kamar']].forEach(([u, s, Y, l]) => { lipat(l, 44, y + Y - 60, '#ffffff', 300, 42); PL_MOOD.forEach((m, i) => kaki(`pl_tombol_${u}_${m}`, 412 + i * 322, y + Y, s)); }); y += 1020;
     judul('CELENGAN AYAM ARIF', 'tanah liat, retak kecil di sayap', y + 30); y += 56; kotak(20, y, 1880, 320, TEAL); [['0_biasa', 'kosong'], ['1_biasa', 'mulai isi'], ['2_biasa', 'setengah'], ['3_biasa', 'penuh'], ['0_curiga', 'curiga'], ['2_bangga', 'bangga'], ['3_kaget', 'kaget'], ['pecah', 'pecah']].forEach(([k, l], i) => { const X = 120 + i * 224 + (i === 7 ? 20 : 0); kaki(`pl_celengan_${k}`, X, y + 262, 4); ket(l, X, y + 304); }); y += 350;
+    y += 20; tambahTokoh();
   } else {
-    kepala('LEMBAR TEMPAT', 'Paylater vs Menabung, versi baru. Menunggu persetujuan pemilik');
+    kepala('LEMBAR TEMPAT', 'Paylater vs Menabung, versi baru');
     judul('Contoh adegan', 'aset dirangkai seperti di video', y + 20); y += 48;
     adegan('pl_latar_kamar_reza_b6', 40, y, 2, 40, 4, 912, 560, (X, Y, s) => { kaki('pl_reza_rebahan_tergoda', X(76), Y(129), s); kaki('pl_tombol_sedang_merayu', X(178), Y(166), s); ucap('CUMA 50 RIBU, KOK!', X(84), Y(83), 2.5, X(172), Y(106)); }); tanda('BULAN 6', 56, y + 16, '#ff5f73', '#ffffff');
     adegan('pl_latar_kamar_arif_b6', 968, y, 46, 40, 4, 912, 560, (X, Y, s) => { kaki('pl_celengan_2_curiga', X(158), Y(113), s * 0.75); kaki('pl_arif_malu', X(116), Y(166), s); ucap('AKU LIHAT KAMU\nBUKA KERANJANG.', X(150), Y(46), 2.5, X(166), Y(78)); }); tanda('BULAN 6', 984, y + 16, '#1f8a80', '#ffffff'); y += 572;
@@ -84,7 +111,7 @@
     P([['surat_tagihan', 'tagihan', 130, 3], ['tagihan_tumpuk', 'tumpukan', 340, 3], ['struk', 'struk', 530, 3], ['stempel_ditolak', 'ditolak', 750, 3], ['stempel_disetujui', 'disetujui', 1110, 3], ['amplop_gaji', 'amplop gaji', 1430, 3], ['dompet_kosong', 'dompet kosong', 1700, 3]], y, 330, '#5a4a8a'); y += 372;
     y -= 30; P([['lubang_tagihan', 'lubang tagihan', 170, 3], ['lubang_ditutup', 'ditutup', 460, 3], ['lubang_besar', 'lubang baru, lebih besar', 850, 3], ['sekop', 'sekop', 1160, 3], ['hp_bayar', 'HP ditagih', 1310, 3], ['hp_bayar_getar0', 'bergetar 1', 1520, 3], ['hp_bayar_getar1', 'bergetar 2', 1770, 3]], y, 370, TEAL); y += 382;
     kotak(20, y, 1880, 290, BIRU); [0, 1, 2].forEach(f => { kaki(`pl_reza_gali_${f}`, 200 + f * 300, y + 232, 4); ket(['menancap', 'mengangkat', 'melempar'][f], 200 + f * 300, y + 276); }); kaki('pl_gundukan', 1080, y + 232, 4); ket('gundukan', 1080, y + 276); kaki('pl_bangku', 1330, y + 232, 4); ket('bangku', 1330, y + 276); kaki('pl_reza5_gali_0', 1640, y + 232, 4); ket('Reza tahun 5', 1640, y + 276); y += 330;
-    judul('Stiker reaksi', '', y + 20); y += 44; kotak(20, y, 1880, 262, BIRU); [['cuma', 'cuma'], ['kalap', 'kalap'], ['boncos', 'boncos'], ['ditagih', 'ditagih'], ['hemat', 'hemat'], ['lunas', 'lunas'], ['iri', 'iri'], ['nyesel', 'menyesal']].forEach(([k, t], i) => { kaki(`pl_stiker_${k}`, 136 + i * 236, y + 208, 4); ket(t, 136 + i * 236, y + 248, 38); }); y += 290;
+    judul('Stiker reaksi', '', y + 20); y += 44; kotak(20, y, 1880, 262, BIRU); [['cuma', 'cuma'], ['kalap', 'kalap'], ['boncos', 'boncos'], ['ditagih', 'ditagih'], ['hemat', 'hemat'], ['lunas', 'lunas'], ['iri', 'iri'], ['nyesel', 'menyesal']].forEach(([k, t], i) => { kaki(`pl_stiker_${k}`, 136 + i * 236, y + 208, 4); ket(t, 136 + i * 236, y + 248, 38); }); y += 290; tambahTempat();
   }
   kv.width = 1920; kv.height = y; kv.getContext('2d').drawImage(cv, 0, 0); window.READY = true;
 })().catch(e => { document.title = e.message; console.error(e); throw e; });
