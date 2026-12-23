@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:43:21+00:00",
+ "updated": "2026-12-23T22:45:55+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -16,10 +16,10 @@
    "name": "Cakra",
    "role": "Checker & Reviewer",
    "state": "blocked",
-   "task": "Gerbang B paylater-2 Bab 1: 9/10, 1 wajib kecil (label terpotong tepi)",
+   "task": "Gerbang A paylater-2 draf 3: alur 8,5/10, 3 WAJIB kalimat",
    "video": "paylater-2",
-   "progress": null,
-   "since": "2026-12-23T19:09:19+00:00"
+   "progress": 1,
+   "since": "2026-12-23T22:45:55+00:00"
   },
   {
    "id": "visual-animasi",
@@ -199,16 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T12:31:28+00:00",
-   "agent": "cover-copywriting",
-   "msg": "Selesai: 4 thumbnail + teks unggahan siap dicek (Gerbang D)"
-  },
-  {
-   "t": "2026-12-23T12:32:27+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang D: cover, judul, caption"
-  },
   {
    "t": "2026-12-23T12:33:54+00:00",
    "agent": "checker-reviewer",
@@ -398,6 +388,16 @@
    "t": "2026-12-23T22:43:21+00:00",
    "agent": "riset-naskah",
    "msg": "Selesai: Naskah Paylater-2 draf 3: satu cerita utuh, ±9,6 mnt"
+  },
+  {
+   "t": "2026-12-23T22:44:04+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang A paylater-2 draf 3: alur"
+  },
+  {
+   "t": "2026-12-23T22:45:55+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang A paylater-2 draf 3: alur 8,5/10, 3 WAJIB kalimat"
   }
  ]
 }

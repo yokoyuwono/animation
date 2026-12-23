@@ -211,3 +211,48 @@ Belum dicek: bunyi Gemini Charon, terutama "Nanti.", "Cuma.", dan "wai fai".
 
 Dicek: MP4 2–6 bingkai per detik, putaran langsung 16:9 (tanpa galat), `pace.js`, diff mesin, uji perbaikan chip, 18 cerita lama.
 Belum dicek: ketepatan kata terhadap suara (rekaman belum ada), gerak 16:9 penuh, isi lembar tambahan selain dua pose di atas, video lama ditonton utuh.
+
+## Gerbang A — alur (naskah draf 3, commit 64ba10b) — 2026-12-23 — PERBAIKI
+**Nilai alur 8,5/10.** Versi long sekarang terasa seperti satu cerita: benda terakhir di satu bab membuka bab berikutnya (ide → sekop, batuk → mogok, ha pe berbunyi → tiap jam). Tersisa tiga titik yang membuat pendengar berhenti sejenak. Setelah ketiganya diganti: 9,5.
+
+**WAJIB** (semuanya kalimat, tidak mengubah angka atau urutan)
+1. [WAJIB] Bab 5 jembatan (sambungan 4 → 5) — "Cahayanya" tidak punya pemilik. Kalimat sebelumnya hanya bicara tinggi badan, dan cahaya tombol belum pernah disebut. → **"Cahaya tombol itu tembus ke kamar sebelah, jadi Arif tidak bisa tidur. Apalagi Reza baru mengirim foto konser mereka."** Pemicu LAYAR «Cahayanya» → «Cahaya tombol».
+2. [WAJIB] Sambungan 9 → 10 — sebab-akibatnya dipaksakan. Kata "nanti" tidak pernah diuji di bank (yang diuji catatan telat dan uang muka), dan "Karena telanjur bilang nanti, Reza harus berhenti" membuat perubahan Reza terdengar terpaksa, padahal ini keputusannya sendiri.
+   - Bab 9 pancingan → **"Tombol itu mulai mengecil. Sayangnya, catatan telat Reza tidak ikut mengecil."** LAYAR: «mengecil» Tombol `kempis` menyusut satu langkah | «catatan telat» lembar kalender berlingkar merah tersisa di lantai kamar.
+   - Bab 10 jembatan → **"Sejak malam itu Reza tidak pernah memencet lagi. Barang-barangnya dia jual untuk mengembalikan uang Ibu, dan sisa cicilannya dibayar pelan-pelan."** Pemicu LAYAR «berhenti memencet» → «tidak pernah memencet».
+   Pancingan ini terbayar tepat di Bab 10 baris 3 (tanggal yang dia lewatkan).
+3. [WAJIB] Bab 10 baris 1 — di versi long tidak pernah diucapkan bahwa mereka ke bank untuk rumah. "Cukup" untuk apa dan "uang mukanya" untuk apa jadi menggantung. → **"Di tahun kelima tabungan Arif cukup untuk uang muka rumah, jadi dia mengajak Reza ke bank. Mereka menunggu setegak murid yang dipanggil kepala sekolah."** Pemicu LAYAR tetap berlaku.
+
+**SARAN**
+1. [SARAN, utama] Empat jembatan (Bab 3, 4, 9, 10) dan Bab 12 baris 5 dibuka "Karena". WAJIB 2 menghapus satu. Ganti dua lagi:
+   - Bab 3 → **"Besoknya Reza yang penasaran mendatangi rumah warga baru itu, sebuah konter ha pe. Katanya cuma mau lihat-lihat."**
+   - Bab 4 → **"Tombol itu merasa sudah akrab, jadi ikut pulang ke kamar Reza, lalu minta tempat duduk sendiri."**
+   Bab 9 dan 12 dipertahankan, sebab-akibatnya nyata.
+2. [SARAN] Bab 11 jembatan, "Supaya kata belum itu tidak jadi selamanya" agak berputar. → **"Kata belum itu ikut pulang bersama mereka. Malamnya, di lantai kamar Reza, mereka memecahkan satu misteri. Ke mana perginya uang Reza?"** Sesuaikan pemicu LAYAR.
+3. [SARAN] Bab 11 baris 4 dan 4s, "ikut mengeluarkan struk paling pendek" rancu. → long: **"Andi yang dari tadi menyimak ikut mengeluarkan struknya, yang paling pendek. Dia juga pernah memencet tombol itu sekali, waktu bannya pecah. Lunas pas gajian."** Short: **"Andi, teman mereka, ikut mengeluarkan struknya, yang paling pendek. Dia juga pernah memencet tombol bayar nanti sekali, waktu bannya pecah. Lunas pas gajian."**
+4. [SARAN, untuk Vino] Jeda visual ±4,3 dtk di Bab 2 baris 3 «kemampuan» dan Bab 7 baris 3 «nol koma». Tambah satu gerak kecil.
+
+**11 sambungan**
+| Sambungan | Nilai | Catatan |
+|---|---|---|
+| 1 → 2 | 9 | "uang itu masih ada" langsung menyambung pertanyaannya |
+| 2 → 3 | 9 | |
+| 3 → 4 | 9 | |
+| 4 → 5 | 7 | WAJIB 1 |
+| 5 → 6 | 9,5 | |
+| 6 → 7 | 10 | Terbaik: "Ide itu butuh sekop." → "Mau melunasi utang." |
+| 7 → 8 | 9 | |
+| 8 → 9 | 9,5 | |
+| 9 → 10 | 6 | WAJIB 2 |
+| 10 → 11 | 8 | SARAN 2 |
+| 11 → 12 | 9 | |
+
+**Pancingan:** Bab 6 (10), 5 (9), 11 (9), 7 (8,5) membuat ingin lanjut. Bab 9 (6) diganti di WAJIB 2.
+**Kronologi:** runtut. Bulan 12 → "paginya" (Tahun 2) → motor batuk → mogok Tahun 3 → Ibu di hari yang sama → jual barang → bank Tahun 5 → struk malam itu → lunas sebulan kemudian. Cicilan ha pe yang "lahir lagi" di Bab 7 menjelaskan sisa cicilan di Bab 11–12.
+**Lelucon dibanding draf 2:** tidak ada yang melemah. Lebih lucu: "bertemu kenalan lama, cicilan ha pe-nya sendiri", "Mau melunasi utang", "Batuk itu menular".
+**Twist Bab 12:** tidak bocor. "Belum membaca struknya sendiri" memancing tanpa menyebut rumahnya dicicil.
+**9 short:** tetap berdiri sendiri; jembatan dan pancingan tidak ikut. WAJIB 3 juga memperjelas short 10.
+**Angka dan ejaan:** semua angka sama dengan draf 2. Ejaan lisan siap untuk Charon.
+
+Dicek: versi long dibaca sekali jalan, Bagian B, jembatan dan pancingan di naskah, skrip pemicu/jeda/balon, angka dibanding draf 2, durasi perkiraan ±9,6 menit. Panjang dan pemicu kalimat pengganti dicek; pengganti belum dianimasikan.
+Belum dicek: bunyi Charon, isi lengkap baris LAYAR yang berubah.
