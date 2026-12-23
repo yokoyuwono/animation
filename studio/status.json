@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-23T18:30:46+00:00",
+ "updated": "2026-12-23T18:38:03+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "working",
-   "task": "Riset & naskah Paylater vs Menabung versi baru",
+   "state": "done",
+   "task": "Naskah Paylater-2 draf 1: 12 bab, 9 short, siap Gerbang A",
    "video": "paylater-2",
-   "progress": 0.1,
-   "since": "2026-12-23T18:29:45+00:00"
+   "progress": 1,
+   "since": "2026-12-23T18:38:03+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -45,10 +45,10 @@
  "videos": [
   {
    "id": "paylater-2",
-   "title": "paylater-2",
-   "stage": "naskah",
-   "note": "Aset disetujui; naskah sedang ditulis (tokoh: Reza & Arif)",
-   "since": "2026-12-23T18:29:21+00:00"
+   "title": "Paylater vs Menabung (versi baru)",
+   "stage": "gerbang-a",
+   "note": "Riset, skema, naskah draf 1 siap dicek Cakra",
+   "since": "2026-12-23T18:38:03+00:00"
   },
   {
    "id": "sekolah-libur",
@@ -199,16 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T08:58:50+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: 16:9 Bab 1-6 jadi, menunggu cek"
-  },
-  {
-   "t": "2026-12-23T08:58:50+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-b — 16:9 Bab 1-6 siap dicek; vertikal Bab 6 & 9 diperbarui"
-  },
   {
    "t": "2026-12-23T08:59:35+00:00",
    "agent": "visual-animasi",
@@ -398,6 +388,16 @@
    "t": "2026-12-23T18:30:46+00:00",
    "agent": "visual-animasi",
    "msg": "Menunggu: Dimas jadi Reza selesai, menunggu naskah lulus Gerbang A"
+  },
+  {
+   "t": "2026-12-23T18:38:03+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Naskah Paylater-2 draf 1: 12 bab, 9 short, siap Gerbang A"
+  },
+  {
+   "t": "2026-12-23T18:38:03+00:00",
+   "agent": "sutradara",
+   "msg": "Paylater vs Menabung (versi baru): gerbang-a — Riset, skema, naskah draf 1 siap dicek Cakra"
   }
  ]
 }
