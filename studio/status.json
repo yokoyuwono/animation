@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:33:54+00:00",
+ "updated": "2026-12-23T12:46:59+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Render final 1080p: long 2 format + 9 short",
+   "state": "waiting",
+   "task": "Render final jadi (long 2 format + 9 short), menunggu Gerbang C",
    "video": "sekolah-libur",
    "progress": null,
-   "since": "2026-12-23T12:24:11+00:00"
+   "since": "2026-12-23T12:46:59+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -192,11 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T05:25:50+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang B Bab 4-9 vertikal"
-  },
   {
    "t": "2026-12-23T05:34:23+00:00",
    "agent": "checker-reviewer",
@@ -391,6 +386,11 @@
    "t": "2026-12-23T12:33:54+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: render — Gerbang D LULUS; render final 1080p berjalan, lalu Gerbang C"
+  },
+  {
+   "t": "2026-12-23T12:46:59+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Render final jadi (long 2 format + 9 short), menunggu Gerbang C"
   }
  ]
 }
