@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:43:29+00:00",
+ "updated": "2026-12-23T13:45:31+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "Render final jadi (long 2 format + 9 short), menunggu Gerbang C",
-   "video": "sekolah-libur",
+   "state": "working",
+   "task": "Aset art Paylater vs Menabung (versi baru)",
+   "video": "paylater-2",
    "progress": null,
-   "since": "2026-12-23T12:46:59+00:00"
+   "since": "2026-12-23T13:45:31+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -199,11 +199,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T07:36:05+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Perbaikan Bab 10 & 12, long utuh vertikal"
-  },
   {
    "t": "2026-12-23T08:04:47+00:00",
    "agent": "sutradara",
@@ -398,6 +393,11 @@
    "t": "2026-12-23T13:43:29+00:00",
    "agent": "sutradara",
    "msg": "paylater-2: animasi — Versi baru: aset HD sedang dibuat"
+  },
+  {
+   "t": "2026-12-23T13:45:31+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Aset art Paylater vs Menabung (versi baru)"
   }
  ]
 }
