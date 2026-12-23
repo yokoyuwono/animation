@@ -470,6 +470,7 @@ const SL_PROP = {
   cilok: [62, 50, P => slCilok(P, 0)], cilok_menatap: [62, 50, P => slCilok(P, 1)],
   cilok_plastik: [20, 30, P => { P.rect(3, 9, 14, 18, 'rgba(255,255,255,0.6)'); P.rect(2, 9, 15, 19, '#e6f2f8'); for (const [x, y] of [[6, 24], [13, 24], [9, 18], [14, 16], [5, 16]]) slBola(P, x, y); P.rect(3, 12, 14, 2, '#c8432f'); P.rect(6, 5, 7, 5, '#e6f2f8'); P.rect(6, 8, 7, 2, '#ff6b57'); P.line(9, 14, 17, 0, '#b07a42'); }],
   spanduk: [140, 36, P => slSpanduk(P, 2, 2)],
+  spanduk_gulung: [140, 14, P => { for (let x = 2; x < 138; x++) { const d = Math.round(Math.sin((x - 2) / 135 * 3.14) * 3); P.rect(x, 1 + d, 1, 9, x % 22 < 11 ? '#ffd23f' : '#ffdd6a'); P.rect(x, 1 + d, 1, 2, '#ff6b57'); P.rect(x, 8 + d, 1, 2, '#d8a020'); } for (const x of [18, 52, 86, 120]) { const d = Math.round(Math.sin((x - 2) / 135 * 3.14) * 3); P.rect(x, d, 3, 11, '#8b5a2b'); P.rect(x, d, 1, 11, '#c08a50'); } }],   // spanduk masih digulung dan diikat
   papan_jadwal: [104, 92, P => { bpKayu(P, 0, 4, 104, 88, '#a0703c', 5); P.rect(4, 8, 96, 80, '#ffffff'); P.rect(4, 8, 96, 17, SL_NAVY); P.rect(38, 0, 28, 8, '#8a94a8'); P.rect(38, 0, 28, 2, '#dfe6f0'); slTeks(P, 'JADWAL NAYA', 52, 14, '#ffd23f', 1); [['05', 'BANGUN'], ['06', 'JAGO PIKET'], ['07', 'BELAJAR'], ['09', 'BELAJAR LAGI'], ['11', 'REHAT 5 MENIT'], ['12', 'PR SENDIRI']].forEach(([a, t], i) => { const y = 29 + i * 10; P.rect(6, y - 2, 14, 9, i % 2 ? '#dbe6f8' : '#ffe9a0'); slTeks(P, a, 13, y, '#c8324a'); P.rect(21, y - 2, 77, 9, i % 2 ? '#f2f6fd' : '#fff8e0'); slTeks(P, t, 24 + bpLebar(t) / 2, y, SL_NAVY); }); }],
   gembok: [40, 44, P => { for (let i = 0; i < 5; i++) { P.ell(4 + i * 8, 8 + Math.sin(i * 0.8) * 3, 5, 3, '#5a6276'); P.ell(4 + i * 8, 8 + Math.sin(i * 0.8) * 3, 3, 1, '#a8b2c4'); } P.rect(12, 14, 4, 12, '#a8b2c4'); P.rect(24, 14, 4, 12, '#7a8296'); P.ell(20, 14, 8, 6, '#a8b2c4'); P.ell(20, 15, 4, 4, '#3a4258'); for (let y = 15; y < 24; y++) P.rect(16, y, 8, 1, '#3a4258'); P.rect(8, 22, 24, 20, '#eeb036'); P.rect(8, 22, 24, 2, '#ffe9a0'); P.rect(29, 24, 3, 18, '#b87a18'); P.rect(8, 40, 24, 2, '#b87a18'); P.ell(20, 30, 3, 3, SL_K); P.rect(19, 31, 3, 6, SL_K); }],
   angkot: [132, 66, P => slAngkot(P)], angkot_ramai: [132, 66, P => slAngkot(P, true)],   // kosong (LIBUR) | penuh murid (SEKOLAH)
@@ -539,7 +540,7 @@ function slGedungSekolah(P, x0, x1, y0, yb, o = {}) {
   const tg = Math.round((yb - y0 - at) / 2); P.rect(x0, y0 + at + tg, w, 3, '#4f7fd0'); for (const Y of [y0 + at + 8, y0 + at + tg + 8]) for (let x = x0 + 7; x < x1 - 14; x += 20) { P.rect(x - 1, Y - 1, 14, tg - 11, '#24407f'); for (let j = 0; j < tg - 13; j++) P.rect(x, Y + j, 12, 1, o.tutup ? hdMix('#5a7898', '#7a98b4', j / tg) : hdMix('#8fd6f4', '#d8f4fc', j / tg)); P.rect(x + 5, Y, 1, tg - 13, '#24407f'); if (o.tutup) { P.rect(x, Y + 2, 12, 1, '#b8c4d0'); P.rect(x, Y + 6, 12, 1, '#b8c4d0'); } else P.line(x + 1, Y + 6, x + 4, Y + 2, '#ffffff'); }
 }
 const slSemakLebat = (P, y, x0, x1, h, s = 3) => { const r = mapRand(s); for (let x = x0; x < x1; x += 7) slRumput(P, x, y + Math.floor(r() * 4), h * (0.6 + r() * 0.6), 8, r() < 0.5 ? '#4fa85a' : '#3f9450'); };
-function slGerbang(P, mode) {                                 // mode: 'buka' | 'libur' (hari 1) | 'lama' (bulan 3+: rumput tinggi, spanduk lusuh)
+function slGerbang(P, mode) {                                 // mode: 'buka' | 'libur' (hari 1) | 'gembok' (hari 1, spanduk belum dibuka) | 'lama' (bulan 3+: rumput tinggi, spanduk lusuh)
   const tutup = mode !== 'buka', lama = mode === 'lama';
   slLangit(P, 134); slAwan(P, 40, 20); slAwan(P, 286, 14, 0.8); slGedungSekolah(P, 24, 296, 18, 128, { tutup });
   for (const x of [14, 308]) slPohon(P, x, 118, 20);
@@ -555,7 +556,7 @@ function slGerbang(P, mode) {                                 // mode: 'buka' | 
   if (tutup) { jeruji(98, 222); P.rect(159, 84, 3, 48, '#1f3468'); for (let i = 0; i < 7; i++) P.ell(148 + i * 4, 104 + Math.round(Math.sin(i / 6 * 3.14) * 4), 2, 1, i % 2 ? '#a8b2c4' : '#7a8296'); P.rect(154, 108, 12, 11, '#eeb036'); P.rect(154, 108, 12, 2, '#ffe9a0'); P.rect(156, 103, 2, 5, '#c9d2e0'); P.rect(162, 103, 2, 5, '#c9d2e0'); P.rect(156, 102, 8, 2, '#c9d2e0'); P.rect(159, 112, 2, 4, SL_K); } else { jeruji(98, 116); jeruji(204, 222); }
   for (const x of [84, 222]) { P.rect(x, 46, 14, 88, '#ffffff'); P.rect(x + 11, 46, 3, 88, '#d4deee'); P.rect(x, 122, 14, 12, '#4f7fd0'); P.rect(x - 1, 60, 16, 2, SL_NAVY); }
   P.rect(76, 20, 168, 30, '#13234c'); P.rect(78, 22, 164, 26, SL_NAVY); P.rect(78, 22, 164, 1, '#5a78b8'); slTeks(P, 'SMA TUNAS', 160, 25, '#ffd23f', 1); slTeks(P, 'BANGUN PAGI', 160, 34, '#ffffff', 2); for (const x of [90, 226]) { P.ell(x, 27, 3, 3, '#ffd23f'); P.rect(x - 3, 28, 7, 3, SL_NAVY); P.rect(x - 4, 28, 9, 1, '#ffffff'); }
-  if (tutup) slSpanduk(P, 92, 54, lama);
+  if (tutup && mode !== 'gembok') slSpanduk(P, 92, 54, lama);
   // trotoar + jalan
   P.rect(0, 132, 320, 12, '#d8d2c4'); P.rect(0, 132, 320, 2, '#a8a294'); for (let x = 8; x < 320; x += 20) P.rect(x, 134, 1, 10, '#c0b9a8'); P.rect(0, 143, 320, 3, '#8f897c'); P.rect(0, 146, 320, 34, '#6a7082'); P.noise(0, 146, 320, 34, '#6a7082', '#747b8e', 0.1, 3); for (let x = 10; x < 320; x += 44) P.rect(x, 172, 24, 3, '#ffe9a0');
   if (lama) { slSemakLebat(P, 134, 0, 84, 10, 2); slSemakLebat(P, 134, 236, 320, 10, 4); for (const x of [92, 120, 176, 214]) slRumput(P, x, 134, 9, 7); }
@@ -578,11 +579,16 @@ function slKantin(P, sepi) {
   bpJendela(P, 250, 46, 52, 40); if (sepi) { slJaring(P, 250, 46, 1, 24); slJaring(P, 319, 32, -1, 30); }
   bpLantai(P, 130, '#d9cfbb', '#c8bca4'); if (sepi) { for (const [x, y] of [[40, 146], [120, 172], [210, 150], [292, 168], [170, 140]]) { P.ell(x, y, 3, 1, '#c98a3a'); P.line(x - 4, y + 1, x + 4, y - 1, '#8f5a1e'); } }
 }
-function slKamar(P, dipakai) {                                          // kamar Raka
+function slMalamKan(P, lampu, jendela) {                       // malam: warna digelapkan ke biru, terang bertingkat di sekitar lampu; isi jendela tidak ikut (langit malam digambar sendiri)
+  P.g.forEach((r, y) => r.forEach((v, x) => { if (!v || jendela.some(([a, b, w, h]) => x >= a && x < a + w && y >= b && y < b + h)) return; const d = Math.min(...lampu.map(([a, b, R]) => Math.hypot(x - a, (y - b) * 1.15) / R)), k = d < 0.45 ? 0.05 : d < 0.75 ? 0.15 : d < 1.05 ? 0.25 : 0.36; r[x] = hdMix(v, '#141c48', k); }));
+}
+function slKamar(P, dipakai, malam) {                                   // kamar Raka; malam = Minggu malam di Bab 2 (kalender masih biasa)
   bpDinding(P, '#ffe9b4', '#e8a86a', 104, 130); for (let y = 10; y < 100; y += 16) for (let x = (y % 32 ? 9 : 0) + 6; x < 320; x += 18) { P.rect(x, y, 2, 2, '#ffd98a'); } bpLantai(P, 130, '#c08e66', '#b07e58');
   bpJendela(P, 20, 26, 56, 50); for (const x of [10, 78]) { for (let y = 20; y < 88; y++) for (let i = 0; i < 12; i++) P.px(x + i, y, (i + (y >> 4)) % 4 ? '#ff8a6b' : '#e8705a'); } P.rect(6, 18, 90, 3, '#8b5a2b');
   // poster & kalender mini
-  P.rect(100, 24, 46, 30, '#24407f'); P.rect(102, 26, 42, 26, '#ffd23f'); slTeks(P, 'REBAHAN', 123, 32, SL_NAVY); slTeks(P, 'NO. 1', 123, 42, '#c8324a'); P.rect(152, 22, 36, 34, '#c9ced8'); P.rect(153, 22, 34, 33, '#ffffff'); P.rect(153, 22, 34, 8, '#ff6b57'); for (let j = 0; j < 3; j++) slTeks(P, 'MINGGU', 170, 33 + j * 7, '#e43b44');
+  P.rect(100, 24, 46, 30, '#24407f'); P.rect(102, 26, 42, 26, '#ffd23f'); slTeks(P, 'REBAHAN', 123, 32, SL_NAVY); slTeks(P, 'NO. 1', 123, 42, '#c8324a'); P.rect(152, 22, 36, 34, '#c9ced8'); P.rect(153, 22, 34, 33, '#ffffff'); P.rect(153, 22, 34, 8, '#ff6b57');
+  if (malam) { P.rect(158, 25, 24, 2, '#ffffff'); for (let j = 0; j < 4; j++) for (let i = 0; i < 7; i++) P.rect(155 + i * 4 + (i ? 1 : 0), 33 + j * 5, 3, 3, i ? '#a8b4c8' : '#ff8a7a'); P.rect(154, 37, 5, 5, '#e43b44'); P.rect(155, 38, 3, 3, '#ffffff'); }   // kalender biasa: satu kolom Minggu, hari ini dilingkari
+  else for (let j = 0; j < 3; j++) slTeks(P, 'MINGGU', 170, 33 + j * 7, '#e43b44');
   // lemari + seragam tergantung
   bpKayu(P, 202, 20, 52, 116, '#a0703c', 11); P.rect(227, 22, 2, 110, '#6a4424'); P.rect(222, 78, 2, 6, '#ffd23f'); P.rect(232, 78, 2, 6, '#ffd23f'); P.rect(200, 134, 56, 3, '#5d3a1a');
   const Q = hdPainter(28, 34); if (dipakai) { Q.line(13, 0, 13, 4, '#dfe6f0'); Q.line(12, 0, 15, 1, '#dfe6f0'); Q.line(13, 4, 3, 10, '#e8b070', 2); Q.line(13, 4, 23, 10, '#e8b070', 2); Q.rect(3, 11, 21, 2, '#e8b070'); } else slSeragamGantung(Q); Q.outline(); Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.px(214 + x, 26 + y, v); }));
@@ -593,6 +599,11 @@ function slKamar(P, dipakai) {                                          // kamar
   P.ell(26, 113, 15, 6, '#c9d6ee'); P.ell(25, 112, 14, 6, '#ffffff'); P.line(14, 112, 34, 110, '#dfe8f6'); P.rect(12, 142, 4, 8, '#6a4424'); P.rect(112, 142, 4, 8, '#6a4424');
   // meja kecil
   bpKayu(P, 130, 116, 40, 5, '#c08a50', 6); P.rect(133, 121, 4, 30, '#8b5a2b'); P.rect(163, 121, 4, 30, '#8b5a2b'); P.rect(137, 128, 26, 10, '#a87440'); P.rect(148, 132, 4, 2, '#ffd23f');
+  if (malam) {                                                          // lampu belajar menyala, bulan dan bintang di jendela
+    P.rect(144, 113, 12, 3, '#24407f'); P.rect(149, 101, 2, 12, '#7a8296'); for (let y = 0; y < 9; y++) P.rect(145 - Math.round(y * 0.5), 93 + y, 10 + Math.round(y * 0.5) * 2, 1, y > 6 ? '#ffe9a0' : '#ff6b57');
+    slMalamKan(P, [[150, 104, 138]], [[20, 26, 56, 50], [140, 93, 20, 10]]);
+    for (let y = 0; y < 50; y++) P.rect(20, 26 + y, 56, 1, hdMix('#101a4a', '#2c3f8a', y / 50)); P.ell(62, 38, 7, 7, '#fff3c4'); P.ell(65, 36, 6, 6, '#16215a'); for (const [x, y] of [[26, 32], [38, 40], [30, 54], [43, 31], [54, 58], [68, 60], [40, 62]]) P.px(x, y, '#ffffff'); for (let i = 0; i < 56; i += 8) P.ell(Math.min(70, 25 + i), 72, 5, 5, i % 16 ? '#1c4a48' : '#173d40'); P.rect(20, 73, 56, 3, '#14363a'); P.rect(47, 26, 3, 50, '#5a3c2a'); P.rect(20, 50, 56, 2, '#5a3c2a');
+  }
 }
 function slRuangKeluarga(P) {                                  // ruang keluarga + sudut belajar
   bpDinding(P, '#fff0d8', '#5fb0a0', 100, 130); for (let x = 6; x < 320; x += 22) P.rect(x, 3, 2, 97, '#fbe4c0'); bpLantai(P, 130, '#d8b48c', '#c8a278');
@@ -628,9 +639,9 @@ function slPangkalan(P, sepi) {                                // pangkalan angk
 }
 const SL_LATAR = {
   pangkalan: P => slPangkalan(P, false), pangkalan_sepi: P => slPangkalan(P, true),
-  gerbang_buka: P => slGerbang(P, 'buka'), gerbang_libur: P => slGerbang(P, 'libur'), gerbang_lama: P => slGerbang(P, 'lama'),
+  gerbang_buka: P => slGerbang(P, 'buka'), gerbang_libur: P => slGerbang(P, 'libur'), gerbang_lama: P => slGerbang(P, 'lama'), gerbang_gembok: P => slGerbang(P, 'gembok'),
   kelas: P => slKelas(P, false), kelas_debu: P => slKelas(P, true), kantin: P => slKantin(P, false), kantin_sepi: P => slKantin(P, true),
-  kamar: P => slKamar(P, false), kamar_gantungan: P => slKamar(P, true), ruang: slRuangKeluarga, lapangan: P => slLapangan(P, false), lapangan_liar: P => slLapangan(P, true),
+  kamar: P => slKamar(P, false), kamar_gantungan: P => slKamar(P, true), kamar_malam: P => slKamar(P, false, true), ruang: slRuangKeluarga, lapangan: P => slLapangan(P, false), lapangan_liar: P => slLapangan(P, true),
 };
 
 // ---------- PETA KAMPUNG SANTAI JAYA (tempat pusat tiap bab) ----------
@@ -710,9 +721,10 @@ function buildSekolahTextures(scene) {
   });
   ['raka_srg', 'naya_srg', 'murid_a', 'murid_b', 'murid_c', 'murid_d'].forEach(k => { jalan(`sl_${k}_panjat`, F.map(f => slRakit(k, `panjat${f}`, f ? 'senang' : null, { w: 35, h: 44 }))); [['', 'senang'], ['_panik', 'panik']].forEach(([a, ex]) => pasang(`sl_${k}_panjat_atas${a}`, slRakit(k, 'panjatA', ex, { w: 47, h: 44 }))); });   // semua berseragam
   pasang('sl_sopir_tunggu', slRakit('sopir', 'tunggu', 'bosan', { duduk: true, w: 35, h: 43 }));                    // duduk di pintu angkot, dagu bertopang
-  pasang('sl_raka_rebahan', slRebahan('raka', 'senang')); pasang('sl_raka_rebahan_bosan', slRebahan('raka', 'bosan')); pasang('sl_raka_tidur', slRebahan('raka', 'tidur', { tidur: true })); add('sl_raka_face_tidur', kanvas(slWajah('raka', 'lelah')));
+  pasang('sl_raka_rebahan', slRebahan('raka', 'senang')); pasang('sl_raka_rebahan_bosan', slRebahan('raka', 'bosan')); pasang('sl_raka_rebahan_panik', slRebahan('raka', 'panik')); pasang('sl_raka_tidur', slRebahan('raka', 'tidur', { tidur: true })); add('sl_raka_face_tidur', kanvas(slWajah('raka', 'lelah')));
   ['haru', 'bosan'].forEach(ex => pasang(`sl_raka_peluk_${ex}`, slRakit('raka', 'peluk', ex, { tanpaSarung: true, w: 53, h: 41 })));
   [['lirik_ki', 0, 1], ['lirik_ka', 4, 1]].forEach(([ex, hx, hy]) => pasang(`sl_raka_peluk_${ex}`, slRakit('raka', 'peluk', ex, { tanpaSarung: true, w: 53, h: 41, pose: { hx, hy } })));   // melirik kiri/kanan, kepala ikut menoleh
+  jalan('sl_raka_srg_lesu', F.map(f => slRakit('raka_srg', P0[f], 'lelah', { w: 35, h: 41 })));                    // Senin pagi: berjalan lemas
   jalan('sl_ortu_c_nangis_jalan', F.map(f => slRakit('ortu_c', P0[f], 'nangis', { w: 35, h: 41 })));                // berjalan sambil menangis
   for (const k of ['naya', 'naya_srg']) [['', null], ['_senang', 'senang'], ['_panik', 'panik'], ['_lelah', 'lelah']].forEach(([a, ex]) => pasang(`sl_${k}_papan${a}`, slRakit(k, 'papan', ex, { w: 41, h: 41 })));
   pasang('sl_dodo_angkat', slRakit('dodo', 'angkat', 'senang', { w: 35, h: 41 })); pasang('sl_dodo_duduk_angkat', slRakit('dodo', 'angkat', 'senang', { duduk: true, w: 35, h: 41 }));
@@ -724,6 +736,7 @@ function buildSekolahTextures(scene) {
   const dariP = (k, P) => { P.toTexture(scene, `${k}_hd`); kecil(k, scene.textures.get(`${k}_hd`).getSourceImage()); };
   const prop = (k, w, h, d) => { const P = hdPainter(w + 2, h + 2), Q = hdPainter(w, h); d(Q); Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.g[y + 1][x + 1] = v; })); P.outline(); dariP(`sl_${k}`, P); };
   Object.entries(SL_PROP).forEach(([k, [w, h, d]]) => prop(k, w, h, d)); for (const k of ['bel', 'jam_weker']) prop(`${k}_bunyi`, SL_PROP[k][0], SL_PROP[k][1], P => SL_PROP[k][2](P, 1));
+  if (!ada('sl_kasur_depan')) { const Q = hdPainter(320, 180), P = hdPainter(122, 40); slKamar(Q, false, true); const kaki = x => x < 7 || (x > 8 && x < 13) || (x > 108 && x < 113) || x > 114; for (let y = 0; y < 40; y++) for (let x = 0; x < 122; x++) if (y < 30 || kaki(x)) P.g[y][x] = Q.g[y + 112][x + 3]; P.toTexture(scene, 'sl_kasur_depan'); }   // potongan kasur untuk ditaruh di depan benda yang masuk ke kolong
   Object.keys(SL_DEMO).forEach(k => { const D = dm(k); prop(`papan_demo_${k}`, D.W, D.H, Q => D.g.forEach((r, y) => r.forEach((v, x) => { if (v) Q.px(x, y, v); }))); }); SL_STIKER_NAMA.forEach(k => dariP(`sl_stiker_${k}`, slStiker(k)));
   prop('tetes_air', 3, 5, P => { P.rect(1, 0, 1, 1, SL_AIR); P.rect(0, 1, 3, 3, SL_AIR); P.rect(1, 4, 1, 1, SL_AIR); P.rect(0, 2, 1, 1, '#e0fbff'); });
   if (typeof buildPetaHDTextures === 'function') buildPetaHDTextures(scene);
@@ -732,7 +745,8 @@ function buildSekolahTextures(scene) {
   // sambungan lantai/tanah di bawah latar untuk 9:16 (67 sel), petak ubin meneruskan perspektif yang sama
   const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } });
   Object.entries({ kelas: [128, '#e4dac4', '#d2c6ae'], kelas_debu: [128, '#c4bcac', '#b2aa9a'], kantin: [130, '#d9cfbb', '#c8bca4'], kantin_sepi: [130, '#d9cfbb', '#c8bca4'], kamar: [130, '#c08e66', '#b07e58'], kamar_gantungan: [130, '#c08e66', '#b07e58'], ruang: [130, '#d8b48c', '#c8a278'] }).forEach(([k, [y0, a, b]]) => { if (ada(`sl_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), y0, a, b, 180 + EXT); P.toTexture(scene, `sl_latar_${k}_ext`); });
+  if (!ada('sl_latar_kamar_malam_ext')) { const P = hdPainter(320, EXT); bpLantai(geser(P), 130, hdMix('#c08e66', '#141c48', 0.34), hdMix('#b07e58', '#141c48', 0.34), 180 + EXT); P.toTexture(scene, 'sl_latar_kamar_malam_ext'); }
   const polos = (k, a, b, isi) => { if (ada(`sl_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); P.rect(0, 0, 320, EXT, a); P.noise(0, 0, 320, EXT, a, b, 0.12, 3); if (isi) isi(P); P.toTexture(scene, `sl_latar_${k}_ext`); };
-  ['gerbang_buka', 'gerbang_libur', 'gerbang_lama', 'pangkalan', 'pangkalan_sepi'].forEach(k => polos(k, '#6a7082', '#747b8e')); for (const [k, a, b, c] of [['lapangan', '#c4ccd8', '#b4bfce', '#ffffff'], ['lapangan_liar', '#a8b098', '#94a084', '#c8d0b8']]) polos(k, a, b, P => { for (const x of [-2, -1, 0, 1, 2]) P.line(160 + x * 74, 0, 160 + x * 121, EXT, c); P.rect(0, 12, 320, 1, c); P.rect(0, 46, 320, 1, c); });
+  ['gerbang_buka', 'gerbang_libur', 'gerbang_lama', 'gerbang_gembok', 'pangkalan', 'pangkalan_sepi'].forEach(k => polos(k, '#6a7082', '#747b8e')); for (const [k, a, b, c] of [['lapangan', '#c4ccd8', '#b4bfce', '#ffffff'], ['lapangan_liar', '#a8b098', '#94a084', '#c8d0b8']]) polos(k, a, b, P => { for (const x of [-2, -1, 0, 1, 2]) P.line(160 + x * 74, 0, 160 + x * 121, EXT, c); P.rect(0, 12, 320, 1, c); P.rect(0, 46, 320, 1, c); });
 }
 if (typeof module !== 'undefined') module.exports = { SL_CAST, SL_PAL, SL_PETA, buildSekolahTextures };

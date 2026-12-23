@@ -198,7 +198,7 @@ class Movie extends Phaser.Scene {
       const need = keys.filter(k => man[k] !== undefined && !this.cache.audio.exists(`vo-${k}`));
       need.forEach(k => this.load.audio(`vo-${k}`, `${dir}/${k}.mp3`));
       // musik & efek suara (opsional): STORY.sfx = true -> audio/<cerita>/sfx/*.mp3
-      if (STORY.sfx) SFX_NAMES.concat('music').forEach(n => { if (!this.cache.audio.exists(`sfx-${n}`)) this.load.audio(`sfx-${n}`, `${STORY.sfxDir || 'audio/_shared/sfx'}/${n}.mp3`); });
+      if (STORY.sfx) SFX_NAMES.concat(STORY.sfxTambah || [], 'music').forEach(n => { if (!this.cache.audio.exists(`sfx-${n}`)) this.load.audio(`sfx-${n}`, `${STORY.sfxDir || 'audio/_shared/sfx'}/${n}.mp3`); });
       if (!this.load.list.size) return;
       return new Promise(res => { this.load.once('complete', res); this.load.start(); });
     });
@@ -1611,7 +1611,7 @@ class Movie extends Phaser.Scene {
   // { mug: 'ny_raka_face_gatal', at: [fx, fy], life, side } -> bingkai wajah besar (ekspresi) muncul sebentar, tidak menahan langkah
   async mug(st) {
     const V = this.V, [fx, fy] = st.at || (V ? [0.76, 0.3] : [st.side === 'left' ? 0.13 : 0.87, 0.34]);
-    const sz = V ? 150 : 124, x = this.GW * fx, y = this.GH * fy;
+    const sz = st.size || (V ? 150 : 124), x = this.GW * fx, y = this.GH * fy;
     const fr = this.uobj(this.add.rectangle(x, y, sz, sz, Phaser.Display.Color.HexStringToColor(st.color || '#5fcde4').color).setStrokeStyle(5, INK).setDepth(176));
     const im = this.uobj(this.add.image(x, y, st.mug).setDepth(177));
     im.setScale((sz - 14) / im.width);
@@ -1825,7 +1825,7 @@ class Movie extends Phaser.Scene {
   }
   // { skorMini: [1, 0], naik: 0|1 } -> papan skor kecil menetap di pojok kanan atas
   async skorMini(st) {
-    const [A, B] = STORY.sisi.map(s => s[0].split(' ').pop()), sz = this.V ? 16 : 13, pad = { x: 8, y: 8 }, y = this.V ? 52 : 14;
+    const [A, B] = STORY.sisi.map(s => s[0].split(' ').pop()), sz = STORY.ukSkor ?? (this.V ? 16 : 13), pad = { x: 8, y: 8 }, y = this.V ? 52 : 14;
     if (this.skorObj) this.skorObj.parts.forEach(o => o.destroy());
     const mk = (t, bg, c = '#ffffff') => this.uobj(this.add.text(0, y, t, { fontFamily: FONT, fontSize: `${sz}px`, color: c, backgroundColor: bg, padding: pad }).setOrigin(0, 0).setDepth(166));
     const awal = st.skorMini.map((n, i) => (st.naik === i ? n - 1 : n));
@@ -1836,7 +1836,7 @@ class Movie extends Phaser.Scene {
     const parts = [latar, a, na, nb, b]; this.skorObj = { latar, parts };
     if (st.diam) return;
     parts.forEach(o => { const yy = o.y; o.y = yy - 90; this.tweens.add({ targets: o, y: yy, duration: 260, ease: 'Back.out' }); });
-    if (st.naik !== undefined) this.time.delayedCall(380, () => { const o = [na, nb][st.naik]; if (!o.active) return; o.setText(String(st.skorMini[st.naik])).setBackgroundColor('#ffcd75').setColor('#1a1c2c'); this.sfx('success', 0.55); this.tweens.add({ targets: o, scale: { from: 1.9, to: 1 }, duration: 380, ease: 'Back.out' }); });
+    if (st.naik !== undefined) this.time.delayedCall(380, () => { const o = [na, nb][st.naik]; if (!o.active) return; o.setText(String(st.skorMini[st.naik])).setBackgroundColor('#ffcd75').setColor('#1a1c2c'); if (st.bunyi !== false) this.sfx(st.bunyi || 'success', 0.55); this.tweens.add({ targets: o, scale: { from: 1.9, to: 1 }, duration: 380, ease: 'Back.out' }); });
     await this.wait(st.dur ?? 0);
   }
   // { batang: [['KATAMU', 0.35, '#d9662b', '?'], ['SEBENARNYA', 0.9, '#2a8a8f']], judul, sumber, at, jeda: [ms, ms] } -> dua batang tanpa angka; { clear: true } menghapus
@@ -2018,10 +2018,10 @@ class Movie extends Phaser.Scene {
     const { GW, GH, V } = this;
     if (this.counterObj) this.counterObj.parts.forEach(o => o.active && o.destroy());
     const [fx, fy] = st.at || [0.5, V ? 0.25 : 0.27];
-    const cx = GW * fx, pad = 18;
-    const ttl = this.add.text(0, 0, st.counter, { fontFamily: FONT, fontSize: `${V ? 16 : 16}px`, color: '#f4f4f4' }).setOrigin(0.5, 0);
-    const num = this.add.text(0, 0, `${st.value}${st.unit || ''}`, { fontFamily: FONT, fontSize: `${V ? 38 : 42}px`, color: '#ffcd75', stroke: '#1a1c2c', strokeThickness: 8 }).setOrigin(0.5, 0);
-    const src = this.add.text(0, 0, st.src || '', { fontFamily: FONT, fontSize: `${V ? 17 : 16}px`, color: '#ffffff', backgroundColor: st.srcColor || '#29366f', padding: { x: 10, y: 7 } }).setOrigin(0.5, 0);
+    const cx = GW * fx, pad = 18, B = st.besar || 1, px = n => `${Math.round(n * B)}px`;   // { besar: 1.6 } (opsional): huruf kartu lebih besar (terbaca di lebar 390 px)
+    const ttl = this.add.text(0, 0, st.counter, { fontFamily: FONT, fontSize: px(16), color: '#f4f4f4' }).setOrigin(0.5, 0);
+    const num = this.add.text(0, 0, `${st.value}${st.unit || ''}`, { fontFamily: FONT, fontSize: px(V ? 38 : 42), color: '#ffcd75', stroke: '#1a1c2c', strokeThickness: 8 }).setOrigin(0.5, 0);
+    const src = this.add.text(0, 0, st.src || '', { fontFamily: FONT, fontSize: px(V ? 17 : 16), color: '#ffffff', backgroundColor: st.srcColor || '#29366f', padding: { x: 10, y: 7 } }).setOrigin(0.5, 0);
     const w = Math.max(ttl.width, num.width, src.width) + pad * 2;
     let y = pad; ttl.y = y; y += ttl.height + 10; num.y = y; y += num.height + 10; src.y = y; y += src.height + pad;
     const box = this.add.rectangle(0, 0, w, y, INK, 0.9).setOrigin(0.5, 0).setStrokeStyle(4, 0xffcd75);

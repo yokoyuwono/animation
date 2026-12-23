@@ -154,7 +154,9 @@ Antar adegan otomatis ada transisi fade hitam.
 - `{ konfeti: 40, tengah: true }` (tengah = sudah memenuhi layar sejak bingkai pertama) · stiker `sl_stiker_*` lewat `{ stiker: 'kangen', ... }`.
 - Adegan: `transition: 'swipe', sapu: 620` (sapuan pelan tanpa gerak kamera: dua waktu di sudut yang sama terbanding), `langit: 24` (9:16: langit diperpanjang ke atas). Adegan pembuka `transition: 'hard'` langsung terang.
 - Bahasa tubuh: `{ gerak: id, dx, dy, sx, sy, sudut, dur }` (dari sikap awal; dekap erat, melirik, tarik napas) · `{ isak: ids, sel }` sesenggukan · `{ airMata: id, dx, dy }` setetes jatuh · `{ papanTurun: id, dari: 42 }` papan demo turun ke balik badan, `pudar: true` meredup (panggil sebelum kostum diganti).
-- `STORY.ukJam` (besar huruf jam), `STORY.awalanJam: ''` (tanpa `>>`).
+- `STORY.ukJam` (besar huruf jam), `STORY.awalanJam: ''` (tanpa `>>`), `STORY.ukSkor` (besar huruf papan skor pojok), `STORY.sfxTambah: ['bel']` (muat efek tambahan dari `audio/_shared/sfx/`).
+- `{ skorMini: [a, b], naik: 1, bunyi: false | 'tick' }` (bunyi kenaikan skor), `{ counter, …, besar: 1.6 }` (kartu angka lebih besar), `{ mug, size: 230 }` (bingkai wajah lebih besar).
+- `bel.mp3` = bel sekolah buatan kode (`python3 tools/sfx-bel.py`), denting ±2 dtk: `{ sfx: 'bel' }`.
 - Aktor `tenang: true` = hanya bernapas. `{ tag: id, text, kaki: 6 }` = label menempel di badan, bukan di atas kepala.
 - Rekam 30 fps penuh tanpa gambar macet di awal: `PEREKAM=tools/record-frames.js tools/render.sh <cerita> <bab> h|v` (bingkai demi bingkai; suara disusun ulang dari catatan bunyi mesin).
 
