@@ -5,6 +5,8 @@
 
 ## YouTube (video panjang · `sekolah-libur_long_16x9.mp4` · durasi 9:22)
 
+> Versi vertikal `sekolah-libur_long_9x16.mp4` (9:22) terlalu panjang untuk YouTube Shorts; pakai untuk platform yang menerima video vertikal panjang.
+
 **Judul (pilih satu):**
 - Andaikan Sekolah Libur Setahun: Kenapa Malah Orang Tua yang Demo?
 - Sekolah Libur Setahun, Kok Si Juara Rebahan Memeluk Seragamnya?

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:53:56+00:00",
+ "updated": "2026-12-23T12:55:05+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -46,9 +46,9 @@
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
-   "stage": "render",
-   "note": "Gerbang C LULUS: 2 long + 9 short 1080p siap; menunggu Sutradara",
-   "since": "2026-12-23T12:53:56+00:00"
+   "stage": "gerbang-d",
+   "note": "Gerbang C & D lulus; menunggu pemilik memilih thumbnail & judul",
+   "since": "2026-12-23T12:55:05+00:00"
   },
   {
    "id": "baca-pikiran",
@@ -192,11 +192,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T07:34:52+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Gerbang B PERBAIKI: 3 temuan wajib (Bab 10, 12)"
-  },
   {
    "t": "2026-12-23T07:34:52+00:00",
    "agent": "sutradara",
@@ -391,6 +386,11 @@
    "t": "2026-12-23T12:53:56+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: render — Gerbang C LULUS: 2 long + 9 short 1080p siap; menunggu Sutradara"
+  },
+  {
+   "t": "2026-12-23T12:55:05+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-d — Gerbang C & D lulus; menunggu pemilik memilih thumbnail & judul"
   }
  ]
 }
