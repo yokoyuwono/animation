@@ -184,3 +184,30 @@ Belum dicek: halaman asli OJK/Bisnis.com; bunyi Gemini Charon; F4, F6–F9 tidak
 Masih terbuka: F1, F4, F5, F6 perlu dibuka sekali di halaman aslinya sebelum video diunggah (F3 dilaporkan cocok oleh Sutradara; saya tidak membuka PDF-nya).
 Dicek: diff draf 1 → draf 2 (naskah, skema, riset), semua baris ucapan dibaca ulang, narasi = naskah, pemicu ada dan urut, balon ≤8 kata, baris terpanjang 159 huruf, hitungan ulang.
 Belum dicek: bunyi Gemini Charon, terutama "Nanti.", "Cuma.", dan "wai fai".
+
+## Gerbang B — Bab 1, 9:16 draf tanpa suara (commit d2806fc) — 2026-12-23 — PERBAIKI
+**Nilai 9/10. Skor hook 9/10** (Sekolah Libur: 8). Hanya satu perbaikan kecil yang wajib.
+
+**Hook 0–3 detik tanpa suara:** lolos. Bingkai pertama sudah memperlihatkan kunci rumah lawan HP retak, chip KUNCI RUMAH lawan MASIH DICICIL, dan wajah senang lawan malu. Detik 2,3 kunci raksasa muncul. Tidak ada layar kosong atau awan.
+
+**Gerak hidup:** setara atau lebih ramai dari Bab 1 Sekolah Libur. Perubahan gambar rata-rata 13,6 lawan 11,8, dan tidak ada jeda diam. `pace.js`: 61 perubahan, jeda terlama 1,0 dtk. Terbaik: stempel menghantam wajah, dua orang kembali muda, dompet kosong setelah tiga koin terbang.
+
+1. [WAJIB] Detik ±1,0–2,9 — chip MASIH DICICIL keluar dari tepi kanan layar: bingkai kanannya hilang begitu kamera mendekat, tepat di bagian hook. Tulisannya masih utuh. → Di `props` Bab 1: chipB `x: v(115, 112)`, `scale: v(1, 0.92)`; chipA `scale: v(1, 0.95)`. **Sudah diuji di salinan:** kedua chip utuh dengan jarak dari tepi sepanjang adegan, termasuk saat kamera pindah ke Reza.
+2. [SARAN] Detik 11,5–13 — mulut Tombol tertutup pagar dan matanya menempel di ujung pagar, jadi pelakunya kurang terbaca sebagai tokoh. Naikkan Tombol 2–3 sel (`y: 81.5` → ±79) supaya kedua matanya bebas. Belum diuji.
+3. [SARAN] Detik 3–5,5 — konfeti kemenangan Arif masih jatuh di atas Reza dan HP retak, sehingga momen sedihnya kurang tegas. Kurangi jumlahnya di «kunci rumah» atau hilangkan di «Reza».
+4. [SARAN, kecil] Detik ±9,3 — amplop GAJI masih terbang di balik judul PAYLATER VS MENABUNG selama ±0,3 dtk. Mulai judul 150 ms lebih lambat.
+5. [SARAN, kecil] Detik 11,5–13,3 — potongan papan TERJUAL muncul sebagai coretan merah di tepi kanan 9:16. Geser kamera sedikit ke kiri atau sembunyikan papannya di adegan ini.
+
+**Kecocokan LAYAR:** semua kata pemicu ada dan urut. Perpindahan ke peta memakai sapuan, bukan awan seperti di naskah; ini lebih cepat dan boleh dipertahankan.
+**Tubuh:** semua pose di video menyambung, termasuk saat dipipihkan untuk waktu mundur.
+**Area aman 9:16:** jam, judul, chip, dan kata kunci di dalam bingkai kecuali temuan 1. Kata kunci setinggi Sekolah Libur (±83%).
+**16:9 (bingkai diam):** rapi, tidak ada label terpotong. Chip sedikit tertutup kotak [draf], yang hilang setelah suara ada.
+
+**Dua pose di `aset_paylater-2_tambahan.png` (dilihat 4x ke atas): lolos**
+- Tidur di lantai: kepala, leher, bahu, pinggang, dan kaki menyambung; bantal guling dan lutut tertekuk terbaca jelas.
+- Amplop Ibu: kedua tangan memegang amplop polos bersegel hati, tanpa tulisan GAJI, tubuh utuh.
+
+**Video lama:** aman. `src/engine.js` berubah, jadi 18 cerita dibuka dengan kode sebelum dan sesudah: tanpa galat, tanpa perbedaan gambar pada tekstur bernama.
+
+Dicek: MP4 2–6 bingkai per detik, putaran langsung 16:9 (tanpa galat), `pace.js`, diff mesin, uji perbaikan chip, 18 cerita lama.
+Belum dicek: ketepatan kata terhadap suara (rekaman belum ada), gerak 16:9 penuh, isi lembar tambahan selain dua pose di atas, video lama ditonton utuh.
