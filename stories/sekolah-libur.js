@@ -4,7 +4,7 @@
 //  Semua cue memakai `ms` = waktu pasti dari awal rekaman (diukur: silencedetect + spektrogram), bukan perkiraan huruf.
 //  Satu kalimat boleh melintasi adegan: caption { potong: ms } -> adegan baru -> { lanjut: true, cues: [{ ms }] }.
 //  Teks di layar hanya boleh muncul tepat saat diucapkan. Kantin di peta memakai versi TANPA mata (sl_kantin_buka_top) sampai Bab 7.
-//  Baru Bab 1-3; bab berikutnya menunggu persetujuan pemilik. Bab 3 punya versi long (jembatan p3-j) dan short (pembuka p3-s, penutup p3-o).
+//  Bab 3 dan seterusnya punya versi long (jembatan p3-j) dan short (pembuka p3-s, penutup p3-o).
 // ============================================================
 const SP = {
   'p1-1': 'Satu sekolah sorak "libur setahun!", dan orang tuanya loncat paling tinggi.',
@@ -22,6 +22,27 @@ const SP = {
   'p3-3': 'Menutup gorden pun percuma, karena menurut penelitian di Jepang, ayam jago berkokok mengikuti jam di tubuhnya sendiri.',
   'p3-4': 'Untung Raka punya bantal, jadi dia tetap bangun jam dua belas, makan, lalu tidur siang. Capek habis bangun.',
   'p3-o': 'Kalau besok libur, kamu bangun jam berapa? Tulis jujur, biar Jago tahu jendela mana yang harus didatangi.',
+  'p4-s': 'Kalimat paling berbahaya waktu liburan cuma dua kata, dan biasanya diucapkan sambil tersenyum. "Mumpung libur."',
+  'p4-j': 'Minggu kedua, Bu Lastri sadar anaknya di rumah terus dan punya dua tangan yang menganggur. "Mumpung libur."',
+  'p4-1': 'Daftar tugas dari Bu Lastri, ibunya Raka, menggelinding sampai ke lantai, dan cuci piring saja muncul tiga kali.',
+  'p4-2': 'Nomor tujuh paling berat, menjaga Dodo, adiknya yang delapan tahun, yang tenaganya tidak habis-habis sampai Raka tumbang duluan.',
+  'p4-3': 'Nomor sembilan malah untuk Andi, yang datang ke kampung ini buat liburan, dan kelihatannya gampang. Cari tutup teko.',
+  'p4-4': 'Raka protes, sebab pe er saja ada nomor terakhirnya, dan Bu Lastri menjawab dengan tenang. Dia membalik kertasnya.',
+  'p4-o': 'Tugas "mumpung libur" paling aneh yang pernah kamu dapat apa? Andi sampai sekarang belum menemukan tutup tekonya.',
+  'p5-s': 'Kalender di kamar ini isinya hari Minggu semua. Kedengarannya seperti surga, sampai kamu tinggal di dalamnya sebulan penuh.',
+  'p5-j': 'Genap sebulan libur, main sudah bosan, tidur sudah bosan, dan kalender di kamar Raka ikut-ikutan rusak.',
+  'p5-1': 'Dulu Senin rasanya berat dan Sabtu malam rasanya enak, sekarang Raka bertanya ini hari apa, dan temannya menatap langit sebelum menjawab. "Siang."',
+  'p5-2': 'Skrol ha pe pun sudah mentok, sampai Raka hafal cara pasang genteng, padahal atap rumahnya tidak bocor.',
+  'p5-3': 'Di lapangan semua permainan sudah habis, jadi mereka lomba diam, dan lombanya masih berjalan sejak Selasa. Atau Kamis.',
+  'p5-4': 'Malamnya Raka menatap kalender yang isinya Minggu semua, dan untuk pertama kali dalam hidupnya, dia mencari hari Senin.',
+  'p5-o': 'Hayo, tanpa melihat ha pe, sekarang tanggal berapa? Yang mengintip dulu, selamat datang di kampung ini.',
+  'p6-s': 'Sekolahnya libur setahun, jadi anak ini membuka sekolah sendiri di rumah. Muridnya tiga, dan yang manusia cuma satu.',
+  'p6-j': 'Bulan kedua, waktu orang-orang lupa hari, tinggal rumah Naya yang jadwalnya masih jalan sampai ke menitnya.',
+  'p6-1': 'Di jadwal Naya, jam lima dibangunkan Jago, lalu belajar, belajar lagi, lalu istirahat lima menit sambil merasa bersalah.',
+  'p6-2': 'Waktu diabsen, Dodo teriak "hadir", Jago menjawab paling keras, dan boneka beruang diam saja. Murid teladan.',
+  'p6-3': 'Dodo belajar berhitung pakai kokok Jago, jadi waktu ditanya tujuh kali tiga, jawabannya mantap. "Dua puluh satu kokok."',
+  'p6-4': 'Malamnya Naya menghapus papan tulis sendirian, dan baru terasa, jadi ranking satu itu sepi kalau tidak ada ranking dua.',
+  'p6-o': 'Punya teman yang waktu liburan pun tetap bikin jadwal? Kirim ini jam lima pagi, dia pasti sudah bangun.',
 };
 const VERT = typeof location !== 'undefined' && location.hash.split('--')[1] === 'v';
 const BIRU = '#24407f', KORAL = '#e8543f', KUNING = '#ffcd75', TEAL = '#2a8a8f', INK_ = '#1a1c2c';
@@ -71,6 +92,18 @@ const SELIMUT = (x, o = {}) => ({ id: 'selimut', sprite: 'sl_selimut', x: x + 7.
 const bernapas = (dari, sampai, jeda = 720) => { const o = []; for (let t = dari, i = 0; t < sampai; t += jeda, i++) o.push(...pada(t, { gerak: 'raka', sy: i % 2 ? 0.985 : 1.045, sudut: i % 2 ? 0 : -0.8, dur: jeda * 0.92, ease: 'Sine.easeInOut' }, { gerak: 'selimut', sy: i % 2 ? 0.97 : 1.1, dur: jeda * 0.92, ease: 'Sine.easeInOut' })); return o; };
 const berkokok = (id, ms, lama) => { const o = pada(ms, jadi(id, 'sl_jago_kokok')); for (let t = ms, i = 0; t < ms + lama; t += 105, i++) o.push(...pada(t, { swap: id, to: `sl_jago_kokok_${i % 2 ? 0 : 1}`, dur: 0 }, { gerak: id, sy: i % 2 ? 1 : 1.06, dy: i % 2 ? 0 : -0.5, sudut: i % 2 ? 0 : -3, dur: 95 })); return o.concat(pada(ms + lama, { gerak: id, dur: 120 })); };
 const dering = (id, ms, n) => Array.from({ length: n }, (_, i) => pada(ms + i * 70, { swap: id, to: i % 2 ? 'sl_jam_weker' : 'sl_jam_weker_bunyi', dur: 0 }, { gerak: id, sudut: i % 2 ? -7 : 7, dy: i % 2 ? 0 : -1.4, dur: 60 })).flat();
+
+// ---------- BAB 4-6 ----------
+// lembar daftar tugas besar (tegak, y = tepi bawah, q = ukuran) dan sorotan satu barisnya; jam dinding dengan jarum yang bisa diputar
+const daftar = (sprite, x, y, q, o = {}) => [{ id: 'dft', sprite, x, y, scale: q, depth: 14, ...o }];
+const sorot = (id, baris, x, y, q) => ({ id, sprite: 'sl_sorot_baris', x: x + 0.2 * q, y: y - 71.2 * q + 0.4 * q * (48.6 + 10 * baris), scale: q, depth: 14.5, hidden: true });
+const jamDinding = (sudutJam, x = 112, y = 19.4) => [{ id: 'jam', sprite: 'sl_jam_dinding', x, y, center: true, scale: 1.5, depth: 5 }, { id: 'jJ', sprite: 'sl_jarum_pendek', x, y, center: true, scale: 1.5, depth: 5.1, angle: sudutJam }, { id: 'jM', sprite: 'sl_jarum_panjang', x, y, center: true, scale: 1.5, depth: 5.2 }];
+// Dodo berlari bolak-balik: lewat depan (dF), lalu lewat belakang (dB); pergantian selalu di luar bingkai
+const jalurDodo = (dari, sampai) => { const o = [], [ki, ka] = v([30, 172], [54, 146]), T = v(620, 470), D = T + 130; for (let t = dari, i = 0; t < sampai; t += T, i++) { const id = i % 2 ? 'dB' : 'dF', [a, b] = i % 2 ? [ka, ki] : [ki, ka]; o.push(...pada(t, { move: id, to: b, dur: D }), ...pada(t + D + 60, { move: id, to: a, dur: 1 })); } return o; };
+// kotak ke-(i, j) di kalender besar (x = tengah, y = tepi bawah, q = ukuran) dan kotak-kotak MINGGU yang mengepung kasur
+const selKal = (i, j, x, y, q) => ({ to: x + 0.4 * q * (22 + i * 36 - 58), toY: y - 0.4 * q * (84 - 40 - j * 14) });
+const KEPUNG = [[18, 40, 0.8], [58, 36, 0.8], [38, 24, 0.85], [62, 56, 0.75], [14, 58, 0.75], [40, 44, 0.85], [22, 92, 0.85], [58, 90, 0.85], [40, 100, 0.9], [18, 26, 0.75], [62, 74, 0.7], [60, 20, 0.75], [38, 88, 0.8], [18, 104, 0.8], [60, 105, 0.8], [30, 34, 0.75], [50, 48, 0.75], [38, 14, 0.8]];
+const kepung = (dari, lama) => KEPUNG.flatMap((_, i) => pada(dari + lama * (1 - (1 - i / KEPUNG.length) ** 1.5), { pop: `mg${i}` }));
 
 const STORY = {
   title: 'Andaikan Sekolah Libur Setahun',
@@ -523,6 +556,389 @@ const STORY = {
           { id: 'weker', sprite: 'sl_jam_weker_polos', x: 28.8, y: 57, scale: 2.4, depth: 43, hidden: true }, { id: 'jarumJ', sprite: 'sl_jarum_pendek', x: 28.8, y: 41.6, scale: 2.4, center: true, depth: 44, hidden: true, spin: 6000 }, { id: 'jarumM', sprite: 'sl_jarum_panjang', x: 28.8, y: 41.6, scale: 2.4, center: true, depth: 44.1, hidden: true, spin: 900 }],
         awal: [warnaGelap(0.18), { gerak: 'muka', sx: 0.75, sy: 0.75, dur: 0 }],
       }),
+    ] },
+    // ======================= BAB 4 · MUMPUNG LIBUR (long + short) =======================
+    { id: 'bab-4', title: 'Mumpung libur', scenes: [
+      // SHORT, pembuka: bayangan ibu dengan sendok tumbuh di dinding di belakang Raka yang sedang santai
+      tempat('kamar_siang', [
+        potong(2530, L('p4-s',
+          pada(0, { gerak: 'byg', sx: 1.5, sy: 1.5, dx: -8, dur: 1650, ease: 'Sine.easeInOut' }, cam([40, 60, 1.75], [38, 56, 1.12], 2400)),
+          pada(60, kw('KALIMAT *BERBAHAYA*')), pada(0, { gerak: 'raka', sudut: -1.6, dur: 200 }), pada(220, { gerak: 'raka', sudut: 1.4, dur: 260 }), pada(520, { gerak: 'raka', sudut: -1.4, dur: 260 }), pada(820, { gerak: 'raka', sudut: 1.2, dur: 260 }),
+          pada(350, { tag: 'raka', text: 'RAKA, 16', color: TEAL }, { sfx: 'pop' }),
+          pada(1180, jadi('raka', 'sl_raka_rebahan_bosan'), { gerak: 'raka', sudut: 0, sy: 1.05, dur: 120 }, { untag: 'raka' }),
+          pada(1670, kw('CUMA *DUA KATA*'), { sfx: 'tick' }, jadi('raka', 'sl_raka_rebahan_panik'), { gerak: 'raka', dy: -5, sy: 1.08, dur: 100 }), pada(1780, { gerak: 'raka', dur: 130, ease: 'Quad.easeIn' }), goyang('raka', 1920, 6, 2.4, 95),
+          pada(1700, { gerak: 'byg', sx: 1.62, sy: 1.62, dx: -9, sudut: -7, dur: 160 }), pada(1900, { gerak: 'byg', sx: 1.62, sy: 1.62, dx: -9, sudut: 6, dur: 180 }), pada(2120, { gerak: 'byg', sx: 1.66, sy: 1.66, dx: -9, sudut: -5, dur: 200 }))),
+      ], {
+        only: 'short', clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[44, 58, 1.6], [38, 55, 1.02]]),
+        props: [{ id: 'byg', sprite: 'sl_lastri_sendok', x: v(66, 54), y: 80, scale: 2.4, alpha: 0.42, depth: 6, flip: true }],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 38.4, y: 76.8, depth: 12, tenang: true }], awal: [jadi('raka', 'sl_raka_rebahan'), { siluet: 'byg' }],
+      }),
+      { ...tempat('kamar_siang', [
+        potong(4280, lanjut(
+          pada(2540, { gerak: 'muka', dy: -2, sy: 1.05, dur: 110 }, cam([40, 58, 2.1], [38, 56, 1.24], 1700)), pada(2660, { gerak: 'muka', dur: 130 }),
+          pada(2900, { gerak: 'muka', sudut: -4, dx: -1.5, dur: 220 }, { gerak: 'byg', sudut: -6, dur: 260 }), pada(3300, { gerak: 'muka', sudut: 3, dx: 1, dur: 240 }, { gerak: 'byg', sudut: 6, sx: 1.08, sy: 1.08, dur: 280 }),
+          pada(3610, { ...kw('SAMBIL *TERSENYUM*'), ...v({}, { y: 0.52 }) }), goyang('muka', 3700, 5, 3, 100), pada(3750, { gerak: 'byg', sudut: -4, sx: 1.15, sy: 1.15, dur: 300 }))),
+      ], {
+        clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[40, 58, 1.9], [38, 55, 1.12]]),
+        props: [{ id: 'byg', sprite: 'sl_lastri_sendok', x: v(58, 50), y: 90, scale: 3.6, alpha: 0.42, depth: 6, flip: true }, { id: 'muka', sprite: 'sl_raka_face_panik', x: v(40, 36), y: v(94, 112), scale: v(0.75, 0.9), depth: 14 }], awal: [{ siluet: 'byg' }],
+      }), only: 'short' },
+      { ...tempat('kamar_siang', [
+        lanjut(
+          pada(4290, { gerak: 'muka', dur: 260, ease: 'Back.easeOut' }, { sfx: 'pop' }, cam([172, 58, 2], [170, 56, 1.18], 1200)),
+          pada(4710, { swap: 'muka', to: 'sl_lastri_face_senang', dur: 0 }, { gerak: 'muka', sudut: -3, dy: -1, dur: 160 }), pada(5000, { gerak: 'muka', sudut: 3, dur: 220 }), pada(5330, { gerak: 'muka', sudut: 0, sy: 0.97, dur: 200 }),
+          pada(5670, U('muka', 'Mumpung libur…', { lebar: 16, ukuran: 24 }), { sfx: 'notif' }, { gerak: 'muka', sx: 1.12, sy: 1.12, dy: 3, sudut: -3, dur: 170, ease: 'Back.easeOut' }, cam([172, 58, 2.15], [170, 56, 1.24], 300)),
+          pada(6260, { gerak: 'muka', sx: 1.2, sy: 1.2, dy: 5, sudut: 4, dur: 200, ease: 'Back.easeOut' }), pada(6650, { gerak: 'muka', sx: 1.2, sy: 1.2, dy: 5, sudut: -2, dur: 260 }), pada(7050, { gerak: 'muka', sx: 1.2, sy: 1.17, dy: 5, sudut: 3, dur: 260 })),
+        napas(250),
+      ], {
+        clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[172, 60, 1.8], [170, 58, 1.08]]),
+        props: [{ id: 'muka', sprite: 'sl_lastri_face_biasa', x: v(172, 170), y: v(94, 112), scale: v(0.75, 0.88), depth: 14 }], awal: [{ gerak: 'muka', dy: 40, dur: 0 }],
+      }), only: 'short' },
+      // LONG, jembatan: peta siang, Bu Lastri berhenti di depan rumahnya sendiri dan mendengar suara santai
+      { ...peta([
+        potong(3310, L('p4-j',
+          pada(0, { clock: 'HARI', from: 2, to: 8, dur: 300 }, { move: 'lastri', to: v(33, 31), dur: 1000 }, cam([25, 88, 3.6], [25, 84, 1.95], 1500)),
+          pada(760, { clock: 'MINGGU 2' }), pada(60, kw('MINGGU *KEDUA*')),
+          pada(1000, kw(''), { tag: 'lastri', text: 'BU LASTRI', color: TEAL }, { sfx: 'pop' }),
+          pada(1300, { face: 'lastri', dir: 'left' }, { gerak: 'lastri', dy: -2, sy: 1.05, dur: 110 }), pada(1420, { gerak: 'lastri', dur: 120 }),
+          pada(1820, { stiker: 'santai', at: v([0.36, 0.36], [0.36, 0.3]), size: 0.9, life: 1300 }, { sfx: 'pop' }),
+          pada(2280, kw('DI RUMAH *TERUS*'), jadi('lastri', 'sl_lastri_bosan'), { gerak: 'lastri', sudut: -5, dur: 200 }), pada(2700, { gerak: 'lastri', sudut: 4, dur: 240 }))),
+      ], {
+        transition: 'hard', clock: 'HARI 2', endPause: 0, camera: awalKam([[40, 78, 2.2], [32, 78, 1.5]]),
+        actors: [{ id: 'lastri', sprite: 'sl_lastri', x: v(78, 62), y: 99, depth: 12, scale: 1.2, tenang: true }],
+      }), only: 'long' },
+      { ...tempat('kamar_siang', [
+        lanjut(
+          pada(3320, cam([42, 64, 2.1], [38, 60, 1.16], 1500)), pada(3500, { gerak: 'raka', sudut: -1.5, dur: 240 }),
+          pada(3810, kw('DUA *TANGAN*'), { pop: 'panah1' }, { pop: 'panah2' }),
+          [4120, 4420, 4720].flatMap(t => pada(t, { gerak: 'panah1', dy: 2.4, dur: 130 }, { gerak: 'panah2', dy: 2.4, dur: 130 }).concat(pada(t + 150, { gerak: 'panah1', dur: 130 }, { gerak: 'panah2', dur: 130 }))),
+          pada(4670, { ...kw('*MENGANGGUR*') }, { gerak: 'raka', sudut: 1.6, dur: 260 }),
+          pada(5180, kw(''), { hide: 'panah1', dur: 90 }, { hide: 'panah2', dur: 90 }, cam([166, 62, 1.9], [168, 60, 1.14], 420, 'Cubic.easeInOut')),
+          pada(5400, { move: 'lastri', to: 170, dur: 230, kostum: true }),
+          pada(5670, U('lastri', 'Mumpung libur…', { lebar: 16, ukuran: 24 }), { sfx: 'notif' }, { gerak: 'lastri', dy: -3, sy: 1.07, dur: 110 }), pada(5790, { gerak: 'lastri', dur: 130, ease: 'Back.easeOut' }),
+          pada(5950, { gerak: 'lastri', sudut: -6, dur: 170 }), pada(6260, { gerak: 'lastri', sudut: 6, dur: 200 }), pada(6600, { gerak: 'lastri', sudut: -4, dur: 200 }), pada(6900, { gerak: 'lastri', sudut: 0, dur: 200 })),
+        napas(450),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[44, 62, 1.8], [38, 58, 1.06]]),
+        props: [{ id: 'panah1', sprite: 'sl_panah', x: 24, y: 57, scale: 1.5, depth: 14, hidden: true }, { id: 'panah2', sprite: 'sl_panah', x: 40, y: 58, scale: 1.5, depth: 14, hidden: true }],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 38.4, y: 76.8, depth: 12, tenang: true }, { id: 'lastri', sprite: 'sl_lastri', x: 186, y: v(92, 94), depth: 12, scale: v(1.8, 2.1), face: 'left', tenang: true }], awal: [jadi('raka', 'sl_raka_rebahan_bosan'), jadi('lastri', 'sl_lastri_sendok')],
+      }), only: 'long' },
+      // daftar tugas menggelinding sampai mentok, Raka harus melompatinya
+      tempat('ruang', [
+        potong(4870, L('p4-1',
+          pada(0, { music: true }, { gerak: 'lastri', dy: -2.5, sy: 1.05, dur: 110 }, cam([92, 72, 1.75], [84, 70, 1.12], 2400)), pada(120, { gerak: 'lastri', dur: 130 }), pada(60, kw('DAFTAR *TUGAS*'), { sfx: 'pop' }),
+          pada(600, { gerak: 'lastri', sudut: 2.5, dur: 220 }), pada(1000, { gerak: 'lastri', sudut: -2, dur: 260 }),
+          pada(1140, kw(''), { tag: 'lastri', text: 'BU LASTRI', color: KORAL }, { sfx: 'pop' }), pada(1700, { gerak: 'lastri', sudut: 1.5, dur: 260 }), pada(2100, { gerak: 'lastri', sudut: -1.5, dur: 260 }), pada(2600, { untag: 'lastri' }, { gerak: 'lastri', sudut: 0, dur: 200 }),
+          pada(2420, { gerak: 'raka', sudut: 5, dur: 200 }),
+          pada(3070, { show: 'gul', dur: 1 }, { alpha: 'kertas', to: 1, dur: 1 }, { sfx: 'scratch', vol: 0.5 }, { gerak: 'gul', dx: 76, sudut: 1080, dur: 1150, ease: 'Linear' }, { gerak: 'kertas', dx: 38, sx: 1, dur: 1150, ease: 'Linear' }, cam([148, 74, 1.75], [150, 72, 1.12], 1180, 'Sine.easeInOut'), kw('*MENGGELINDING*')),
+          pada(3330, jadi('raka', 'sl_raka_panik'), { gerak: 'raka', dy: -13, sudut: -8, dur: 210, ease: 'Quad.easeOut' }), pada(3560, { gerak: 'raka', dur: 190, ease: 'Quad.easeIn' }), pada(3760, { gerak: 'raka', sy: 0.88, sx: 1.08, dur: 70 }), pada(3840, { gerak: 'raka', sudut: 6, dur: 140 }),
+          pada(4220, { sfx: 'stamp', vol: 0.7 }, { shake: 150 }, { gerak: 'gul', dx: 73, dy: -4, sudut: 1000, dur: 120 }), pada(4350, { gerak: 'gul', dx: 74, sudut: 1040, dur: 130, ease: 'Quad.easeIn' }),
+          pada(4120, kw('SAMPAI *KE LANTAI*')), pada(4500, { gerak: 'raka', sudut: -5, dur: 200 }))),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[84, 70, 1.6], [82, 68, 1.04]]),
+        props: [{ id: 'kertas', sprite: 'sl_kertas', x: 100, y: 93.5, scale: 1.44, depth: 11, alpha: 0 }, { id: 'gul', sprite: 'sl_gulungan', x: 100, y: 89, center: true, scale: 1.5, depth: 13, hidden: true }],
+        actors: [{ id: 'lastri', sprite: 'sl_lastri', x: 88, y: 94, depth: 12, tenang: true, scale: 1.7 }, { id: 'raka', sprite: 'sl_raka', x: 148, y: 91.5, depth: 12, face: 'left', tenang: true, scale: 1.7 }],
+        awal: [jadi('lastri', 'sl_lastri_daftar'), jadi('raka', 'sl_raka'), { gerak: 'kertas', sx: 0.02, dur: 0 }],
+      }),
+      // tiga baris CUCI PIRING menyala satu per satu
+      tempat('ruang', [
+        lanjut(
+          pada(4880, { gerak: 'dft', sudut: -1.5, dur: 160 }), pada(5060, { gerak: 'dft', dur: 200 }), pada(5290, { ...kw('CUCI *PIRING*'), ...v({}, { y: 0.895 }) }, { show: 'b1', dur: 60 }, { sfx: 'tick' }, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 80 }), pada(5390, { gerak: 'b1', dur: 120 }),
+          pada(5500, cam([100, 78, 2.3], [100, 63, 1.31], 1300)),
+          pada(6380, { show: 'b2', dur: 60 }, { sfx: 'tick' }, { gerak: 'b2', sx: 1.05, sy: 1.25, dur: 80 }), pada(6480, { gerak: 'b2', dur: 120 }),
+          pada(6960, { ...kw('*3x* CUCI PIRING'), ...v({}, { y: 0.895 }) }, { show: 'b3', dur: 60 }, { sfx: 'tick' }, { shake: 120 }, { gerak: 'b3', sx: 1.05, sy: 1.25, dur: 80 }), pada(7060, { gerak: 'b3', dur: 120 }),
+          pada(7060, jadi('raka', 'sl_raka_lelah'), { gerak: 'raka', sy: 0.94, dur: 160 })),
+        napas(300),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 60, 1.7], [100, 61, 1.2]]),
+        props: [...daftar('sl_daftar_tugas', 100, 93, 0.92), ...[1, 7, 11].map((r, i) => sorot(`b${i + 1}`, r, 100, 93, 0.92))],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: v(128, 121), y: v(82, 80), depth: 13.5, scale: 1.6, face: 'left', tenang: true }], awal: [jadi('raka', 'sl_raka_panik')],
+      }),
+      // nomor tujuh: jaga adik
+      tempat('ruang', [
+        potong(1770, L('p4-2',
+          pada(0, { show: 'b1', dur: 60 }, { sfx: 'tick' }, cam([100, 74, 2.6], [100, 63, 1.32], 1600)), pada(40, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 90 }), pada(140, { gerak: 'b1', dur: 120 }), pada(60, { ...kw('NOMOR *TUJUH*'), ...v({}, { y: 0.895 }) }),
+          pada(790, { ...kw('PALING *BERAT*'), ...v({}, { y: 0.895 }) }, { gerak: 'dft', sudut: 1.4, dur: 160 }), pada(980, { gerak: 'dft', sudut: -1.2, dur: 160 }), pada(1180, { gerak: 'dft', dur: 160 }), pada(1250, { gerak: 'b1', sx: 1.05, sy: 1.3, dur: 100 }), pada(1370, { gerak: 'b1', dur: 120 }))),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 70, 2.2], [100, 61, 1.22]]),
+        props: [...daftar('sl_daftar_tugas', 100, 93, 0.92), sorot('b1', 6, 100, 93, 0.92)],
+      }),
+      // Dodo berputar mengelilingi Raka (depan-belakang) sampai yang tumbang malah penjaganya
+      tempat('ruang', [
+        lanjut(
+          pada(1780, { move: 'dF', to: v(118, 116), dur: 420 }, cam([101, 64, 1.75], [100, 64, 1.02], 1500)),
+          pada(2200, jadi('dF', 'sl_dodo_senang'), { tag: 'dF', text: 'DODO, 8', color: TEAL }, { sfx: 'pop' }, { gerak: 'dF', dy: -4, dur: 120 }), pada(2330, { gerak: 'dF', dur: 120 }), pada(2470, { gerak: 'dF', dy: -4, dur: 120 }), pada(2600, { gerak: 'dF', dur: 120 }),
+          pada(2990, { untag: 'dF' }, { sfx: 'tick', vol: 0.4 }), pada(2740, jadi('dF', 'sl_dodo_lari')), jalurDodo(2760, 8700),
+          pada(2300, { gerak: 'raka', sudut: 4, dur: 200 }), pada(2950, jadi('raka', 'sl_raka_panik'), { face: 'raka', dir: 'left' }, { gerak: 'raka', dy: -2, dur: 100 }), pada(3070, { gerak: 'raka', dur: 110 }), pada(3400, { face: 'raka', dir: 'right' }), pada(3850, { face: 'raka', dir: 'left' }), pada(4250, { face: 'raka', dir: 'right' }),
+          pada(3560, kw('UMUR *8 TAHUN*')), pada(4630, kw('')),
+          pada(4640, { gerak: 'jM', sudut: 1080, dur: 3200, ease: 'Linear' }, { gerak: 'jJ', sudut: -90, dur: 3200, ease: 'Linear' }), [4640, 5040, 5440, 5840, 6240, 6640, 7040].flatMap(t => pada(t, { sfx: 'tick', vol: 0.3 })),
+          pada(4790, jadi('raka', 'sl_raka_bosan'), { gerak: 'raka', sudut: 5, sy: 0.98, dur: 260 }), pada(5410, kw('TENAGA *TIDAK HABIS*'), { face: 'raka', dir: 'left' }, { gerak: 'raka', sudut: -6, sy: 0.96, dur: 300 }),
+          pada(5950, jadi('raka', 'sl_raka_lelah'), { gerak: 'raka', sudut: 7, sy: 0.94, dur: 320 }), pada(6400, { gerak: 'raka', sudut: -9, sy: 0.92, dur: 330 }), pada(6700, kw('')), pada(6800, { gerak: 'raka', sudut: 11, sy: 0.9, dur: 330 }), pada(7160, { gerak: 'raka', sudut: 26, dur: 220, ease: 'Quad.easeIn' }),
+          pada(7390, jadi('raka', 'sl_raka_tidur'), { gerak: 'raka', sy: 0.7, sx: 1.15, dur: 0 }, { sfx: 'stamp' }, { shake: 200 }, { gerak: 'debu1', dx: -10, dy: -2, sx: 1.6, sy: 1.6, dur: 420 }, { gerak: 'debu2', dx: 10, dy: -2, sx: 1.6, sy: 1.6, dur: 420 }, { alpha: 'debu1', to: 0.8, dur: 60 }, { alpha: 'debu2', to: 0.8, dur: 60 }), pada(7400, { gerak: 'raka', dur: 220, ease: 'Back.easeOut' }), pada(7620, { hide: 'debu1', dur: 220 }, { hide: 'debu2', dur: 220 }),
+          pada(7440, cam([101, 68, 1.95], [100, 65, 1.1], 300, 'Cubic.easeOut')),
+          pada(7910, kw('BARU *JAM 9 PAGI*'), { stiker: 'capek', at: v([0.72, 0.4], [0.76, 0.42]), size: 0.95, life: 1700 }, { sfx: 'pop' }), pada(8100, { gerak: 'raka', sudut: -5, sy: 0.96, dur: 300 }), pada(8500, { gerak: 'raka', sudut: 4, dur: 300 }), pada(8900, { gerak: 'raka', sudut: -4, sy: 0.96, dur: 300 })),
+        napas(750),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[101, 62, 1.6], [100, 62, 1]]),
+        props: [...jamDinding(210), ...['debu1', 'debu2'].map((id, i) => ({ id, sprite: 'puff', x: 100 + (i ? 8 : -8), y: 95, scale: 1.4, depth: 12.5, alpha: 0 }))],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 100, y: 94, depth: 12, scale: 1.75, tenang: true }, { id: 'dF', sprite: 'sl_dodo_lari', x: v(38, 58), y: 100, depth: 14, scale: 1.65, tenang: true }, { id: 'dB', sprite: 'sl_dodo_lari', x: v(166, 142), y: 85, depth: 10, scale: 1.45, face: 'left', tenang: true }],
+      }),
+      // nomor sembilan: tugas untuk tamu yang sedang liburan
+      tempat('ruang', [
+        potong(1290, L('p4-3',
+          pada(0, { show: 'b1', dur: 60 }, { sfx: 'tick' }, cam([100, 82, 2.6], [100, 63, 1.32], 1300)), pada(40, { gerak: 'b1', sx: 1.05, sy: 1.25, dur: 90 }), pada(140, { gerak: 'b1', dur: 120 }), pada(60, { ...kw('NOMOR *SEMBILAN*'), ...v({}, { y: 0.895 }) }),
+          pada(500, { gerak: 'dft', sudut: 1.2, dur: 160 }), pada(700, { gerak: 'dft', dur: 160 }), pada(900, { gerak: 'b1', sx: 1.05, sy: 1.3, dur: 100 }), pada(1020, { gerak: 'b1', dur: 120 }))),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 78, 2.2], [100, 61, 1.22]]),
+        props: [...daftar('sl_daftar_tugas', 100, 93, 0.92), sorot('b1', 8, 100, 93, 0.92)],
+      }),
+      tempat('ruang', [
+        lanjut(
+          pada(1300, { move: 'andi', to: v(110, 106), dur: 620 }, cam([104, 68, 1.8], [104, 66, 1.06], 1500)), pada(1420, { tag: 'andi', text: 'ANDI', color: '#6a3fa0' }, { sfx: 'pop' }),
+          pada(1950, jadi('andi', 'sl_andi_senang'), { gerak: 'andi', dy: -5, sy: 1.06, dur: 130 }), pada(2090, { gerak: 'andi', dur: 130, ease: 'Quad.easeIn' }), pada(2300, { gerak: 'andi', dy: -4, sudut: 5, dur: 130 }), pada(2440, { gerak: 'andi', dur: 130, ease: 'Quad.easeIn' }),
+          pada(2700, { gerak: 'andi', sudut: -5, dur: 220 }), pada(3120, kw('DATANG BUAT *LIBURAN*'), { untag: 'andi' }, { gerak: 'andi', sudut: 5, dur: 240 }), pada(3310, { stiker: 'santai', at: v([0.3, 0.3], [0.22, 0.33]), size: 0.9, life: 900 }, { sfx: 'pop', vol: 0.6 }), pada(3700, { gerak: 'andi', sudut: 0, dur: 200 }),
+          pada(4190, kw(''), { gerak: 'andi', sudut: -4, dur: 200 }),
+          pada(4710, U('andi', 'Gampang!', { ukuran: 26 }), { sfx: 'success', vol: 0.5 }, { gerak: 'andi', dy: -5, sy: 1.07, dur: 120 }), pada(4840, { gerak: 'andi', dur: 130, ease: 'Quad.easeIn' }),
+          pada(5380, buang('andi')),
+          pada(5540, kw('DICARI: *TUTUP TEKO*'), { sfx: 'scratch', vol: 0.6 }, jadi('andi', 'sl_andi_panik'), { gerak: 'andi', sx: 1.04, sy: 0.95, dur: 80 }, { gerak: 'jM', sudut: 2160, dur: 4200, ease: 'Linear' }, { gerak: 'jJ', sudut: 60, dur: 4200, ease: 'Linear' }),
+          pada(5720, { move: 'andi', to: v(76, 84), dur: 320, kostum: true }), pada(6060, jadi('andi', 'sl_andi_panik'), { gerak: 'andi', sudut: -28, dy: 1, dur: 140 }), pada(6300, { gerak: 'andi', sudut: -20, dur: 100 }), pada(6420, { gerak: 'andi', sudut: -30, dur: 100 }), pada(6540, { gerak: 'andi', dur: 100 }),
+          pada(6660, { move: 'andi', to: v(140, 124), toY: 97, dur: 480, kostum: true }), pada(7160, jadi('andi', 'sl_andi_lelah'), { gerak: 'andi', dx: 0, sudut: 30, dy: 2, dur: 150 }), pada(7400, { gerak: 'andi', sudut: 22, dur: 100 }), pada(7520, { gerak: 'andi', sudut: 30, dur: 100 }), pada(7680, { gerak: 'andi', sudut: 0, sy: 0.94, dur: 220 }),
+          [5640, 6000, 6360, 6720, 7080, 7440, 7800].flatMap(t => pada(t, { sfx: 'tick', vol: 0.3 }))),
+        { ...kw('DICARI: *TUTUP TEKO*'), dur: 0 }, napas(900),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[108, 66, 1.65], [106, 64, 1]]),
+        props: jamDinding(-60),
+        actors: [{ id: 'andi', sprite: 'andi', x: v(166, 144), y: 95, depth: 12, scale: 1.8, face: 'left', tenang: true }],
+      }),
+      // protes: PR saja ada akhirnya
+      tempat('ruang', [
+        potong(3690, L('p4-4',
+          pada(0, { gerak: 'raka', dy: -4, sy: 1.08, dur: 110 }, { sfx: 'pop' }, cam([98, 74, 1.9], [98, 70, 1.12], 2600)), pada(130, { gerak: 'raka', dur: 120, ease: 'Quad.easeIn' }), pada(420, jadi('raka', 'sl_raka_teriak'), { gerak: 'raka', sudut: 6, dur: 150 }), pada(700, { gerak: 'raka', sudut: -5, dur: 180 }),
+          pada(1140, U('raka', 'PR saja ada akhirnya!', { lebar: 12, ukuran: 24 }), { gerak: 'raka', dy: -3, sudut: 4, dur: 120 }), pada(1270, { gerak: 'raka', sudut: 4, dur: 120 }), pada(1700, { gerak: 'raka', sudut: -6, dur: 160 }), pada(2050, { gerak: 'raka', sudut: 6, dur: 180 }),
+          pada(2570, { gerak: 'pr', dy: -5, sudut: -10, dur: 130 }, { sfx: 'tick' }), pada(2710, { gerak: 'pr', dur: 140, ease: 'Bounce.easeOut' }), pada(2800, { gerak: 'raka', sudut: 12, dx: 1, dur: 180 }), pada(3200, { gerak: 'raka', sudut: 4, dur: 200 }))),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 70, 1.7], [98, 67, 1.04]]),
+        props: [...daftar('sl_daftar_tugas', v(128, 108), 100, 0.98), { id: 'pr', sprite: 'sl_buku_pr', x: v(98, 100), y: 107, scale: 0.62, depth: 16 }],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: v(80, 83), y: 104, depth: 14, scale: 1.75, tenang: true }], awal: [jadi('raka', 'sl_raka_panik')],
+      }),
+      // jawaban paling tenang sedunia: kertasnya dibalik
+      tempat('ruang', [
+        lanjut(
+          pada(3700, cam([100, 60, 2], [100, 60, 1.24], 1900)), pada(3960, { gerak: 'muka', sudut: -2.5, dur: 260 }), pada(4410, { gerak: 'muka', sudut: 2.5, dur: 300 }), pada(4920, { gerak: 'muka', sudut: 0, dur: 240 }),
+          pada(5190, { swap: 'muka', to: 'sl_lastri_face_senang', dur: 0 }, { gerak: 'muka', sy: 1.04, dy: -1, dur: 140 }), pada(5350, { gerak: 'muka', dur: 200 }),
+          pada(5640, { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, dur: 260, ease: 'Cubic.easeInOut' }, { gerak: 'dft', dur: 260, ease: 'Back.easeOut' }, { sfx: 'pop' }, cam([100, 66, 1.75], [100, 64, 1.1], 300)),
+          pada(6170, { sfx: 'scratch' }, { gerak: 'dft', sx: 0.03, dy: -3, dur: 170, ease: 'Quad.easeIn' }),
+          pada(6345, { swap: 'dft', to: 'sl_daftar_2', dur: 0 }, { gerak: 'dft', dy: -3, sx: 0.03, dur: 0 }), pada(6355, { gerak: 'dft', dur: 190, ease: 'Back.easeOut' }, { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, sudut: -4, dur: 160 }),
+          pada(6670, { stamp: 'HALAMAN 2\nDARI 5', at: v([0.5, 0.62], [0.42, 0.66]), life: 1500 }, { gerak: 'dft', sudut: 1.4, dur: 90 }, jadi('raka', 'sl_raka_haru'), { gerak: 'raka', dy: -1, dur: 150 }), pada(6780, { gerak: 'dft', dur: 120 }),
+          pada(6950, { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, sudut: 4, dur: 240 }, { gerak: 'raka', sudut: -8, dy: 1, sy: 0.95, dur: 260 }),
+          pada(7250, { stiker: 'menyerah', at: v([0.82, 0.5], [0.8, 0.47]), size: 0.95, life: 2400 }, { sfx: 'pop' }), pada(7450, { gerak: 'raka', sudut: 6, dy: 1, sy: 0.93, dur: 300 })),
+        { skorMini: [1, 2], ...v({}, { y: 100 }), naik: 0, bunyi: 'tick' },
+        { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, sudut: -3, dur: 260 }, napas(500), { gerak: 'raka', sudut: -6, dy: 1, sy: 0.93, dur: 300 }, { gerak: 'muka', dx: v(-34, 0), dy: v(0, -50), sx: 0.8, sy: 0.8, sudut: 3, dur: 260 }, napas(900),
+      ], {
+        clock: 'MINGGU 2', endPause: 0, camera: awalKam([[100, 60, 1.85], [100, 60, 1.14]]),
+        props: [{ id: 'muka', sprite: 'sl_lastri_face_biasa', x: 100, y: v(94, 112), scale: v(0.75, 0.88), depth: 12 }, { id: 'dft', sprite: 'sl_daftar_tugas', x: v(112, 100), y: v(104, 122), scale: v(0.95, 1.02), depth: 16 }],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: v(146, 119), y: v(100, 108), depth: 18, scale: 1.5, face: 'left', tenang: true }],
+        awal: [{ gerak: 'dft', dy: 95, dur: 0 }, { gerak: 'raka', dy: 40, dur: 0 }],
+      }),
+      // SHORT, penutup: baris kosong untuk penonton; Andi masih mencari
+      tempat('ruang', [
+        potong(4360, L('p4-o',
+          pada(0, { gerak: 'dft', sudut: 1.5, dur: 160 }, { sfx: 'pop' }, cam([100, 62, 2], [100, 62, 1.3], 3600)), pada(180, { gerak: 'dft', dur: 180 }), pada(450, { ...kw('MUMPUNG *LIBUR*'), ...v({}, { y: 0.895 }) }),
+          [300, 1100, 1900, 2700, 3500].flatMap(t => pada(t, { show: 'b1', dur: 90 }, { sfx: 'tick', vol: 0.4 }).concat(pada(t + 420, { hide: 'b1', dur: 90 }))),
+          pada(1390, { ...kw('PALING *ANEH*'), ...v({}, { y: 0.895 }) }, { gerak: 'dft', sudut: -1.5, dur: 160 }), pada(1580, { gerak: 'dft', dur: 180 }), pada(2350, { ...kw('TUGASMU *APA?*'), ...v({}, { y: 0.895 }) }, { sfx: 'stamp', vol: 0.6 }, { gerak: 'dft', sx: 1.03, sy: 1.03, dur: 100 }), pada(2470, { gerak: 'dft', dur: 140 }), pada(3330, { gerak: 'dft', sudut: 1.4, dur: 140 }), pada(3500, { gerak: 'dft', dur: 160 }))),
+      ], {
+        only: 'short', transition: 'swipe', clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[100, 60, 1.8], [100, 61, 1.2]]),
+        props: [...daftar('sl_daftar_kosong', 100, 93, 0.92), sorot('b1', 3, 100, 93, 0.92)],
+      }),
+      { ...tempat('ruang', [
+        lanjut(
+          pada(4370, cam([104, 66, 1.95], [103, 65, 1.12], 2600), { gerak: 'jM', sudut: 3600, dur: 5200, ease: 'Linear' }, { gerak: 'jJ', sudut: 175, dur: 5200, ease: 'Linear' }), pada(4370, { tag: 'andi', text: 'ANDI', color: '#6a3fa0' }, { sfx: 'pop' }),
+          [4500, 4900, 5300, 5700, 6100, 6500, 6900].flatMap(t => pada(t, { sfx: 'tick', vol: 0.28 })),
+          pada(4700, { gerak: 'andi', sudut: -5, dur: 280 }), pada(5060, { gerak: 'andi', sudut: 5, sy: 0.96, dur: 300 }), pada(5570, kw('BELUM *KETEMU*'), jadi('andi', 'sl_andi_duduk_haru'), { gerak: 'andi', sy: 0.94, dur: 200 }), pada(5900, { gerak: 'andi', sudut: -5, dur: 260 }),
+          pada(6310, jadi('andi', 'sl_andi_duduk_panik'), { gerak: 'andi', dy: -2, sy: 1.05, dur: 110 }), pada(6430, { gerak: 'andi', dur: 130 }), pada(6700, jadi('andi', 'sl_andi_duduk_lelah'), { stiker: 'capek', at: v([0.72, 0.4], [0.77, 0.46]), size: 0.9, life: 1300 }, { sfx: 'pop' }, { gerak: 'andi', sudut: 5, sy: 0.94, dur: 300 }), pada(7150, { gerak: 'andi', sudut: -4, sy: 0.95, dur: 300 })),
+        napas(550),
+      ], {
+        clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[104, 64, 1.75], [103, 63, 1.04]]),
+        props: jamDinding(-60),
+        actors: [{ id: 'andi', sprite: 'andi', x: 103, y: 94, depth: 12, scale: 1.9, tenang: true }], awal: [jadi('andi', 'sl_andi_duduk_lelah')],
+      }), only: 'short' },
+    ] },
+
+
+    // ======================= BAB 5 · HARI APA SEKARANG (long + short) =======================
+    { id: 'bab-5', title: 'Hari apa sekarang', scenes: [
+      // SHORT, pembuka: kalender yang isinya MINGGU semua, lalu kotak-kotaknya mengepung Raka
+      tempat('kamar', [
+        L('p5-s',
+          pada(0, { gerak: 'kal', sudut: 4, dur: 170 }, cam([102, 30, 2.4], [102, 30, 1.24], 2300)), pada(190, { gerak: 'kal', sudut: -3, dur: 240 }), pada(450, { gerak: 'kal', sudut: 2, dur: 240 }), pada(720, { gerak: 'kal', dur: 240 }),
+          pada(60, { ...kw('KALENDER *KAMAR INI*'), ...v({}, { y: 0.74 }) }),
+          [0, 1, 2, 3].flatMap(j => [0, 1, 2].flatMap(i => pada(1150 + (j * 3 + i) * 95, { move: 'kotak', ...selKal(i, j, 102, 47, 1.0), dur: 30, ease: 'Linear', keepFacing: true }, ...(i === 1 ? [{ sfx: 'tick', vol: 0.3 }] : [])))),
+          pada(1120, { show: 'kotak', dur: 40 }), pada(2160, { ...kw('*MINGGU* SEMUA'), ...v({}, { y: 0.74 }) }, { sfx: 'stamp', vol: 0.6 }, { gerak: 'kal', sx: 1.06, sy: 1.06, dur: 90 }, { hide: 'kotak', dur: 80 }), pada(2270, { gerak: 'kal', dur: 150 }), goyang('kal', 2450, 4, 2, 120),
+          pada(3040, kw(''), { hide: 'kal', dur: 260 }, cam([42, 62, 1.95], [40, 60, 1.16], 700, 'Cubic.easeInOut')),
+          pada(3300, { gerak: 'raka', sudut: -1.5, dur: 240 }), pada(3640, { gerak: 'raka', sudut: 1.5, dur: 260 }), pada(3780, { tag: 'raka', text: 'RAKA, 16', color: TEAL }, { sfx: 'pop' }),
+          pada(4500, kw('SEPERTI *SURGA*'), { stiker: 'santai', at: v([0.74, 0.3], [0.76, 0.42]), size: 1, life: 820 }, { sfx: 'pop' }, { gerak: 'raka', sy: 1.06, dy: -1, dur: 140 }), pada(4660, { gerak: 'raka', sudut: -1.5, dur: 220 }), pada(5000, { untag: 'raka' }),
+          pada(5300, kw(''), jadi('raka', 'sl_raka_rebahan_bosan'), { gerak: 'raka', sudut: 0, sy: 0.97, dur: 180 }),
+          kepung(5330, 1600),
+          pada(5900, { gerak: 'raka', sudut: 2, dur: 180 }), pada(6200, { gerak: 'raka', sudut: -2, dur: 180 }), pada(6500, jadi('raka', 'sl_raka_rebahan_panik'), { gerak: 'raka', dy: -2, sy: 1.05, dur: 110 }), pada(6620, { gerak: 'raka', dur: 130 }), goyang('raka', 6760, 5, 1.6, 90),
+          pada(7050, kw('*SEBULAN* PENUH'), jadi('raka', 'sl_raka_rebahan_bosan'), { sfx: 'buzz', vol: 0.5 }, { gerak: 'raka', sy: 0.95, dur: 160 }, cam([42, 62, 1.85], [40, 60, 1.1], 1400)), pada(7450, { gerak: 'raka', sudut: 1.4, dur: 260 }), pada(7850, { gerak: 'raka', sudut: -1.2, sy: 0.96, dur: 300 })),
+        napas(350),
+      ], {
+        only: 'short', clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[102, 28, 2.1], [102, 32, 1.08]]),
+        props: [{ id: 'kal', sprite: 'sl_kalender', x: 102, y: 47, scale: 1, depth: 14 }, { id: 'kotak', sprite: 'sl_sorot_kotak', ...(({ to, toY }) => ({ x: to, y: toY }))(selKal(0, 0, 102, 47, 1.0)), scale: 1, depth: 15, hidden: true }, ...KEPUNG.map(([x, y, s], i) => ({ id: `mg${i}`, sprite: 'sl_minggu', x, y, scale: s, depth: 20 + i * 0.1, angle: ((i * 37) % 17) - 8, hidden: true }))],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 38.4, y: 76.8, depth: 12, tenang: true }], awal: [jadi('raka', 'sl_raka_rebahan')],
+      }),
+      // LONG, jembatan: sebulan lewat di peta, warga berjalan makin lambat
+      { ...peta([
+        potong(1640, L('p5-j',
+          pada(0, { clock: 'MINGGU', from: 2, to: 4, dur: 260 }, cam([40, 78, 2], [38, 80, 1.42], 1650), { tint: 0.4, color: '#0d1440', dur: 260 }), pada(300, { tint: 0, color: '#0d1440', dur: 260 }), pada(600, { tint: 0.4, color: '#0d1440', dur: 240 }), pada(860, { tint: 0, color: '#0d1440', dur: 260 }),
+          pada(820, { clock: 'BULAN 1' }), pada(350, kw('GENAP *SEBULAN*')),
+          pada(0, { move: 'w1', to: v(40, 40), dur: 1900 }, { move: 'w2', to: v(52, 46), dur: 2200 }, { move: 'andi', to: v(18, 26), dur: 2400 }, { move: 'jago', to: 60, dur: 2600 }))),
+      ], {
+        transition: 'hard', clock: 'MINGGU 2', endPause: 0, camera: awalKam([[48, 72, 1.6], [44, 74, 1.12]]),
+        actors: [{ id: 'w1', sprite: 'sl_murid_b_main', x: 24, y: 72, depth: 9, scale: 1, tenang: true }, { id: 'w2', sprite: 'sl_murid_c_main', x: 66, y: 74, depth: 9.1, scale: 1, face: 'left', tenang: true }, { id: 'andi', sprite: 'andi', x: 48, y: 104, depth: 12, scale: 1.1, tenang: true }, { id: 'jago', sprite: 'sl_jago', x: 40, y: 103, depth: 11, scale: 0.9, tenang: true }],
+      }), only: 'long' },
+      { ...tempat('kamar_siang', [
+        lanjut(
+          pada(1650, cam([44, 64, 2], [39, 61, 1.14], 2600)), pada(1980, { gerak: 'raka', sudut: -2, dur: 200 }),
+          pada(2250, kw('MAIN: *BOSAN*'), { gerak: 'raka', sy: 0.93, dur: 160 }, { sfx: 'tick', vol: 0.4 }), pada(2500, { gerak: 'raka', sudut: 2, dur: 220 }), pada(2850, { gerak: 'raka', dy: -3, dur: 110 }), pada(2970, jadi('raka', 'sl_raka_tidur_panik'), { gerak: 'raka', sy: 0.9, dur: 110 }), pada(3090, { gerak: 'raka', dur: 160 }),
+          pada(3480, jadi('raka', 'sl_raka_tidur_intip'), { gerak: 'raka', sudut: -1.5, dur: 200 }), pada(3760, kw('TIDUR: *BOSAN*'), { sfx: 'tick', vol: 0.4 }, { gerak: 'raka', sy: 0.93, dur: 160 }), pada(4050, { gerak: 'raka', sudut: 1.5, dur: 200 }),
+          pada(4420, kw(''), cam([102, 28, 2.5], [101, 33, 1.5], 900, 'Cubic.easeInOut')),
+          pada(5250, cam([102, 26, 3.4], [101.5, 29, 1.95], 1300)),
+          pada(6060, { shake: 260, kuat: 0.003 }), pada(6100, { latar: 'sl_latar_kamar_siang' }),
+          pada(6640, { latar: 'sl_latar_kamar' }, { sfx: 'scratch' }, { shake: 260 }, { ...kw('*RUSAK*'), ...v({}, { y: 0.74 }) }, { pop: 'mgA' }), pada(6760, { pop: 'mgB' }), pada(6880, { pop: 'mgC' })),
+        napas(500),
+      ], {
+        clock: 'BULAN 1', endPause: 0, camera: awalKam([[44, 62, 1.75], [39, 59, 1.05]]),
+        props: [['mgA', 84, 45, -12], ['mgB', 110, 49, 9], ['mgC', 97, 57, -4]].map(([id, x, y, angle]) => ({ id, sprite: 'sl_minggu', x, y, angle, scale: 0.72, depth: 14, hidden: true })),
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 38.4, y: 76.8, depth: 12, tenang: true }], awal: [jadi('raka', 'sl_raka_rebahan_bosan')],
+      }), only: 'long' },
+      // dulu tiap hari punya rasa: Senin berat ...
+      tempat('gerbang_buka', [
+        potong(1900, L('p5-1',
+          pada(0, { music: true }, { sisi: 'A' }, { move: 'raka', to: v(100, 98), dur: 1850 }, { move: 'm1', to: v(116, 104), dur: 1500 }, { move: 'm2', to: v(70, 84), dur: 1700 }, cam([96, 74, 1.75], [96, 74, 1.06], 1900)),
+          pada(460, kw('SENIN: *BERAT*')))),
+      ], {
+        clock: 'DULU', langit: 24, endPause: 0, camera: awalKam([[92, 72, 1.6], [92, 72, 1]]),
+        actors: [{ id: 'raka', sprite: 'sl_raka_srg_lesu', x: v(70, 76), y: 104, depth: 13, scale: 1.8, tenang: true }, { id: 'm1', sprite: 'sl_murid_a', x: v(130, 128), y: 90, depth: 10, face: 'left', scale: 1.4, tenang: true }, { id: 'm2', sprite: 'sl_murid_d', x: v(40, 60), y: 90, depth: 10, scale: 1.4, tenang: true }],
+      }),
+      // ... Sabtu malam enak
+      tempat('kamar_malam', [
+        potong(3830, lanjut(
+          pada(1910, { sisi: 'A', diam: true }, cam([44, 64, 2], [39, 61, 1.14], 1900)), pada(2030, kw('BESOK *MINGGU!*'), { sfx: 'success', vol: 0.5 }),
+          [2050, 2500, 2950, 3400].flatMap((t, i) => pada(t, { gerak: 'raka', dy: -4, sy: 1.06, sudut: i % 2 ? 2 : -2, dur: 130 }).concat(pada(t + 140, { gerak: 'raka', sy: 0.95, dur: 120, ease: 'Quad.easeIn' }), pada(t + 270, { gerak: 'raka', dur: 100 }))))),
+      ], {
+        clock: 'DULU', endPause: 0, camera: awalKam([[44, 62, 1.75], [39, 59, 1.05]]),
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 38.4, y: 76.8, depth: 12, tenang: true }], awal: [jadi('raka', 'sl_raka_rebahan')],
+      }),
+      // ... sekarang jawabannya cuma "Siang."
+      peta([
+        lanjut(
+          pada(3860, { sisi: 'B' }, cam([26, 90, 3.4], [25, 85, 1.95], 1700)), pada(4100, { gerak: 'raka', sudut: 5, dur: 260 }), pada(4300, { gerak: 'tmn', sy: 0.96, dur: 300 }), pada(4560, { gerak: 'raka', sudut: -4, dur: 260 }), pada(4850, { gerak: 'tmn', dur: 260 }),
+          pada(5300, { face: 'raka', dir: 'right' }, { gerak: 'raka', sudut: 4, dur: 180 }),
+          pada(5600, U('raka', 'Ini hari apa?', { lebar: 14, ukuran: 24 }), { gerak: 'raka', sudut: 6, dy: -1.5, dur: 130 }), pada(5760, { gerak: 'raka', sudut: 6, dur: 130 }),
+          pada(6000, { move: 'awan', to: v(62, 50), dur: 6500, ease: 'Linear' }), pada(6900, buang('raka'), { gerak: 'raka', sudut: 0, dur: 200 }, { gerak: 'tmn', dy: -1, dur: 160 }),
+          pada(7580, { gerak: 'tmn', sudut: 14, dx: -1, dur: 420, ease: 'Sine.easeInOut' }, kw('MENATAP *LANGIT*')), pada(7980, cam([26, 82, 3.2], [25, 79, 1.88], 900)),
+          pada(8000, { gerak: 'raka', sudut: -11, dur: 500, ease: 'Sine.easeInOut' }), pada(8600, kw('')), pada(8700, { music: false, dur: 400 }),
+          pada(9150, { gerak: 'tmn', sudut: 0, dur: 260 }), pada(9300, { gerak: 'raka', sudut: 4, dur: 240 }),
+          pada(9580, U('tmn', 'Siang.', { ukuran: 30 }), { sfx: 'notif', vol: 0.6 }, { gerak: 'tmn', dy: -2, sy: 1.05, dur: 110 }, cam([26, 90, 3.6], [25, 84.5, 2.05], 220, 'Cubic.easeOut')), pada(9700, { gerak: 'tmn', dur: 130 }), pada(9950, jadi('raka', 'sl_raka_duduk_haru'), { gerak: 'raka', sy: 0.94, dur: 220 })),
+        { gerak: 'raka', sudut: -8, dur: 260 }, napas(320), jadi('tmn', 'sl_murid_a_main_duduk_senang'), { gerak: 'tmn', sudut: -4, dur: 220 }, napas(420),
+      ], {
+        transition: 'swipe', sapu: 380, clock: 'BULAN 1', endPause: 0, camera: awalKam([[26, 88, 3], [26, 84, 1.7]]),
+        props: [{ id: 'awan', sprite: 'cloud', x: v(-6, 2), y: 62, scale: 0.8, depth: 38, alpha: 0.95 }],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: v(18, 17), y: 99, depth: 12, scale: 1.1, tenang: true }, { id: 'tmn', sprite: 'sl_murid_a_main', x: v(34, 33), y: 99, depth: 12, scale: 1.1, face: 'left', tenang: true }], awal: [jadi('raka', 'sl_raka_duduk_bosan'), jadi('tmn', 'sl_murid_a_main_duduk_bosan')],
+      }),
+      // skrol sampai mentok
+      tempat('kamar', [
+        potong(4480, L('p5-2',
+          pada(0, { music: true }), Array.from({ length: 13 }, (_, i) => pada(i * 105, { swap: 'hp', to: `sl_hp_${[0, 1, 2][i % 3]}`, dur: 0 }, { gerak: 'hp', sudut: i % 2 ? 3.5 : 1.5, dy: i % 2 ? -0.8 : 0, dur: 90 }, ...(i % 2 ? [] : [{ sfx: 'tick', vol: 0.35 }]))).flat(),
+          pada(60, kw('*SKROL...*'), { gerak: 'raka', sudut: -2, dur: 240 }, cam([60, 62, 1.7], [46, 60, 1.12], 1500)), pada(700, { gerak: 'raka', sudut: 1.5, dur: 260 }),
+          pada(1480, { swap: 'hp', to: 'sl_hp_habis', dur: 0 }, kw('VIDEO SUDAH *HABIS*'), { sfx: 'buzz' }, { shake: 180 }, { gerak: 'hp', sudut: -5, sx: 1.08, sy: 1.08, dur: 90 }, jadi('raka', 'sl_raka_rebahan_panik'), { gerak: 'raka', dy: -3, dur: 110 }), pada(1600, { gerak: 'hp', dur: 160 }, { gerak: 'raka', dur: 130 }), goyang('hp', 1800, 4, 3, 110),
+          pada(2520, kw(''), jadi('raka', 'sl_raka_rebahan_bosan'), { gerak: 'raka', sudut: -1.5, dur: 220 }), pada(2890, { gerak: 'raka', sudut: 1.5, dur: 220 }),
+          pada(3330, { swap: 'hp', to: 'sl_hp_genteng', dur: 0 }, { sfx: 'pop' }, { gerak: 'hp', sudut: 3, sx: 1.1, sy: 1.1, dur: 110 }), pada(3450, { gerak: 'hp', sudut: 2, dur: 150 }), pada(3540, kw('CARA PASANG *GENTENG*')), pada(3900, { gerak: 'hp', sudut: -2, dur: 220 }), pada(3950, { gerak: 'raka', sy: 1.04, dur: 160 }))),
+      ], {
+        clock: 'BULAN 1', endPause: 0, camera: awalKam([[58, 62, 1.6], [45, 58, 1.04]]),
+        props: [{ id: 'hp', sprite: 'sl_hp_0', x: v(92, 55), y: v(82, 53), scale: v(1.5, 1.28), depth: 14 }],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 38.4, y: 76.8, depth: 12, tenang: true }], awal: [jadi('raka', 'sl_raka_rebahan_bosan')],
+      }),
+      // padahal atapnya utuh
+      peta([
+        lanjut(
+          pada(4490, cam([24, 86, 5], [24, 80, 2.25], 1500)), pada(4600, { stiker: 'gabut', at: v([0.75, 0.3], [0.78, 0.22]), size: 0.9, life: 2100 }, { sfx: 'pop' }),
+          pada(4820, { move: 'raka', toY: 81, dur: 230, ease: 'Back.easeOut' }, { sfx: 'pop', vol: 0.5 }), pada(5170, { gerak: 'raka', sudut: -9, dur: 220 }), pada(5500, { gerak: 'raka', sudut: 9, dur: 240 }),
+          pada(5620, kw('TIDAK *BOCOR*'), { sfx: 'success', vol: 0.4 }), pada(5870, { gerak: 'raka', sy: 0.94, dur: 180 }), pada(6200, { gerak: 'raka', sudut: -4, sy: 0.95, dur: 260 })),
+        napas(250),
+      ], {
+        clock: 'BULAN 1', endPause: 0, camera: awalKam([[24, 84, 4.2], [24, 80, 1.9]]),
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 24, y: 96, depth: 4.2, scale: 0.95, tenang: true }], awal: [jadi('raka', 'sl_raka_bosan')],
+      }),
+      // lomba diam: siang-malam berganti, tidak ada yang bergerak
+      peta([
+        L('p5-3',
+          pada(0, cam([139, 24, 2.7], [139, 22, 1.72], 2600)), pada(820, kw('PERMAINAN *HABIS*')), pada(3300, kw('')), pada(200, { gerak: 'a1', sudut: -4, dur: 300 }), pada(500, { gerak: 'a3', sudut: 5, dur: 300 }), pada(900, { gerak: 'a2', sy: 0.95, dur: 300 }), pada(1300, { gerak: 'a4', sudut: -5, dur: 300 }), pada(1950, { gerak: 'bola', dx: 3, sudut: 200, dur: 500 }), pada(2300, { gerak: 'a1', dur: 200 }, { gerak: 'a2', dur: 200 }, { gerak: 'a3', dur: 200 }, { gerak: 'a4', dur: 200 }),
+          pada(3630, { stamp: 'LOMBA DIAM', at: v([0.5, 0.2], [0.5, 0.605]), life: 1100, angle: -5, color: '#2a8a8f' }),
+          pada(4750, { move: 'jago', to: v(180, 168), dur: 3900, ease: 'Linear' }),
+          pada(4700, { clock: 'SENIN?' }), pada(5150, { clock: 'RABU?' }), pada(5600, { clock: 'JUMAT?' }), pada(6050, { clock: 'ENTAH' }),
+          [4700, 5450, 6200].flatMap(t => pada(t, { tint: 0.5, color: '#0d1440', dur: 330 }, { sfx: 'tick', vol: 0.4 }).concat(pada(t + 370, { tint: 0, color: '#0d1440', dur: 330 }, { sfx: 'tick', vol: 0.4 }))),
+          pada(6440, kw('SEJAK *SELASA?*')), pada(6900, jadi('a4', 'sl_murid_c_main_duduk_lelah'), { gerak: 'a4', sudut: 14, dur: 420, ease: 'Sine.easeIn' }), pada(7350, { gerak: 'a4', sudut: 0, dy: -2, dur: 90 }, jadi('a4', 'sl_murid_c_main_duduk_panik'), { sfx: 'pop', vol: 0.5 }), pada(7450, { gerak: 'a4', dur: 110 }),
+          pada(7880, kw('ATAU *KAMIS?*'), { stiker: 'gabut', at: v([0.76, 0.3], [0.5, 0.17]), size: 0.95, life: 1500 }, { sfx: 'notif', vol: 0.5 }, jadi('a4', 'sl_murid_c_main_duduk_bosan')), pada(8250, { gerak: 'a1', sudut: 5, dur: 260 })),
+        napas(550),
+      ], {
+        clock: 'BULAN 1', endPause: 0, camera: awalKam([[139, 26, 2.3], [139, 24, 1.42]]),
+        props: [{ id: 'bola', sprite: 'sl_bola', x: 138, y: 27, scale: 1.1, depth: 11 }],
+        actors: [['a1', 'raka', 126, 25], ['a2', 'murid_a_main', 150, 24], ['a3', 'murid_b_main', 129, 37], ['a4', 'murid_c_main', 150, 37.5]].map(([id, k, x, y]) => ({ id, sprite: `sl_${k}`, x, y, depth: 10 + y / 20, scale: 0.95, face: x > 138 ? 'left' : 'right', tenang: true })).concat({ id: 'jago', sprite: 'sl_jago', x: v(98, 108), y: 32, depth: 11.7, scale: 0.9, tenang: true }),
+        awal: [jadi('a1', 'sl_raka_duduk_bosan'), jadi('a2', 'sl_murid_a_main_duduk_bosan'), jadi('a3', 'sl_murid_b_main_duduk_bosan'), jadi('a4', 'sl_murid_c_main_duduk_bosan')],
+      }),
+      // malam: mencari hari Senin
+      tempat('kamar', [
+        potong(3600, L('p5-4',
+          pada(0, cam([92, 58, 1.7], [94, 58, 1.08], 2200)), pada(560, { gerak: 'raka', sudut: -6, dur: 400, ease: 'Sine.easeInOut' }), pada(890, kw('MENATAP *KALENDER*')), pada(1300, { gerak: 'raka', sudut: -9, dy: -0.8, dur: 400, ease: 'Sine.easeInOut' }),
+          pada(2200, kw(''), cam([102, 28, 3], [101.5, 30, 1.85], 700, 'Cubic.easeInOut')), pada(2390, { ...kw('*MINGGU* SEMUA'), ...v({}, { y: 0.74 }) }))),
+      ], {
+        clock: 'BULAN 1', endPause: 0, ...gelap(0.42), camera: awalKam([[90, 60, 1.5], [92, 61, 1]]),
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: v(80, 82), y: 95, depth: 12, scale: 1.75, tenang: true }], awal: [warnaGelap(0.42), jadi('raka', 'sl_raka_duduk_bosan')],
+      }),
+      tempat('kamar', [
+        potong(5740, lanjut(
+          pada(3610, cam([98, 58, 2.1], [100, 56, 1.24], 2100)), pada(3900, { gerak: 'muka', sudut: -3, dur: 260 }), pada(4130, kw('')),
+          pada(4400, { gerak: 'muka', sy: 1.03, dur: 240 }), pada(4860, { swap: 'muka', to: 'sl_raka_face_haru', dur: 0 }, { gerak: 'muka', sudut: 2, dy: -1.4, dur: 200, ease: 'Back.easeOut' }), pada(4130, { ...kw('PERTAMA *KALI*'), ...v({}, { y: 0.5 }) }), pada(5300, { gerak: 'muka', sudut: -2, dur: 300 }))),
+      ], {
+        clock: 'BULAN 1', endPause: 0, ...gelap(0.34), camera: awalKam([[98, 58, 1.9], [100, 55, 1.14]]),
+        props: [{ id: 'muka', sprite: 'sl_raka_face_bosan', x: v(98, 98), y: v(94, 112), scale: v(0.75, 0.88), depth: 14 }], awal: [warnaGelap(0.34)],
+      }),
+      tempat('kamar', [
+        lanjut(
+          pada(5760, cam([100, 52, 2], [100, 52, 1.24], 1600)), Array.from({ length: 11 }, (_, i) => pada(5800 + i * 88, { move: 'kotak', ...selKal((i + 1) % 3, Math.floor((i + 1) / 3), 100, 68, 1.02), dur: 40, ease: 'Linear', keepFacing: true }, ...(i % 2 ? [] : [{ sfx: 'tick', vol: 0.35 }]))).flat(),
+          pada(6760, { ...kw('*SENIN?*'), besar: 1.5, ...v({}, { y: 0.74 }) }, { sfx: 'notif', vol: 0.5 }, { gerak: 'kal', sudut: 1.5, dur: 120 }), pada(6900, { gerak: 'kal', dur: 160 }),
+          pada(6950, { move: 'kotak', ...selKal(1, 1, 100, 68, 1.02), dur: 260, keepFacing: true }), pada(7250, { move: 'kotak', ...selKal(0, 3, 100, 68, 1.02), dur: 260, keepFacing: true }),
+          pada(7050, { gerak: 'raka', sudut: -7, dur: 260 })),
+        { ...kw('*SENIN?*'), besar: 1.5, ...v({}, { y: 0.74 }) },
+        { move: 'kotak', ...selKal(2, 0, 100, 68, 1.02), dur: 300, keepFacing: true }, { skorMini: [2, 2], ...v({}, { y: 100 }), naik: 0, bunyi: 'tick' },
+        { gerak: 'raka', sudut: 5, sy: 0.95, dur: 300 }, { move: 'kotak', ...selKal(1, 2, 100, 68, 1.02), dur: 300, keepFacing: true }, napas(300), { gerak: 'raka', sudut: -4, sy: 0.95, dur: 300 }, { move: 'kotak', ...selKal(0, 1, 100, 68, 1.02), dur: 300, keepFacing: true }, napas(600),
+      ], {
+        clock: 'BULAN 1', endPause: 0, ...gelap(0.3), camera: awalKam([[100, 54, 1.8], [100, 54, 1.12]]),
+        props: [{ id: 'kal', sprite: 'sl_kalender', x: 100, y: 68, scale: 1.02, depth: 14 }, { id: 'kotak', sprite: 'sl_sorot_kotak', ...(({ to, toY }) => ({ x: to, y: toY }))(selKal(0, 0, 100, 68, 1.02)), scale: 1.02, depth: 43 }],
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: v(72, 100), y: v(94, 93), depth: 15, scale: 1.4, tenang: true }], awal: [warnaGelap(0.3), jadi('raka', 'sl_raka_haru')],
+      }),
+      // SHORT, penutup: giliran penonton; yang mengintip HP disambut di kampung ini
+      tempat('kamar', [
+        potong(4560, L('p5-o',
+          pada(0, { pop: 'kal' }, cam([100, 50, 2], [100, 50, 1.24], 2600)), pada(300, { gerak: 'kal', sudut: 2.5, dur: 160 }), pada(560, { gerak: 'kal', sudut: -2, dur: 180 }), pada(800, { gerak: 'kal', dur: 180 }), pada(840, { ...kw('JANGAN *LIHAT HP!*'), ...v({}, { y: 0.74 }) }, { sfx: 'buzz', vol: 0.4 }),
+          pada(1700, { show: 'kotak', dur: 60 }), [2000, 2400].flatMap(t => pada(t, { gerak: 'kotak', sx: 1.12, sy: 1.2, dur: 120 }).concat(pada(t + 140, { gerak: 'kotak', dur: 160 }))),
+          pada(2180, { ...kw('TANGGAL *BERAPA?*'), ...v({}, { y: 0.74 }) }, { sfx: 'pop' }),
+          pada(3340, { ...kw('*3*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick' }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(3440, { gerak: 'kal', dur: 140 }), pada(3740, { ...kw('*2*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick' }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(3840, { gerak: 'kal', dur: 140 }), pada(4140, { ...kw('*1*'), besar: 2.6, ...v({}, { y: 0.74 }) }, { sfx: 'tick' }, { gerak: 'kal', sx: 1.04, sy: 1.04, dur: 80 }), pada(4240, { gerak: 'kal', dur: 140 }))),
+      ], {
+        only: 'short', transition: 'swipe', clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[100, 52, 1.8], [100, 52, 1.14]]),
+        props: [{ id: 'kal', sprite: 'sl_kalender_tanya', x: 100, y: 68, scale: 1.02, depth: 14 }, { id: 'kotak', sprite: 'sl_sorot_kotak', ...(({ to, toY }) => ({ x: to, y: toY }))(selKal(1, 1, 100, 68, 1.02)), scale: 1.02, depth: 15, hidden: true }],
+      }),
+      { ...peta([
+        lanjut(
+          pada(4570, cam([98, 22, 3.4], [98, 16, 1.8], 1200, 'Cubic.easeOut')), pada(4820, kw('SELAMAT *DATANG!*'), { sfx: 'success' }, { konfeti: 26 }),
+          pada(4820, { sorak: 'raka', tinggi: 3.4, lama: 440 }), pada(4960, { sorak: 'andi', tinggi: 3, lama: 500 }), pada(5080, { sorak: 'dodo', tinggi: 4.2, lama: 390 }), pada(5200, { move: 'jago', to: 88, dur: 1400 })),
+        napas(700),
+      ], {
+        clock: 'LIBUR 1 TAHUN', endPause: 0, camera: awalKam([[98, 26, 2.6], [98, 20, 1.4]]),
+        actors: [{ id: 'raka', sprite: 'sl_raka', x: 98, y: 33, depth: 12, scale: 1.05, tenang: true }, { id: 'andi', sprite: 'andi', x: 108.5, y: 34, depth: 12, scale: 1.05, tenang: true, face: 'left' }, { id: 'dodo', sprite: 'sl_dodo', x: 87.5, y: 34, depth: 12, scale: 1.05, tenang: true }, { id: 'jago', sprite: 'sl_jago', x: 120, y: 37, depth: 13, scale: 0.8, face: 'left', tenang: true }],
+        awal: [jadi('raka', 'sl_raka_senang'), jadi('andi', 'sl_andi_senang'), jadi('dodo', 'sl_dodo_senang')],
+      }), only: 'short' },
     ] },
   ],
 };

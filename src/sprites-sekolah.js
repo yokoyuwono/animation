@@ -503,6 +503,39 @@ const SL_PROP = {
   piring_penuh: [30, 20, P => slPiring(P, 0)], piring_separuh: [30, 20, P => slPiring(P, 1)], piring_kosong: [30, 20, P => slPiring(P, 2)],
   bantal: [30, 16, P => { P.ell(15, 9, 14, 6, '#c9d6ee'); P.ell(14, 8, 13, 6, '#ffffff'); P.line(6, 8, 20, 6, '#dfe8f6'); P.rect(12, 3, 2, 11, '#4f7fd0'); P.rect(17, 3, 2, 11, '#4f7fd0'); }],
 };
+// --- Bab 4-6: daftar tugas (sisi lain & baris kosong), gulungan kertas, jam dinding, ponsel, kotak MINGGU, papan SEKOLAH NAYA tanpa hitungan murid ---
+function slDaftar(P, judul, tugas) {                          // lembar daftar tugas; tugas: [teks, merah?], null = baris kosong
+  const c = 52; for (let y = 6; y < 164; y++) { const d = Math.round(Math.sin(y / 22) * 1.2); P.rect(6 + d, y, 92, 1, '#fffdf2'); P.rect(96 + d, y, 2, 1, '#e0d6b4'); } P.ell(c, 5, 49, 4, '#efe6c8'); P.ell(c, 4, 49, 3, '#fffdf2'); P.ell(5, 5, 2, 3, '#c9b98a'); P.ell(99, 5, 2, 3, '#c9b98a');
+  P.ell(c, 167, 49, 7, '#efe6c8'); P.ell(c, 165, 49, 6, '#fffdf2'); P.ell(10, 166, 5, 4, '#d9cda6'); P.ell(10, 166, 2, 2, '#fffdf2'); P.rect(11, 12, 82, 21, '#ff6b57'); judul.forEach((t, i) => slTeks(P, t, c, 15 + i * 10, i ? '#fff3c4' : '#ffffff', 1));
+  tugas.forEach((t, i) => { const y = 39 + i * 10; P.rect(11, y, 5, 5, SL_NAVY); P.rect(12, y + 1, 3, 3, '#ffffff'); if (!t) { for (let x = 20; x < 90; x += 4) P.rect(x, y + 5, 2, 1, '#b8ac84'); return; } slTeks(P, t[0], 20 + bpLebar(t[0]) / 2, y, t[1] ? '#c8324a' : '#33416f'); });
+}
+function slPapanNaya(P, baris, pudar = 0) {                   // papan tulis berkaki; pudar 0..1 = tulisan makin terhapus
+  const K = '#23406e', m = c => hdMix(c, K, pudar); P.line(10, 46, 4, 65, '#8b5a2b', 3); P.line(66, 46, 71, 65, '#8b5a2b', 3); bpKayu(P, 0, 0, 78, 50, '#a0703c', 6); P.rect(4, 4, 70, 42, K); P.noise(4, 4, 70, 42, K, '#2c4c80', 0.1, 4);
+  slTeks(P, 'SEKOLAH NAYA', 39, 9, '#ffd23f'); P.rect(9, 16, 60, 1, '#8fb0e8'); if (pudar) for (const [x, y] of [[10, 22], [24, 30], [40, 24], [52, 34]]) P.rect(x, y, 14, 4, hdMix('#8fb0e8', K, 0.72));
+  if (pudar < 1) baris.forEach(([t, y, k, c]) => slTeks(P, t, 39, y, m(c || '#ffffff'), k || 1));
+}
+function slHP(P, isi) {                                       // ponsel polos tanpa merek; isi(P) menggambar layar 40x66 di (4, 7)
+  P.rect(1, 0, 46, 82, '#2b3040'); P.rect(0, 1, 48, 80, '#2b3040'); P.rect(1, 1, 46, 1, '#5a647c'); P.rect(18, 3, 12, 1, '#11141f'); P.rect(20, 76, 8, 2, '#5a647c'); P.rect(4, 7, 40, 66, '#f4f6fb'); isi(P);
+}
+const slVideo = (P, y, i) => { const [a, b] = [['#5fcde4', '#38b764'], ['#ff8a6b', '#ffd23f'], ['#b48ae0', '#ff9ac1'], ['#3f9a7a', '#cfe8a0'], ['#4f7fd0', '#dfe6f0'], ['#ffb02e', '#c8432f']][i % 6], R = (x, yy, w, h, c) => { for (let q = 0; q < h; q++) if (yy + q >= 7 && yy + q < 73) P.rect(x, yy + q, w, 1, c); }; R(6, y, 36, 20, a); R(6, y + 13, 36, 7, b); R(12 + (i * 7) % 16, y + 5, 7, 9, '#fff3d8'); R(20, y + 7, 7, 6, '#ffffff'); R(6, y + 22, 24, 2, '#8a94a8'); R(6, y + 25, 15, 1, '#c0c8d6'); };
+const slGenteng = (P, x0, y0, w, h) => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const r = Math.floor(y / 6), q = (x + (r % 2) * 4) % 8; P.px(x0 + x, y0 + y, y % 6 === 5 ? '#8f2f2a' : q === 0 ? '#a83c34' : y % 6 === 0 ? '#ff9a86' : '#e8604c'); } };
+Object.assign(SL_PROP, {
+  daftar_2: [104, 176, P => slDaftar(P, ['HALAMAN 2', 'DARI 5'], [['CUCI PIRING', 1], ['SAPU LAGI'], ['PEL LANTAI'], ['PEL LAGI'], ['CUCI PIRING', 1], ['JAGA ADIK LAGI', 1], ['GOSOK PANCI'], ['LAP JENDELA'], ['CUCI PIRING', 1], ['CARI SENDOK'], ['ISI GALON'], ['CUCI PIRING', 1]])],
+  daftar_kosong: [104, 176, P => slDaftar(P, ['MUMPUNG', 'LIBUR'], [['CUCI PIRING'], ['JAGA ADIK'], ['CARI TUTUP TEKO', 1], null, ['CUCI PIRING'], ['CUCI PIRING', 1]])],
+  sorot_baris: [90, 9, P => { P.rect(0, 0, 90, 9, 'rgba(255,190,30,0.38)'); P.rect(0, 0, 90, 1, '#ff9a1e'); P.rect(0, 8, 90, 1, '#ff9a1e'); P.rect(0, 0, 1, 9, '#ff9a1e'); P.rect(89, 0, 1, 9, '#ff9a1e'); }],
+  sorot_kotak: [37, 15, P => { for (const i of [0, 1]) { P.rect(i, i, 37 - 2 * i, 1, '#4f9cff'); P.rect(i, 14 - i, 37 - 2 * i, 1, '#4f9cff'); P.rect(i, i, 1, 15 - 2 * i, '#4f9cff'); P.rect(36 - i, i, 1, 15 - 2 * i, '#4f9cff'); } }],
+  gulungan: [16, 16, P => { P.ell(8, 8, 7, 7, '#d9cda6'); P.ell(8, 8, 6, 6, '#fffdf2'); P.ell(8, 8, 4, 4, '#d9cda6'); P.ell(8, 8, 3, 3, '#fffdf2'); P.rect(7, 7, 3, 3, '#c9b98a'); P.rect(12, 7, 3, 1, '#c9b98a'); }],
+  kertas: [130, 9, P => { P.rect(0, 0, 130, 9, '#fffdf2'); P.rect(0, 7, 130, 2, '#e0d6b4'); for (let x = 5; x < 126; x += 13) { P.rect(x, 2, 2, 3, SL_NAVY); P.rect(x + 3, 3, 4 + (x * 5) % 5, 1, x % 3 ? '#33416f' : '#c8324a'); } }],
+  jam_dinding: [24, 24, P => { P.ell(12, 12, 12, 12, SL_NAVY); P.ell(12, 12, 10, 10, '#ffffff'); for (let i = 0; i < 12; i++) { const a = i / 6 * Math.PI; P.px(12 + Math.sin(a) * 9, 12 - Math.cos(a) * 9, i % 3 ? '#b8c2d2' : SL_NAVY); } }],
+  panah: [13, 15, P => { P.rect(4, 0, 5, 8, '#ffd23f'); for (let i = 0; i < 7; i++) P.rect(i, 8 + i, 13 - i * 2, 1, '#ffd23f'); P.rect(4, 0, 1, 8, '#fff0a8'); }],
+  bola: [11, 11, P => { P.ell(5, 5, 5, 5, '#ffffff'); P.ell(5, 5, 1, 1, SL_K); for (const [x, y] of [[1, 3], [9, 3], [2, 9], [8, 9], [5, 0]]) P.rect(x, y, 1, 1, SL_K); P.rect(7, 8, 2, 1, '#b8c2d2'); }],
+  minggu: [41, 17, P => { P.rect(0, 0, 41, 17, '#ffffff'); P.rect(0, 0, 41, 4, '#ff6b57'); slTeks(P, 'MINGGU', 20.5, 8, '#e43b44'); }],
+  kalender_tanya: [114, 82, P => { SL_PROP.kalender[2](P); P.rect(39, 39, 35, 13, '#dbe6f8'); slTeks(P, '?', 56.5, 41, '#24407f', 2); }],
+  hp_0: [48, 82, P => slHP(P, Q => [0, 1, 2, 3].forEach(i => slVideo(Q, 9 + i * 29, i)))], hp_1: [48, 82, P => slHP(P, Q => [0, 1, 2, 3].forEach(i => slVideo(Q, -4 + i * 29, i + 1)))], hp_2: [48, 82, P => slHP(P, Q => [0, 1, 2, 3].forEach(i => slVideo(Q, -18 + i * 29, i + 3)))],
+  hp_habis: [48, 82, P => slHP(P, Q => { Q.rect(4, 7, 40, 66, '#24304f'); Q.ell(24, 30, 9, 9, '#5a647c'); Q.ell(24, 30, 7, 7, '#24304f'); Q.rect(20, 28, 2, 2, '#ffffff'); Q.rect(27, 28, 2, 2, '#ffffff'); Q.rect(21, 34, 7, 1, '#ffffff'); slTeks(Q, 'HABIS', 24, 48, '#ffd23f', 1); })],
+  hp_genteng: [48, 82, P => slHP(P, Q => { Q.rect(4, 7, 40, 30, '#8fd6f4'); slGenteng(Q, 8, 17, 32, 20); Q.rect(8, 15, 32, 2, '#8f2f2a'); Q.ell(24, 25, 6, 6, '#ffffff'); Q.line(22, 22, 26, 25, '#c8432f', 2); Q.line(22, 28, 26, 25, '#c8432f', 2); Q.rect(4, 37, 40, 2, '#dfe6f0'); Q.rect(4, 37, 29, 2, '#e43b44'); slTeks(Q, 'GENTENG', 24, 43, SL_NAVY); slTeks(Q, 'BAG. 12', 24, 52, '#c8324a'); Q.rect(8, 62, 24, 2, '#c0c8d6'); Q.rect(8, 66, 16, 2, '#c0c8d6'); })],
+  papan_naya: [78, 66, P => slPapanNaya(P, [])], papan_hitung: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 25, 2]])], papan_jawab: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 22, 2], ['21 KOKOK', 38, 1, '#ffd23f']])], papan_pudar1: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 22, 2], ['21 KOKOK', 38, 1, '#ffd23f']], 0.5)], papan_pudar2: [78, 66, P => slPapanNaya(P, [['7 X 3 =', 22, 2], ['21 KOKOK', 38, 1, '#ffd23f']], 0.8)],
+});
 function slCilok(P, m) { P.ell(31, 43, 30, 6, '#8a94a8'); P.ell(31, 41, 29, 5, '#dfe6f0'); P.ell(31, 41, 25, 3, '#b8442f'); [[8, 38], [18, 40], [28, 41], [38, 40], [50, 38], [13, 31], [23, 33], [34, 33], [45, 31], [18, 24], [29, 25], [40, 24], [23, 17], [35, 17], [29, 9]].forEach(([x, y], i) => slBola(P, x, y, m ? (i % 3 === 1 ? 2 : 1) : 0)); P.line(33, 7, 42, 0, '#b07a42', 1); if (!m) { P.ell(29, 5, 3, 1, '#c8432f'); P.rect(31, 6, 1, 3, '#c8432f'); } }
 function slSpanduk(P, x, y, lusuh) {                          // spanduk LIBUR 1 TAHUN 136x30 (pojok kiri atas x,y)
   const A = lusuh ? '#e8cf7a' : '#ffd23f', B = lusuh ? '#c8705a' : '#ff6b57';

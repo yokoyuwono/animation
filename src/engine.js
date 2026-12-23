@@ -1828,7 +1828,7 @@ class Movie extends Phaser.Scene {
   }
   // { skorMini: [1, 0], naik: 0|1 } -> papan skor kecil menetap di pojok kanan atas
   async skorMini(st) {
-    const [A, B] = STORY.sisi.map(s => s[0].split(' ').pop()), sz = STORY.ukSkor ?? (this.V ? 16 : 13), pad = { x: 8, y: 8 }, y = this.V ? 52 : 14;
+    const [A, B] = STORY.sisi.map(s => s[0].split(' ').pop()), sz = STORY.ukSkor ?? (this.V ? 16 : 13), pad = { x: 8, y: 8 }, y = st.y ?? (this.V ? 52 : 14);   // y (opsional): turunkan bila label waktu panjang
     if (this.skorObj) this.skorObj.parts.forEach(o => o.destroy());
     const mk = (t, bg, c = '#ffffff') => this.uobj(this.add.text(0, y, t, { fontFamily: FONT, fontSize: `${sz}px`, color: c, backgroundColor: bg, padding: pad }).setOrigin(0, 0).setDepth(166));
     const awal = st.skorMini.map((n, i) => (st.naik === i ? n - 1 : n));
