@@ -331,3 +331,42 @@ SARAN, urut dari yang paling berpengaruh:
 
 Dicek: 8.954 bingkai (hitam hanya penutup berkas; macet terlama 0,33 dtk), lembar 0,5 dtk seluruh video, bingkai rapat di punchline, contoh 390 px; posisi VO dan selisih narasi–efek per kata; −14,0/−14,1 LUFS, puncak −1,6/−1,7 dBFS. Usulan diuji di salinan terpisah, bukan di folder kerja Vino.
 Belum dicek: suara dengan telinga; 16:9; perubahan mesin terhadap video lama.
+
+## Gerbang B — Bab 4–6 cek ulang, Bab 7–9 vertikal (commit fdf7f0c) — 2026-12-23 — PERBAIKI (hanya Bab 9: 2 wajib)
+
+| Video | Hasil | Skor | Hook short |
+|---|---|---|---|
+| Bab 4 long / short | LULUS / LULUS | 9 / 9 | 9 |
+| Bab 5 long / short | LULUS / LULUS | 9 / 9 | 8,5 (tadinya 8) |
+| Bab 6 long / short | LULUS / LULUS | 9 / 8,5 | 9 |
+| Bab 7 long / short | LULUS / LULUS | 9 / 9 | 9 |
+| Bab 8 long / short | LULUS / LULUS | 9 / 8,5 | 8 |
+| Bab 9 long / short | PERBAIKI / PERBAIKI | 8 / 7,5 | 7,5 |
+
+**A. Tiga WAJIB Bab 4–6**
+1. Papan SANTAI JAYA di penutup Bab 5 short: beres. Labelnya hilang, Andi berdiri di rumput.
+2. BULAN KEDUA / SEMUA LUPA HARI: beres. Teks di atas kepala, mata Andi bebas.
+3. Papan Bab 6: beres untuk yang merusak. Hitungan 7-14-21 tanpa label, "21 KOKOK" utuh, JADWAL NAYA bebas label. Sisanya ringan, lihat SARAN 5.
+- Saran volume beres: "rusak" (Bab 5 long) kini 14,5 dB di atas efek (tadinya 11,1); "Cari tutup teko" 13,7–14,5 dB.
+- Bagian lain yang berubah (Raka tumbang dan bendera di Bab 4, SENIN? biru, kalender besar di hook Bab 5) baik.
+
+**B. Pemeriksaan khusus**
+- AMBIL ANAK KAMI (Bab 7): utuh dan terbaca di 390 px, tidak terpotong saat berhenti. Muncul sedikit terlalu awal (SARAN 3).
+- Cilok bermata (Bab 8): tidak bocor. Mata muncul short 7,76 dan long 34,9, dalam ±0,1 dtk dari awal kata "menatap" (dibaca dari spektrogram).
+- Gerobak menutupi angkot: bukan WAJIB. PENUH dan penumpang sudah terlihat ±4,5 dtk sebelumnya (SARAN 4).
+- Batang biaya: terisi 74,0% (diukur dari piksel). Teks kartu dan "BPS 2024, DIOLAH KATADATA" sama dengan naskah, terbaca di 390 px.
+- Bank Dunia (Bab 9): "BANK DUNIA, 2024", "TES 2023 DIBANDING 2019", "MURID KELAS 4 SD", "TERTINGGAL ±11 BULAN" sama dengan naskah, terbaca di 390 px, tanpa stiker.
+- Bimo dan ibunya: nadanya haru, sepi, dan hormat; musik berhenti, tidak ada lelucon. Yang mengganggu hanya bingkainya (WAJIB 2).
+- Volume efek: rata-rata narasi di atas efek 11,5–27 dB di semua kalimat (Bab 9: 18–27). Titik keras (termasuk −9 dB di Bab 6 short 49,4) paling lama ±0,2 dtk, umumnya di jeda atau tepi kata. Tidak ditemukan ucapan tertelan, jadi bukan WAJIB.
+
+**Temuan**
+1. [WAJIB] Bab 9 short, 3,05–3,45: seragam bocor. Raka sudah tampak utuh berseragam sambil tersenyum ±0,4 dtk sebelum kata "seragam" (±3,5); naskah meminta baru terlihat di «seragam lengkap». KETAHUAN... juga melintasi kepalanya di 3,0. → Pindahkan kamera `cam([150,74,1.9],[150,76,1.02],620)` dari `pada(2560)` ke `pada(3080)` dengan durasi 240. Sudah diuji di salinan: gantungan kosong bertahan, lalu Raka panik muncul tepat bersama teks. Tambahkan `kw('')` di 3080 agar teks tidak melintasi rambut (bagian ini belum diuji).
+2. [WAJIB] Bab 9 puncak Bimo, long ±43–47,8 dan short ±44–48,7: muka dan badan Raka terbelah tepi kiri layar, dan perubahan Raka menjadi haru terjadi saat ia terpotong. Sepanjang adegan kaki Raka juga menempel di atap pangkalan, jadi ia tampak berdiri di atas atap. → Kamera `cam([172,40,3.4],[169.5,38,2.08],2200)` dan `y: 38` untuk Raka dan Bimo (sekarang 41). Sudah diuji di salinan (short): keduanya utuh, haru Raka terlihat, kaki lepas dari atap, balon tidak terpotong. Angka 16:9 di usulan ini belum diuji.
+3. [SARAN] Bab 7, papan AMBIL ANAK KAMI: terbaca ±0,2 dtk sebelum "Ambil" (long 34,87 untuk kata 35,1; short 4,9 untuk kata 5,1–5,16). Papan masih bergerak naik di jeda, jadi leluconnya tidak rusak. → Mundurkan munculnya ±150 ms (belum diuji).
+4. [SARAN] Bab 8 long 24,4–26,1, short 26,6–28,4: gerobak menutup PENUH dan badan penumpang. → `grb` ke y 122, scale 0.66, tujuan koin gerobak `toY` 110. Sudah diuji: PENUH dan penumpang tetap terlihat, gerobak tidak terpotong.
+5. [SARAN] Bab 6: label BULAN 2 masih menutup sebagian SEKOLAH NAYA (long 33,5–36; short 34,5–37) dan papan skor menutupnya di akhir. Judul sudah terbaca utuh sebelumnya. → Hapus `clock` di adegan itu. Di penutup short, weker menutup baris PR SENDIRI (50,5–53,5) dan kolom jam mepet tepi kiri. → Turunkan weker ±8, geser kamera ±2 ke kiri. Belum diuji.
+6. [SARAN] Bab 9 short 3,5–8,5: Raka dan Dodo memakai pose panik yang sama selama 5 dtk. → Dodo kembali ke pose biasa di «padahal» (±5,4).
+7. [SARAN] Bab 8 short 0–6: sepertiga atas layar kosong dan gerobak kecil, hook jadi agak datar. → Mulai lebih dekat ke muka Mang Ujang. Papan skor di akhir Bab 8 (long 40; short 42) menyentuh topinya; muka tetap bebas.
+
+Dicek: 12 video dari commit fdf7f0c per 0,5 dtk (Bab 4–6 hanya bagian yang berubah), tampilan 390 px di momen penting, layar beku, layar hitam, volume, sinkron VO, dan teks LAYAR naskah.
+Belum dicek: 16:9, suara dengan telinga manusia, perubahan mesin (`tipis`, `warna`, `sisi: null`) pada video lama, sumber BPS dan Bank Dunia di halaman aslinya.
