@@ -358,7 +358,7 @@ function slRebahan(key, ex, o = {}) {                         // rebahan menyamp
 }
 
 // ---------- wajah besar 44x56: bentuk kepala dari slKepala yang sama, mimik digambar lebih rinci ----------
-function slWajah(key, ex) {
+function slWajah(key, ex, tanpaPeluit) {                     // tanpaPeluit: peluit di dada disembunyikan (peluitnya sedang di bibir, prop sl_peluit)
   const andi = key === 'andi', L = andi ? { S: bpKulit('andi'), H: '#1a1c2c', rambut: 'andi', umur: 'dewasa' } : SL_LOOK[key], G = slG(44, 56), cx = andi ? 21.5 : 22, cy = andi ? 24 : 25, k = 1.8, S = L.S, K = SL_K, W = '#ffffff';
   if (andi) { bpWajah('andi', 'kosong').forEach((r, y) => r.forEach((v, x) => { if (v) G.px(x, y, v); })); const b = L.H, isi = (X, Y) => { const v = (G.g[Y] || [])[X]; return v && v !== b ? v : b; }; G.poly([[9, 11], [10, 7], [14, 4], [18, 3], [26, 3], [30, 4], [33, 7], [34, 11]], isi); for (const [x, t] of [[12, 3], [17, 1], [21, 1], [25, 2], [30, 1]]) G.poly([[x - 3, 7], [x + (x < 20 ? -1 : 2), t], [x + 3, 7]], isi); for (let y = 16; y < 25; y++) { const w = y < 21 ? 3 : y < 23 ? 2 : 1, k = y > 19 ? 7 : 8; G.rect(k, y, k + w - 1, y, b); G.rect(42 - k - w + 1, y, 42 - k, y, b); } }
   else {
@@ -367,7 +367,7 @@ function slWajah(key, ex) {
     slLapis(G, T => bahu(T, L.atas === 'kotak' ? (x, y) => (x % 6 === 0 && y % 6 === 0 ? '#8f2f3f' : x % 6 === 0 || y % 6 === 0 ? '#ffb27a' : T0) : L.atas === 'garis' ? (x, y) => (y % 6 > 2 ? L.T2 : T0) : T0));
     if (L.atas === 'seragam') { slLapis(G, T => { T.poly([[9, 45], [15, 44], [22, 55], [29, 44], [35, 45], [36, 57], [8, 57]], SL_NAVY); }); G.rect(20, 46, 23, 49, '#4f7fd0'); G.rect(21, 50, 22, 55, '#4f7fd0'); G.rect(20, 49, 23, 49, '#2f5fb0'); G.rect(11, 51, 13, 53, '#ffd23f'); }
     if (L.atas === 'kemeja' || L.atas === 'satpam') { G.rect(21, 48, 22, 55, hdDark(T0, 0.25)); G.rect(21, 50, 22, 50, hdDark(T0, 0.5)); G.rect(21, 53, 22, 53, hdDark(T0, 0.5)); }
-    if (L.atas === 'satpam') { G.rect(4, 49, 10, 50, SL_NAVY); G.rect(34, 49, 40, 50, SL_NAVY); G.line(16, 45, 19, 53, '#e8593f', 2); G.rect(18, 53, 22, 55, '#ffd23f'); G.rect(28, 52, 34, 55, hdDark(T0, 0.14)); G.rect(28, 52, 34, 52, SL_NAVY); }
+    if (L.atas === 'satpam') { G.rect(4, 49, 10, 50, SL_NAVY); G.rect(34, 49, 40, 50, SL_NAVY); G.line(16, 45, 19, 53, '#e8593f', 2); if (!tanpaPeluit) G.rect(18, 53, 22, 55, '#ffd23f'); G.rect(28, 52, 34, 55, hdDark(T0, 0.14)); G.rect(28, 52, 34, 52, SL_NAVY); }
     if (L.atas === 'daster') { for (const [x, y] of [[7, 51], [37, 50], [5, 54], [39, 54]]) { G.ell(x, y, 1, 1, hdLite(T0, 0.45)); G.px(x, y, '#fff3c4'); } if (L.celemek) { slLapis(G, T => T.rect(13, 51, 30, 56, L.celemek)); G.line(13, 51, 15, 44, hdDark(L.celemek, 0.2), 2); G.line(29, 51, 27, 44, hdDark(L.celemek, 0.2), 2); } }
     if (L.rambut !== 'kerudung') { slLapis(G, T => T.rect(17, 38, 26, 45, hdDark(S, 0.18)), { garis: false }); if (!['seragam'].includes(L.atas)) G.poly([[17, 45], [27, 45], [22, 48]], hdDark(S, 0.18)); for (const s of [-1, 1]) if (['seragam', 'kemeja', 'satpam', 'kotak'].includes(L.atas)) slLapis(G, T => T.poly([[22 + s * 5, 42], [22 + s * 9, 44], [22 + s * 5, 50], [22 + s, 46]], hdLite(T0, 0.4))); }
     if (L.ekstra === 'sarung') slLapis(G, T => T.poly([[6, 45], [16, 43], [38, 57], [24, 57]], (x, y) => (x + y * 2) % 9 < 2 ? '#fff3c4' : (x - y + 200) % 8 < 2 ? '#9a2f45' : '#f0594a'));
@@ -550,6 +550,22 @@ Object.assign(SL_PROP, {
   koin: [9, 9, P => { P.ell(4, 4, 4, 4, '#d98a1e'); P.ell(4, 4, 3, 3, '#ffd23f'); P.rect(4, 2, 1, 5, '#d98a1e'); }],
   buku_buka: [66, 38, P => { P.rect(2, 6, 62, 30, SL_NAVY); P.rect(4, 4, 28, 29, '#fffdf2'); P.rect(34, 4, 28, 29, '#fffdf2'); P.rect(32, 4, 2, 30, '#c9b98a'); for (let y = 11; y < 31; y += 4) { P.rect(7, y, 21, 1, '#b8c2d2'); P.rect(38, y, 21, 1, '#b8c2d2'); } slTeks(P, 'PR', 18, 5, '#c8324a'); P.rect(38, 7, 12, 1, '#8b96b0'); slJaring(P, 62, 4, -1, 13); slJaring(P, 4, 33, 1, 9); }],
   meja_soal: [94, 60, P => { P.rect(6, 4, 82, 52, SL_NAVY); P.rect(9, 2, 36, 50, '#fffdf2'); P.rect(49, 2, 36, 50, '#fffdf2'); P.rect(45, 2, 4, 51, '#c9b98a'); slTeks(P, '7X8', 27, 9, SL_NAVY, 2); slTeks(P, '=?', 27, 24, '#c8324a', 2); slTeks(P, 'X+Y', 67, 9, SL_NAVY, 2); slTeks(P, '=?', 67, 24, '#c8324a', 2); for (const x of [13, 53]) { P.rect(x, 40, 28, 1, '#b8c2d2'); P.rect(x, 45, 22, 1, '#b8c2d2'); } }],
+});
+// ---------- Bab 10-12 ----------
+const slUnicef = (P, f) => {                                  // kartu jajak pendapat; f = isi batang 0..0.87
+  slKartu(P, 140, 76, '#4f8fe0'); slTeks(P, '87', 57, 9, SL_NAVY, 3); for (const [x, y] of [[75, 9], [86, 19]]) P.rect(x, y, 5, 5, '#c8324a'); P.line(76, 23, 89, 9, '#c8324a', 2); slTeks(P, 'INGIN SEGERA KEMBALI', 69, 29, SL_NAVY);
+  P.rect(15, 38, 108, 13, SL_NAVY); P.rect(17, 40, 104, 9, '#d6deec'); const w = Math.round(104 * f); if (w) { P.rect(17, 40, w, 9, '#4f8fe0'); P.rect(17, 40, w, 2, '#9cc4f6'); P.rect(17, 47, w, 2, '#2f62b0'); }
+  slTeks(P, 'U-REPORT UNICEF INDONESIA,', 69, 56, '#5a647c'); slTeks(P, 'JUNI 2020', 69, 64, '#5a647c');
+};
+const slSkor = (P, b) => {                                    // papan skor besar SEKOLAH 5 : b LIBUR
+  slKartu(P, 128, b === 5 ? 62 : 48, '#ffd23f'); slTeks(P, 'SEKOLAH', 33, 9, '#2f62b0'); slTeks(P, 'LIBUR', 95, 9, '#c8324a'); slTeks(P, '5', 33, 19, '#2f62b0', 4); slTeks(P, ':', 63, 19, SL_NAVY, 4); slTeks(P, String(b), 95, 19, '#c8324a', 4); if (b === 5) { P.rect(34, 45, 58, 13, SL_NAVY); slTeks(P, 'SERI', 63, 47, '#ffd23f', 2); }
+};
+Object.assign(SL_PROP, {
+  unicef_0: [140, 76, P => slUnicef(P, 0)], unicef_1: [140, 76, P => slUnicef(P, 0.3)], unicef_2: [140, 76, P => slUnicef(P, 0.6)], unicef_3: [140, 76, P => slUnicef(P, 0.87)],
+  peluit: [22, 20, P => { P.rect(1, 1, 11, 6, SL_K); P.rect(2, 2, 10, 4, '#ffd23f'); P.rect(2, 2, 10, 1, '#fff0a8'); P.ell(14, 8, 7, 7, SL_K); P.ell(14, 8, 6, 6, '#ffd23f'); P.ell(12, 6, 3, 2, '#fff0a8'); P.rect(9, 2, 5, 3, '#6a4a12'); P.ell(15, 9, 2, 2, '#d98a1e'); P.rect(18, 14, 2, 5, '#e8593f'); }],
+  senin: [41, 17, P => { P.rect(0, 0, 41, 17, '#dbeafe'); P.rect(0, 0, 41, 4, '#2f62b0'); slTeks(P, 'SENIN', 20.5, 8, '#2f62b0'); }],
+  cilok_satu: [64, 20, P => { P.ell(31, 13, 30, 6, '#8a94a8'); P.ell(31, 11, 29, 5, '#dfe6f0'); P.ell(31, 11, 25, 3, '#b8442f'); slBola(P, 31, 8, 0); }],
+  skor_54: [128, 48, P => slSkor(P, 4)], skor_55: [128, 62, P => slSkor(P, 5)],
 });
 function slCilok(P, m) { P.ell(31, 43, 30, 6, '#8a94a8'); P.ell(31, 41, 29, 5, '#dfe6f0'); P.ell(31, 41, 25, 3, '#b8442f'); [[8, 38], [18, 40], [28, 41], [38, 40], [50, 38], [13, 31], [23, 33], [34, 33], [45, 31], [18, 24], [29, 25], [40, 24], [23, 17], [35, 17], [29, 9]].forEach(([x, y], i) => slBola(P, x, y, m ? (i % 3 === 1 ? 2 : 1) : 0)); P.line(33, 7, 42, 0, '#b07a42', 1); if (!m) { P.ell(29, 5, 3, 1, '#c8432f'); P.rect(31, 6, 1, 3, '#c8432f'); } }
 function slSpanduk(P, x, y, lusuh) {                          // spanduk LIBUR 1 TAHUN 136x30 (pojok kiri atas x,y)
@@ -790,6 +806,8 @@ function buildSekolahTextures(scene) {
     if (!murid && !ortu) [...SL_EKSPRESI, 'biasa', 'teriak', 'nangis'].forEach(ex => add(`${n}_face_${ex}`, kanvas(slWajah(k, ex))));
   });
   ['raka_srg', 'naya_srg', 'murid_a', 'murid_b', 'murid_c', 'murid_d'].forEach(k => { jalan(`sl_${k}_panjat`, F.map(f => slRakit(k, `panjat${f}`, f ? 'senang' : null, { w: 35, h: 44 }))); [['', 'senang'], ['_panik', 'panik']].forEach(([a, ex]) => pasang(`sl_${k}_panjat_atas${a}`, slRakit(k, 'panjatA', ex, { w: 47, h: 44 }))); });   // semua berseragam
+  ['biasa', 'haru'].forEach(ex => add(`sl_jaya_face_${ex}_kosong`, kanvas(slWajah('jaya', ex, true))));               // Bab 11: peluit di bibir
+  ['raka_srg', 'naya_srg', 'murid_a', 'murid_b', 'murid_c'].forEach(k => [['', null], ['_panik', 'panik'], ['_senang', 'senang']].forEach(([a, ex]) => pasang(`sl_kepala_${k}${a}`, slRakit(k, ex || 'diam', ex, { w: 35, h: 41 }).slice(0, 27))));   // kepala di jendela kelas
   pasang('sl_sopir_tunggu', slRakit('sopir', 'tunggu', 'bosan', { duduk: true, w: 35, h: 43 }));                    // duduk di pintu angkot, dagu bertopang
   pasang('sl_raka_rebahan', slRebahan('raka', 'senang')); pasang('sl_raka_rebahan_bosan', slRebahan('raka', 'bosan')); pasang('sl_raka_rebahan_panik', slRebahan('raka', 'panik')); pasang('sl_raka_tidur', slRebahan('raka', 'tidur', { tidur: true })); [['senyum', { mimik: 'tidur_senyum' }], ['intip', { mimik: 'intip' }], ['panik', { mimik: 'panik' }], ['geliat', { mimik: 'tidur_senyum', rentang: 1 }]].forEach(([a, o]) => pasang(`sl_raka_tidur_${a}`, slRebahan('raka', 'tidur', { tidur: true, ...o })));   // Bab 3: tidur yang tidak pernah jadi foto
   add('sl_raka_face_tidur', kanvas(slWajah('raka', 'lelah')));
