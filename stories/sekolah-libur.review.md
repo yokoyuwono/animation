@@ -541,3 +541,39 @@ Belum dicek: suara dengan telinga manusia; long utuh vertikal yang sedang direka
 
 Dicek: 4 video 16:9 di bagian yang berubah; kedua long: semua bingkai lewat alat, dilihat per 2 dtk, rapat di 11 sambungan dan 3 titik potong; suara dicocokkan dengan 24 berkas per bab.
 Belum dicek: suara dengan telinga manusia; perubahan mesin (`x` pada teks kata kunci, opsional) pada video lama; sumber BPS, Bank Dunia, dan UNICEF di halaman aslinya.
+
+## Gerbang D — cover, judul, caption (commit 3116407) — 2026-12-23 — LULUS
+
+| Bagian | Hasil | Skor |
+|---|---|---|
+| 4 thumbnail | LULUS | 9 / 9 / 8 / 7,5 (ilustrasi-a, ilustrasi-b, varian-a, varian-b) |
+| Judul, deskripsi, tag | LULUS | 9 |
+| Caption 9 short | LULUS | 9 |
+| Prompt Nano Banana bagian 4 | LULUS | 8,5 |
+
+**Peringkat thumbnail**
+1. `ilustrasi-a`: konflik terbaca sekejap; ibu menangis dengan papan AMBIL ANAK KAMI tetap terbaca di 200 px.
+2. `ilustrasi-b`: twist Raka memeluk seragam bikin penasaran, tetapi seragam di 200 px perlu dilihat dua kali.
+3. `varian-a`: muka paling besar dan teks jelas, tetapi konteks "setahun" tidak ada.
+4. `varian-b`: KOK KANGEN? sedikit membocorkan jawaban hook, dan enam elemen teks/benda berebut tempat.
+
+**Peringkat judul**
+1. "Andaikan Sekolah Libur Setahun: Kenapa Malah Orang Tua yang Demo?" (65 huruf): pertentangannya langsung jelas dan benar terjadi di video; pasangan ilustrasi-a.
+2. "Sekolah Libur Setahun, Kok Si Juara Rebahan Memeluk Seragamnya?" (63): sama dengan hook video, tetapi "juara rebahan" belum dikenal penonton baru; pasangan ilustrasi-b.
+3. "Andaikan Sekolah Libur 1 Tahun: Enaknya Tahan Berapa Bulan?" (59): jujur dan mengajak menjawab, tetapi tanpa kejutan.
+
+**Pemeriksaan**
+- Thumbnail: 1280x720; mata dan mulut bebas; tangan mengepal, tanpa telunjuk; tanpa merek; pojok kanan bawah bebas teks. Rambut, kaus, sarung, celemek, tusuk gelung, dan seragam sama dengan lembar tokoh. Tidak ada yang menampilkan akhir atau skor.
+- Timestamp: 12 baris cocok dengan awal bab di long preview 16:9 (selisih di bawah 1 dtk).
+- Angka: ±40 juta, 74,4%, ±11 bulan, dan 87% sesuai batas klaim F1–F5, tanpa pengakuan "terverifikasi". Bagian CATATAN UNTUK PEMILIK terpisah garis dan judul, dan jujur menyebut halaman asli belum dibuka.
+- Tag 297 huruf; hashtag 3 untuk YouTube. Sembilan caption cocok dengan isi dan ajakan penutup short masing-masing; Bab 1, 2, dan 12 memang tanpa short.
+
+**Temuan**
+1. [SARAN, utama] Caption short Bab 9: batas klaim F4 hanya ada di deskripsi panjang. → "Sumber: Bank Dunia (2024), murid kelas 4 SD, ±11 bulan untuk matematika, tes 2023 dibanding 2019; saat itu ada belajar dari rumah."
+2. [SARAN] Deskripsi: "angka di dalam cerita hanya ilustrasi" berdampingan dengan data nyata. → Tambahkan "kecuali data di bagian Sumber".
+3. [SARAN] `ilustrasi-a`: di video papan AMBIL ANAK KAMI dipegang bapak berkacamata, Bu Lastri memegang BUKA SEKOLAH!. Tetap jujur karena keduanya ikut demo, jadi boleh dibiarkan.
+4. [SARAN] `ilustrasi-a`/`-b`: kepalan kanan Raka tertindih lencana VS. → Geser lengannya ±20 px ke kiri (belum diuji).
+5. [SARAN] Prompt bagian 4: GAYA DASAR meminta kiri teal dan kanan ungu, sedangkan ilustrasi kita kebalikannya; prompt B juga tidak menyebut sarung. → Tambahkan "left half purple, right half teal" dan "same red plaid sarong".
+
+Dicek: 4 PNG di ukuran penuh dan 200 px; publish.md dibandingkan dengan naskah, riset.md, long preview 16:9, dan 9 short preview.
+Belum dicek: timestamp dan nama berkas pada render final 1080p (Gerbang C); sumber F1–F5 di halaman aslinya; hasil gambar Nano Banana.
