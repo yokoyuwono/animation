@@ -76,3 +76,83 @@ Tiap pose dilihat satu per satu di 4–9x, diuji siluet, dan 418 tekstur tokoh d
 
 Dicek: kedua lembar utuh; semua pose tokoh 4x ke atas; siluet; sambungan badan; pose di kasur, teras, bank, konter; prop dan stiker baru; 18 cerita lama.
 Belum dicek: peta dalam 9:16; aset saat bergerak; kemiripan merek lewat pencarian gambar; video lama ditonton utuh.
+
+## Gerbang A (naskah draf 1, commit a64792a) — 2026-12-23 — PERBAIKI
+**Skor hook Bab 1: 8,5/10** (Sekolah Libur: 8). Kunci rumah dan HP retak MASIH DICICIL terbaca tanpa suara di bingkai pertama, dan "uangnya sama banyak" adalah pertanyaan yang benar-benar dijawab di Bab 11. Kurangnya: ±19 dtk (standar ±10–15) dan kalimat pertama masih keadaan, belum kejadian (SARAN 1).
+
+| Bab | Nilai | Pembuka short | Catatan |
+|---|---|---|---|
+| 2 Sisa sejuta | 7 | - | **Terlemah**: perkenalan berderet, konflik baru di baris terakhir (SARAN 2) |
+| 3 Cuma | 9 | 8,5 | 12x didorong keluar layar: lelucon sekaligus penjelasan |
+| 4 Harus mendongak | 8,5 | 8 | Cicilan lawan sisa gaji terlihat, tidak diceramahkan |
+| 5 Ayam tidak berkedip | 9 | 9 | Lihat WAJIB 2 |
+| 6 Limit Kakak kami naikkan | 8,5 | 7,5 | "Namanya tagihan" mudah ditebak (SARAN 3) |
+| 7 Pinjam tanah | 9,5 | 9 | Terkuat: "Mau pinjam ayam?" |
+| 8 Maaf, Kak | 8,5 | 8 | Berhenti mendadaknya bagus |
+| 9 Amplop Ibu | 9 | 8,5 | Paling hangat; lihat WAJIB 2 |
+| 10 Ditabung di mana | 8 | 8 | Lihat WAJIB 3 |
+| 11 Struk lima tahun | 8,5 | 7,5 | Pembuka terlalu menjelaskan (SARAN 3) |
+| 12 Bayar nanti | 9 | - | 5 : 5 lalu Reza mencetak poin penentu |
+
+**WAJIB**
+1. [WAJIB] Short Bab 4, 6, 8, 9, 11 — "tombol itu" dipakai tanpa pernah dikenalkan, karena perkenalannya ada di jembatan atau bab lain. Di Bab 11, Andi juga muncul tanpa penjelasan. Ganti satu baris per bab (berlaku juga untuk long):
+   - Bab 4 baris 1 → **"Waktu Reza melirik sepatu, si tombol bayar nanti berbisik, "cuma dua ratus dua puluh ribu." Sepatunya memang ringan sekali."**
+   - Bab 6 baris 1 → **"Tiap bulan bayarannya kurang dua ratus ribu, yang kurang jadi telat, yang telat jadi denda. Tombol bayar nantinya tetap sopan, tapi sudah tidak muat di kamar."**
+   - Bab 8 baris 4 → **"Reza membuka aplikasinya satu per satu, dan tombol bayar nanti yang biasanya bilang "bisa, Kak" hari ini belajar kata baru. "Maaf, Kak.""**
+   - Bab 9 baris 5 → **"Sampai di kamar, tombol bayar nanti sudah menunggu dengan ramah. "Kak, ada promo." Reza menjawab dengan kata yang dia pelajari dari tombol itu. "Nanti.""**
+   - Bab 11 baris 4 → **"Lalu Andi, teman mereka, mengeluarkan struk paling pendek, sebab dia pernah memencet tombol bayar nanti juga, sekali, waktu bannya pecah. Lunas pas gajian."**
+2. [WAJIB] Short Bab 5 dan 9 — leluconnya kehilangan persiapan karena jembatannya dibuang.
+   - Bab 5: penonton short tidak tahu foto Reza lebih bening, jadi "malam itu", "fotonya tetap kalah", dan iri Arif tidak punya sebab. Baris 1 → **"Ha pe Arif sudah tua, jadi di foto konsernya penyanyinya mirip jemuran, sedangkan di foto Reza, keringat penyanyinya saja kelihatan."** LAYAR: «mirip jemuran» foto Arif, «foto Reza» foto bening di sebelahnya, label REZA.
+   - Bab 9: "ketujuh alasan itu" tidak pernah disebut di short. Pembuka short → **"Reza menyiapkan tujuh alasan untuk satu utang yang bunganya nol dan tidak ada jatuh temponya. Soalnya, pemberinya Ibu."** LAYAR: «tujuh alasan» TEKS ALASAN 1 … 7 melayang, «bunganya nol» BUNGA 0%, TANPA JATUH TEMPO, «Ibu» pintu teras.
+3. [WAJIB] Bab 10 baris 4 — salah satu alasan penolakan adalah "cicilan Reza masih berjalan", padahal menurut H3 sisa utangnya saat itu ±400 ribu, dan sebulan kemudian Bab 12 menampilkan CICILAN TERAKHIR 400 RIBU. Penonton akan merasa Reza ditolak karena 400 ribu. Ini juga di bawah batas Rp1 juta yang tertulis di kartunya sendiri. → **"Catatan kredit memang bukan satu-satunya penilaian bank, tapi riwayat telat Reza panjang, dan uang mukanya belum ada. Stempelnya turun."** LAYAR: «riwayat telat» chip RIWAYAT TELAT: PANJANG, «uang mukanya» chip UANG MUKA: 0. Sesuaikan batas klaim F5 di riset. TEKS "SISA CICILAN 15 JUTA → turun" di jembatan berakhir di 400 RIBU.
+
+**SARAN**, urut dari yang paling berpengaruh
+1. [SARAN, utama] Bab 1, kejadian dulu dan ±4 dtk lebih pendek → baris 1 **"Lima tahun kerja, Arif pulang membawa kunci rumah. Reza pulang membawa ha pe retak."** Baris 2 **"Itu pun cicilannya belum lunas."** Baris 3 **"Padahal gaji mereka sama persis, uang yang lewat sama banyak. Andaikan waktu diputar balik, siapa yang mengambil uang Reza? Ayo kita lihat!"** LAYAR bingkai pertama tetap.
+2. [SARAN, utama] Bab 2, jembatan dan baris 1 mengulang "gaji sama" dari hook. Gabung jadi satu → **"Lima tahun sebelumnya, di Gang Tanggal Tua, gaji mereka lima juta, kos dan makan habis empat juta, jadi sisanya sama-sama satu juta."** Label nama dan umur cukup di layar. Hemat ±6 dtk.
+3. [SARAN] Dua pembuka short di bawah 8. Bab 6 → **"Ha pe ini bergetar terus sampai bisa berjalan sendiri. Pemiliknya malah bersembunyi di balik selimut."** Bab 11 → **"Pelaku yang menghabiskan uang Reza ternyata meninggalkan bukti sepanjang lantai kamar. Struk."**
+4. [SARAN, dari versi lama] Peringatan pinjaman ilegal dan "cek legalitas di OJK" hilang, padahal ini satu-satunya nasihat keamanan yang tidak punya pengganti. Cukup di layar Bab 7 baris 3: kartu kecil **CEK DULU: TERDAFTAR DI OJK?**
+5. [SARAN, dari versi lama] "Dana darurat" juga hilang. Bab 8 baris 3, TEKS **DANA DARURAT** di samping TABUNGAN 34 → 31 JUTA. Empat aturan lama tidak perlu kembali sebagai daftar; di struk Andi (Bab 11) cukup tiga centang: **BUTUH, MUAT, LUNAS PAS GAJIAN**.
+6. [SARAN] Bab 11 baris 2 — barang yang pernah terlihat hanya 9,7 juta, jadi 39 juta terasa muncul tiba-tiba. Tampilkan rinciannya di struk: BARANG AWAL 9,7 · BELANJA LAGI 26,3 · JAJAN 2,7 (label ilustrasi), dan tambah kardus baru di kamar Reza pada Bab 6–7.
+7. [SARAN] Kata "cuma" dipakai narator di luar temanya (Bab 5 baris 2; Bab 8 pembuka dan baris 5; Bab 9 baris 3), sehingga bayaran di Bab 12 sedikit tumpul. Ganti dengan "hanya" atau "tinggal".
+8. [SARAN] Bab 5 baris 5 — skor untuk BAYAR NANTI muncul bersama TEKS LUNAS, jadi alasannya terbalik. Pindahkan skor ke «fotonya tetap kalah».
+9. [SARAN] Short Bab 10 — "Di ayam, Bu." butuh gambar: gelembung celengan ayam di atas kepala Arif. Baris 3 → "semua tanggal **bayar** yang pernah dia lewatkan". Short Bab 8 — label REZA dan ARIF belum ada di pembuka.
+10. [SARAN] Bab 3, 6, 9, 10, 11 — di short, sekitar separuh baris berakhir potongan ≤4 kata. Masih di bawah batas pola seragam; jangan ditambah.
+11. [SARAN, kecil] Titik visual berjarak 4,2–5,3 dtk: Bab 7 baris 5 «terpikir», Bab 8 baris 1 «dipinjam», Bab 10 baris 4 «masih berjalan», Bab 11 baris 1 «Reza menghitung» dan baris 4 «sekali», Bab 12 jembatan «Reza», penutup Bab 5 «ayam». Tambah satu gerak di tengah. "wifi" di Bab 12: tulis "wai fai" untuk TTS. Riset H2 menulis sepatu di Bulan 3, naskah di Bulan 4; samakan.
+
+**Hitungan cerita (dihitung ulang)**
+| Bagian | Hasil |
+|---|---|
+| H1 60 × 1 juta = 60 juta | Benar |
+| H2 cicilan 400 + 220 + 280 + 300 = 1,2 juta; total 11,4 juta; 24% gaji; kurang 200 ribu | Benar |
+| H3 utang bulan 12/24/36/48/60 = 7,9 / 10,8 / 15,4 / 9,6 / 0,4 juta | Benar, dengan utang awal ±6,9 juta di Bulan 6 (belum ditulis di riset, tambahkan) |
+| H3 struk 9,7 + 26,3 + 2,7 = 38,7 juta; sisanya 21,3 juta | Benar |
+| H4 55 juta; 37 + 10 → sisa 8 juta; cicilan 148 juta, 5%, 20 tahun = 976.734 | Benar |
+| H5 3 juta × 0,3% × 90 = 810 ribu | Benar |
+| H6 urutan skor sampai 6 : 5 | Benar dan runtut |
+| Durasi 8.421 huruf → ±9,3 menit | Benar |
+
+Twist 60 juta adil: keduanya mendapat sisa gaji yang sama, uang Ibu dihitung terpisah, dan poin terakhir datang dari perubahan Reza.
+
+**Kalimat yang bergantung pada sumber** (saya hanya melihat cuplikan pencarian, bukan halaman aslinya)
+| Fakta | Kalimat | Kecocokan dengan batas klaim |
+|---|---|---|
+| F1 | Bab 5 baris 2 "di bank saja … rekening" | Cocok; cuplikan lain juga menyebut 35,5 juta dan "rekening bukan pengguna" |
+| F3 | Bab 7 baris 3 "yang resmi pun boleh … sampai", "bisa" | Cocok; tidak terlihat perubahan untuk 2026, tetapi pasal terbaru belum terbaca. Paling perlu dibuka |
+| F4 | Bab 4 baris 4 "batas yang sering disebut aman" | Cocok |
+| F5 | Bab 10 baris 4 "bukan satu-satunya penilaian" | Cocok; alasan penolakannya perlu diganti (WAJIB 3). Media berbeda soal batas Rp1 juta: sisa utang atau plafon awal gabungan. Kartu jangan merinci lebih jauh |
+| F6 | Bab 10 penutup short "gratis lewat layanan o je ka" | Cocok; tidak saya cari ulang |
+
+**Aset yang belum ada atau perlu disiasati**
+- Amplop polos untuk uang Ibu: `pl_amplop_gaji` bertulisan GAJI, jangan dipakai di Bab 9.
+- Tombol tidur berselimut dan gundukan selimut (Bab 6), Tombol menoleh ke arah lain (Bab 8). Pengganti murah: Tombol `ramah` + selimut di depannya; Tombol dibalik lalu mundur dari bingkai.
+- Bendahara membelakangi Arif (Bab 5): pakai versi dibalik `curiga`.
+- Layar HP besar berisi foto konser dan daftar kontak (Bab 5, 8), nota bengkel 3 JUTA (Bab 8), kartu sisa gaji (Bab 4, 12).
+- Pose dan wajah lain yang disebut naskah tersedia, termasuk wajah tenang Reza (`face_biasa`), Ibu, dan Bu Kos duduk.
+
+**Etika dan merek:** aman. Reza murah hati, lucu, dan berubah atas kemauannya sendiri; penolakan bank berakhir "belum". Tidak ada merek asli, penagih, atau kekerasan. Pinjaman online disebut dengan batas yang benar.
+
+**Dibanding versi lama:** lebih kuat di semua bagian. Bagian 2 yang berupa ceramah sudah melebur ke adegan, dan angka yang keliru sudah dibuang. Yang layak dibawa kembali hanya SARAN 4 dan 5.
+
+Lolos: 90 baris naskah = narasi; semua kata pemicu ada dan urut; baris terpanjang 148 huruf; semua balon ≤8 kata; jembatan, pembuka, dan penutup lengkap; benang tanam–bayar semuanya terbayar; nama Reza dan Arif tidak dipakai cerita lain.
+Dicek: naskah, narasi, skema, riset, konsep, naskah `paylater.js` lama, kode sprite, skrip hitung ulang, 3 pencarian fakta (F1, F3, F5).
+Belum dicek: halaman asli OJK/Bisnis.com; bunyi Gemini Charon; F4, F6–F9 tidak dicari ulang.
