@@ -60,6 +60,7 @@ class Movie extends Phaser.Scene {
     if (typeof buildNyamukTextures === 'function') buildNyamukTextures(this);   // tanpa-nyamuk: cast ny_* (sudah detail, tidak di-HD otomatis) + properti nyp_*
     if (STORY.pikiran && typeof buildPikiranTextures === 'function') buildPikiranTextures(this);   // baca-pikiran: hanya cerita ber-`pikiran: true`
     if (STORY.sekolah && typeof buildSekolahTextures === 'function') buildSekolahTextures(this);   // sekolah-libur: hanya cerita ber-`sekolah: true`
+    if (STORY.paylater2 && typeof buildPaylaterTextures === 'function') buildPaylaterTextures(this);   // paylater-2: hanya cerita ber-`paylater2: true`
     if (STORY.hd || /[?&]hd=1/.test(location.search)) this.applyHD();     // ?hd=1: pratinjau HD untuk cerita lama
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
@@ -1794,7 +1795,7 @@ class Movie extends Phaser.Scene {
   }
   // { stiker: 'ngakak', at: [fx, fy], size, life, cap: true } -> stiker reaksi buatan sendiri; cap = menghantam layar seperti stempel
   async stiker(st) {
-    const [fx, fy] = st.at || [0.8, 0.3], sc = (st.size || 1) * (this.V ? 3 : 3), miring = st.angle ?? Phaser.Math.Between(-10, 10), pre = this.textures.exists(`bp_stiker_${st.stiker}`) ? 'bp' : 'sl';   // stiker baca-pikiran atau sekolah-libur
+    const [fx, fy] = st.at || [0.8, 0.3], sc = (st.size || 1) * (this.V ? 3 : 3), miring = st.angle ?? Phaser.Math.Between(-10, 10), pre = this.textures.exists(`bp_stiker_${st.stiker}`) ? 'bp' : this.textures.exists(`pl_stiker_${st.stiker}`) ? 'pl' : 'sl';   // stiker baca-pikiran, paylater-2, atau sekolah-libur
     const img = this.uobj(this.add.image(this.GW * fx, this.GH * fy, `${pre}_stiker_${st.stiker}`).setDepth(178).setScale(st.cap ? sc * 2.6 : 0).setAlpha(st.cap ? 0 : 1).setAngle(miring));
     const hdKey = `${pre}_stiker_${st.stiker}_hd`; if (this.textures.exists(hdKey)) img.setTexture(hdKey);
     const s1 = sc * 46 / Math.max(1, img.frame.realHeight);
