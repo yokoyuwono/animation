@@ -286,7 +286,7 @@ Belum dicek: mutu suara dan dengung baru dengan telinga; 16:9 (Bab 2 yang diperb
 **Skor: Bab 2 = 9/10 · Bab 3 short = 9/10** (hook 8,5) · Bab 3 long tetap 9/10 (tidak berubah). 0 WAJIB, 0 SARAN untuk vertikal.
 - Bab 2, 12,9–16,4 dtk ✔ Badan Raka menyambung sampai tepi bawah layar, juga saat ia miring (14,6–15,3). SEKOLAH LIBUR ada di dinding di atas rambut (13,56–14,4) dan hilang sebelum kotak "Sehari saja." muncul; kotaknya utuh dan tidak menutup rambut.
 - Bab 3 short, 0–2,2 dtk ✔ Gorden melebar ke samping, batangnya diam. Bayangan tetap tidak membocorkan Jago.
-- Bab 3 short, 7,4–9,5 dtk ✔ Muka panik Raka utuh dan naik ke ±70–80% tinggi layar. KUKURUYUUUK! bersih di dinding; saat Raka melonjak (8,07–8,17) pucuk rambutnya hanya menyentuh garis tepi teks, mukanya bebas. Jago tetap muncul di 7,47.
+- Bab 3 short, 7,4–9,5 dtk ✔ Muka panik Raka utuh dan naik ke ±67–85% tinggi layar (dulu 85–100%, terpotong). KUKURUYUUUK! bersih di dinding; saat Raka melonjak (8,07–8,17) pucuk rambutnya hanya menyentuh garis tepi teks, mukanya bebas. Jago tetap muncul di 7,47.
 
 **Catatan untuk 16:9 nanti:** Bab 2, kata LIBUR menutupi dagu Raka ±0,8 dtk (32,17–32,97 di render bab1-2 lama; kode 16:9-nya belum berubah). Mata dan mulut bebas. → Geser teks ke kiri, atau pakai `y` supaya jatuh di bawah dagu.
 
