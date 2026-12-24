@@ -304,3 +304,54 @@ Belum dicek: letak tiap kata lewat transkripsi (model tidak bisa diunduh di sesi
 
 Dicek: kedua MP4 per 0,5 detik di bagian awal, per 0,2–0,4 detik di 10,4–19,97, per 0,1 detik di 3,2–4,4 (16:9), dan tujuh bingkai diperbesar.
 Belum dicek: sinkron per kata lewat transkripsi, suara dengan telinga, mutu 1080p.
+
+## Gerbang B (Bab 1 dibuat ulang, commit c50c1b8) — 2026-12-24 — LULUS
+**Nilai: aset 9,2 · video 9:16 9,3 · 16:9 9,4.** Tidak ada WAJIB.
+
+**Koreksi atas review sebelumnya:** tangan Andi yang terlalu besar sudah lolos dari saya dua kali, di lembar aset dan di video. Saya menilainya dengan mata tanpa membandingkan dengan pose berdiri. Kali ini diukur dalam sel.
+
+### A. Aset: Andi
+| Bagian | Berdiri | Lama (terangkat) | Baru (terangkat) |
+|---|---|---|---|
+| Telapak | 3×2 terlihat | 7×11 | 3×4 + jempol 1 sel |
+| Tebal lengan | 3 | 5–6 | 3–4 |
+| Bahu ke ujung jari | 9 | ±30 | siap 12,5 · panik 13,3 · mengajak 15,5 · menempel 15,8 · mengetuk 14,8 dan **17,6** |
+| Ujung tangan | pinggul | melewati kacamata | setinggi pipi, jauh di bawah puncak kepala |
+
+- **Rambut dan kacamata:** sama piksel demi piksel di semua pose, termasuk meluncur, menyapu, dan mencabut kabel. Di pose panik dan curiga hanya 2 piksel beda, karena mimik.
+- **Badan, kaki, sepatu:** sama persis di semua pose tegak. Di pose meluncur, menyapu, dan mencabut, kakinya digambar ulang dengan tebal 5 sel dan sepatu 6×2, sama dengan pose berdiri.
+- Lengan terangkat masih ±1,7 kali pose berdiri bila diluruskan. Itu wajar karena sikunya menekuk, dan sebanding dengan tokoh lain.
+
+### A. Aset: tokoh lain
+Bentuk kepala dan sepatu semua tokoh sama di semua pose berdiri yang diukur (selisih kepala paling banyak 11 dari 242 piksel, hanya saat menunduk). Tebal lengan 3 dan telapak 3×3 di semua pose. Telapak terbuka Nisa dan Mas Hampir hanya bertambah 2 sel jari. Yang berbeda hanya panjang lengan, dari bahu ke tengah telapak:
+
+| Pose | Berdiri | Pose ini | Penilaian |
+|---|---|---|---|
+| Hendra menekan HP, lengan depan | 9,1 | **16,9** | Paling panjang. Menyilang badan, jadi tidak mencolok |
+| Wulan memegang amplop | 8,2 | **14,2** | Lengan bawah 7,3, dua kali pose berdiri |
+| Nisa melambai dengan tas | 6,4 | 10,4 | Wajar |
+| Mbak Umpan memotret | 8,2 | 13,3 | Tertutup kamera |
+| Bos Zonk: teko, gunting, buku | 9,1 | 13,1–14,2 | Wajar, tertutup benda |
+| Petugas mencatat | 8,2 | 11,9 | Wajar |
+| Mas Hampir, Mas Cicil | 9,1 | 10,2–11,8 | Wajar |
+
+### B. Video
+| Titik | Hasil |
+|---|---|
+| Pergantian pose Andi | **Lulus.** Ukuran kepala, badan, dan pijakan tidak meloncat di 11,7–12,0, 14,1, 15,3, dan 16,6–17,0. Gambar antara "siap" membuat tangan naik bertahap |
+| Kertas KALAH | **Lulus di 16:9**, sudutnya selalu di telapak. Di 9:16 lihat SARAN 2 |
+| Ajakan Andi | **Lebih baik.** Senyum dan satu tangan melambai, tidak lagi terkesan marah |
+| Balon, bayangan, gapura | **Beres.** Ekor balon di atas rambut sejak awal, kaki di atas bayangan, "GG. KENANGA" utuh dan lengan tidak menyentuhnya |
+| Bintang | **Beres.** Di 9:16 hanya tersentuh rambut ±0,1 detik saat Andi melompat (13,2–13,3) |
+| "TUTUP?" 16:9 | **Beres.** Tidak lagi menimpa kaki Andi |
+| Yang dulu lulus | **Tetap baik:** label, tembok bata, keringat, urutan HP dan wajah, papan pelat, sapuan di "ayo". Suara sama dengan versi lama, 19,97 dtk, −14 LUFS (9:16) |
+
+### SARAN (tidak menahan)
+1. [SARAN] `jd_andi_ketuk_1`, dua format, 15,5–16,3 — saat mengetuk, lengan bawah memanjang 3 sel (14,8 → 17,6) sementara sikunya diam. Tidak mencolok karena layar gelap, tetapi ini jenis cacat yang sama dengan temuan pemilik. → Naikkan siku 1–2 sel, atau miringkan tangan tanpa menambah panjang. Kerjakan sebelum dipakai di bab lain.
+2. [SARAN] 9:16, 13,1–13,6 — tepi kertas hanya bersinggungan dengan garis tangan, baru tertimpa jari sejak 13,6. → Geser kertas ±2 sel ke kanan.
+3. [SARAN] 9:16, 16,57–16,77 — "ANDAIKAN KITA TAHU" yang memudar melewati wajah Andi (di 16:9 hanya huruf U). → Hilangkan teks sebelum kamera mendekat.
+4. [SARAN] `jd_wulan_amplop` dan `jd_hendra_tekan_*` — lengan terpanjang di antara tokoh lain. → Dekatkan amplop dan HP 2–3 sel ke badan sebelum bab yang menampilkan Wulan dari dekat.
+5. [SARAN] Hendra kecil, 1,7–2,5 — keringatnya berbentuk silang biru. → Samakan dengan tetesan di wajah besarnya.
+
+Dicek: piksel dan koordinat semua pose Andi serta 10 tokoh lain; kedua MP4 per 0,67 detik; semua pergantian pose Andi per 0,03–0,13 detik; delapan bingkai kertas diperbesar; kesamaan suara dengan versi lama.
+Belum dicek: tinggi kaki pose duduk tokoh lain terhadap pose berdiri dalam sel; sinkron per kata lewat transkripsi; suara dengan telinga; mutu 1080p.
