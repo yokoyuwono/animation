@@ -61,6 +61,7 @@ class Movie extends Phaser.Scene {
     if (STORY.pikiran && typeof buildPikiranTextures === 'function') buildPikiranTextures(this);   // baca-pikiran: hanya cerita ber-`pikiran: true`
     if (STORY.sekolah && typeof buildSekolahTextures === 'function') buildSekolahTextures(this);   // sekolah-libur: hanya cerita ber-`sekolah: true`
     if (STORY.paylater2 && typeof buildPaylaterTextures === 'function') buildPaylaterTextures(this);   // paylater-2: hanya cerita ber-`paylater2: true`
+    if (STORY.judol && typeof buildJudolTextures === 'function') buildJudolTextures(this);   // balik-layar-judol: hanya cerita ber-`judol: true`
     if (STORY.hd || /[?&]hd=1/.test(location.search)) this.applyHD();     // ?hd=1: pratinjau HD untuk cerita lama
     this.run = (this.run || 0) + 1;
     this.V = MOVIE_OPTS.format === 'v';
