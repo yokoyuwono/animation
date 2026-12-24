@@ -1,6 +1,6 @@
 # Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online — skema (draf 2, disetujui pemilik)
 
-**Status:** draf 2, 8 WAJIB Gerbang A dikerjakan (daftar di akhir). Naskah lengkap: `balik-layar-judol.naskah.md` (draf 1, 24 Des 2026). Bila berbeda, naskah yang berlaku; kalimat bertanda petik di sini hanya contoh arah.
+**Status:** draf 2, 8 WAJIB Gerbang A dikerjakan (daftar di akhir). Naskah lengkap: `balik-layar-judol.naskah.md` (draf 2, 24 Des 2026). Bila berbeda, naskah yang berlaku; kalimat bertanda petik di sini hanya contoh arah.
 **Format:** satu cerita utuh, peta + adegan dekat, HD, **12 bab, ±9,7 menit**, **9 short** (Bab 3–11). `chapterCards: false`, `vSwap: true`, `sfx: true`. Suara: **Gemini Charon** (1,2×).
 Riset dan hitungan: `balik-layar-judol.riset.md` (kode A1, C3, dst. merujuk ke sana).
 
@@ -118,7 +118,7 @@ Isi empat kunci Bab 11:
 1. **CERITA** ke satu orang yang dipercaya.
 2. **TITIP** HP, rekening, dan dompet digital untuk sementara; hapus aplikasinya.
 3. **TELEPON** 119 ekstensi 8 untuk bicara. Label kecil dan deskripsi: utang pinjaman online ke OJK 157, kekerasan di rumah ke SAPA 129.
-4. **OBATI** di puskesmas, minta rujukan. Perlu berbulan-bulan, dan kambuh bukan berarti gagal.
+4. **OBATI** di puskesmas, minta rujukan. Tidak perlu menunggu parah, dan perlu berbulan-bulan. Keinginan bermain bisa datang lagi; itu bukan berarti gagal (Hendra menahannya dan memanggil Wulan, ia tidak kambuh).
 Untuk keluarga: menemani lebih menolong daripada melunasi utangnya diam-diam *(pakai hanya bila sumber F3 sudah dibuka)*. Keluarga menolong, tetapi kesembuhannya bukan tanggung jawab Wulan.
 
 ## Batas isi
@@ -156,7 +156,7 @@ Untuk keluarga: menemani lebih menolong daripada melunasi utangnya diam-diam *(p
 | 2 | Bab 3 jadi "kebetulan yang dimanfaatkan"; versi "menurut polisi" menunggu sumber |
 | 3 | Angka perceraian pindah dari Bab 10 ke Bab 11, "semua jenis judi" di ucapan dan label |
 | 4 | Satu pertanyaan pengikat dari hook sampai Bab 9 |
-| 5 | Setoran Bab 5 berasal dari uang tarikan; amplop jadi 1.450.000; total tetap |
+| 5 | Setoran Bab 5 berasal dari uang tarikan; amplop jadi 1.450.000 (naskah draf 2: 1.150.000 + isi stoples wisata 300.000); total tetap |
 | 6 | "Dua bulan sebelumnya" |
 | 7 | Yang mati layar HP, jendela rumah menyala, orangnya terlihat |
 | 8 | Kartu bantuan 4 dan 6 detik, ada keterangan dan jalan kedua |

@@ -80,6 +80,7 @@ Catatan: dua pencarian ulang untuk D1 tidak memunculkan artikelnya lagi, dan sat
 | E2 | Rekening terindikasi judi yang diminta OJK diperiksa/diblokir bank: 40.579 (Des 2026) | [Bisnis 8 Des 2026](https://finansial.bisnis.com/read/20261208/90/2027785/ojk-minta-bank-periksa-40579-rekening-terindikasi-judi-online) | kuat, angka kumulatif |
 | E3 | Komdigi menutup 1.740.216 konten judi, 1 Jan–29 Nov 2026; **situsnya muncul lagi setelah diblokir** | [Katadata 10 Des 2026](https://katadata.co.id/digital/teknologi/6b1a6a9cee49b/komdigi-putus-akses-9-1-juta-konten-judol-perputaran-dana-turun-12-9), [Katadata Okt 2026](https://katadata.co.id/digital/teknologi/6abf5f4e79c12/situs-judol-muncul-lagi-usai-diblokir-komdigi-kejar-bandar) | kuat |
 | E4 | Di satu jaringan bermarkas server Tiongkok dan Kamboja, pengelola untung ±Rp15–20 miliar dalam ±10 bulan | [Republika 20 Jul 2025](https://news.republika.co.id/berita/szozm7370/judi-online-jaringan-chinakamboja-raup-rp-20-miliar-di-jabodetabek) | sedang, satu kasus. Cadangan |
+| E5 | Pada 2024 sebagian dana judi online mengalir **ke luar negeri**, antara lain Thailand, Filipina, dan Kamboja | PPATK via [Tirto](https://tirto.id/ppatk-rp5-t-hasil-judi-online-dilarikan-ke-thailand-kamboja-gZGd), [CNA Indonesia](https://www.cna.id/indonesia/aliran-dana-judi-online-ke-20-negara-nilainya-triliunan-rupiah-17651), [kumparan](https://kumparan.com/kumparannews/temuan-ppatk-soal-transaksi-judol-ke-luar-negeri-capai-359-t-gunakan-kripto-24SXOIVgJKS) | arahnya konsisten di banyak media (cuplikan pencarian, halaman belum dibuka). Jumlahnya berbeda-beda antarberita, jadi **jangan sebut angka** |
 
 Di video jalurnya digambar umum saja (pipa bercabang). Tidak ada urutan langkah atau cara menyamarkan uang.
 
@@ -124,10 +125,11 @@ Penghasilan Hendra Rp4.200.000 sebulan.
 | 3 | amplop belanja | 50.000 | 50.000 | 150.000 |
 | 4 | amplop belanja | 400.000 | 450.000 | 150.000 |
 | 5 | uang tarikan (500.000 ditarik, 450.000 masuk lagi) | 450.000 | 900.000 | 650.000 |
-| 6 | amplop belanja 1.000.000 + tabungan sekolah 2.450.000 | 3.450.000 | 4.350.000 | 650.000 |
+| 6 | amplop belanja 700.000 + isi stoples wisata 300.000 + tabungan sekolah 2.450.000 | 3.450.000 | 4.350.000 | 650.000 |
 | 7 | pinjaman | 3.500.000 | **7.850.000** | **650.000** |
 
-- Amplop 1.450.000 + uang tarikan 450.000 + tabungan 2.450.000 + pinjaman 3.500.000 = 7.850.000. Kerugian bersih **Rp7.200.000**.
+- Stoples wisata: target 400.000. Bab 2 berisi 200.000, Bab 3 jadi 300.000 (100.000 dari uang yang kembali; 50.000 sisanya martabak), Bab 6 habis.
+- Amplop 1.150.000 + stoples 300.000 + uang tarikan 450.000 + tabungan 2.450.000 + pinjaman 3.500.000 = 7.850.000. Kerugian bersih **Rp7.200.000**.
 - Pinjaman diterima 3.500.000, ditagih 4.900.000 (pinjaman ilegal, ilustrasi, bukan tarif resmi).
 - Contoh "mesin murah hati": bila rata-rata 96% kembali tiap putaran dan uangnya diputar terus 50 kali, rata-rata tersisa 0,96^50 = **±13%**. Angka 96% hanya contoh. Rp100.000 → ±Rp13.000.
 

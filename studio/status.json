@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-24T11:18:20+00:00",
+ "updated": "2026-12-24T11:21:14+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "working",
-   "task": "Naskah Balik Layar Judi Online draf 2",
+   "state": "done",
+   "task": "Naskah draf 2 Balik Layar Judi Online, siap cek ulang",
    "video": "balik-layar-judol",
-   "progress": 0.2,
-   "since": "2026-12-24T11:18:02+00:00"
+   "progress": 1,
+   "since": "2026-12-24T11:21:14+00:00"
   },
   {
    "id": "checker-reviewer",
@@ -47,8 +47,8 @@
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
    "stage": "gerbang-a",
-   "note": "Naskah 12 bab jadi (±9,7 menit, 9 short), menunggu cek Cakra",
-   "since": "2026-12-24T11:12:50+00:00"
+   "note": "Naskah draf 2: 5 perbaikan Cakra dikerjakan, menunggu cek ulang",
+   "since": "2026-12-24T11:21:14+00:00"
   },
   {
    "id": "paylater-2",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T04:57:24+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek rekaman Baca Pikiran"
-  },
-  {
-   "t": "2026-12-24T05:01:54+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Baca Pikiran LULUS: 9:16 9,3 dan 16:9 9,3"
-  },
-  {
    "t": "2026-12-24T05:02:27+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: ok-animasi — Draf 8:55 lulus cek (9,3 di dua format). Tonton lalu putuskan."
@@ -447,6 +437,16 @@
    "t": "2026-12-24T11:18:20+00:00",
    "agent": "visual-animasi",
    "msg": "Menunggu: Papan pelat dan aset tambahan jadi, menunggu naskah disetujui"
+  },
+  {
+   "t": "2026-12-24T11:21:14+00:00",
+   "agent": "riset-naskah",
+   "msg": "Selesai: Naskah draf 2 Balik Layar Judi Online, siap cek ulang"
+  },
+  {
+   "t": "2026-12-24T11:21:14+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: gerbang-a — Naskah draf 2: 5 perbaikan Cakra dikerjakan, menunggu cek ulang"
   }
  ]
 }

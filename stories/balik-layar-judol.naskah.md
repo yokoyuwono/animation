@@ -1,5 +1,5 @@
 # Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online
-*Naskah draf 1 (24 Des 2026) · 12 bab · 9 short (Bab 3–11) · skema: `balik-layar-judol.plan.md` · fakta: `balik-layar-judol.riset.md` · versi baca: `balik-layar-judol.narasi.md`*
+*Naskah draf 2 (24 Des 2026, 5 WAJIB Gerbang A dikerjakan) · 12 bab · 9 short (Bab 3–11) · skema: `balik-layar-judol.plan.md` · fakta: `balik-layar-judol.riset.md` · versi baca: `balik-layar-judol.narasi.md`*
 *Semua klaim yang sumbernya belum dibuka memakai **versi aman**.*
 
 ## Cara membaca naskah ini
@@ -25,37 +25,40 @@ Tiap baris punya **id · PENUTUR**, lalu:
 | HENDRA | Enceladus | ×1,0–1,05 | disetujui |
 | WULAN | Sulafat | ×1,0–1,05 | disetujui |
 | NISA | Leda, nada ×1,19 | ×1,0–1,05 | disetujui |
-| BOS ZONK | Algieba (halus, licin, seperti motivator) | ×1,05 | **usulan, belum didengar pemilik** |
-| MAS HAMPIR | Zubenelgenubi (santai, dibuat lelah) | ×1,0 | **usulan, belum didengar pemilik** |
-| MAS CICIL | Achird (ramah) | ×1,05 | **usulan, belum didengar pemilik** |
-| MBAK UMPAN | Laomedeia (ceria) | ×1,1 | **usulan, belum didengar pemilik** |
+| BOS ZONK | Algieba (halus, licin, seperti motivator) | ×1,05 | disetujui |
+| MAS HAMPIR | Zubenelgenubi (santai, dibuat lelah) | ×1,0 | disetujui |
+| MAS CICIL | Achird (ramah) | ×1,05 | disetujui |
+| MBAK UMPAN | Laomedeia (ceria) | ×1,1 | disetujui |
 
 ## Jam, papan kas, dan label
 - **Jam:** Bab 1 BULAN 3 · Bab 2–3 BULAN 1 · Bab 4 BULAN 1 → 2 (label di j4-6) · Bab 5 BULAN 2 · Bab 6 BULAN 3 · Bab 7–10 BULAN 4 · Bab 11 BULAN 4 → 7 · Bab 12 SETAHUN KEMUDIAN.
 - **Papan kas pojok, sisi DISETOR** (label "ilustrasi"): Bab 3 50.000 · Bab 4 450.000 · Bab 5 900.000 · Bab 6 4.350.000 · Bab 7 7.850.000. Sisi KEMBALI tertutup terpal sampai Bab 8: 650.000.
 - **Label "ilustrasi"** selalu tampil di adegan pabrik Bab 1, 3, 4, 5, 6, 8. Bab 7: "ilustrasi · pinjaman ilegal".
+- **Papan pabrik:** pelat logam **PABRIK JUDI ONLEN** (keputusan pemilik), lapisan `jd_papan_…` di atas latar. Tidak menyala dan tidak berkedip; geraknya hanya baut bergetar dan asap. **Tidak tampil di detik 0–3 short mana pun.**
+- **Waktu di dalam pabrik:** berbulan-bulan di rumah terasa satu malam bagi Andi (ditanam di j4-6, dibayar di j11-k dan j12-1).
 - **Bunyi:** HAMPIR MENANG memakai stempel, peluit, dan mesin pabrik. Tidak ada bunyi mesin judi, koin berjatuhan, atau kilau hadiah.
 
 ## Durasi dan jumlah baris
-Perkiraan dari panjang teks: Charon ×1,2 = 52 ms/huruf (terukur di Paylater 2), tokoh ±72 ms/huruf, jeda antarbaris ±0,4–0,5 dtk, jeda antarbab 0,8 dtk. Angka pasti baru ada setelah suara dibuat; bila Charon membaca selambat Sekolah Libur dan Baca Pikiran, long bisa sampai ±10,8 menit.
+Perkiraan dari panjang teks: Charon ×1,2 = 52 ms/huruf (terukur di Paylater 2), tokoh ±72 ms/huruf, jeda antarbaris ±0,4–0,5 dtk, jeda antarbab 0,8 dtk. Angka pasti baru ada setelah suara dibuat; bila Charon membaca selambat Sekolah Libur dan Baca Pikiran, long bisa sampai ±10,9 menit.
 | Bab | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Long (dtk) | 19 | 44 | 56 | 50 | 44 | 57 | 45 | 50 | 44 | 50 | 61 | 48 | ±9,6 menit |
-| Short (dtk) | – | – | 48 | 51 | 52 | 59 | 52 | 56 | 49 | 56 | 57 | – | 9 short |
+| Long (dtk) | 19 | 44 | 55 | 53 | 46 | 56 | 44 | 50 | 42 | 50 | 66 | 48 | ±9,7 menit |
+| Short (dtk) | – | – | 51 | 52 | 50 | 62 | 55 | 60 | 52 | 59 | 61 | – | 9 short |
 
-128 baris: Narator 100 (78 di long), Wulan 9, Hendra 7, Nisa 4, Bos Zonk 4, Mas Cicil 2, Mbak Umpan 1, Mas Hampir 1.
+131 baris: Narator 103 (79 di long), Wulan 9, Hendra 7, Nisa 4, Bos Zonk 4, Mas Cicil 2, Mbak Umpan 1, Mas Hampir 1.
 
 ## Benang yang ditanam lalu dibayar
 | Tanam | Bayar |
 |---|---|
 | "Apa pabriknya tutup?" (Bab 1), Andi yakin iya (5) | Semua orang tahu (8), tetap buka (9), satu layar mati (12) |
 | Bunga supaya uangnya betah (2) | Bunganya sampai ke luar negeri (6), bunga pinjaman (7), bunga baru yang betah (12) |
-| Wisata Nisa kurang dua ratus ribu (2) | Uangnya sempat ada lalu masuk lagi (5), stoplesnya ikut terkuras dan bus berangkat tanpa Nisa (6), Nisa berangkat (12) |
-| Sandal baru yang batal (5) | "Ini buat Ayah beli sandal" (10), sandal baru (12) |
+| Wisata Nisa ke kebun binatang kurang dua ratus ribu (2) | Uangnya sempat ada lalu masuk lagi (5), stoplesnya ikut terkuras dan bus berangkat tanpa Nisa (6), Nisa berangkat (12) |
+| Sandal Hendra yang putus, gantinya batal (5) | "Ini buat Ayah beli sandal" (10), sandal baru (12) |
 | Bohong pertama, "ada yang bayar lebih" (3), lalu "aku sudah makan" dan "dipinjam dulu buat bengkel" (6) | "Ternyata ini?" (10) |
 | Tabungan sekolah yang tidak ia bilang (6) | "Tabungan Nisa juga" (10) |
 | Biaya iklan, ditagih nanti (3) | Stempel × 48 (8, hanya gambar) |
 | Kopi Andi (2), "pulang kok nggak pamit?" (2) | "Kopimu sudah dingin" (12) |
+| Andi mencari pintu keluar (4, 5) | Pintunya cuma bisa dibuka dari luar (11) |
 | Mas Hampir hampir pulang (4) | Pulang, tidak pakai hampir (12) |
 | Wulan duduk di sebelah Hendra (10) | Kalimat terakhir video (12) |
 
@@ -75,9 +78,9 @@ TEKS: ±Rp85 JUTA TIAP MENIT · label: PPATK, Jan–Jun 2026, rata-rata
 ADEGAN: «Tiap menit» kamera mundur ke `jd_latar_langit`, penuh layar | «delapan puluh lima» angka besar di tengah | «disetor» lembar uang turun lewat pipa di kiri dan kanan
 
 **j1-3 · NARATOR (long)**
-UCAP: Kalau semua orang bisa melihat kertas itu, apa pabriknya tutup? Andaikan kita tahu yang terjadi di balik layar judi online, ayo kita lihat!
+UCAP: Kalau semua orang bisa melihat kertas itu, apa pabrik di baliknya tutup? Andaikan kita tahu yang terjadi di balik layar judi online, ayo kita lihat!
 TEKS: APA PABRIKNYA TUTUP? → bigHook: ANDAIKAN KITA TAHU
-ADEGAN: «Kalau» `jd_belah_h_1` utuh: rumah di atas, papan `jd_papan_belah_h` (JUDI ONLEN) di bawah | «tutup» lampu papan berkedip sekali | «Andaikan» jam mundur BULAN 3 → BULAN 1 | «ayo» awan → peta Gang Kenanga
+ADEGAN: «Kalau» `jd_belah_h_1` utuh: rumah di atas, papan pelat `jd_papan_belah_h` (PABRIK JUDI ONLEN) di bawah | «tutup» pelatnya bergetar, satu bautnya kendur, asap mengepul dari cerobong | «Andaikan» jam mundur BULAN 3 → BULAN 1 | «ayo» awan → peta Gang Kenanga
 
 **Yang terlihat (hook):** (1) HAMPIR MENANG! di atas, stempel KALAH di bawah; (2) langit layar dan satu angka nyata; (3) seluruh dunia cerita dalam satu gambar, plus pertanyaan yang baru dijawab di Bab 9.
 
@@ -87,9 +90,9 @@ ADEGAN: «Kalau» `jd_belah_h_1` utuh: rumah di atas, papan `jd_papan_belah_h` (
 *BULAN 1. Peta siang → ruang makan penuh → malam. Nada: hangat, ringan.*
 
 **j2-j · NARATOR (long)**
-UCAP: Dua bulan sebelumnya, Hendra belum tahu ada pabrik itu. Yang ia pikirkan cuma wisata sekolah anaknya, Nisa, yang masih kurang dua ratus ribu.
-TEKS: BULAN 1 · HENDRA, 39, MONTIR · NISA, 8 · KURANG 200 RIBU · label: ilustrasi
-ADEGAN: «Dua bulan» peta Gang Kenanga siang, label BULAN 1 | «Hendra» `jd_latar_bengkel`, `jd_hendra_montir_pas` | «wisata» `jd_sekolah_top` di peta, lalu `jd_latar_dapur_1` | «kurang» `jd_tabungan_1` (stoples WISATA, terisi separuh) di meja
+UCAP: Dua bulan sebelumnya, Hendra belum tahu ada pabrik itu. Yang ia pikirkan cuma wisata sekolah anaknya, Nisa, ke kebun binatang, yang masih kurang dua ratus ribu.
+TEKS: BULAN 1 · HENDRA, 39, MONTIR · NISA, 8 · WISATA KEBUN BINATANG, KURANG 200 RIBU · label: ilustrasi
+ADEGAN: «Dua bulan» peta Gang Kenanga siang, label BULAN 1 | «Hendra» `jd_latar_bengkel`, `jd_hendra_montir_pas` | «wisata» `jd_sekolah_top` di peta, lalu `jd_latar_dapur_1` | «kebun binatang» tulisan KEBUN BINATANG di atas stoples | «kurang» `jd_tabungan_1` (stoples WISATA, terisi separuh) di meja
 
 **j2-2 · NARATOR (long)**
 UCAP: Nisa malah tenang saja, sibuk menempelkan gambar bunga di amplop belanja ibunya.
@@ -97,7 +100,7 @@ TEKS: UANG BELANJA
 ADEGAN: «Nisa» `jd_nisa_gambar`, Hendra di belakangnya memasukkan selembar ke stoples | «bunga» `jd_stiker_bunga` membesar | «amplop» stiker menempel di `jd_amplop_tebal`, `jd_wulan_senang` memegangnya, label WULAN, PENJAHIT
 
 **j2-3 · NISA (long)**
-UCAP: [cheerfully] Biar uangnya betah di rumah, Bu.
+UCAP: [excited] Biar uangnya betah di rumah, Bu.
 TEKS: Biar uangnya betah di rumah, Bu.
 ADEGAN: «betah» wajah besar `jd_nisa_face_senang`, bunga kecil muncul di lembar uang (`jd_uang_bunga`)
 
@@ -112,14 +115,14 @@ TEKS: ANDI, SI PENJELAJAH
 ADEGAN: «Andi» `andi` duduk di `jd_kursi`, `jd_kopi_andi` mengepul | «menarik» selembar `jd_uang_bunga` keluar dari amplop | «berbunga» amplop jadi `jd_amplop_tipis`
 
 **j2-6 · HENDRA (long)**
-UCAP: [quietly, convincing himself] Cuma lima puluh ribu.
+UCAP: [quietly] Cuma lima puluh ribu.
 TEKS: Cuma lima puluh ribu.
 ADEGAN: «Cuma» `jd_hendra_duduk_tekan_0`, jempol di atas layar
 
 **j2-7 · NARATOR (long)**
-UCAP: Tombolnya ditekan, uangnya tersedot masuk ke layar, dan Andi ikut tersedot bersamanya.
+UCAP: Tombolnya ditekan, uangnya tersedot ke dalam layar, dan Andi ikut.
 TEKS: 50.000 ↓
-ADEGAN: «ditekan» `jd_hendra_duduk_tekan_2` | «tersedot masuk» uang berbunga mengecil ke dalam layar | «Andi ikut» `jd_andi_panik` terseret, syalnya paling akhir hilang | «bersamanya» kursi kosong, kopi masih mengepul
+ADEGAN: «ditekan» `jd_hendra_duduk_tekan_2` | «tersedot» uang berbunga mengecil ke dalam layar | «Andi ikut» `jd_andi_panik` terseret, syalnya paling akhir hilang, lalu kursinya kosong, kopi masih mengepul
 
 **j2-8 · WULAN (long)**
 UCAP: [puzzled] Lho, Andi pulang kok nggak pamit?
@@ -139,7 +142,7 @@ ADEGAN: «meluncur» `jd_belah_v_rumah_1`/`jd_belah_h_1`, kamera turun mengikuti
 **j3-s · NARATOR (short)**
 UCAP: Martabak ini dibeli dari uang judi online, dan di pabriknya dicatat sebagai biaya iklan. Andi melihat bukunya, karena ia terjebak di dalam ha pe Hendra.
 TEKS: BIAYA IKLAN · HENDRA, 39, MONTIR · label: ilustrasi
-ADEGAN: «Martabak» `jd_martabak` di meja, keluarga `duduk_meja_senang` | «judi online» papan `jd_papan_belah_h` (JUDI ONLEN) | «biaya iklan» `jd_buku_iklan` jatuh di sebelah martabak (stempel) | «terjebak» kamera menembus layar, `jd_andi_tempel`
+ADEGAN: «Martabak» `jd_martabak` di meja, keluarga `duduk_meja_senang` | «judi online» `jd_hp_polos` menyala di sebelah martabak | «biaya iklan» `jd_buku_iklan` jatuh di sebelah martabak (stempel) | «terjebak» kamera menembus layar, `jd_andi_tempel`
 
 **j3-j · NARATOR (long)**
 UCAP: Yang menunggu ternyata panitia penyambutan, lengkap dengan pita dan kamera. Bukan untuk Andi, tapi untuk lima puluh ribu yang baru masuk.
@@ -147,14 +150,14 @@ TEKS: SELAMAT DATANG · label: ilustrasi
 ADEGAN: «panitia» lampu menyala: `jd_umpan`, `jd_bos`, `jd_hampir` berjajar | «pita» `jd_pita_0` | «Bukan untuk» Andi melambai, semua melewatinya | «lima puluh» uang berbunga berjalan di karpet, disorot lampu
 
 **j3-1 · MBAK UMPAN**
-UCAP: [very cheerful] Selamat datang di Pabrik Judi Onlen! Senyum dulu, ya!
+UCAP: [excited] Selamat datang di Pabrik Judi Onlen! Senyum dulu, ya!
 TEKS: Selamat datang di Pabrik Judi Onlen! Senyum dulu, ya!
-ADEGAN: «Selamat» `jd_umpan_senang`, label MBAK UMPAN | «Judi Onlen» papan nama menyala | «Senyum» `jd_umpan_foto_kilat`, foto dipajang di dinding
+ADEGAN: «Selamat» `jd_umpan_senang`, label MBAK UMPAN | «Judi Onlen» papan pelat PABRIK JUDI ONLEN turun dari atas, bautnya bergetar | «Senyum» `jd_umpan_foto_kilat`, foto dipajang di dinding
 
 **j3-2 · NARATOR**
 UCAP: Di atas sana, lima puluh ribu Hendra kembali jadi seratus lima puluh ribu. Entah kebetulan, entah tidak. Yang jelas, pabrik ini tahu cara memakainya.
 TEKS: 50.000 → 150.000 · label: ilustrasi
-ADEGAN: «Di atas» kaca atap, wajah Hendra kaget lalu lega | «seratus lima puluh» angka kecil saja, tanpa kilau atau konfeti | «kebetulan» Mbak Umpan mengangkat bahu | «memakainya» fotonya diberi bingkai CONTOH
+ADEGAN: «Di atas» kaca atap, wajah Hendra kaget lalu lega | «seratus lima puluh» angka kecil saja, tanpa kilau atau konfeti | «kebetulan» Mbak Umpan mengangkat bahu | «memakainya» fotonya diberi `jd_bingkai_contoh`
 
 **j3-2S · NARATOR (short)**
 UCAP: Sampai akhir cerita ini, Hendra menyetor tujuh juta delapan ratus lima puluh ribu. Yang pernah kembali, enam ratus lima puluh ribu.
@@ -167,34 +170,34 @@ TEKS: KURANG 100 RIBU LAGI
 ADEGAN: «martabak» `jd_martabak` turun ke `jd_meja_1` | «stoples» `jd_tabungan_1` jadi `jd_tabungan_2`, Wulan `senang` melihatnya, lalu satu alisnya naik
 
 **j3-4 · WULAN (long)**
-UCAP: [warm, curious] Dari mana, Mas Hendra?
+UCAP: [curious] Dari mana, Mas Hendra?
 TEKS: Dari mana, Mas Hendra?
 ADEGAN: «Dari mana» `jd_wulan_duduk_meja_senang` memegang sepotong martabak
 
 **j3-5 · HENDRA (long)**
-UCAP: [too casually] Ada yang bayar lebih di bengkel, Lan.
+UCAP: [casually] Ada yang bayar lebih di bengkel, Lan.
 TEKS: Ada yang bayar lebih di bengkel, Lan.
 ADEGAN: «bayar lebih» Hendra `duduk_meja`, matanya ke piring
 
 **j3-6 · NARATOR (long)**
-UCAP: Itu bohongnya yang pertama. Kecil saja, dan rasanya manis seperti martabak.
+UCAP: Itu bohongnya yang pertama, kecil saja, dan manis seperti martabak.
 TEKS: BOHONG PERTAMA
 ADEGAN: «pertama» Hendra mengunyah pelan, Nisa tertawa di sebelahnya | «manis» kamera turun menembus meja ke pabrik
 
 **j3-7 · NARATOR (long)**
-UCAP: Di pabrik, pemiliknya, Bos Zonk, mencatat martabak yang sama di sebuah buku merah. Judul bukunya, biaya iklan.
+UCAP: Di pabrik, pemiliknya, Bos Zonk, mencatat martabak yang sama di buku merah berjudul biaya iklan.
 TEKS: BIAYA IKLAN
 ADEGAN: «Bos Zonk» `jd_bos_buku`, label BOS ZONK, PEMILIK PABRIK | «martabak» struk martabak menempel di halaman | «biaya iklan» `jd_buku_iklan` memenuhi layar (stempel)
 
 **j3-8 · BOS ZONK**
-UCAP: [warm, like a motivational speaker] Itu bukan hadiah. Itu ongkos supaya dia kembali.
+UCAP: [warm] Itu bukan hadiah. Itu ongkos supaya dia kembali.
 TEKS: Itu bukan hadiah. Itu ongkos supaya dia kembali.
 ADEGAN: «hadiah» wajah besar `jd_bos_face_senang` | «kembali» berubah `jd_bos_face_licik`
 
 **j3-9 · NARATOR**
 UCAP: Di kolom sebelahnya ada target, dan satu kata ditulis paling besar. Besok.
 TEKS: TARGET: KEMBALI BESOK · coretan Andi: DITAGIH NANTI
-ADEGAN: «kolom» `jd_buku_iklan_buka`, Andi mengintip dari samping | «Besok» zoom ke kata BESOK | setelahnya coretan tangan Andi DITAGIH NANTI muncul di sebelah 150.000
+ADEGAN: «kolom» `jd_buku_iklan_buka`, Andi mengintip dari samping | «Besok» zoom ke kata BESOK | setelahnya `jd_coret_nanti` muncul di sebelah 150.000
 
 **j3-k · NARATOR (long)**
 UCAP: Besoknya Hendra memang kembali, karena stoples itu tinggal kurang seratus ribu. Kali ini ia tidak menang, tapi anehnya juga tidak merasa kalah.
@@ -214,12 +217,12 @@ ADEGAN: «tanya» buku iklan tertutup pelan | «berapa» papan kas masih terliha
 **j4-s · NARATOR (short)**
 UCAP: Lampu ini berhenti satu kotak sebelum bintang, dan itu bukan kerusakan. Itu pekerjaannya. Andi menontonnya dari dalam ha pe Hendra, tempat ia terjebak.
 TEKS: SATU KOTAK LAGI · label: ilustrasi
-ADEGAN: «Lampu» `jd_jalur_0` sampai `jd_jalur_6`, berhenti sebelum bintang | «kerusakan» teknisi tidak ada, hanya Mas Hampir | «terjebak» Andi berdiri di depan jalur lampu, wajah Hendra di kaca
+ADEGAN: «Lampu» `jd_jalur_0` sampai `jd_jalur_6`, berhenti sebelum bintang, bingkai dekat **tanpa papan pabrik** (lapisan papan baru dinyalakan sesudah detik 3) | «kerusakan» teknisi tidak ada, hanya Mas Hampir | «terjebak» Andi berdiri di depan jalur lampu, wajah Hendra di kaca
 
 **j4-j · NARATOR (long)**
-UCAP: Sebabnya ada di mesin yang paling sibuk di seluruh pabrik. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
+UCAP: Andi menemukan sebabnya waktu mencari pintu keluar, di mesin paling sibuk di pabrik itu. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
 TEKS: HAMPIR MENANG! · label: ilustrasi
-ADEGAN: «mesin» `jd_latar_hampir`, kamera masuk bersama Andi | «cepat» `jd_jalur_0`–`3` | «melambat» `jd_jalur_4`, `5` | «berhenti» `jd_jalur_6` (peluit pabrik)
+ADEGAN: «Andi» Andi mengetuk-ngetuk dinding pabrik, mencari pintu | «mesin» `jd_latar_hampir`, kamera masuk bersama Andi | «cepat» `jd_jalur_0`–`3` | «melambat» `jd_jalur_4`, `5` | «berhenti» `jd_jalur_6` (peluit pabrik)
 
 **j4-1 · NARATOR**
 UCAP: Penjaganya bernama Mas Hampir. Kopinya hampir diminum, gajinya hampir naik, dan sudah sembilan tahun ini ia hampir pulang.
@@ -237,19 +240,19 @@ TEKS: KENAPA TIDAK KALAH SAJA?
 ADEGAN: «Andi heran» `andi` menggaruk kepala di depan mesin | «kalah telak» stempel KALAH besar lewat
 
 **j4-4 · MAS HAMPIR**
-UCAP: [tired, deadpan] Kalau kalah telak, orang tidur, Mas. Kalau hampir menang, orang begadang.
+UCAP: [tired] Kalau kalah telak, orang tidur, Mas. Kalau hampir menang, orang begadang.
 TEKS: Kalau kalah telak, orang tidur, Mas. Kalau hampir menang, orang begadang.
 ADEGAN: «tidur» satu layar kecil di dinding padam | «begadang» layar lain makin terang, `jd_hampir_letih` menguap
 
 **j4-5 · NARATOR**
-UCAP: Sebuah penelitian menemukan hal yang mirip. Hampir menang lebih menyebalkan daripada kalah biasa, tapi justru membuat orang ingin main lagi.
+UCAP: Di sebuah penelitian, hampir menang lebih menyebalkan daripada kalah biasa, tapi justru membuat orang ingin main lagi.
 TEKS: LEBIH MENYEBALKAN, MAKIN INGIN LAGI · label: Clark dkk., Neuron, 2009 · uji di laboratorium
 ADEGAN: «penelitian» kartu catatan sederhana, dua wajah Hendra | «menyebalkan» wajah `letih` | «ingin main lagi» jempolnya bergerak sedikit
 
 **j4-6 · NARATOR (long)**
-UCAP: Sebulan kemudian, Hendra masih begadang. Demi mengejar seratus ribu, sudah empat ratus ribu uang belanja yang masuk.
-TEKS: MENGEJAR 100 RIBU, MASUK 400 RIBU · label: ilustrasi
-ADEGAN: «Sebulan» label BULAN 2, jendela dapur malam, jam dinding lewat tengah malam, `jd_hendra_duduk_tekan_1` | «empat ratus» uang berbunga turun lewat pipa satu per satu | papan kas DISETOR naik 50.000 → 450.000
+UCAP: Buat Andi baru beberapa jam, tapi di atas sana sudah sebulan, dan Hendra masih begadang. Demi mengejar seratus ribu, sudah empat ratus ribu uang belanja yang masuk.
+TEKS: BULAN 2 · MENGEJAR 100 RIBU, MASUK 400 RIBU · label: ilustrasi
+ADEGAN: «beberapa jam» Andi melihat jam pabrik, jarumnya hampir tidak bergerak | «sebulan» kalender di dapur berganti lembar, label BULAN 2 | «begadang» jendela dapur malam, `jd_hendra_duduk_tekan_1` | «empat ratus» uang berbunga turun lewat pipa satu per satu, papan kas `jd_kas_terpal_450`
 
 **j4-k · NARATOR (long)**
 UCAP: Supaya tetap betah, orang yang kalah juga perlu merasa dirayakan, dan dari ruangan sebelah terdengar terompet.
@@ -287,9 +290,9 @@ TEKS: KALAH YANG DIRAYAKAN ≈ MENANG · label: Dixon dkk., Addiction, 2010 · p
 ADEGAN: «Tubuh» siluet Hendra di kaca, garis detak sederhana | «dirayakan» garisnya naik bersama konfeti | «menang sungguhan» dua garis berdampingan, hampir sama
 
 **j5-3 · NARATOR**
-UCAP: Pernah sekali Hendra menarik lima ratus ribu, cukup untuk wisata anaknya dan sandal baru. Besoknya, hampir semuanya sudah masuk lagi.
+UCAP: Pernah sekali Hendra menarik lima ratus ribu, cukup untuk wisata anaknya dan mengganti sandalnya sendiri yang putus. Besoknya, hampir semuanya sudah masuk lagi.
 TEKS: DITARIK 500.000 → MASUK LAGI 450.000 · label: ilustrasi
-ADEGAN: «lima ratus» lembar uang di tangan Hendra, stoples WISATA dan `jd_sandal_putus` di depannya | «sandal baru» bayangan `jd_sandal_baru` muncul samar | «masuk lagi» uangnya tersedot ke layar, bayangan sandal hilang, coretan Andi SISA 50.000 | papan kas DISETOR 900.000
+ADEGAN: «lima ratus» lembar uang di tangan Hendra, stoples WISATA di depannya | «sandalnya» `jd_sandal_putus` di kaki Hendra, bayangan `jd_sandal_baru` muncul samar | «masuk lagi» uangnya tersedot ke layar, bayangan sandal hilang, `jd_coret_sisa` | papan kas `jd_kas_terpal_900`
 
 **j5-4 · NARATOR**
 UCAP: Andi jadi penasaran, kenapa Bos Zonk, si pemilik pabrik, tidak pernah ikut main.
@@ -301,8 +304,8 @@ UCAP: [laughing] Saya? Rugi, dong.
 TEKS: Saya? Rugi, dong.
 ADEGAN: «Saya» wajah besar `jd_bos_face_senang` | «Rugi» HP didorong balik ke Andi
 
-**j5-6 · NARATOR**
-UCAP: Sejak itu Andi yakin. Kalau semua orang di atas sana tahu, besok pagi pabriknya pasti tutup.
+**j5-6 · NARATOR (long)**
+UCAP: Sejak itu Andi yakin. Kalau semua orang di atas sana tahu isi tempat ini, besok pagi pabriknya pasti tutup.
 TEKS: KALAU SEMUA ORANG TAHU…
 ADEGAN: «yakin» wajah Andi bertekad (`jd_andi_marah`) | «di atas sana» kamera menengadah ke langit layar | «tutup» papan TUTUP khayalan menggantung di gerbang
 
@@ -342,12 +345,12 @@ TEKS: 2 TELUR, 3 ORANG
 ADEGAN: «telur» `jd_latar_dapur_2`, `jd_meja_2`, `jd_telur_2` | «bertiga» tiga piring, satu kosong
 
 **j6-3 · WULAN**
-UCAP: [concerned] Bengkel sepi lagi, Mas Hendra?
+UCAP: [worried] Bengkel sepi lagi, Mas Hendra?
 TEKS: Bengkel sepi lagi, Mas Hendra?
 ADEGAN: «sepi» `jd_wulan_duduk_meja_sendu` menggeser piring telur
 
 **j6-4 · HENDRA**
-UCAP: [avoiding her eyes] Iya, Lan. Telurnya buat kalian. Aku sudah makan, kok.
+UCAP: [quietly] Iya, Lan. Telurnya buat kalian. Aku sudah makan, kok.
 TEKS: Iya, Lan. Telurnya buat kalian. Aku sudah makan, kok.
 ADEGAN: «buat kalian» Hendra `duduk_meja` mendorong piring ke Nisa | «sudah makan» HP bergetar di sakunya
 
@@ -364,12 +367,12 @@ ADEGAN: «sembilan puluh tujuh» angka di atas pipa, label 1 | «receh» uang ja
 **j6-8 · NARATOR**
 UCAP: Isi stoples wisata pun menyusul, kata Hendra dipinjam dulu buat bengkel. Tabungan sekolah juga, tapi yang itu ia tidak bilang. Busnya berangkat tanpa Nisa.
 TEKS: UANG BELANJA + STOPLES + TABUNGAN SEKOLAH ↓ · DIKUMPULKAN SEJAK KELAS 1 · label: ilustrasi
-ADEGAN: «stoples» `jd_tabungan_2` jadi `jd_tabungan_0`, Wulan melihatnya, Hendra menunjuk ke arah bengkel | «Tabungan sekolah» layar HP saja, tanpa saksi: uang turun lewat pipa, papan kas DISETOR 4.350.000 | «tidak bilang» kilasan bingkai hook: `jd_hp_hampir`, Hendra berdiri | «Busnya» peta gang, Nisa berdiri di gapura, bayangan bus lewat
+ADEGAN: «stoples» `jd_tabungan_2` jadi `jd_tabungan_kosong`, Wulan melihatnya, Hendra menunjuk ke arah bengkel | «Tabungan sekolah» layar HP saja, tanpa saksi: uang turun lewat pipa, papan kas `jd_kas_terpal_4350` | «tidak bilang» kilasan bingkai hook: `jd_hp_hampir`, Hendra berdiri | «Busnya» peta gang, Nisa berdiri di gapura, `jd_bus_wisata_0/1` (kuning-oranye) lewat, teman-temannya melambai, satu kursi di jendela kosong
 
 **j6-9 · NISA**
-UCAP: [softly, trying to sound okay] Nggak apa-apa, Bu. Tahun depan aja.
+UCAP: [softly] Nggak apa-apa, Bu. Tahun depan aja.
 TEKS: Nggak apa-apa, Bu. Tahun depan aja.
-ADEGAN: «apa-apa» wajah besar `jd_nisa_face_sendu`, `jd_tabungan_0` di sebelahnya
+ADEGAN: «apa-apa» wajah besar `jd_nisa_face_sendu`, `jd_tabungan_kosong` di sebelahnya
 
 **j6-10 · NARATOR**
 UCAP: Bunga gambarannya sudah sampai ke luar negeri. Nisa sendiri belum sampai ke kebun binatang.
@@ -377,9 +380,9 @@ TEKS: —
 ADEGAN: «luar negeri» bunga kecil di seberang laut | «kebun binatang» Nisa menempel bunga baru di kulkas, lampu dapur meredup satu tingkat
 
 **j6-k · NARATOR (long)**
-UCAP: Bunga terakhir lewat di depan Andi. Sesudah itu, tidak ada lagi yang turun.
+UCAP: Bunga terakhir lewat di depan Andi, lalu pipanya kering.
 TEKS: —
-ADEGAN: «terakhir» satu bunga lewat pelan | «tidak ada» pipa bergetar sekali, lalu diam
+ADEGAN: «terakhir» satu bunga lewat pelan | «kering» pipa bergetar sekali, lalu diam
 
 **j6-o · NARATOR (short)**
 UCAP: Di rumahmu, apa yang pertama kali berkurang waktu uang belanja menipis? Boleh cerita di komentar.
@@ -392,22 +395,27 @@ ADEGAN: «berkurang» tiga telur, dua, satu | «menipis» amplop kosong di meja
 *BULAN 4. `jd_latar_loket` ⇄ `jd_latar_bengkel`. Nada: terlalu ramah. DISETOR 7.850.000. Label "ilustrasi · pinjaman ilegal" tampil sepanjang adegan loket.*
 
 **j7-s · NARATOR (short)**
-UCAP: Ada loket yang baru buka tepat saat uangmu habis. Andi melihatnya dari dalam ha pe Hendra, yang uang belanjanya baru ludes di judi online.
+UCAP: Ada loket yang baru buka tepat saat uangmu habis, persis di sebelah pabrik judi online. Andi melihatnya dari dalam ha pe Hendra, yang uang belanjanya baru ludes.
 TEKS: SALDO Rp 0 · label: ilustrasi
-ADEGAN: «loket» tembok pabrik terbuka, `jd_latar_loket` | «habis» `jd_hp_saldo0` | «Andi» Andi di celah tembok | «Hendra» `jd_hendra_montir_pas_letih`, label HENDRA, 39, MONTIR
+ADEGAN: «loket» tembok bata terbuka (sekali ini saja di short), `jd_latar_loket` | «habis» `jd_hp_saldo0` | «sebelah» kamera mundur, pabrik dan loket terlihat sebagai dua bangunan terpisah, tanpa papan nama | «Andi» Andi di celah tembok | «Hendra» `jd_hendra_montir_pas_letih`, label HENDRA, 39, MONTIR
 
 **j7-j · NARATOR (long)**
-UCAP: Pipa yang kering membuat pabrik itu hening, untuk pertama kalinya. Andi sempat mengira semuanya sudah selesai.
+UCAP: Untuk pertama kalinya, pabrik itu hening, dan Andi sempat mengira semuanya sudah selesai.
 TEKS: HENING
-ADEGAN: «kering» mesin berhenti satu per satu, musik ikut berhenti | «hening» lampu pabrik setengah padam, Mas Hampir melihat jam | «selesai» Andi mulai tersenyum | setelahnya tahan sunyi 1 dtk
+ADEGAN: «pertama kalinya» mesin berhenti satu per satu, musik ikut berhenti | «hening» lampu pabrik setengah padam, Mas Hampir melihat jam | «selesai» Andi mulai tersenyum | setelahnya tahan sunyi 1 dtk
 
-**j7-1 · NARATOR**
+**j7-1 · NARATOR (long)**
 UCAP: Lalu tembok sebelah terbuka. Di baliknya ada loket Mas Cicil, bukan bagian dari pabrik, tapi jendelanya menghadap ke sini.
 TEKS: MAS CICIL, GEDUNG SEBELAH
 ADEGAN: «terbuka» bata bergeser, cahaya merah muda | «loket» `jd_latar_loket` penuh bunga, `jd_cicil_senang` membungkuk, label nama | «bukan bagian» kamera mundur, terlihat dua bangunan terpisah | «menghadap» Mas Cicil melambai dari jendela ke arah pabrik
 
+**j7-1S · NARATOR (short)**
+UCAP: Penjaganya Mas Cicil. Kantornya memang bukan bagian dari pabrik itu, tapi jendelanya menghadap tepat ke sana.
+TEKS: MAS CICIL, GEDUNG SEBELAH
+ADEGAN: «Mas Cicil» `jd_cicil_senang` membungkuk di loket yang sudah terbuka, label nama | «bukan bagian» garis batas antara dua bangunan | «menghadap» Mas Cicil melambai dari jendela ke arah pabrik
+
 **j7-2 · MAS CICIL**
-UCAP: [friendly, polite] Butuh dana, Kak? Cepat dan mudah.
+UCAP: [friendly] Butuh dana, Kak? Cepat dan mudah.
 TEKS: Butuh dana, Kak? Cepat dan mudah.
 ADEGAN: «Butuh» `jd_cicil_bunga` menyodorkan buket | «Cepat» papan CEPAT DAN MUDAH menyala, selalu bersama label pinjaman ilegal
 
@@ -419,7 +427,7 @@ ADEGAN: «Hendra» `jd_latar_bengkel`, `jd_hendra_montir_hp` | «menambal» ban 
 **j7-5 · NARATOR**
 UCAP: Uang itu singgah di tangannya empat detik. Cukup untuk dilihat, belum sempat jadi telur.
 TEKS: 4 DETIK
-ADEGAN: «empat detik» hitungan 4, 3, 2, 1 di pojok | «dilihat» uang di telapak tangan | «telur» bayangan telur muncul, lalu uangnya tersedot, pipa menyala lagi, DISETOR 7.850.000
+ADEGAN: «empat detik» hitungan 4, 3, 2, 1 di pojok | «dilihat» uang di telapak tangan | «telur» bayangan telur muncul, lalu uangnya tersedot, pipa menyala lagi, papan kas `jd_kas_terpal_7850`
 
 **j7-6 · NARATOR (long)**
 UCAP: Yang harus dikembalikan empat juta sembilan ratus ribu, karena pinjaman ini juga ada bunganya. Yang ini bukan gambar Nisa.
@@ -432,7 +440,7 @@ TEKS: DITAGIH 4.900.000 · label: ilustrasi · pinjaman ilegal
 ADEGAN: «empat juta» struk panjang keluar dari loket | «bunganya» `jd_sulur` tumbuh dari struk | «disiram» sulurnya menggeser pot bunga di loket
 
 **j7-7 · MAS CICIL**
-UCAP: [still smiling, softer] Jangan sampai lupa, ya, Kak. Kami ingat ibu Kakak.
+UCAP: [softly] Jangan sampai lupa, ya, Kak. Kami ingat ibu Kakak.
 TEKS: Jangan sampai lupa, ya, Kak. Kami ingat ibu Kakak.
 ADEGAN: «lupa» `jd_cicil_senang` diam, senyumnya tidak berubah | setelah «ibu Kakak» papan `jd_loket_ingat` baru menyala
 
@@ -452,12 +460,12 @@ ADEGAN: «cek» kartu OJK 157 | «ibumu» papan loket meredup
 *BULAN 4, malam. `jd_latar_ruang_kata` → `jd_latar_kota_malam`. Nada: tegang, lalu lega. Klimaks.*
 
 **j8-s · NARATOR (short)**
-UCAP: Andi terjebak di dalam ha pe Hendra yang semua tulisannya manis, dan malam ini ia menemukan kabelnya.
-TEKS: MESIN PEMANIS KATA · label: ilustrasi
-ADEGAN: «terjebak» Andi di pabrik, kaca di atasnya | «manis» HAMPIR MENANG, BONUS, MAIN LAGI lewat di ban berjalan | «kabelnya» kamera menyusuri kabel hitam sampai colokan
+UCAP: Semua layar judi online di kota ini sebentar lagi jujur, karena Andi, yang terjebak di dalam ha pe Hendra, baru menemukan kabelnya.
+TEKS: KALAH · MESIN PEMANIS KATA · label: ilustrasi
+ADEGAN: «Semua layar» `jd_latar_kota_malam`, kata KALAH di balik tulisan yang masih manis | «Andi» Andi di ruang kata, kaca di atasnya | «kabelnya» kamera menyusuri kabel hitam sampai colokan
 
 **j8-j · NARATOR (long)**
-UCAP: Sulurnya menjebol pintu itu. Di baliknya cuma ada satu mesin besar, warnanya merah muda, baunya seperti gulali.
+UCAP: Sulurnya menjebol pintu itu. Di baliknya cuma ada satu mesin merah muda yang baunya seperti gulali.
 TEKS: MESIN PEMANIS KATA · label: ilustrasi
 ADEGAN: «menjebol» engsel lepas, Andi melangkahi sulur dan masuk | «satu mesin» `jd_latar_ruang_kata`, lampunya satu per satu menyala | «gulali» Andi mengendus, hidungnya kena serbuk gula
 
@@ -494,7 +502,7 @@ ADEGAN: «bagian» dari setumpuk uang, satu lembar diambil tangan Bos Zonk | «m
 **j8-8 · NARATOR**
 UCAP: Terpal papan kas ikut jatuh. Hendra menyetor tujuh juta delapan ratus lima puluh ribu, dan yang pernah kembali cuma enam ratus lima puluh ribu.
 TEKS: DISETOR 7.850.000 · KEMBALI 650.000 · label: ilustrasi · short saja: HENDRA, 39, MONTIR
-ADEGAN: «Terpal» `jd_kas_terpal` → `jd_kas_terbuka` | «tujuh juta» angka DISETOR membesar | «enam ratus» angka KEMBALI menyala, jauh lebih kecil | setelahnya (long) buku merah terbuka, coretan Andi DITAGIH NANTI dicoret jadi SUDAH DITAGIH, stempel 150.000 × 48
+ADEGAN: «Terpal» `jd_kas_terpal_7850` → `jd_kas_terbuka` | «tujuh juta» angka DISETOR membesar | «enam ratus» angka KEMBALI menyala, jauh lebih kecil | setelahnya (long) buku merah terbuka, `jd_coret_nanti_habis` lalu `jd_coret_sudah`, stempel 150.000 × 48
 
 **j8-k · NARATOR (long)**
 UCAP: Sekarang semua orang sudah tahu, dan Andi duduk menghadap langit penuh layar, menunggu satu per satu dimatikan.
@@ -522,7 +530,7 @@ TEKS: 00:10 → 00:20
 ADEGAN: «Sepuluh» hitungan di pojok | «mati» dua layar kecil gelap | «tetap menyala» kamera menyusuri layar yang masih menyala | «kopi» `jd_bos_kopi`
 
 **j9-1 · BOS ZONK**
-UCAP: [calm, amused] Mereka baca, kok. Tunggu saja.
+UCAP: [calm] Mereka baca, kok. Tunggu saja.
 TEKS: Mereka baca, kok. Tunggu saja.
 ADEGAN: «baca» `jd_bos_cangkir`, wajah besar `licik` | «Tunggu» ia menarik kursi, duduk membelakangi langit
 
@@ -552,9 +560,9 @@ TEKS: KECANDUAN → PERLU DITOLONG
 ADEGAN: «pintar» kedua kata muncul lalu dicoret | «kecanduan» wajah besar `jd_hendra_lelah_face_sendu`, lampu dapur kecil di atasnya | «ditolong» kamera mundur, terlihat kursi kosong di sebelah Hendra
 
 **j9-k · NARATOR (long)**
-UCAP: Layar Hendra menjawab dengan satu angka. Nol. Tepat saat itu, pintu dapur terbuka, dan ada yang masuk membawa uang.
+UCAP: Layar Hendra cuma menjawab nol. Lalu pintu dapur terbuka, dan ada yang masuk membawa uang.
 TEKS: SALDO Rp 0
-ADEGAN: «Nol» `jd_hp_saldo0` | «pintu» `jd_latar_dapur_3_malam`, daun pintu bergerak, cahaya dari lorong | «uang» bayangan kecil di lantai, tangan menggenggam lembaran
+ADEGAN: «nol» `jd_hp_saldo0` | «pintu» `jd_latar_dapur_3_malam`, daun pintu bergerak, cahaya dari lorong | «uang» bayangan kecil di lantai, tangan menggenggam lembaran
 
 **j9-o · NARATOR (short)**
 UCAP: Kalau ada orang seperti Hendra di dekatmu, jangan cuma diberi tahu. Temani dia mencari pertolongan.
@@ -577,7 +585,7 @@ TEKS: —
 ADEGAN: «Nisa» `jd_nisa` di pintu dapur | «menyelipkannya» `jd_nisa_masuk_uang` | «kosong» zoom ke isi amplop: hanya uang jajan itu. Hendra di kursinya, HP diturunkan pelan ke pangkuan
 
 **j10-1 · NISA**
-UCAP: [softly, happy] Ini buat Ayah beli sandal.
+UCAP: [softly] Ini buat Ayah beli sandal.
 TEKS: Ini buat Ayah beli sandal.
 ADEGAN: «Ayah» wajah besar `jd_nisa_face_senang` | «sandal» `jd_sandal_putus` di bawah kursi Hendra | setelahnya `jd_hendra_lelah_tutup_muka`
 
@@ -587,7 +595,7 @@ TEKS: —
 ADEGAN: «tidur» pintu kamar menutup, cahaya lorong mengecil | «mengangkat» `jd_wulan_amplop` | «ringan» `jd_wulan_amplop_sendu`
 
 **j10-3 · WULAN**
-UCAP: [quietly, worried] Mas Hendra, uang belanja kita ke mana?
+UCAP: [quietly] Mas Hendra, uang belanja kita ke mana?
 TEKS: Mas Hendra, uang belanja kita ke mana?
 ADEGAN: «uang belanja» wajah besar `jd_wulan_face_curiga`
 
@@ -597,14 +605,14 @@ TEKS: Aku pakai, Lan. Buat judi online.
 ADEGAN: «Aku» `jd_hendra_lelah_mengaku` | «judi online» HP ditaruh di meja, layarnya masih menyala
 
 **j10-5 · WULAN**
-UCAP: [holding her breath] Berapa?
+UCAP: [quietly] Berapa?
 TEKS: Berapa?
 ADEGAN: «Berapa» Wulan tidak bergerak, hanya matanya ke layar
 
 **j10-6 · HENDRA**
-UCAP: [voice breaking] Semuanya. Tabungan Nisa juga. Aku sampai pinjam.
-TEKS: Semuanya. Tabungan Nisa juga. Aku sampai pinjam.
-ADEGAN: «Semuanya» papan kas terpantul di layar HP, Wulan membacanya pelan | «pinjam» `jd_hendra_lelah_mengaku_nangis`
+UCAP: [ashamed] Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan.
+TEKS: Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan.
+ADEGAN: «Semuanya» papan kas terpantul di layar HP, Wulan membacanya pelan | «ngutang» `jd_hendra_lelah_mengaku_nangis`
 
 **j10-7 · WULAN**
 UCAP: [hurt] Tiap malam kamu bilang sudah makan. Ternyata ini?
@@ -666,15 +674,25 @@ UCAP: Kunci kedua, titip. Ha pe, rekening, dan dompet digitalnya dipegang Wulan 
 TEKS: 2 TITIP
 ADEGAN: «titip» `jd_kunci_titip_buka` | «Ha pe» `jd_hendra_titip_hp`, Wulan menerima | «dihapus» ikon ungu di layar menghilang
 
-**j11-4 · NARATOR**
+**j11-4 · NARATOR (long)**
 UCAP: Kunci ketiga, telepon. Satu satu sembilan ekstensi delapan, gratis, untuk malam-malam yang terasa berat.
 TEKS: 3 TELEPON · 119 EKSTENSI 8 · label kecil: utang pinjaman online, OJK 157 · kekerasan di rumah, SAPA 129
 ADEGAN: «telepon» `jd_kunci_telepon_buka` | «Satu satu» angka besar muncul sesuai ucapan | «malam-malam» Hendra di teras, HP lama tanpa aplikasi di telinga
 
+**j11-4S · NARATOR (short)**
+UCAP: Kunci ketiga, telepon, untuk malam-malam yang terasa berat.
+TEKS: 3 TELEPON · 119 EKSTENSI 8
+ADEGAN: «telepon» `jd_kunci_telepon_buka`, angka besar 119 EKSTENSI 8 (diucapkan di kartu penutup) | «malam-malam» Hendra di teras, HP lama tanpa aplikasi di telinga
+
+**j11-10 · NARATOR (long)**
+UCAP: Kalau di rumahmu ada pintu seperti ini, nomornya ada di layar. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de.
+TEKS: `jd_kartu_bantuan` lengkap (4 baris)
+ADEGAN: «Kalau di rumahmu» kartu bantuan muncul dan **diam sampai baris ini selesai (±8 dtk)**, tidak ada teks atau gerak lain
+
 **j11-5 · NARATOR**
-UCAP: Minggu ketiga, jari Hendra bergerak lagi. Bedanya, kali ini ia memanggil.
+UCAP: Minggu ketiga, jari Hendra bergerak lagi. Bedanya, kali ini ia menahannya, lalu memanggil.
 TEKS: MINGGU KE-3
-ADEGAN: «jari» jempolnya bergerak sendiri di atas meja kosong | «memanggil» Hendra menoleh ke pintu
+ADEGAN: «jari» jempolnya bergerak sendiri di atas meja kosong | «menahannya» tangan satunya menggenggam jempol itu | «memanggil» Hendra menoleh ke pintu
 
 **j11-6 · HENDRA**
 UCAP: [anxious] Lan, jariku mulai lagi.
@@ -687,24 +705,24 @@ TEKS: Aku di sini.
 ADEGAN: «di sini» `jd_wulan_rangkul`, tangannya menggenggam tangan Hendra
 
 **j11-8 · NARATOR**
-UCAP: Kambuh bukan berarti gagal, tapi tanda bahwa kunci keempat juga perlu. Obati. Di puskesmas, petugasnya tidak memarahi, cuma bertanya sudah berapa lama.
-TEKS: 4 OBATI · KAMBUH BUKAN GAGAL
-ADEGAN: «Kambuh» Hendra dan Wulan berjalan di gang | «Obati» gembok OBATI menyala, masih terkunci | «puskesmas» `jd_latar_puskesmas`, `jd_petugas_dengar`, `jd_hendra_lelah_duduk_biru`
+UCAP: Keinginan itu memang bisa datang lagi, dan itu bukan berarti gagal.
+TEKS: BISA DATANG LAGI, BUKAN GAGAL
+ADEGAN: «Keinginan» jempolnya perlahan diam di genggaman Wulan | «bukan berarti» HP tetap di tangan Wulan, layarnya gelap
+
+**j11-8b · NARATOR**
+UCAP: Kunci keempat, obati, dan ini tidak perlu menunggu parah. Di puskesmas, petugasnya tidak memarahi, cuma bertanya sudah berapa lama.
+TEKS: 4 OBATI · TIDAK PERLU MENUNGGU PARAH
+ADEGAN: «keempat» gembok `jd_kunci_obati` menyala, masih terkunci | «menunggu» Hendra dan Wulan berjalan di gang, siang | «puskesmas» `jd_latar_puskesmas`, `jd_petugas_dengar`, `jd_hendra_lelah_duduk_biru`
 
 **j11-9 · NARATOR**
 UCAP: Butuhnya berbulan-bulan. Wulan menemani, tapi kunci terakhir itu diputar Hendra sendiri.
 TEKS: BULAN 7
 ADEGAN: «berbulan-bulan» label BULAN 4 → 7, poster BUTUH WAKTU TIDAK APA | «Wulan» Wulan berdiri setengah langkah di belakang | «diputar» `jd_hendra_kunci`, `jd_kunci_obati_buka`, lalu `jd_latar_pintu_buka`, cahaya rumah masuk
 
-**j11-10 · NARATOR (long)**
-UCAP: Kalau di rumahmu ada pintu seperti ini, nomornya ada di layar. Kalau belum tersambung, hubungi orang terdekat atau datangi puskesmas. Kalau darurat, langsung ke i ge de.
-TEKS: `jd_kartu_bantuan` lengkap (4 baris)
-ADEGAN: «Kalau di rumahmu» kartu bantuan muncul dan **diam sampai baris ini selesai (±10 dtk)**, tidak ada teks atau gerak lain
-
 **j11-k · NARATOR (long)**
-UCAP: Pintunya sudah terbuka, dan Andi akhirnya keluar. Baru tiga langkah, ia menoleh ke belakang.
+UCAP: Pintunya sudah terbuka, dan Andi akhirnya keluar. Buatnya, semua itu cuma terasa satu malam. Baru tiga langkah, ia menoleh ke belakang.
 TEKS: —
-ADEGAN: «keluar» siluet Andi di depan cahaya kuning | «tiga langkah» jejak kaki | «menoleh» kamera berputar ke arah pandangnya
+ADEGAN: «keluar» siluet Andi di depan cahaya kuning | «satu malam» ia menguap, konfeti masih menempel di rambut | «tiga langkah» jejak kaki | «menoleh» kamera berputar ke arah pandangnya
 
 **j11-o · NARATOR (short)**
 UCAP: Kunci pertama memang paling berat, tapi cukup satu meja dan satu orang yang mau mendengar.
@@ -722,17 +740,17 @@ TEKS: —
 ADEGAN: «langit» `jd_latar_langit` | «mati» `jd_latar_langit_mati`, hanya layar HP Hendra | «jendela» `jd_latar_gang_malam` + `jd_jendela_nyala`: siluet Hendra, Wulan, dan Nisa di meja makan
 
 **j12-1 · WULAN (long)**
-UCAP: [surprised, amused] Lho, Andi? Kopimu sudah dingin.
+UCAP: [surprised] Lho, Andi? Kopimu sudah dingin.
 TEKS: Lho, Andi? Kopimu sudah dingin.
-ADEGAN: «Andi» dapur, Andi berdiri di pintu dengan sisa konfeti di rambut | «Kopimu» `jd_kopi_andi` tanpa uap, masih di tempatnya
+ADEGAN: «Andi» dapur, Andi berdiri di pintu dengan sisa konfeti di rambut | «Kopimu» `jd_kopi_andi` tanpa uap, masih di tempatnya (lelucon: di rumah sudah berbulan-bulan, bagi Andi satu malam)
 
 **j12-2 · NARATOR (long)**
 UCAP: Setahun kemudian, utang Hendra belum lunas dan terapinya masih jalan. Tapi telur di meja sudah tiga lagi, dan amplopnya punya bunga baru.
 TEKS: SETAHUN KEMUDIAN · UTANG: BELUM LUNAS · TERAPI: MASIH JALAN
-ADEGAN: «Setahun» kalender polos berganti lembar | «utang» daftar utang di kulkas, separuh dicoret | «telur» `jd_telur_3` di `jd_latar_dapur_1` | «bunga baru» stiker baru di `jd_amplop_tebal`
+ADEGAN: «Setahun» kalender polos berganti lembar | «utang» `jd_utang_3` di kulkas, separuh dicoret | «telur» `jd_telur_3` di `jd_latar_dapur_1` | «bunga baru» stiker baru di `jd_amplop_tebal`
 
 **j12-3 · NISA (long)**
-UCAP: [giggling] Yang ini pasti betah, Bu.
+UCAP: [excited] Yang ini pasti betah, Bu.
 TEKS: Yang ini pasti betah, Bu.
 ADEGAN: «betah» `jd_nisa_senang` menepuk amplop, Wulan tertawa
 
@@ -749,7 +767,7 @@ ADEGAN: «melepas» topi petugas digantung di mesin | «menghabiskan» `jd_hampi
 **j12-6 · NARATOR (long)**
 UCAP: Pabriknya sendiri belum tutup. Tapi malamnya, satu layar lagi mati, dan satu jendela lagi menyala.
 TEKS: —
-ADEGAN: «belum tutup» papan JUDI ONLEN masih menyala, Bos Zonk berdiri di bawahnya, untuk pertama kali tidak tersenyum | «layar lagi mati» satu layar tetangga gelap | «jendela» `jd_jendela_nyala_kecil` di rumah sebelah, dua orang terlihat duduk berdampingan
+ADEGAN: «belum tutup» papan pelat PABRIK JUDI ONLEN masih terpasang, berasap, Bos Zonk berdiri di bawahnya, untuk pertama kali tidak tersenyum | «layar lagi mati» satu layar tetangga gelap | «jendela» `jd_jendela_nyala_kecil` di rumah sebelah, dua orang terlihat duduk berdampingan
 
 **j12-7 · NARATOR (long)**
 UCAP: Tahu saja memang tidak cukup. Kadang yang ditunggu cuma satu orang yang mau duduk di sebelahnya.
@@ -762,9 +780,9 @@ ADEGAN: «Tahu» meja dapur Hendra dari luar jendela | «satu orang» dua kursi 
 
 ## Kartu bantuan untuk semua short
 **jk-s · NARATOR (short)**
-UCAP: Kalau terasa berat, telepon satu satu sembilan ekstensi delapan. Gratis. Kalau darurat, langsung ke i ge de.
-TEKS: BERAT? TELEPON 119 EKSTENSI 8 · GRATIS / ATAU KE PUSKESMAS
-ADEGAN: «Kalau terasa» kartu muncul sejak kata pertama dan diam sampai selesai (±7 dtk), **hanya dua baris besar**; baris daruratnya diucapkan, tidak ditulis
+UCAP: Kalau terasa berat, telepon satu satu sembilan ekstensi delapan. Gratis. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de.
+TEKS: di kartu: 119 EKSTENSI 8 · GRATIS · ATAU KE PUSKESMAS · di bawah kartu: BELUM TERSAMBUNG? HUBUNGI ORANG TERDEKAT → DARURAT? LANGSUNG KE IGD
+ADEGAN: «Kalau terasa» `jd_kartu_bantuan_2` muncul sejak kata pertama dan diam sampai selesai (±8 dtk) | «belum tersambung» baris teks pertama muncul di bawah kartu | «darurat» diganti baris kedua. Kartunya sendiri tidak berubah
 
 Satu rekaman dipakai untuk 9 short.
 
@@ -794,6 +812,7 @@ Satu rekaman dipakai untuk 9 short.
 
 - Wulan selalu menyebut "Mas Hendra", tidak pernah "Mas" saja. Hendra menyebut "Lan".
 - Bila mesin suara membaca "online" jadi "onlen" di luar nama pabrik, tulis `onlain` di UCAP.
+- Penanda emosi paling banyak dua kata. Jangan pakai `[cheerful]`, ia ikut terucap; pakai `[excited]`.
 - Setelah VO jadi, cek lewat transkripsi: penanda emosi tidak boleh ikut terbaca.
 
 ## Catatan fakta
@@ -804,16 +823,13 @@ Satu rekaman dipakai untuk 9 short.
 | j6-6 (label saja) | 7 dari 10 pemain ≤ Rp5 juta | B1 (71,6%) | Jan–Mar 2025, muncul sesudah label pertama hilang |
 | j4-5 | hampir menang | C3 | uji laboratorium, sampel kecil |
 | j5-2 | kalah yang dirayakan | C4 | pemain pemula, mesin fisik |
-| j6-1, j6-5 | toko fiktif, nama orang lain, luar negeri | E1 | digambar umum, tanpa urutan cara |
+| j6-1 | toko fiktif, nama orang lain | E1 | digambar umum, tanpa urutan cara |
+| j6-5, j6-10 | uangnya sampai ke luar negeri | E5 | PPATK, 2024; tanpa menyebut negara atau jumlah |
 | j8-7 | pabrik mengambil bagian | C2 | hitungan umum, bukan klaim situs tertentu |
 | j8-8 (stempel) | 48 kali | 7.200.000 ÷ 150.000 | ilustrasi, hanya tulisan, tidak diucapkan |
 | j7-o, j11-4, jk-s | OJK 157, 119 ekstensi 8, SAPA 129 | G | dicoba ditelepon sehari sebelum terbit |
-| j11-8 | kambuh, butuh berbulan-bulan | F4 | tiap orang berbeda |
+| j11-8, j11-9 | keinginan bisa datang lagi, butuh berbulan-bulan | F4 | tiap orang berbeda |
 
-## Aset kecil yang belum ada
-1. Kartu bantuan versi dua baris untuk short.
-2. Angka papan kas per bab: 450.000, 900.000, 4.350.000 (aset sekarang berisi 50.000 dan 7.850.000).
-3. Tulisan kecil: coretan tangan Andi (DITAGIH NANTI, SUDAH DITAGIH, SISA 50.000), bingkai CONTOH, daftar utang di kulkas.
-4. Stoples WISATA yang benar-benar kosong (yang ada paling sedikit berisi dua lembar), untuk Bab 6.
-5. Bayangan bus lewat di gapura (Bab 6). Bila tidak sempat, cukup suara bus dan Nisa di gapura.
-
+## Aset tambahan
+Semua aset kecil yang diminta draf 1 sudah dibuat (commit 51d1f8d, 5a47648): `jd_kartu_bantuan_2`, `jd_kas_terpal_450/900/4350/7850`, `jd_coret_…`, `jd_bingkai_contoh`, `jd_utang_0/3`, `jd_tabungan_kosong`, `jd_bus_wisata_0/1`.
+Tidak ada aset baru lain yang diminta draf 2.

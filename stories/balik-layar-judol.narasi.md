@@ -1,8 +1,8 @@
 # Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online
 
-Narasi saja, dibuat dari `balik-layar-judol.naskah.md` (draf 1). Teks tanpa nama = narator (Charon). Baris bernama = diucapkan tokohnya. Singkatan ditulis seperti diucapkan ("ha pe", "o je ka"). Semua angka uang keluarga Hendra = ilustrasi.
+Narasi saja, dibuat dari `balik-layar-judol.naskah.md` (draf 2). Teks tanpa nama = narator (Charon). Baris bernama = diucapkan tokohnya. Singkatan ditulis seperti diucapkan ("ha pe", "o je ka"). Semua angka uang keluarga Hendra = ilustrasi.
 
-- **Bagian A:** versi panjang, ±9,6 menit, dibaca sebagai satu cerita. Judul bab sengaja tidak ditulis, karena memang tidak diucapkan.
+- **Bagian A:** versi panjang, ±9,7 menit, dibaca sebagai satu cerita. Judul bab sengaja tidak ditulis, karena memang tidak diucapkan.
 - **Bagian B:** 9 short (Bab 3–11), ditulis utuh. Semua ditutup kartu bantuan yang sama.
 
 ## A. Cerita utuh (versi panjang)
@@ -11,9 +11,9 @@ Hendra sampai berdiri, karena layarnya bilang hampir menang. Di balik layar itu,
 
 Tiap menit, rata-rata delapan puluh lima juta rupiah disetor ke layar seperti ini.
 
-Kalau semua orang bisa melihat kertas itu, apa pabriknya tutup? Andaikan kita tahu yang terjadi di balik layar judi online, ayo kita lihat!
+Kalau semua orang bisa melihat kertas itu, apa pabrik di baliknya tutup? Andaikan kita tahu yang terjadi di balik layar judi online, ayo kita lihat!
 
-Dua bulan sebelumnya, Hendra belum tahu ada pabrik itu. Yang ia pikirkan cuma wisata sekolah anaknya, Nisa, yang masih kurang dua ratus ribu.
+Dua bulan sebelumnya, Hendra belum tahu ada pabrik itu. Yang ia pikirkan cuma wisata sekolah anaknya, Nisa, ke kebun binatang, yang masih kurang dua ratus ribu.
 
 Nisa malah tenang saja, sibuk menempelkan gambar bunga di amplop belanja ibunya.
 
@@ -25,7 +25,7 @@ Andi, yang malam itu bertamu, baru mau menyeruput kopinya waktu Hendra menarik s
 
 **Hendra:** "Cuma lima puluh ribu."
 
-Tombolnya ditekan, uangnya tersedot masuk ke layar, dan Andi ikut tersedot bersamanya.
+Tombolnya ditekan, uangnya tersedot ke dalam layar, dan Andi ikut.
 
 **Wulan:** "Lho, Andi pulang kok nggak pamit?"
 
@@ -43,9 +43,9 @@ Di rumah, sebagian uang itu jadi martabak, dan sisanya masuk stoples wisata.
 
 **Hendra:** "Ada yang bayar lebih di bengkel, Lan."
 
-Itu bohongnya yang pertama. Kecil saja, dan rasanya manis seperti martabak.
+Itu bohongnya yang pertama, kecil saja, dan manis seperti martabak.
 
-Di pabrik, pemiliknya, Bos Zonk, mencatat martabak yang sama di sebuah buku merah. Judul bukunya, biaya iklan.
+Di pabrik, pemiliknya, Bos Zonk, mencatat martabak yang sama di buku merah berjudul biaya iklan.
 
 **Bos Zonk:** "Itu bukan hadiah. Itu ongkos supaya dia kembali."
 
@@ -53,7 +53,7 @@ Di kolom sebelahnya ada target, dan satu kata ditulis paling besar. Besok.
 
 Besoknya Hendra memang kembali, karena stoples itu tinggal kurang seratus ribu. Kali ini ia tidak menang, tapi anehnya juga tidak merasa kalah.
 
-Sebabnya ada di mesin yang paling sibuk di seluruh pabrik. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
+Andi menemukan sebabnya waktu mencari pintu keluar, di mesin paling sibuk di pabrik itu. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
 
 Penjaganya bernama Mas Hampir. Kopinya hampir diminum, gajinya hampir naik, dan sudah sembilan tahun ini ia hampir pulang.
 
@@ -63,9 +63,9 @@ Andi heran, kenapa tidak dibuat kalah telak saja sekalian?
 
 **Mas Hampir:** "Kalau kalah telak, orang tidur, Mas. Kalau hampir menang, orang begadang."
 
-Sebuah penelitian menemukan hal yang mirip. Hampir menang lebih menyebalkan daripada kalah biasa, tapi justru membuat orang ingin main lagi.
+Di sebuah penelitian, hampir menang lebih menyebalkan daripada kalah biasa, tapi justru membuat orang ingin main lagi.
 
-Sebulan kemudian, Hendra masih begadang. Demi mengejar seratus ribu, sudah empat ratus ribu uang belanja yang masuk.
+Buat Andi baru beberapa jam, tapi di atas sana sudah sebulan, dan Hendra masih begadang. Demi mengejar seratus ribu, sudah empat ratus ribu uang belanja yang masuk.
 
 Supaya tetap betah, orang yang kalah juga perlu merasa dirayakan, dan dari ruangan sebelah terdengar terompet.
 
@@ -75,13 +75,13 @@ Ternyata uang yang diputar sepuluh ribu, yang keluar cuma empat ribu. Rugi enam 
 
 Tubuh kita ikut tertipu. Di sebuah penelitian, kalah yang dirayakan membuat pemain bereaksi mirip dengan menang sungguhan.
 
-Pernah sekali Hendra menarik lima ratus ribu, cukup untuk wisata anaknya dan sandal baru. Besoknya, hampir semuanya sudah masuk lagi.
+Pernah sekali Hendra menarik lima ratus ribu, cukup untuk wisata anaknya dan mengganti sandalnya sendiri yang putus. Besoknya, hampir semuanya sudah masuk lagi.
 
 Andi jadi penasaran, kenapa Bos Zonk, si pemilik pabrik, tidak pernah ikut main.
 
 **Bos Zonk:** "Saya? Rugi, dong."
 
-Sejak itu Andi yakin. Kalau semua orang di atas sana tahu, besok pagi pabriknya pasti tutup.
+Sejak itu Andi yakin. Kalau semua orang di atas sana tahu isi tempat ini, besok pagi pabriknya pasti tutup.
 
 Ia menyapu konfeti mencari jalan keluar, sampai sapunya tersangkut setangkai bunga, gambaran tangan anak kecil.
 
@@ -105,9 +105,9 @@ Isi stoples wisata pun menyusul, kata Hendra dipinjam dulu buat bengkel. Tabunga
 
 Bunga gambarannya sudah sampai ke luar negeri. Nisa sendiri belum sampai ke kebun binatang.
 
-Bunga terakhir lewat di depan Andi. Sesudah itu, tidak ada lagi yang turun.
+Bunga terakhir lewat di depan Andi, lalu pipanya kering.
 
-Pipa yang kering membuat pabrik itu hening, untuk pertama kalinya. Andi sempat mengira semuanya sudah selesai.
+Untuk pertama kalinya, pabrik itu hening, dan Andi sempat mengira semuanya sudah selesai.
 
 Lalu tembok sebelah terbuka. Di baliknya ada loket Mas Cicil, bukan bagian dari pabrik, tapi jendelanya menghadap ke sini.
 
@@ -123,7 +123,7 @@ Yang harus dikembalikan empat juta sembilan ratus ribu, karena pinjaman ini juga
 
 Bunga pinjaman itu tumbuh cepat sekali, merambat ke tembok pabrik, sampai ke satu pintu yang selama ini terkunci.
 
-Sulurnya menjebol pintu itu. Di baliknya cuma ada satu mesin besar, warnanya merah muda, baunya seperti gulali.
+Sulurnya menjebol pintu itu. Di baliknya cuma ada satu mesin merah muda yang baunya seperti gulali.
 
 Semua kata lewat di mesin ini sebelum naik ke layar. Masuk sebagai kalah, keluar sebagai hampir menang. Masuk sebagai uangmu sendiri, keluar sebagai bonus.
 
@@ -155,7 +155,7 @@ Jadi begitu jawabannya. Semua orang sudah tahu, dan pabriknya tetap buka.
 
 Ini bukan lagi soal pintar atau bodoh. Ini kecanduan, dan orang yang kecanduan tidak cukup diberi tahu. Ia perlu ditolong.
 
-Layar Hendra menjawab dengan satu angka. Nol. Tepat saat itu, pintu dapur terbuka, dan ada yang masuk membawa uang.
+Layar Hendra cuma menjawab nol. Lalu pintu dapur terbuka, dan ada yang masuk membawa uang.
 
 Yang masuk Nisa, membawa uang jajannya sendiri. Ia menyelipkannya ke amplop berbunga, tanpa tahu amplop itu sudah kosong.
 
@@ -169,7 +169,7 @@ Sesudah Nisa tidur, Wulan mengangkat amplop itu, dan tangannya berhenti. Terlalu
 
 **Wulan:** "Berapa?"
 
-**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai pinjam."
+**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan."
 
 **Wulan:** "Tiap malam kamu bilang sudah makan. Ternyata ini?"
 
@@ -189,19 +189,21 @@ Kunci kedua, titip. Ha pe, rekening, dan dompet digitalnya dipegang Wulan dulu, 
 
 Kunci ketiga, telepon. Satu satu sembilan ekstensi delapan, gratis, untuk malam-malam yang terasa berat.
 
-Minggu ketiga, jari Hendra bergerak lagi. Bedanya, kali ini ia memanggil.
+Kalau di rumahmu ada pintu seperti ini, nomornya ada di layar. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de.
+
+Minggu ketiga, jari Hendra bergerak lagi. Bedanya, kali ini ia menahannya, lalu memanggil.
 
 **Hendra:** "Lan, jariku mulai lagi."
 
 **Wulan:** "Aku di sini."
 
-Kambuh bukan berarti gagal, tapi tanda bahwa kunci keempat juga perlu. Obati. Di puskesmas, petugasnya tidak memarahi, cuma bertanya sudah berapa lama.
+Keinginan itu memang bisa datang lagi, dan itu bukan berarti gagal.
+
+Kunci keempat, obati, dan ini tidak perlu menunggu parah. Di puskesmas, petugasnya tidak memarahi, cuma bertanya sudah berapa lama.
 
 Butuhnya berbulan-bulan. Wulan menemani, tapi kunci terakhir itu diputar Hendra sendiri.
 
-Kalau di rumahmu ada pintu seperti ini, nomornya ada di layar. Kalau belum tersambung, hubungi orang terdekat atau datangi puskesmas. Kalau darurat, langsung ke i ge de.
-
-Pintunya sudah terbuka, dan Andi akhirnya keluar. Baru tiga langkah, ia menoleh ke belakang.
+Pintunya sudah terbuka, dan Andi akhirnya keluar. Buatnya, semua itu cuma terasa satu malam. Baru tiga langkah, ia menoleh ke belakang.
 
 Di belakangnya masih ada langit penuh layar, dan satu di antaranya baru saja mati. Tepat saat itu, sebuah jendela di Gang Kenanga menyala.
 
@@ -253,7 +255,7 @@ Andi heran, kenapa tidak dibuat kalah telak saja sekalian?
 
 **Mas Hampir:** "Kalau kalah telak, orang tidur, Mas. Kalau hampir menang, orang begadang."
 
-Sebuah penelitian menemukan hal yang mirip. Hampir menang lebih menyebalkan daripada kalah biasa, tapi justru membuat orang ingin main lagi.
+Di sebuah penelitian, hampir menang lebih menyebalkan daripada kalah biasa, tapi justru membuat orang ingin main lagi.
 
 Kapan terakhir kali kamu bilang sekali lagi saja, padahal sudah lewat tengah malam? Boleh cerita di komentar.
 
@@ -265,13 +267,11 @@ Ternyata uang yang diputar sepuluh ribu, yang keluar cuma empat ribu. Rugi enam 
 
 Tubuh kita ikut tertipu. Di sebuah penelitian, kalah yang dirayakan membuat pemain bereaksi mirip dengan menang sungguhan.
 
-Pernah sekali Hendra menarik lima ratus ribu, cukup untuk wisata anaknya dan sandal baru. Besoknya, hampir semuanya sudah masuk lagi.
+Pernah sekali Hendra menarik lima ratus ribu, cukup untuk wisata anaknya dan mengganti sandalnya sendiri yang putus. Besoknya, hampir semuanya sudah masuk lagi.
 
 Andi jadi penasaran, kenapa Bos Zonk, si pemilik pabrik, tidak pernah ikut main.
 
 **Bos Zonk:** "Saya? Rugi, dong."
-
-Sejak itu Andi yakin. Kalau semua orang di atas sana tahu, besok pagi pabriknya pasti tutup.
 
 Kalau yang kalah saja dirayakan, sebenarnya ini pesta siapa? Tulis tebakanmu di komentar.
 
@@ -299,9 +299,9 @@ Di rumahmu, apa yang pertama kali berkurang waktu uang belanja menipis? Boleh ce
 
 ### Short 5 (dari Bab 7)
 
-Ada loket yang baru buka tepat saat uangmu habis. Andi melihatnya dari dalam ha pe Hendra, yang uang belanjanya baru ludes di judi online.
+Ada loket yang baru buka tepat saat uangmu habis, persis di sebelah pabrik judi online. Andi melihatnya dari dalam ha pe Hendra, yang uang belanjanya baru ludes.
 
-Lalu tembok sebelah terbuka. Di baliknya ada loket Mas Cicil, bukan bagian dari pabrik, tapi jendelanya menghadap ke sini.
+Penjaganya Mas Cicil. Kantornya memang bukan bagian dari pabrik itu, tapi jendelanya menghadap tepat ke sana.
 
 **Mas Cicil:** "Butuh dana, Kak? Cepat dan mudah."
 
@@ -317,7 +317,7 @@ Sebelum meminjam, cek dulu izinnya ke o je ka di satu lima tujuh. Loket yang ben
 
 ### Short 6 (dari Bab 8)
 
-Andi terjebak di dalam ha pe Hendra yang semua tulisannya manis, dan malam ini ia menemukan kabelnya.
+Semua layar judi online di kota ini sebentar lagi jujur, karena Andi, yang terjebak di dalam ha pe Hendra, baru menemukan kabelnya.
 
 Semua kata lewat di mesin ini sebelum naik ke layar. Masuk sebagai kalah, keluar sebagai hampir menang. Masuk sebagai uangmu sendiri, keluar sebagai bonus.
 
@@ -367,7 +367,7 @@ Sesudah Nisa tidur, Wulan mengangkat amplop itu, dan tangannya berhenti. Terlalu
 
 **Wulan:** "Berapa?"
 
-**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai pinjam."
+**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan."
 
 **Wulan:** "Tiap malam kamu bilang sudah makan. Ternyata ini?"
 
@@ -387,15 +387,17 @@ Kunci pertama, cerita. Hendra mengaku ke istrinya, Wulan, bahwa uang belanja mer
 
 Kunci kedua, titip. Ha pe, rekening, dan dompet digitalnya dipegang Wulan dulu, dan aplikasinya dihapus.
 
-Kunci ketiga, telepon. Satu satu sembilan ekstensi delapan, gratis, untuk malam-malam yang terasa berat.
+Kunci ketiga, telepon, untuk malam-malam yang terasa berat.
 
-Minggu ketiga, jari Hendra bergerak lagi. Bedanya, kali ini ia memanggil.
+Minggu ketiga, jari Hendra bergerak lagi. Bedanya, kali ini ia menahannya, lalu memanggil.
 
 **Hendra:** "Lan, jariku mulai lagi."
 
 **Wulan:** "Aku di sini."
 
-Kambuh bukan berarti gagal, tapi tanda bahwa kunci keempat juga perlu. Obati. Di puskesmas, petugasnya tidak memarahi, cuma bertanya sudah berapa lama.
+Keinginan itu memang bisa datang lagi, dan itu bukan berarti gagal.
+
+Kunci keempat, obati, dan ini tidak perlu menunggu parah. Di puskesmas, petugasnya tidak memarahi, cuma bertanya sudah berapa lama.
 
 Butuhnya berbulan-bulan. Wulan menemani, tapi kunci terakhir itu diputar Hendra sendiri.
 
@@ -403,4 +405,4 @@ Kunci pertama memang paling berat, tapi cukup satu meja dan satu orang yang mau 
 
 ### Penutup semua short (kartu bantuan)
 
-Kalau terasa berat, telepon satu satu sembilan ekstensi delapan. Gratis. Kalau darurat, langsung ke i ge de.
+Kalau terasa berat, telepon satu satu sembilan ekstensi delapan. Gratis. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de.
