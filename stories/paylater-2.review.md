@@ -365,3 +365,11 @@ Belum dicek: bunyi suara didengar langsung (hanya diukur), 16:9, usulan tanpa ta
 Dicek: rekaman long Bab 1–12 (empat potong yang tumpang tindih, jadi semua sambungan ikut), pembuka sembilan short, tepi layar di semua rekaman, jangkar kata dibanding hening audio, `cek-tutup.js` 12 bab long, galat konsol nol, diff mesin.
 Cerita lama tidak dibuka ulang: tambahan mesin hanya langkah `senter` (tidak dipakai cerita lain) dan lantai cadangan khusus cerita ini.
 Belum dicek: 16:9, isi tengah short secara terpisah (adegannya sama dengan long), volume dinilai lewat ukuran, bukan didengar.
+
+## Rekaman draf long 9:16 (`renders/paylater-2_draf_long_v.mp4`, commit 954c16a) — 2026-12-24 — LULUS
+**Nilai 9,3/10.** Tidak ada WAJIB.
+- **Bab 3:** beres. Kartu CUMA 400 RIBU dan 4,8 JUTA tidak lagi menutup wajah Tombol.
+- **Bab 10:** beres. Petugas tetap prihatin setelah DITOLAK sampai kalender perbaikan muncul.
+- **Bab 8:** beres. `dengung` sekitar 4 kali lebih kuat dari rekaman mesin sebelumnya (283,8 dan 302,8 dtk) dan tetap di bawah suara narator.
+- **Short 7:** stempel LUNAS tidak muncul di film panjang; dicek saat short direkam.
+- **Sapuan seluruh film (tiap 1 dtk):** tidak ada layar kosong (hitam hanya di 0,07 dtk terakhir), sambungan antar-bab wajar, semua kalimat ada dan berurutan, teks cocok dengan ucapan, papan «Cuma» terbuka tepat di katanya (510,8). Suara -14,1 LUFS, puncak -1,2 dBFS.

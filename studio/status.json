@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:58:51+00:00",
+ "updated": "2026-12-24T01:21:12+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,21 +15,21 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Gerbang B paylater-2 (9:16) LULUS 9,2/10, siap rekam long",
+   "state": "working",
+   "task": "Rekaman 9:16 paylater-2 LULUS 9,3/10; sekarang cek 16:9",
    "video": "paylater-2",
-   "progress": 1,
-   "since": "2026-12-24T00:58:51+00:00"
+   "progress": 0.4,
+   "since": "2026-12-24T01:21:12+00:00"
   },
   {
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Merapikan versi 16:9 paylater-2 sambil menunggu hasil cek Cakra",
+   "state": "waiting",
+   "task": "Draf long 9:16 + 16:9 paylater-2 jadi, menunggu cek 16:9 dan persetujuan",
    "video": "paylater-2",
-   "progress": 0.3,
-   "since": "2026-12-24T00:44:16+00:00"
+   "progress": 0.95,
+   "since": "2026-12-24T01:16:40+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -240,26 +240,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-23T14:06:41+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek aset paylater-2"
-  },
-  {
-   "t": "2026-12-23T14:11:14+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Aset paylater-2 PERBAIKI: 2 temuan wajib (pose duduk, momen 6)"
-  },
-  {
-   "t": "2026-12-23T14:23:19+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Aset Paylater diperbaiki (rebahan, duduk, gali lubang), menunggu cek ulang"
-  },
-  {
-   "t": "2026-12-23T14:28:13+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek ulang aset paylater-2, tiap pose 4x"
-  },
-  {
    "t": "2026-12-23T14:35:00+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Aset paylater-2 LULUS 9/10, semua tubuh menyambung"
@@ -438,6 +418,26 @@
    "t": "2026-12-24T00:58:51+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Gerbang B paylater-2 (9:16) LULUS 9,2/10, siap rekam long"
+  },
+  {
+   "t": "2026-12-24T01:01:42+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Merekam ulang draf long 9:16 paylater-2"
+  },
+  {
+   "t": "2026-12-24T01:16:40+00:00",
+   "agent": "visual-animasi",
+   "msg": "Menunggu: Draf long 9:16 + 16:9 paylater-2 jadi, menunggu cek 16:9 dan persetujuan"
+  },
+  {
+   "t": "2026-12-24T01:17:09+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B paylater-2: rekaman draf 9:16, lalu 16:9"
+  },
+  {
+   "t": "2026-12-24T01:21:12+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Rekaman 9:16 paylater-2 LULUS 9,3/10; sekarang cek 16:9"
   }
  ]
 }
