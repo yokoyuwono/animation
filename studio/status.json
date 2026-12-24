@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:09:10+00:00",
+ "updated": "2026-12-24T10:55:44+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Aset judi online 8,5 dan potongan Tanpa Nyamuk selesai dicek",
+   "state": "working",
+   "task": "Cek ulang aset Balik Layar Judi Online versi 2",
    "video": "balik-layar-judol",
-   "progress": null,
-   "since": "2026-12-24T06:09:10+00:00"
+   "progress": 0.1,
+   "since": "2026-12-24T06:18:36+00:00"
   },
   {
    "id": "visual-animasi",
@@ -47,8 +47,8 @@
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
    "stage": "naskah",
-   "note": "Aset versi 1 sudah kamu lihat; 7 perbaikan dari Cakra dikerjakan Vino",
-   "since": "2026-12-24T06:09:10+00:00"
+   "note": "Aset versi 2 sudah dikirim (kursi, loket, pose Andi dibetulkan). Menunggu pendapatmu dan cek ulang Cakra",
+   "since": "2026-12-24T10:55:44+00:00"
   },
   {
    "id": "paylater-2",
@@ -116,9 +116,9 @@
   {
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
-   "stage": "gerbang-c",
-   "note": "Lulus setelah 1 geseran label di Bab 9; render akhir setelah aset judi online",
-   "since": "2026-12-24T06:09:10+00:00"
+   "stage": "render",
+   "note": "Lulus cek; render akhir 1080p dan 8 short sedang dikerjakan",
+   "since": "2026-12-24T10:55:44+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -248,21 +248,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-24T04:39:55+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Riset & skema Balik Layar Judi Online"
-  },
-  {
-   "t": "2026-12-24T04:44:11+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang C: nasi, koruptor, nyamuk = PERBAIKI"
-  },
-  {
-   "t": "2026-12-24T04:44:35+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Riset fakta dan skema 12 bab selesai, siap dicek sebelum naskah ditulis"
-  },
   {
    "t": "2026-12-24T04:44:35+00:00",
    "agent": "riset-naskah",
@@ -447,6 +432,21 @@
    "t": "2026-12-24T06:09:10+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Aset judi online 8,5 dan potongan Tanpa Nyamuk selesai dicek"
+  },
+  {
+   "t": "2026-12-24T06:18:36+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek ulang aset Balik Layar Judi Online versi 2"
+  },
+  {
+   "t": "2026-12-24T10:55:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Aset versi 2 sudah dikirim (kursi, loket, pose Andi dibetulkan). Menunggu pendapatmu dan cek ulang Cakra"
+  },
+  {
+   "t": "2026-12-24T10:55:44+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: render — Lulus cek; render akhir 1080p dan 8 short sedang dikerjakan"
   }
  ]
 }
