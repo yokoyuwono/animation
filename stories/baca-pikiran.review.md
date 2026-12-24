@@ -262,3 +262,18 @@ Jangan pendekkan Bab 10 dan 10→11: jedanya membuat momen Ibu terasa.
 Tidak bisa dipastikan (tidak bisa mendengar): kelembutan suara Ibu, rasa musik, dan kenyamanan hening Bab 9 serta Bab 11. Untuk Gerbang C: jalankan `node tools/vo-lines.js stories/baca-pikiran.js --save`; short final belum dirender.
 
 Dicek: 1 frame/dtk kedua MP4 penuh (536 dtk); 65 kalimat VO dicocokkan posisinya di audio; frame berurutan di 11 titik × 2 format; short Bab 9 dan 10 di pemutar (tanpa galat); `ebur128`, `pace.js`.
+
+## Gerbang B cek singkat rekaman (kode e2070ea, MP4 b9741cc) — 2026-12-24 — LULUS
+**9:16: LULUS 9,3/10 · 16:9: LULUS 9,3/10** (534,8 dtk, tanpa WAJIB)
+
+1. Bab 7 9:16 (239–262, termasuk zoom 241–246 dan 254–255): label "lama rapat = ilustrasi" kini di tepi bawah, paling jauh menyentuh kaki/lantai, tidak lagi di wajah. SELESAI.
+2. Bab 12 stiker tertawa: muncul di 530,2 setelah kamera mundur, tidak menutup wajah di kedua format. SELESAI.
+3. Bab 12 transisi: 483,6 dan 492,2 kini sapuan, tidak ada layar gelap. SELESAI.
+4. Jeda: sebelum p12-1 2,05 → 1,24; p12-2 2,08 → 1,17; p12-5 2,16 → 1,68; p12-6 1,69 → 1,36; 11→12 3,1 → 2,91 dtk. Target 11→12 (2,4) belum tercapai, tetapi terisi stempel DIUCAPKAN lalu awan; biarkan.
+
+**Sinkron setelah jeda dipendekkan:** bunyi pop dan balon hilang (493,8), kartu MULUT (512,6–512,8), MENGINTIP DIKIT (521,6, sesudah kalimat selesai), dan IKAN GORENG (529,0) pas di kedua format. Tidak ada kata terpotong; kata terakhir selesai 4,1 dtk sebelum film habis.
+
+Catatan Gerbang C: `node tools/vo-lines.js stories/baca-pikiran.js --save` masih belum dijalankan (`--changed` tetap mendaftar 83 kalimat); jalankan agar suara tidak dibuat ulang.
+
+Dicek: 65 kalimat VO dicocokkan posisinya di audio kedua MP4 (semua ada; yang tidak ada hanya pembuka/penutup khusus short); sapuan 1 frame/4,5 dtk seluruh film × 2 format; frame rapat Bab 7 (9:16), 470–534,6 dan 7 titik Bab 11–12 (× 2 format); deteksi layar hitam (hanya kedip transisi ≤ 0,17 dtk); −14,0 LUFS, puncak −1,3 (9:16) dan −1,1 dBFS (16:9).
+Belum dicek: titik sinkron Bab 1–10 tidak diulang frame demi frame (kodenya hanya berubah pada label Bab 7); short; rasa suara dan musik (tidak bisa mendengar).
