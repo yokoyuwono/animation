@@ -400,3 +400,29 @@ Belum dicek: 16:9, isi tengah short secara terpisah (adegannya sama dengan long)
 
 **Yang sudah baik:** tidak ada ruang kosong di sisi maupun layar kosong; kaki tokoh umumnya terlihat, dan pemotongan yang ada berasal dari kamera dekat; semua kalimat ada dan berurutan, teks cocok dengan ucapan; sambungan 12 bab wajar; suara -14,1 LUFS, puncak -1,3 dBFS.
 Dicek: seluruh film tiap 0,5 dtk, 75 bingkai ukuran penuh, letak tiap kalimat di jalur suara, layar hitam/beku, volume. Belum dicek: suara didengar langsung, gerak di antara cuplikan 0,5 dtk.
+
+## Gerbang B — cek ulang 16:9 (`renders/paylater-2_draf_long_h.mp4`, commit acc44f5) — 2026-12-24 — LULUS
+**Nilai 9,2/10** (sebelumnya 8,5). Keenam WAJIB beres, tidak ada WAJIB baru.
+
+| WAJIB | Hasil |
+|---|---|
+| 1. Balon Petugas (Bab 10) | Beres, balon di atas kepala dan wajahnya terlihat penuh |
+| 2. RIWAYAT KREDIT / TELAT (Bab 10) | Beres, di kanan Petugas dan tidak menempel tepi |
+| 3. Papan 5 : 4 (Bab 12) | Beres, sebaris dengan labelnya; wajah Arif terlihat saat melompat |
+| 4. «Kangen, Kak?» (Bab 12) | Beres. Tombol masih terpotong tipis di atas ±0,3 dtk saat kamera masuk, lalu utuh |
+| 5. Tulisan kunci (Bab 11) | Beres, semua kartu terbaca |
+| 6. Kartu di wajah (Bab 6, 8, 10) | Beres; centang tidak lagi menimpa tulisan |
+
+**SARAN 7 dan 9–12:** beres. Di Bab 2 kartu NAMA/ASAL sudah terpisah; ANDI masih menempel papan (lihat bawah).
+
+**Sisa yang dibiarkan Vino: semuanya boleh lewat**
+- DENDA di kepala Tombol (Bab 11): hanya puncak kepala, mata dan mulut terlihat, kartunya terbaca.
+- ANDI di papan PERUMAHAN (Bab 2): papan hanya latar dan terbaca lagi setelah labelnya hilang.
+- Mata Tombol terpotong (Bab 6): cocok dengan lelucon badannya yang makin besar; satu mata dan senyumnya masih terbaca.
+
+**[SARAN] kecil, tidak perlu rekam ulang**
+1. Bab 12 (476–478,5): kartu ±977 RIBU SEBULAN menyentuh dagu Arif. Turunkan sedikit bila berkas ini disentuh lagi.
+2. Bab 11 (448–449): papan skor mini menempel ujung kartu YANG MAHAL; masih terbaca.
+
+Dicek: semua bagian yang diubah tiap 0,4 dtk dan 18 bingkai penuh, letak semua kalimat di jalur suara, layar hitam, volume (-14,1 LUFS, puncak -1,4 dBFS). Diff `stories/paylater-2.js`: nilai untuk 9:16 tetap sama dan mesin tidak berubah, jadi hasil LULUS 9:16 tetap berlaku.
+Belum dicek: bagian yang tidak diubah tidak ditonton ulang; suara tidak didengar langsung.
