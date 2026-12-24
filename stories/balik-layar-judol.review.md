@@ -52,3 +52,29 @@ C1 (buklet Wisconsin), D1, D3, C5, F1 (tabel BPS), B3, aturan YouTube dan TikTok
 Dicek: plan.md dan riset.md utuh; semua angka skema dibandingkan ke riset; hitungan ulang; 5 pencarian web. A1 cocok (cuplikan PPATK, CNBC, Bisnis); F1 cocok tetapi hanya lewat GoodStats; B3 cocok (Liputan6, dokumen PPATK); D4 cocok (RMOL).
 Ditolak jaringan sesi, tidak dicari jalan lain: support.google.com, nasional.kompas.com, doa.wi.gov.
 Belum dicek: naskah, panjang kalimat, kalimat pembuka/penutup short, catatan ucapan (belum ada); isi asli semua sumber (hanya cuplikan); nomor bantuan belum dicoba ditelepon.
+
+## Gerbang A (cek ulang SKEMA draf 2, commit 43ebc59) — 2026-12-24 — LULUS
+**Nilai skema: 9,1/10** (dari 8,3). Semua 8 WAJIB selesai, tidak ada WAJIB baru. Twist Bab 9 menunggu pemilik, jadi tidak dinilai di sini.
+
+| WAJIB | Hasil |
+|---|---|
+| 1 Hasil keluar sebelum lampu | ✔ label L1 di Bab 1, 4, short 4; ucapan dibatasi; ada versi aman yang hanya bicara pabrik rekaan |
+| 2 Menang di awal disengaja | ✔ jadi "kebetulan yang dimanfaatkan"; versi "menurut polisi" menunggu sumber; kasus Bantul dilepas |
+| 3 4.623 perceraian | ✔ keluar dari Bab 10; "semua jenis judi, 2025, BPS" di ucapan dan label |
+| 4 Pertanyaan pengikat | ✔ satu pertanyaan: hook → Bab 5 → 8 → dijawab Bab 9 |
+| 5 Setoran Bab 5 | ✔ 1.450.000 + 450.000 + 2.450.000 + 3.500.000 = 7.850.000; kembali 650.000 |
+| 6 Waktu | ✔ "dua bulan sebelumnya", cocok dengan BULAN 3 → BULAN 1 |
+| 7 Lampu padam | ✔ layar HP mati berpasangan dengan jendela menyala, orangnya terlihat |
+| 8 Kartu bantuan | ✔ 4 dan 6 detik, ada keterangan, jalan kedua, dan IGD |
+
+SARAN 9–16 semuanya masuk. Durasi dihitung ulang: 580 dtk = 9,7 menit.
+
+### SARAN (dibereskan saat menulis naskah)
+1. [SARAN] Bab 3 versi long — "catatan bersih" untuk kejadian itu saja sebenarnya **positif** (masuk 50 ribu, kembali 150 ribu = +100 ribu), jadi bisa terbaca sebagai bukti untung. → coretan Andi jangan berupa angka untung; tulis mis. "BIAYA IKLAN: Rp100.000, ditagih nanti". Short 3 sudah aman karena memakai total akhir.
+2. [SARAN] Bab 11, kunci CERITA — "mereka tidak sendirian" disambung angka perceraian terdengar janggal di bab yang memberi harapan. → arah: "Tidak semua rumah sempat sampai ke meja ini", lalu angkanya. Bila Bab 11 terasa sesak, angka ini yang pertama dilepas.
+3. [SARAN] Kartu bantuan 4 detik memuat ±20 kata, sulit dibaca habis. → di short tampilkan dua baris pertama saja di layar, baris ketiga diucapkan sejak sebelum kartu muncul; atau 5–6 detik.
+4. [SARAN] "Batas isi" menyebut "hasil diatur" hanya lewat D1, sedangkan "Dua versi" juga membuka jalan untuk D3. → samakan kalimatnya.
+
+**Syarat untuk naskah (bukan temuan):** selama delapan tautan di riset belum dibaca orang, naskah memakai versi aman, dan angka F1 serta B3 dilepas.
+Dicek: plan.md draf 2 utuh, perubahan riset.md, tabel kas, durasi, sambungan antarbab, bagian Short dan kartu bantuan.
+Belum dicek: isi asli sumber, nomor bantuan, naskah (belum ada).

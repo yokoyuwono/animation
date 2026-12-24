@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T04:49:21+00:00",
+ "updated": "2026-12-24T04:50:19+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Gerbang A skema Judi Online: 8,3/10, 8 WAJIB untuk Rina",
+   "state": "done",
+   "task": "Gerbang A skema Judi Online LULUS 9,1/10",
    "video": "balik-layar-judol",
-   "progress": null,
-   "since": "2026-12-24T04:47:04+00:00"
+   "progress": 1,
+   "since": "2026-12-24T04:50:19+00:00"
   },
   {
    "id": "visual-animasi",
@@ -248,16 +248,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-23T23:37:33+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Merekam long 9:16 paylater-2"
-  },
-  {
-   "t": "2026-12-23T23:56:57+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Gerbang B paylater-2 Bab 1-12 (9:16): 8,4/10, PERBAIKI — 7 WAJIB untuk Vino"
-  },
-  {
    "t": "2026-12-24T00:33:59+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: menunggu pemilik memilih thumbnail & judul"
@@ -446,6 +436,16 @@
    "t": "2026-12-24T04:49:21+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: gerbang-a — Skema draf 2 selesai: 8 temuan dibereskan, menunggu cek ulang"
+  },
+  {
+   "t": "2026-12-24T04:49:48+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang A skema Judi Online: cek ulang"
+  },
+  {
+   "t": "2026-12-24T04:50:19+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Gerbang A skema Judi Online LULUS 9,1/10"
   }
  ]
 }
