@@ -1,6 +1,6 @@
-# Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online — skema (draf 2)
+# Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online — skema (draf 2, disetujui pemilik)
 
-**Status:** draf 2, 8 WAJIB Gerbang A dikerjakan (daftar di akhir). Naskah belum ditulis; kalimat bertanda petik di sini hanya contoh arah.
+**Status:** draf 2, 8 WAJIB Gerbang A dikerjakan (daftar di akhir). Naskah lengkap: `balik-layar-judol.naskah.md` (draf 1, 24 Des 2026). Bila berbeda, naskah yang berlaku; kalimat bertanda petik di sini hanya contoh arah.
 **Format:** satu cerita utuh, peta + adegan dekat, HD, **12 bab, ±9,7 menit**, **9 short** (Bab 3–11). `chapterCards: false`, `vSwap: true`, `sfx: true`. Suara: **Gemini Charon** (1,2×).
 Riset dan hitungan: `balik-layar-judol.riset.md` (kode A1, C3, dst. merujuk ke sana).
 
@@ -123,7 +123,7 @@ Untuk keluarga: menemani lebih menolong daripada melunasi utangnya diam-diam *(p
 
 ## Batas isi
 - Dampak ditunjukkan lewat telur, sandal, dan amplop. Tidak ada adegan kekerasan, penagih, atau bunuh diri.
-- "Hasil diatur" hanya diucapkan sebagai pengakuan satu tersangka (riset D1). Pabrik diberi label "ilustrasi" di Bab 1, 3, 4, dan 8.
+- "Hasil diatur" (D1) dan "menang sesekali itu strategi" (D3) **tidak diucapkan maupun ditulis** selama sumbernya belum dibuka; naskah memakai versi aman. Bila nanti terkonfirmasi: D1 sebagai pengakuan satu tersangka, D3 sebagai keterangan polisi. Pabrik diberi label "ilustrasi" di Bab 1, 3, 4, dan 8.
 - Loket pinjaman digambar sebagai **gedung sebelah**, bukan milik Bos Zonk, karena hubungannya tidak terbukti.
 - Tampilan mesin mengikuti daftar aman platform (riset H). Risiko batas usia tetap ada.
 - Layar yang mati selalu layar HP, tidak pernah lampu rumah. Redupnya lampu rumah di Bab 6–10 tidak pernah sampai padam.
@@ -146,8 +146,8 @@ Untuk keluarga: menemani lebih menolong daripada melunasi utangnya diam-diam *(p
 **Tidak boleh dibuat:** gulungan slot, buah, angka tujuh, kartu, dadu, roda, koin emas menghujan, logo.
 
 ## Perlu keputusan
-1. Pemilik: setuju dengan twist Bab 9, bahwa tahu saja belum cukup? *(belum dijawab, tidak diubah di draf 2)*
-2. Delapan tautan di riset, bagian "Tautan yang perlu dibuka pemilik". Tanpa itu, naskah memakai versi aman.
+1. ~~Twist Bab 9, bahwa tahu saja belum cukup~~ **Disetujui pemilik** (24 Des 2026).
+2. Delapan tautan di riset, bagian "Tautan yang perlu dibuka pemilik". Naskah draf 1 memakai versi aman untuk C1, D1, D3; angka perceraian (F1) dan pinjaman (B3) dilepas dan disimpan sebagai baris cadangan.
 
 ## Perubahan draf 2 (Gerbang A)
 | WAJIB | Yang diubah |
