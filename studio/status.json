@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:58:05+00:00",
+ "updated": "2026-12-24T10:59:08+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -47,8 +47,8 @@
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
    "stage": "naskah",
-   "note": "Aset versi 2 sudah dikirim (kursi, loket, pose Andi dibetulkan). Menunggu pendapatmu dan cek ulang Cakra",
-   "since": "2026-12-24T10:55:44+00:00"
+   "note": "Aset disetujui. Rina menulis naskah 12 bab dengan suara per tokoh",
+   "since": "2026-12-24T10:59:08+00:00"
   },
   {
    "id": "paylater-2",
@@ -249,11 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T04:45:15+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: gerbang-a — Riset + skema 12 bab (±9,7 menit, 9 short) jadi; sedang dicek Cakra"
-  },
-  {
    "t": "2026-12-24T04:45:19+00:00",
    "agent": "checker-reviewer",
    "msg": "Mulai: Gerbang A skema Balik Layar Judi Online"
@@ -447,6 +442,11 @@
    "t": "2026-12-24T10:58:05+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Aset judi online versi 2 jadi, menunggu cek Cakra"
+  },
+  {
+   "t": "2026-12-24T10:59:08+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Aset disetujui. Rina menulis naskah 12 bab dengan suara per tokoh"
   }
  ]
 }
