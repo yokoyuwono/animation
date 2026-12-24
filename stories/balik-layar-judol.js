@@ -137,7 +137,7 @@ const STORY = {
           di('andaikan', -60, kw('')), di('andaikan', 0, { clock: 'BULAN', from: 3, to: 1, dur: 720 }, cam([92, 54, 1.02], [96, 54, 1.06], 900, 'Cubic.easeInOut')), di('andaikan', 60, { bigHook: 'ANDAIKAN\nKITA TAHU', size: v(62, 50), y: v(312, 578), dim: 0.34, dur: 1250 }),
           di('andaikan', 0, { smoke: 'asap1', on: false }, { smoke: 'asap2', on: false }), di('andaikan', 250, { gerak: 'papan', dur: 300, ease: 'Back.easeOut' }), di('andaikan', 200, { gerak: 'baut', dur: 260 }), di('andaikan', 460, { hide: 'baut', dur: 60 }),
           di('kita tahu', 0, jadi('andi', 'jd_andi_ketuk_0')), ...[1, 0, 1, 0, 1, 0].map((f, i) => di('kita tahu', 160 + i * 170, jadi('andi', `jd_andi_ketuk_${f}`))),
-          di('di balik layar', 60, cam([105, 82, 1.86], [98, 66, 1.26], 640, 'Cubic.easeInOut')), di('judi', -60, jadi('andi', 'andi')), lonjak('andi', 'judi', -40, 2.4), di('judi', 230, jadi('andi', 'jd_andi_ajak')), goyang('andi', 'judi', 240, 5, 7, 140), di('judi', 120, jadi('hendra', 'jd_hendra_tekan_1')))),
+          di('di balik layar', 60, cam([105, 82, 1.86], [98, 66, 1.26], 640, 'Cubic.easeInOut')), di('judi', -60, jadi('andi', 'andi')), lonjak('andi', 'judi', -40, 2.4), ...[0, 1, 0, 1, 0].map((f, i) => di('judi', 230 + i * 170, jadi('andi', `jd_andi_ajak_${f}`))), di('judi', 120, jadi('hendra', 'jd_hendra_tekan_1')))),
       ], {
         clock: 'BULAN 3', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[92, 54, 1], [96, -54, 1]]), langit: v(0, 112),
         actors: [{ id: 'hendra', sprite: 'jd_hendra_tekan', x: v(101, vx(118)), y: v(50, vy(197, -56)), scale: v(0.85, 1.15), depth: 6 }, { id: 'andi', sprite: 'andi', x: v(134, 109), y: v(101.5, vy(268)), scale: v(1, 1.25), depth: 12 }],
@@ -146,17 +146,17 @@ const STORY = {
           ...v([], [tegak('jd_belah_v_rumah_1', -56), tegak('jd_belah_v_pabrik'), kacaH]),
           { id: 'papan', sprite: v('jd_papan_belah_h', 'jd_papan_belah_v'), x: v(85.5, vx(90)), y: v(83.4, vy(176)), scale: v(0.75, FV / 0.4), depth: 8, still: true },
           { id: 'baut', sprite: 'jd_baut', x: v(60, vx(28)), y: v(78, vy(140)), scale: v(0.3, FV), depth: 9, hidden: true, still: true },
-          { id: 'lembar', sprite: 'jd_kertas_kalah', x: v(148, 91.2), y: v(95, 84), scale: v(0.42, 0.5), depth: 11.9, hidden: true, still: true },
+          { id: 'lembar', sprite: 'jd_kertas_kalah', x: v(146.4, 93.7), y: v(97.8, 88), scale: v(0.42, 0.5), depth: 11.9, hidden: true, still: true },
           { id: 'asap1', sprite: 'jd_baut', x: v(60, vx(12)), y: v(74, vy(130)), scale: 0.1, alpha: 0, depth: 7, still: true, smoke: { big: true, every: 170, on: false } }, { id: 'asap2', sprite: 'jd_baut', x: v(110, vx(168)), y: v(74, vy(130)), scale: 0.1, alpha: 0, depth: 7, still: true, smoke: { big: true, every: 210, on: false } },
         ],
       }), bgImage: v('jd_belah_h_1_tutup', '-'), noExt: v(true, false) },
       // peta Gang Kenanga, bulan 1
       peta([
         lanjut(
-          di('ayo', -90, cam([80, 61, 2], [87, 63, 1.2], 760, 'Cubic.easeOut')), di('ayo', 0, { ucap: 'andi', text: 'Ayo kita lihat!', lebar: v(15, 9), kepala: KEP }, { sfx: 'pop' }), goyang('andi', 'ayo', 20, 5, 6, 150), di('ayo', -80, { move: 'w1', to: v(108, 97), dur: 1900 }, { move: 'w2', to: v(97, 98), toY: 88, dur: 1900 }), di('ayo', 800, { gerak: 'andi', sy: 0.95, dur: 110 }), di('ayo', 920, { gerak: 'andi', dur: 160 })),
+          di('ayo', -90, cam([80, 61, 2], [87, 63, 1.2], 760, 'Cubic.easeOut')), di('ayo', 0, { ucap: 'andi', text: 'Ayo kita lihat!', lebar: v(15, 9), kepala: KEP }, { sfx: 'pop' }), ...[1, 0, 1, 0, 1, 0].map((f, i) => di('ayo', 40 + i * 180, jadi('andi', `jd_andi_ajak_${f}`))), di('ayo', -80, { move: 'w1', to: v(108, 97), dur: 1900 }, { move: 'w2', to: v(97, 98), toY: 88, dur: 1900 }), di('ayo', 800, { gerak: 'andi', sy: 0.95, dur: 110 }), di('ayo', 920, { gerak: 'andi', dur: 160 })),
         napas(620),
       ], {
-        awal: [jadi('andi', 'jd_andi_ajak')], clock: 'BULAN 1', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[86, 58, 1.45], [90, 60, 1.06]]),
+        awal: [jadi('andi', 'jd_andi_ajak_0')], clock: 'BULAN 1', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[86, 58, 1.45], [90, 60, 1.06]]),
         actors: [{ id: 'andi', sprite: 'andi', x: v(72, 76), y: 74, depth: 13, scale: 1.25 }, { id: 'w1', sprite: 'warga', x: v(126, 110), y: 62, scale: 0.62, depth: 10 }, { id: 'w2', sprite: 'girl', x: v(96, 99), y: 97, scale: 0.62, depth: 14 }],
         props: [{ sprite: 'jd_bayang', x: v(72, 76), y: 75.4, scale: 0.62, depth: 12.5, still: true }],
       }),
