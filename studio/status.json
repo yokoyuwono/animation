@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:36:45+00:00",
+ "updated": "2026-12-24T11:49:14+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -47,8 +47,8 @@
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
    "stage": "suara",
-   "note": "Naskah disetujui pemilik; suara 131 baris sedang dibuat",
-   "since": "2026-12-24T11:36:45+00:00"
+   "note": "Suara 131 baris jadi (10:19), menunggu didengar pemilik; 13 baris tokoh sementara",
+   "since": "2026-12-24T11:49:14+00:00"
   },
   {
    "id": "paylater-2",
@@ -249,11 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T05:34:19+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Memperbaiki temuan cek render Tanpa Koruptor"
-  },
-  {
    "t": "2026-12-24T05:34:23+00:00",
    "agent": "checker-reviewer",
    "msg": "Mulai: Cek ulang Gerbang C tanpa-nyamuk"
@@ -447,6 +442,11 @@
    "t": "2026-12-24T11:36:45+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: suara — Naskah disetujui pemilik; suara 131 baris sedang dibuat"
+  },
+  {
+   "t": "2026-12-24T11:49:14+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: suara — Suara 131 baris jadi (10:19), menunggu didengar pemilik; 13 baris tokoh sementara"
   }
  ]
 }

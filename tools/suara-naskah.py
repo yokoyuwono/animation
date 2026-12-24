@@ -12,7 +12,7 @@ Penanda emosi cukup satu-dua kata dalam [ ]; kalimat arahan panjang ikut terbaca
 import base64, difflib, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 API = 'https://generativelanguage.googleapis.com/v1beta/models/'
-TTS, STT = 'gemini-3.8-flash-tts', 'gemini-3.5-flash-lite'
+TTS, STT = os.environ.get('MODEL_TTS', 'gemini-3.8-flash-tts'), 'gemini-3.5-flash-lite'  # batas 100 permintaan/hari per model TTS
 
 def post(model, body):
     for _ in range(8):

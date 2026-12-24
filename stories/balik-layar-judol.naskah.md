@@ -345,7 +345,7 @@ TEKS: 2 TELUR, 3 ORANG
 ADEGAN: «telur» `jd_latar_dapur_2`, `jd_meja_2`, `jd_telur_2` | «bertiga» tiga piring, satu kosong
 
 **j6-3 · WULAN**
-UCAP: [worried] Bengkel sepi lagi, Mas Hendra?
+UCAP: [gently] Bengkel sepi lagi, Mas Hendra?
 TEKS: Bengkel sepi lagi, Mas Hendra?
 ADEGAN: «sepi» `jd_wulan_duduk_meja_sendu` menggeser piring telur
 
