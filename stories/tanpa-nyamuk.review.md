@@ -85,3 +85,33 @@ Mesin tetap aman untuk video lama:
 - Emote `dx/dy` default 0, jadi hitungannya sama persis. Grep: tidak ada emote ber-dx/dy di cerita lama.
 - A/B paylater 30 dtk, mesin lama 773fccb (port 8124) vs mesin baru (port 8123): selisih piksel ≤ 0,03 di semua frame kecuali saat muat/gerak kamera (beda waktu). Waktu adegan sama, 0 error.
 Dicek: record.js bab-1 h & v → ffmpeg fps=1 (lembar kontak) & fps=10 (luminans, momen poof, masuknya Andi, jaring); cuplikan 6 dtk bab-2--long h & v (tiap 0,3 dtk); A/B paylater; grep `'hard'`/emote dx dy di stories/*.js; pace.js (bab-1 jeda dg cue 1,2 dtk); clouds.js (tanpa awan di bab-1). Server & perekam dimatikan lewat PID sendiri.
+
+## Gerbang C (long 16:9 & 9:16) — 2026-12-24 — PERBAIKI
+**Nilai: long 16:9 = 7,8 · long 9:16 = 6,8.** Hook, naskah, dan suara kuat; gaya HD setara video terbaru. Ada beberapa adegan Bab 5–11 yang salah bingkai atau tertutup.
+**Penting untuk short:** cacat 1–5 ada di Bab 6, 8, 9, 10, jadi hampir pasti ikut di short yang sedang dirender. Perbaiki dulu, baru render short.
+
+### WAJIB — murah (posisi/teks/urutan di `stories/tanpa-nyamuk.js`, tanpa suara baru)
+1. [WAJIB] Bab 10 n10-5 (js:874), dtk ±418–421, kedua format — stempel "BUKAN REKAYASA GENETIK" terpotong. 16:9 terbaca "…KAN REKAYASA GENETI", 9:16 terbaca "REKAYASA GE…", yaitu **kebalikan faktanya**. → stempel pendek "ALAMI" atau dua baris/ukuran kecil.
+2. [WAJIB] Bab 9 n9-1 (js:824), dtk ±366–369, kedua format — label ANDI dan BIDAN YULI melayang di ruang kosong, kedua tokoh tidak tampak selama percakapan. → turunkan kamera/zoom sampai keduanya masuk bingkai.
+3. [WAJIB] Bab 8 n8-7 s.d. n8-8 (js:790–792), dtk ±343–348, kedua format — struk lama masih menutupi kartu "BEBAN DENGUE NASIONAL". Di 16:9 kartu tertutup sebagian besar, di 9:16 seluruhnya; teks kunci "RATUSAN JUTA DOLAR" juga gelap. → tutup struk sebelum kartu muncul.
+4. [WAJIB] Bab 8 struk, dtk ±336–348 — judul "BELANJA ANTI-NYAMUK · SETAHUN" keluar dari kertas, di 9:16 terpotong "· SE". → "ANTI-NYAMUK SETAHUN".
+5. [WAJIB] Bab 6, dtk ±239–262, kedua format — kantong pakan dan toples menutupi kepala Pak Tarno selama ±20 dtk. → geser properti ke samping / `hide` setelah n6-8.
+
+### WAJIB — penataan 9:16
+6. [WAJIB] Bab 5, 9:16 dtk ±171–195 — selama ±25 dtk layar hampir hanya laut dan potongan pulau; titik kasus tidak tampak sampai Papua muncul (±183), bola dunia terpotong separuh, Bidan Yuli tidak tampak. → kamera V ke wilayah berisi atau perkecil peta, bola dunia di tengah.
+7. [WAJIB] Bab 2 & 10, 9:16 dtk ±41–48, ±51, ±442–444 — label "BU NINGSIH · JUMANTIK" dan "PAK TARNO · CUPANG" lebih lebar dari layar, terpotong saat perkenalan tokoh. → di 9:16 cukup namanya (perannya sudah ada di kata kunci).
+
+### SARAN
+8. [SARAN] Bab 8, ±328–352 — wajah Bu Ningsih tertutup taplak meja, hanya puncak kerudung terlihat. → naikkan tokoh atau turunkan meja.
+9. [SARAN] Bab 3 n3-1, 9:16 ±78–80 — "Dua kamar berdampingan" hanya menampilkan sisi TANPA. → sapuan A → B.
+10. [SARAN] 9:16 — 40–50% bawah layar sering hanya lantai/tanah (Bab 3, 4, 6, 7, 9); Bab 4 n4-14 tanpa tokoh dan label rantai tidak tampak.
+11. [SARAN] Bab 9 — barisan ikon terpotong tepi; di 9:16 dari 100 ikon hanya ±40 terlihat, jadi perbandingan ±2,5% kurang terbaca.
+12. [SARAN] Bab 9 n9-8 — hanya satu nyamuk di kaca pembesar saat Aedes dan Anopheles disebut.
+13. [SARAN] Bab 11 — peta tenang ±35 dtk dengan sedikit kejadian; papan skor akhir hanya ±1 dtk → tahan ≥2 dtk.
+14. [SARAN] Label kecil di tepi atas tertutup lencana jam/sisi (Bab 4, 5, 7, 9); isinya sudah ada di kata kunci, jadi boleh dihapus.
+15. [SARAN] Volume ±-18,5 LUFS → ±-14 (puncak sudah -0,4 dBFS, pakai limiter).
+
+**Angka:** layar = naskah & riset (160 ribu+; 98.946; 265; 6 dari 10; 706.297; ±30%; 95%; ±610.000; <2%; ±3.500; 88 = ±2,5%; −77%/−86%; 5 kota ±7 jt; struk 360+240+150+80+60 = Rp890.000 benar; skor 4:2). F01 (98.946/265) tetap ⚠ sampai ada rilis resmi Kemenkes.
+**Ukuran:** master 229 MB dan 173 MB, di atas batas GitHub, tetapi memang di-`.gitignore`; pratinjau 45 & 41 MB aman. Unggah master lewat R2 setelah lulus.
+Dicek: ffprobe; vo-lines --changed = 0; 156 kalimat long dicocokkan ke audio kedua format, semua ada dan urut (yang tidak ada hanya kalimat khusus short); hening, layar hitam/beku (beku 2,8 dtk hanya di kartu kutipan), kata terakhir; lembar kontak 16:9 tiap 1,25 dtk dan 9:16 tiap 1,6 dtk; 67 frame besar.
+Belum dicek: 8 short (Bab 3–10, belum ada); menonton utuh dengan suara; lafal; berkas pratinjau 720p.

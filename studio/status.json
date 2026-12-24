@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-24T04:39:43+00:00",
+ "updated": "2026-12-24T04:44:11+00:00",
  "agents": [
   {
    "id": "riset-naskah",
    "name": "Rina",
    "role": "Riset & Naskah",
-   "state": "done",
-   "task": "Naskah Paylater-2 draf 3: satu cerita utuh, ±9,6 mnt",
-   "video": "paylater-2",
-   "progress": 1,
-   "since": "2026-12-23T22:43:21+00:00"
+   "state": "working",
+   "task": "Riset & skema Balik Layar Judi Online",
+   "video": "balik-layar-judol",
+   "progress": 0.1,
+   "since": "2026-12-24T04:39:55+00:00"
   },
   {
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "working",
-   "task": "Gerbang C tanpa-nasi",
-   "video": "tanpa-nasi",
-   "progress": 0.05,
-   "since": "2026-12-24T04:31:35+00:00"
+   "state": "done",
+   "task": "Gerbang C: nasi, koruptor, nyamuk = PERBAIKI",
+   "video": "tanpa-nyamuk",
+   "progress": 1,
+   "since": "2026-12-24T04:44:11+00:00"
   },
   {
    "id": "visual-animasi",
@@ -46,9 +46,9 @@
   {
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
-   "stage": "ide",
-   "note": "Rina sedang riset fakta dan menyusun skema bab",
-   "since": "2026-12-24T04:39:43+00:00"
+   "stage": "naskah",
+   "note": "Riset fakta & skema bab sedang dikerjakan",
+   "since": "2026-12-24T04:39:55+00:00"
   },
   {
    "id": "paylater-2",
@@ -248,21 +248,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-23T18:45:59+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang A paylater-2 draf 2 LULUS, hook 9/10"
-  },
-  {
-   "t": "2026-12-23T18:47:00+00:00",
-   "agent": "sutradara",
-   "msg": "Paylater vs Menabung (versi baru): animasi — Naskah draf 2 LULUS (hook 9/10). Bab 1 dianimasikan, suara menunggu izin"
-  },
-  {
-   "t": "2026-12-23T18:50:56+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Animasi Bab 1 Paylater vs Menabung"
-  },
-  {
    "t": "2026-12-23T19:03:33+00:00",
    "agent": "visual-animasi",
    "msg": "Menunggu: Bab 1 Paylater 2 draf 9:16 siap ditinjau"
@@ -446,6 +431,21 @@
    "t": "2026-12-24T04:39:43+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: ide — Rina sedang riset fakta dan menyusun skema bab"
+  },
+  {
+   "t": "2026-12-24T04:39:55+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Riset fakta & skema bab sedang dikerjakan"
+  },
+  {
+   "t": "2026-12-24T04:39:55+00:00",
+   "agent": "riset-naskah",
+   "msg": "Mulai: Riset & skema Balik Layar Judi Online"
+  },
+  {
+   "t": "2026-12-24T04:44:11+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Gerbang C: nasi, koruptor, nyamuk = PERBAIKI"
   }
  ]
 }
