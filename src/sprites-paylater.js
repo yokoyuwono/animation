@@ -693,7 +693,7 @@ function plRumahIbu(P, malam) {                                 // teras rumah I
   P.rect(196, 112, 52, 5, '#d8b46a'); for (let x = 196; x < 248; x += 6) P.rect(x, 112, 1, 5, '#a88040'); P.rect(196, 117, 52, 2, '#a88040'); for (const x of [199, 241]) P.rect(x, 119, 4, 22, '#c09a50'); P.rect(203, 130, 38, 2, '#a88040'); P.rect(202, 109, 40, 3, '#c8506a'); for (let x = 204; x < 240; x += 6) P.rect(x, 109, 3, 3, '#ffd23f'); P.rect(224, 100, 9, 9, '#5f8fc8'); P.rect(226, 98, 5, 2, '#3f6fa8'); P.rect(233, 102, 3, 2, '#5f8fc8'); P.rect(214, 104, 5, 5, '#ffffff');
   // pot kaleng, keset, sandal
   for (const [x, c] of [[78, '#ff7a8c'], [98, '#4fc9b8'], [118, '#ffd23f'], [270, '#5f8fc8'], [294, '#ff8a3c']]) { plTanaman(P, x, 133, 11); P.rect(x - 7, 125, 14, 12, c); P.rect(x - 7, 125, 14, 2, hdLite(c, 0.4)); P.rect(x + 5, 127, 2, 10, hdDark(c, 0.2)); }
-  P.rect(142, 134, 38, 7, '#8a5a8a'); P.rect(144, 136, 34, 3, '#b07ab0'); P.rect(186, 146, 9, 3, '#ff6b57'); P.rect(184, 151, 9, 3, '#ff6b57');
+  P.rect(142, 134, 38, 7, '#8a5a8a'); P.rect(144, 136, 34, 3, '#b07ab0'); P.rect(127, 141, 9, 3, '#ff6b57'); P.rect(125, 146, 9, 3, '#ff6b57');
   if (malam) { plGelap(P, [[110, 62, 80], [160, 92, 74], [150, 140, 100]], []); for (let y = 30; y < 74; y++) for (let x = 0; x < 58; x++) if (x < 50 && y < 66 && (x * 7 + y * 13) % 211 === 0) P.px(x, y, '#ffffff'); P.rect(107, 42, 7, 4, '#fffbe0'); P.rect(88, 57, 26, 34, '#ffe08a'); for (let i = 1; i < 5; i++) P.rect(81 + i * 6.7, 57, 1, 34, '#8a6a4a'); P.rect(88, 73, 26, 1, '#8a6a4a'); }
 }
 function plTanahKosong(P) {                                     // tanah kosong di ujung gang: langit, pohon, dinding tetangga, tanah berumput

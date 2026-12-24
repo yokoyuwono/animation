@@ -406,6 +406,20 @@ class Movie extends Phaser.Scene {
     if ('lempar' in st) return this.lempar(st);
     if ('airMata' in st) return this.airMata(st);
     // { nyala: [[x, y, w, h], ...], dur } -> jendela menyala kuning di atas tint malam (satuan dunia)
+    // { senter: [x, y, w, h], gelap: 0.82, dur } -> ruangan gelap kecuali lingkaran senter; panggilan berikutnya menggesernya; { senter: false } = terang lagi
+    if ('senter' in st) {
+      const q = this.senterObj && this.senterObj.active ? this.senterObj : null;
+      if (!st.senter) { if (q) q.destroy(); this.senterObj = null; return this.wait(0); }
+      const [x, y, w, h] = st.senter;
+      if (q) { this.tweens.add({ targets: q, x: x * S, y: y * S, duration: st.dur ?? 600, ease: st.ease || 'Sine.easeInOut' }); return this.wait(0); }
+      const N = 700, k = `senter-${w}-${h}`;   // 1 sel = 0,6 satuan dunia
+      if (!this.textures.exists(k)) {
+        const t = this.textures.createCanvas(k, N, N), c = t.getContext(), D = c.createImageData(N, N), g = st.gelap ?? 0.82;
+        for (let i = 0; i < N * N; i++) { const d = Math.hypot(((i % N) - N / 2) * 0.6 / (w / 2), (((i / N) | 0) - N / 2) * 0.6 / (h / 2)), a = d < 0.8 ? 0 : d < 0.92 ? g * 0.3 : d < 1.05 ? g * 0.62 : g; D.data.set(d < 0.8 ? [255, 233, 168, 26] : [5, 6, 15, a * 255], i * 4); }
+        c.putImageData(D, 0, 0); t.refresh();
+      }
+      this.senterObj = this.wobj(this.add.image(x * S, y * S, k).setScale(0.6 * S).setDepth(41)); return this.wait(0);
+    }
     if ('nyala' in st) {
       const wr = st.warna ? Phaser.Display.Color.HexStringToColor(st.warna).color : 0, b = st.nyala.flatMap(([x, y, w, h]) => [...[[7, 0.1], [4.6, 0.14], [2.8, 0.2]].map(([k, al]) => [this.add.ellipse(x * S, y * S, w * k * S, h * k * S, wr || 0xffcd75), al]), [this.add.rectangle(x * S, y * S, w * S, h * S, wr || 0xffe08a), 1]]);
       b.forEach(([o, al]) => { this.wobj(o.setDepth(41).setAlpha(0)); if (al < 1) o.setBlendMode(Phaser.BlendModes.ADD); this.tweens.add({ targets: o, alpha: al, duration: st.dur ?? 600 }); });
@@ -678,6 +692,7 @@ class Movie extends Phaser.Scene {
       this.wobj(this.add.image(0, H * S, 'bgext').setOrigin(0).setScale(S / k).setDepth(fromFg ? 2 : 0));
       [sc.bgImage, this.split && sc.bgImageB].forEach((b, i) => {   // latar gambar yang punya sambungan lantai sendiri (<kunci>_ext)
         if (b && this.textures.exists(`${b}_ext`)) this.wobj(this.add.image((i ? W : 0) * S, H * S, `${b}_ext`).setOrigin(0).setDisplaySize((this.split ? W : SW) * S, this.extY * S).setDepth(0.5));
+        if (b && STORY.paylater2 && this.textures.exists(`${b}_ext`)) this.wobj(this.add.image((i ? W : 0) * S, (H + this.extY) * S, `${b}_ext`).setOrigin(0).setFlipY(true).setDisplaySize((this.split ? W : SW) * S, this.extY * S).setDepth(0.5));   // cadangan di bawahnya: layar berguncang tidak memperlihatkan tepi
       });
     }
 
