@@ -78,3 +78,53 @@ SARAN 9–16 semuanya masuk. Durasi dihitung ulang: 580 dtk = 9,7 menit.
 **Syarat untuk naskah (bukan temuan):** selama delapan tautan di riset belum dibaca orang, naskah memakai versi aman, dan angka F1 serta B3 dilepas.
 Dicek: plan.md draf 2 utuh, perubahan riset.md, tabel kas, durasi, sambungan antarbab, bagian Short dan kartu bantuan.
 Belum dicek: isi asli sumber, nomor bantuan, naskah (belum ada).
+
+## Cek aset (commit dc5f965) — 2026-12-24 — PERBAIKI
+**Nilai: 8,5/10.** Gaya dan tokohnya sudah kuat. Yang menahan: tujuh hal di bawah, sebagian besar kecil.
+
+| Lembar | Hasil | Nilai |
+|---|---|---|
+| `_tokoh.png` | PERBAIKI (pose Andi kurang) | 8,8 |
+| `_tempat.png` | PERBAIKI (loket, kalender, wajah di kaca) | 8,2 |
+| `_benda.png` | PERBAIKI (jempol, "RP0") | 8,5 |
+| `_adegan-dapur_9x16.png` | PERBAIKI (komposisi) | 7,8 |
+| `_adegan-pabrik_16x9.png` | LULUS | 8,9 |
+
+### WAJIB
+1. [WAJIB] Loket pinjaman (`jd_latar_loket`, bagian kanan `jd_belah_h_*`, rompi Mas Cicil) — warnanya kembar dengan Puskesmas: dinding mint, papan teal, bunga merah muda, bahkan pot tanamannya sama. Seragam petugas dan kartu bantuan juga teal. Jebakan (Bab 7) dan pertolongan (Bab 11) jadi terlihat seperti tempat yang sama. → Hijau-teal hanya untuk pertolongan. Loket dan rompi Cicil pakai warna manis lain (persik/merah muda/emas), pot tanaman diganti. Kesan ramahnya tetap.
+2. [WAJIB] Jempol raksasa (`jd_jempol_0–2`) — satu jari tegak dari depan dengan garis getar di kiri-kanan, tanpa kepalan. Siluetnya bisa dibaca jari tengah atau hal tak pantas, padahal ini benda utama Bab 9 dan pemilik sudah melarang jari menunjuk ke atas. → Miringkan 35–45° dari sudut bawah, perlihatkan pangkal jempol dan kepalan/tepi HP, garis getar satu sisi saja.
+3. [WAJIB] Wajah Hendra di kaca 9:16 (`jd_belah_v_pabrik`, `jdBelahVPabrik`) — mata melotot `jd_tegang` tertanam di gambar, jadi satu-satunya wajah raksasa di video adalah wajah yang paling kartun. Bab 9 butuh ia membaca lalu menangis. → Kosongkan kacanya, wajah jadi lapisan terpisah: tegang (hanya hook), letih, sendu, menangis; pakai versi `hendra_lelah` untuk Bab 8–9. Sediakan juga untuk 16:9.
+4. [WAJIB] Momen inti belum punya aset — Andi hanya punya sprite berdiri/jalan, padahal ada di semua bab. → Tambah: Andi meluncur di pipa (Bab 2), menempel di kaca/berteriak (Bab 1, 9), mencabut kabel (Bab 8, klimaks), masing-masing dengan mimik yang cocok (mimik `slAndi` bisa dipakai ulang, tetapi sekarang hanya dimuat untuk cerita `sekolah`). Tambah juga **pita** untuk Bab 3: `jd_bos_gunting` belum punya yang digunting.
+5. [WAJIB] Kalender dapur — "BULAN 1 / 4 / 7" tertanam di latar. Hook terjadi di BULAN 3 dan Bab 12 "setahun kemudian", jadi kalender akan bertabrakan dengan jam di layar. → Kalender polos (tanpa nomor); bulan cukup dari jam.
+6. [WAJIB] Contoh dapur 9:16, hanya komposisinya — wajah ada di 66–78% tinggi layar, 60% bagian atas kosong, tangan dan piring jatuh di daerah caption aplikasi, dan amplop kosong tepat di deretan ikon kanan. Potongan telur terakhir ada di depan **Hendra**, sedangkan piring Nisa kosong; pesannya terbalik. → Kamera turun/mendekat sampai wajah di ±45–60%, amplop digeser ke tengah, Nisa duduk di tengah sehingga telur itu miliknya.
+
+7. [WAJIB] Layar saldo (`jd_hp_saldo0`) — "RP0" terbaca "RPO" karena angka nol dan huruf O sama bentuknya; di layar yang justru harus menunjukkan uang habis. → "Rp 0" dengan spasi dan nol bergaris/bertitik, atau "0" besar sendiri di bawah kata SALDO.
+
+### SARAN
+8. [SARAN] Mimik kecil — di ukuran HP, senang/tegang/menangis langsung terbaca, tetapi `sendu`, `letih`, dan `curiga` mirip: matanya jadi balok hitam. → Tipiskan kelopak 1 piksel, bedakan lewat alis dan bahu; di adegan penting pakai wajah besar (wajah besarnya sudah bagus). Mimik `marah` Wulan versi kecil terbaca takut, tambah alis menukik seperti di wajah besarnya.
+9. [SARAN] Mata melotot `tegang` — hanya untuk hook dan Mas Hampir/Bos Zonk, jangan untuk Hendra di Bab 8–10.
+10. [SARAN] Bos Zonk menyeduh kopi — cerat ketel tepat di mulut, terbaca minum dari ketel. → Turunkan ketel ke setinggi dada; ini lelucon kunci Bab 9.
+11. [SARAN] Mas Hampir — tangannya sudah menyentuh cangkir, jadi "berhenti satu senti lagi" tidak terlihat. → Beri celah jelas dan garis berhenti.
+12. [SARAN] Kartu bantuan — "8" lebih kecil dari "119" dan sebaris dengan GRATIS, bisa terbaca "8 GRATIS". → "119 ekstensi 8" satu baris satu ukuran, GRATIS jadi lencana sendiri.
+13. [SARAN] Pose `duduk_kursi` selalu dipasang dengan `jd_kursi`; tanpa kursi terlihat berdiri satu kaki. Kumis Hendra dari samping (`montir_samping`, `montir_duduk_kursi`, `lelah_samping`) menyembul jadi bintik di luar pipi. Bos Zonk kehilangan jubah struknya di `bos_duduk_meja*`.
+14. [SARAN] Tulisan — "MI" merah-oranye mirip logo merek HP → "MIE"; deret angka di pipa mirip nomor rekening → samarkan jadi titik.
+15. [SARAN] Bab 6 dan 12 — belum ada tabungan sekolah Nisa dan Nisa bertas untuk berangkat wisata. Bab 5: Andi menyapu konfeti (sapu).
+16. [SARAN] Untuk tahap animasi — `ceritaBaru()` di `src/engine.js:41` belum memuat `judol`, jadi letak teks 9:16 masih memakai aturan cerita lama.
+
+### Tulisan tambahan Vino
+| Tulisan | Putusan |
+|---|---|
+| "HALO, HENDRA! KURANG SEDIKIT LAGI?" | **Pakai.** Cocok dengan Bab 2 dan bermakna ganda (wisata Nisa kurang Rp200 ribu), tidak menjanjikan menang. Selalu di dalam bingkai HP berlabel "ilustrasi"; jangan untuk cover karena ada tombol "COBA DULU". |
+| "KAMI INGAT IBU KAKAK" | **Pakai.** Satire tajam tanpa kekerasan, sesuai skema. Munculkan **setelah** Mas Cicil mengucapkannya; kalau sudah terpampang sejak awal, leluconnya bocor. |
+| "CEPAT DAN MUDAH" | **Pakai dengan syarat.** Sendirian dan sebesar itu terlihat seperti iklan pinjaman sungguhan. Beri label "ilustrasi · pinjaman ilegal" di bab ini, dan jangan jadi gambar diam atau cover tanpa kalimat keduanya. |
+
+### Yang sudah baik
+- Kepala, leher, dan badan menyatu di semua pose; tidak ada latar terlihat di antara dagu dan dada, tidak ada anggota badan lepas.
+- Delapan tokoh langsung berbeda (jubah struk, lampu pemancing Mbak Umpan, topi Mas Hampir, kepang Wulan, cepol Nisa) dan senada dengan Andi. Nama Hendra, Wulan, Nisa belum dipakai cerita lain.
+- Hendra tidak konyol di pose mengaku, menutup muka, titip HP, dan memegang kunci. Yang lucu orang pabriknya.
+- Dapur tiga tahap (rak, panci, jahitan Wulan ikut habis) bercerita tanpa kata. Lampu tidak pernah padam. Layar mati punya pasangan jendela menyala.
+- Angka papan kas dan buku iklan cocok dengan skema. Kata manis luntur jadi kata jujur jelas terbaca.
+- Tidak ada slot, buah, angka tujuh, kartu, dadu, roda, koin menghujan, atau logo asli.
+
+Dicek: kelima gambar; semua 237 bingkai tokoh (126 pose utama diperbesar 4–5× beserta siluetnya, sisanya 3×); 42 wajah besar; semua latar dan benda dari `src/sprites-judol.js`; dua adegan diperkecil ke lebar HP 390 px; daftar aset dan kebutuhan Bab 1–12 di plan.md.
+Belum dicek: aset saat bergerak; peta Gang Kenanga di dalam mesin peta; kemiripan merek lewat pencarian gambar.

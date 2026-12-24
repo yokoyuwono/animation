@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T05:58:12+00:00",
+ "updated": "2026-12-24T06:05:18+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Tanpa Nyamuk 8,8: tinggal 1 kartu di Bab 8, antre di Vino",
+   "state": "working",
+   "task": "Aset judi online 8,5 (7 WAJIB); lanjut cek potongan Tanpa Nyamuk",
    "video": "tanpa-nyamuk",
-   "progress": null,
-   "since": "2026-12-24T05:48:56+00:00"
+   "progress": 0.2,
+   "since": "2026-12-24T06:05:18+00:00"
   },
   {
    "id": "visual-animasi",
@@ -251,21 +251,6 @@
   {
    "t": "2026-12-24T04:31:24+00:00",
    "agent": "sutradara",
-   "msg": "Andaikan Berhenti Makan Nasi Setahun: gerbang-c — Long dua format + 8 short sudah jadi; sedang dicek Cakra, lalu thumbnail & caption"
-  },
-  {
-   "t": "2026-12-24T04:31:24+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Indonesia Tanpa Koruptor: gerbang-c — Long dua format + 8 short sudah jadi; antre dicek Cakra, lalu thumbnail & caption"
-  },
-  {
-   "t": "2026-12-24T04:31:24+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: render — Long dua format sudah jadi; short bersuara dikerjakan Vino"
-  },
-  {
-   "t": "2026-12-24T04:31:24+00:00",
-   "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: animasi — Lulus cek; Vino membereskan sisa kecil sebelum kamu tonton"
   },
   {
@@ -447,6 +432,21 @@
    "t": "2026-12-24T05:58:12+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Aset Di Balik Layar Judi Online jadi, menunggu cek Cakra"
+  },
+  {
+   "t": "2026-12-24T05:58:46+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek aset Balik Layar Judi Online"
+  },
+  {
+   "t": "2026-12-24T06:05:01+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Aset Balik Layar Judi Online: 8,5, PERBAIKI, 6 WAJIB"
+  },
+  {
+   "t": "2026-12-24T06:05:18+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Aset judi online 8,5 (7 WAJIB); lanjut cek potongan Tanpa Nyamuk"
   }
  ]
 }
