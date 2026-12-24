@@ -717,7 +717,7 @@ const STORY = {
               pada(1200, { kw: '*7 MENIT*' }, { sfx: 'success', vol: 0.3 }),
               pada(2500, cam(114, [74, 74], 2.2, 1.7, 1300)),
               pada(3700, { kw: '' })))] },
-        ], { clock: 'HARI 3', skorMini: [1, 3], note: 'lama rapat = ilustrasi', endPause: 0, camera: { x: 96, y: VERT ? 66 : 68, zoom: VERT ? 0.72 : 1.4 } }),
+        ], { clock: 'HARI 3', skorMini: [1, 3], note: 'lama rapat = ilustrasi', noteY: 0.955, endPause: 0, camera: { x: 96, y: VERT ? 66 : 68, zoom: VERT ? 0.72 : 1.4 } }),
         peta([
           lanjut(
             pada(4130, { move: 'guru', to: 34, dur: 4200 }, { move: 'dimas', to: 164, dur: 4200 }, { move: 'andi', to: 132, toY: 20, dur: 4200 }, { move: 'wati', to: 40, toY: 93, dur: 3000 }),
@@ -1041,7 +1041,7 @@ const STORY = {
             pada(3680, { pikir: 'salsa', gaya: 'getar', ukuran: 2 }, U('salsa', 'Jangan dibaca!', { ukuran: 18 }), jadi('salsa', 'bp_salsa_panik'), { jump: 'salsa', height: 3 }),
             pada(4750, { pikir: 'salsa', hapus: true }, U('salsa', 'Biar aku yang ngomong.', { lebar: 13, ukuran: 18 }), jadi('salsa', 'bp_salsa')),
             pada(5760, U('salsa', 'Aku juga senang.', { lebar: 13, ukuran: 18 }), ...['dimas', 'salsa'].map(k => jadi(k, `bp_${k}_senang`)), cam(96, [68, 72], 2.2, 1.35, 900), { sfx: 'success', vol: 0.4 }))] },
-          napas(500), { stamp: 'DIUCAPKAN', color: '#2a8a5f', at: VERT ? [0.5, 0.8] : [0.5, 0.24], angle: -4, life: 1500 }, napas(1000),
+          napas(500), { stamp: 'DIUCAPKAN', color: '#2a8a5f', at: VERT ? [0.5, 0.8] : [0.5, 0.24], angle: -4, life: 1500 }, napas(700),
         ], { sisi: 'B', foil: false, clock: VERT ? 'HARI 15' : 'HARI 15 · PAGI', skorMini: [4, 4], awal: [{ pikir: 'salsa', text: 'PENGHAPUSNYA KOK EMPAT?', lebar: 12, ukuran: 2, diam: true }, { show: 'helm', dur: 1 }, { move: 'helm', to: 132, dur: 1 }], camera: { x: 96, y: VERT ? 73 : 68, zoom: VERT ? 1.22 : 1.8 } }),
         { only: 'short', ...gang2([
           { together: [L('p11-o',
@@ -1064,7 +1064,7 @@ const STORY = {
             pada(2000, { crowd: 'goto', x: 95, y: 58, spread: 30, rush: 1.8 }),
             pada(4300, { move: 'gito', to: 108, dur: 1200 }),
             pada(5970, B('gito', 'GERAH SEKALI', { kejut: true, ukuran: VERT ? 2 : 3 }), { jump: 'gito', times: 2, height: 3 }))] },
-          napas(700),
+          napas(450),
         ], { sisi: 'B', clock: 'HARI 16', skorMini: [4, 4], walkers: 12, tambah: helmRumah(), awal: [{ music: true }], camera: { x: 100, y: 56, zoom: VERT ? 1.06 : 1.2 }, actors: [tokohPeta('gito', 128, 60, { scale: 0.75, face: 'left' })] }),
         warung([
           potong(3560, L('p12-1',
@@ -1072,14 +1072,14 @@ const STORY = {
             pada(700, B('dimas', 'ENAK BENERAN', { lebar: 8, ukuran: VERT ? 2 : 3 }), jadi('wati', 'bp_wati_senang')),
             pada(2090, { pikir: 'dimas', hapus: true }, { pop: 'buku' }, { pop: 'koin' }, { sfx: 'coin', vol: 0.8 }),
             pada(2800, { sfx: 'coin', vol: 0.8 }, { jump: 'wati', height: 3 }))),
-        ], { transition: 'zoom', clock: 'HARI 16', skorMini: [4, 4], koin: true, endPause: 0, awal: [jadi('dimas', 'bp_dimas_senang')], camera: { x: VERT ? 90 : 92, y: VERT ? 73 : 70, zoom: VERT ? 0.98 : 1.6 } }),
+        ], { transition: 'swipe', clock: 'HARI 16', skorMini: [4, 4], koin: true, endPause: 0, awal: [jadi('dimas', 'bp_dimas_senang')], camera: { x: VERT ? 90 : 92, y: VERT ? 73 : 70, zoom: VERT ? 0.98 : 1.6 } }),
         balai([
           lanjut(
             pada(3700, cam(96, [68, 66], 1.6, 0.75, 1500)),
             pada(5050, cam(96, [62, 62], 2, 1.4, 1300), jadi('gito', 'bp_gito_tenang')),
             pada(6670, U('gito', 'Sebentar ya, saya lapar.', { lebar: 14, ukuran: 18 }), jadi('gito', 'bp_gito_senang')),
             pada(7150, cam(96, [68, 66], 1.6, 0.75, 500), ...duduk('senang', 'wati', 'guru', 'dimas', 'andi'), ...['wati', 'guru', 'dimas', 'andi'].map(k => ({ jump: k, times: 2, height: 2 })))),
-          napas(900),
+          napas(700),
         ], { clock: 'HARI 16', skorMini: [4, 4], endPause: 0, camera: { x: 96, y: VERT ? 66 : 68, zoom: VERT ? 0.7 : 1.45 } }),
         peta([
           { together: [L('p12-2',
@@ -1090,7 +1090,7 @@ const STORY = {
             pada(3580, { dongak: WARGA12.map(w => w[0]), lama: 1300, jeda: 90 }),
             pada(5940, { sisi: 'A' }))] },
           napas(500),
-        ], { transition: 'zoom', sisi: 'B', clock: 'HARI 17', skorMini: [4, 4], walkers: 4, awal: WARGA12.map(([k, , , ikon]) => ({ pikir: k, ikon, ukuran: 2, diam: true })), camera: { x: 96, y: VERT ? 56 : 52, zoom: VERT ? 1.08 : 1.65 },
+        ], { transition: 'swipe', sisi: 'B', clock: 'HARI 17', skorMini: [4, 4], walkers: 4, awal: WARGA12.map(([k, , , ikon]) => ({ pikir: k, ikon, ukuran: 2, diam: true })), camera: { x: 96, y: VERT ? 56 : 52, zoom: VERT ? 1.08 : 1.65 },
           actors: WARGA12.map(([k, x, y]) => tokohPeta(k, x, y, { scale: 0.8, face: x > 96 ? 'left' : 'right' })) }),
         gang2([
           potong(3560, L('p12-3',
@@ -1110,7 +1110,7 @@ const STORY = {
             pada(4000, { pikir: 'andi', hapus: true }, { kw: 'HARGANYA *Rp0*' }, { sfx: 'kaching', vol: 0.8 }, jadi('andi', 'bp_andi_senang'), { jump: 'andi', height: 3 }),
             pada(5400, { kw: '' }),
             pada(5790, { quote: 'Bukan dibaca. Diucapkan.', sub: 'MULUT', dur: 1700 }))] },
-          napas(1500),
+          napas(900),
         ], { sisi: 'A', clock: 'HARI 17', camera: { x: 96, y: VERT ? 74 : 66, zoom: VERT ? 1.3 : 1.6 }, actors: [{ id: 'andi', sprite: 'andi', x: 96 }] }),
         tempat('gang', [
           { together: [L('p12-5',
@@ -1118,7 +1118,7 @@ const STORY = {
             pada(1950, { kw: 'KATA *PERTAMAMU?*' }),
             pada(3850, { kw: 'TULIS DI *KOMENTAR*' }, { sfx: 'notif', vol: 0.6 }),
             pada(5130, { kw: '' }, { pikir: 'andi', hapus: true }, U('andi', 'Janji, tidak mengintip.', { lebar: 13, ukuran: 18 }), jadi('andi', 'bp_andi_senang')))] },
-          ...buang([], ['andi']), { together: [B('andi', 'MENGINTIP DIKIT', { gaya: 'bocor', lebar: 10 }), jadi('andi', 'bp_andi_tenang'), { sfx: 'tetes', vol: 0.8 }] }, napas(950),
+          ...buang([], ['andi']), { together: [B('andi', 'MENGINTIP DIKIT', { gaya: 'bocor', lebar: 10 }), jadi('andi', 'bp_andi_tenang'), { sfx: 'tetes', vol: 0.8 }] }, napas(550),
         ], { sisi: 'A', clock: 'HARI 17', camera: { x: 96, y: VERT ? 74 : 66, zoom: VERT ? 1.35 : 1.7 }, actors: [{ id: 'andi', sprite: 'andi', x: 96 }] }),
         tempat('gang', [
           { together: [L('p12-6',
@@ -1128,7 +1128,7 @@ const STORY = {
             pada(4400, { pikir: 'oyen', gaya: 'getar', ukuran: 3 }, cam(96, [80, 83], 3.4, 2.4, 2000)),
             pada(5950, jadi('oyen', 'bp_oyen_lapar')),
             pada(6550, B('oyen', 'IKAN GORENG', { kejut: true, ukuran: VERT ? 2.5 : 3.5, dy: VERT ? -80 : -100 }), { sfx: 'kaching', vol: 0.8 }, { shake: 160 }),
-            pada(7300, { music: true }, cam(96, [70, 72], 1.8, 0.64, 700), ...['gito', 'wati', 'andi', 'salsa'].map(k => jadi(k, `bp_${k}_senang`)), ...['gito', 'wati', 'andi', 'salsa'].map(k => ({ jump: k, times: 3, height: 3 })), { stiker: 'ngakak', at: VERT ? [0.5, 0.86] : [0.9, 0.36], life: 2300 }))] },
+            pada(7300, { music: true }, cam(96, [70, 72], 1.8, 0.64, 700), ...['gito', 'wati', 'andi', 'salsa'].map(k => jadi(k, `bp_${k}_senang`)), ...['gito', 'wati', 'andi', 'salsa'].map(k => ({ jump: k, times: 3, height: 3 }))), pada(7800, { stiker: 'ngakak', at: VERT ? [0.5, 0.86] : [0.9, 0.36], life: 1800 }))] },
           { jump: 'oyen', times: 2, height: 2 }, napas(1300),
         ], { sisi: 'A', clock: 'HARI 17', skorMini: [4, 4], endPause: 900, awal: [jadi('oyen', 'bp_oyen_duduk'), { pikir: 'oyen', gaya: 'kosong', ukuran: 3, diam: true }], camera: { x: 96, y: VERT ? 73 : 68, zoom: VERT ? 0.6 : 1.5 },
           actors: [{ id: 'andi', sprite: 'andi', x: VERT ? 69 : 62 }, { id: 'salsa', sprite: 'bp_salsa', x: VERT ? 81 : 75, y: 94, depth: 8 }, { id: 'gito', sprite: 'bp_gito', x: VERT ? 123 : 130, face: 'left' }, { id: 'wati', sprite: 'bp_wati', x: VERT ? 111 : 117, y: 94, face: 'left', depth: 8 }, { id: 'oyen', sprite: 'bp_oyen', x: 96, y: 103, scale: 1.4, depth: 13 }] }),
