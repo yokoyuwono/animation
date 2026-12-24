@@ -1,7 +1,7 @@
 // ============================================================
 //  SPRITE "BALIK LAYAR JUDI ONLINE" (id balik-layar-judol) — awalan kunci jd_
 //  Aktif hanya bila STORY.judol = true. Muat SESUDAH sprites-paylater.js (kerangka tokoh slRakit, alat plAlat, PL_DUDUK).
-//  Dua dunia warna: RUMAH kuning hangat, PABRIK HAMPIR MENANG ungu-neon (JD_PAL).
+//  Dua dunia warna: RUMAH kuning hangat, PABRIK JUDI ONLEN ungu-neon (JD_PAL).
 //  DILARANG di berkas ini: gulungan slot, buah, angka tujuh, kartu, dadu, roda, hujan koin, logo, nama situs.
 //    jd_<tokoh> (diam/jalan, dipakai di peta & adegan dekat) · jd_<tokoh>_samping · jd_<tokoh>_<ekspresi> · jd_<tokoh>_duduk_kursi[_<ekspresi>]
 //    jd_<tokoh>_duduk_meja[_<ekspresi>] (depan, di balik meja) · jd_<tokoh>_face_<ekspresi> (44x56)
@@ -321,7 +321,7 @@ function jdPuskesmas(P) {
   bpKayu(P, 128, 108, 68, 5, '#c89a62', 4); P.rect(132, 113, 60, 28, '#a87a48'); P.rect(136, 117, 24, 20, '#c89a62'); P.rect(164, 117, 24, 20, '#c89a62'); P.rect(134, 100, 16, 8, '#ffffff'); P.rect(136, 102, 10, 1, '#8a94a8'); P.rect(136, 104, 7, 1, '#8a94a8'); P.rect(178, 98, 8, 10, '#5a9ad0'); jdBunga(P, 182, 93, 3, '#ffffff'); P.rect(158, 99, 10, 9, '#2f9a8a'); P.rect(160, 101, 6, 3, '#bfe6dc');
   plTanaman(P, 32, 140, 26);
 }
-// ---------- PABRIK HAMPIR MENANG ----------
+// ---------- PABRIK JUDI ONLEN ----------
 function jdPabrik(P, o = {}) {                                  // kerangka ruang pabrik: panel ungu, lis neon, pipa di langit-langit
   const W = P.W; for (let y = 0; y < 130; y++) P.rect(0, y, W, 1, hdMix('#1c0f3c', '#3d2378', y / 130)); for (let x = 0; x < W; x += 40) { P.rect(x, 0, 1, 130, '#1a0e38'); P.rect(x + 1, 0, 1, 130, '#4f3090'); for (const y of [22, 60, 98]) { P.px(x + 4, y, '#7a55c8'); P.px(x + 36, y, '#7a55c8'); } } P.rect(0, 58, W, 1, '#1a0e38'); P.rect(0, 59, W, 1, '#4f3090');
   P.rect(0, 112, W, 18, '#24124a'); P.rect(0, 112, W, 2, JD_U.pink); P.rect(0, 114, W, 1, 'rgba(255,79,160,0.4)'); for (let x = 0; x < W; x += 16) for (let i = 0; i < 8; i++) P.rect(x + i, 122 + 0, 1, 6, i % 8 < 4 ? '#ffe14a' : '#24124a');
@@ -340,7 +340,7 @@ function jdJalur(P, n = -1, bintang) {                          // strip lampu 2
   P.rect(0, 0, 252, 40, '#120828'); P.rect(0, 0, 252, 2, '#a878f0'); P.rect(0, 38, 252, 2, '#6a35c8'); for (let i = 0; i < JD_KOTAK; i++) { const x = 6 + i * 30, akhir = i === 7, on = i === n, lewat = i < n; P.rect(x, 6, 28, 28, '#2e1a5c'); P.rect(x + 1, 7, 26, 26, on ? (akhir ? '#fff6c0' : '#ff7ac0') : lewat ? '#6a35a8' : '#3a2270'); if (on) { P.rect(x + 1, 7, 26, 2, '#ffffff'); P.rect(x + 4, 10, 20, 20, akhir ? JD_U.kuning : '#ffd0ea'); } if (akhir) jdBintang(P, x + 14, 20.5, 11, on ? '#ffffff' : JD_U.kuning); else { P.ell(x + 14, 20, on ? 7 : 5, on ? 7 : 5, on ? '#ffffff' : lewat ? '#a86ad8' : '#54348c'); } }
 }
 function jdHampirMenang(P) {
-  jdPabrik(P); P.rect(58, 22, 204, 30, '#120828'); P.rect(58, 22, 204, 2, JD_U.cyan); P.rect(58, 50, 204, 2, JD_U.cyan); jdNeon(P, 'HAMPIR MENANG', 160, 30, JD_U.pink, 3);
+  jdPabrik(P); P.rect(58, 22, 204, 30, '#120828'); P.rect(58, 22, 204, 2, JD_U.cyan); P.rect(58, 50, 204, 2, JD_U.cyan); jdNeon(P, 'JUDI ONLEN', 160, 27, JD_U.pink, 4);
   for (let i = 0; i < 17; i++) { const c = i % 2 ? '#ffe14a' : '#fff6c8'; P.rect(60 + i * 12.4, 19, 3, 3, c); P.rect(60 + i * 12.4, 53, 3, 3, c); }
   const Q = hdPainter(252, 40); jdJalur(Q, 6); plTempel(P, Q.g, 34, 62);
   // pencetak kertas hasil (kiri) & corong uang (kanan)
@@ -432,7 +432,7 @@ function jdBelahH(P, tahap = 1, malam) {                        // 640x360 untuk
   const X = 50, Y = 208, W = 470, H = 146, Q = jdGeser(P, X, Y, W, H); P.rect(X - 6, Y - 2, W + 12, H + 8, '#120828'); for (let y = 0; y < H; y++) Q.rect(0, y, W, 1, hdMix('#24124c', '#4a2c90', y / H)); for (let x = 0; x < W; x += 47) { Q.rect(x, 0, 1, H, '#1a0e38'); Q.rect(x + 1, 0, 1, H, '#5f3ca8'); }
   Q.rect(0, H - 22, W, 22, '#331d64'); Q.rect(0, H - 22, W, 2, JD_U.pink); for (let x = 0; x < W; x += 16) Q.rect(x, H - 12, 8, 3, '#ffe14a');
   jdPipa(P, 322, 172, 322, 236, 18); jdPipa(P, 60, 240, 512, 240, 12); jdPipa(P, 76, 240, 76, 300, 12); jdPipa(P, 500, 240, 500, 300, 12); P.ell(322, 240, 15, 11, '#6a45b8'); P.ell(322, 239, 13, 9, '#b79af0'); jdKaca(P, 34, 186, 502, 20); P.rect(313, 184, 19, 24, '#6a45b8'); P.rect(316, 184, 4, 24, '#efe4ff');
-  Q.rect(136, 42, 198, 24, '#120828'); Q.rect(136, 42, 198, 1, JD_U.cyan); Q.rect(136, 65, 198, 1, JD_U.cyan); jdNeon(P, 'PABRIK HAMPIR MENANG', X + 235, Y + 49, JD_U.pink, 2); const J = hdPainter(252, 40); jdJalur(J, 6); plTempel(P, J.g, X + 109, Y + 70); P.rect(X + 109, Y + 110, 252, 3, '#6a35c8');
+  Q.rect(147, 42, 176, 24, '#120828'); Q.rect(147, 42, 176, 1, JD_U.cyan); Q.rect(147, 65, 176, 1, JD_U.cyan); jdNeon(P, 'PABRIK JUDI ONLEN', X + 235, Y + 49, JD_U.pink, 2); const J = hdPainter(252, 40); jdJalur(J, 6); plTempel(P, J.g, X + 109, Y + 70); P.rect(X + 109, Y + 110, 252, 3, '#6a35c8');
   Q.rect(8, 92, 40, 32, '#5a35b0'); Q.rect(8, 92, 40, 2, '#a878f0'); Q.rect(13, 98, 30, 10, '#120828'); jdTeks(P, 'KALAH', X + 28, Y + 101, '#ff7a8a'); Q.rect(16, 112, 24, 9, '#ffffff'); Q.rect(430, 92, 36, 32, '#5a35b0'); Q.rect(434, 97, 28, 12, '#120828'); jdTeks(P, 'IKLAN', X + 448, Y + 101, JD_U.kuning); Q.rect(436, 112, 24, 9, JD_U.cyan);
   // gedung sebelah: loket, terpisah tembok
   P.rect(540, 214, 100, 140, '#a85a3a'); P.rect(544, 218, 96, 136, '#ffe2d0'); P.rect(544, 326, 96, 28, '#f0c4a4'); for (let y = 214; y < 354; y += 7) { P.rect(526, y, 14, 6, '#9a5a4a'); P.rect(526, y, 14, 1, '#c07a64'); } P.rect(554, 232, 80, 14, '#d8486e'); P.rect(554, 232, 80, 1, '#ffd98a'); jdTeks(P, 'LOKET SEBELAH', 594, 236, '#ffffff'); P.rect(552, 254, 84, 44, '#fffaf0'); P.rect(548, 298, 92, 6, '#ffffff'); P.rect(552, 304, 86, 24, '#f08aa4'); for (const x of [562, 622]) { P.rect(x, 290, 7, 8, '#f0b04a'); jdBunga(P, x + 3, 286, 3, '#c8a0f0'); }
@@ -457,7 +457,7 @@ function jdAtapKaca(P) {                                        // 16:9: dari la
 function jdBelahVPabrik(P) {                                    // 180x320 untuk 9:16: hanya pabrik; atap kaca kosong, wajah = lapisan jd_kaca_v_*
   P.rect(0, 0, 180, 320, '#120828'); P.rect(6, 4, 168, 118, '#23273f'); P.rect(6, 4, 168, 2, '#5a6288'); jdPanelTempel(P, 14, 10, 152, 104); P.rect(14, 113, 152, 1, '#ffffff');
   const Q = jdGeser(P, 0, 124, 180, 196); for (let y = 0; y < 196; y++) Q.rect(0, y, 180, 1, hdMix('#24124c', '#4a2c90', y / 196)); for (let x = 0; x < 180; x += 45) { Q.rect(x, 0, 1, 160, '#1a0e38'); Q.rect(x + 1, 0, 1, 160, '#5f3ca8'); }
-  jdPipa(P, 164, 116, 164, 262, 14); jdPipa(P, 16, 116, 16, 262, 14); P.rect(28, 132, 124, 40, '#120828'); P.rect(28, 132, 124, 1, JD_U.cyan); P.rect(28, 171, 124, 1, JD_U.cyan); jdNeon(P, 'HAMPIR', 90, 137, JD_U.pink, 3); jdNeon(P, 'MENANG', 90, 155, JD_U.pink, 2);
+  jdPipa(P, 164, 116, 164, 262, 14); jdPipa(P, 16, 116, 16, 262, 14); P.rect(28, 132, 124, 40, '#120828'); P.rect(28, 132, 124, 1, JD_U.cyan); P.rect(28, 171, 124, 1, JD_U.cyan); jdNeon(P, 'JUDI', 90, 135, JD_U.pink, 3); jdNeon(P, 'ONLEN', 90, 154, JD_U.pink, 3); for (const x of [34, 143]) for (let i = 0; i < 4; i++) P.rect(x, 137 + i * 9, 3, 3, i % 2 ? '#fff3d8' : JD_U.kuning);
   const J = hdPainter(252, 40); jdJalur(J, 6); for (let j = 0; j < 40; j++) for (let i = 0; i < 126; i++) P.px(28 + i, 178 + j, J.g[j][126 + i]); P.rect(28, 178, 1, 40, '#a878f0'); P.rect(28, 218, 126, 4, '#6a35c8'); for (const x of [36, 142]) P.rect(x, 222, 5, 40, '#4a2a86');
   P.rect(0, 262, 180, 58, '#331d64'); P.rect(0, 262, 180, 2, JD_U.pink); for (let y = 272; y < 320; y += 14) P.rect(0, y, 180, 1, '#2a1656'); for (let x = 0; x < 180; x += 16) P.rect(x, 266, 8, 3, '#ffe14a');
 }
