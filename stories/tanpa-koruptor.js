@@ -95,7 +95,8 @@ const tokoh = (dx, k) => [
   { id: 'wati' + k, sprite: 'wati', x: 170 + dx, y: 64, scale: 0.75, tag: 'BU WATI', tagColor: '#7a3b8f' },
 ];
 const cam = (t, z) => ({ x: T[t][0], y: T[t][1], zoom: z });
-const dua = (at, c, dur = 1200) => [{ at, camera: c, dur }, { at, camera: { ...c, x: R(c.x) }, side: 'right', dur }];
+// 9:16 satu sisi layar penuh: kunci ke kota yang sedang dibicarakan (bawaan: Kota A)
+const dua = (at, c, dur = 1200, sisi = 'left') => [...(VERT ? [{ at, focus: sisi }] : []), { at, camera: c, dur }, { at, camera: { ...c, x: R(c.x) }, side: 'right', dur }];
 const WALK = ['warga', 'warga2', 'girl', 'boy', 'kid'];
 function peta(steps, { split = true, c = cam('balai', 1.6), transition = 'clouds', n = [12, 12], aMulus = false, bInvestor = false, jeda } = {}) {
   const base = { transition, sky: 'map', map: KOTA, steps, ...(jeda !== undefined ? { endPause: jeda } : {}) };
@@ -170,7 +171,7 @@ const STORY = {
             C('k-10', [{ at: 0, pop: 'amp' }, { at: 'dikembalikan', move: 'kue', to: v(128, 111), speed: 60 }, { at: 'kurang', hide: 'kue' }, { at: 'kurang', pop: 'remah' },
               { at: 'kurang', kw: 'KEMBALI *<5%*' }, { at: 'persen', label: 'SEKITAR Rp1 JUTA/ORANG (hitungan)', x: v(84, 96), y: v(36, 48), bg: RED, size: 13, dur: 0 }]),
             { clear: true },
-            C('k-11', [{ at: 'kantong', kw: 'PINDAH KE *KANTONG YANG SALAH*', keepKw: true }, { at: 'kantong', glow: 'amp', times: 2 }], { punch: true }),
+            C('k-11', [{ at: 'kantong', kw: 'PINDAH KE *KANTONG YANG SALAH*', keepKw: true }, { at: 'kantong', jump: 'amp' }], { punch: true }),
             kutip('Uang itu bukan hilang. Ia cuma pindah ke kantong yang salah.', 'Sumber: TI 2025 · ICW'),
           ],
         },
@@ -188,7 +189,7 @@ const STORY = {
           { id: S_(dx) + 'gt', sprite: 'gunting', x: 56 + dx, y: 74, scale: 1.6, depth: 13, hidden: true }],
           (dx, k) => [{ id: 'p1' + k, sprite: 'petugas', x: 40 + dx, y: 101 }, { id: 'p2' + k, sprite: 'warga2', x: 72 + dx, y: 101, face: 'left' },
             { id: 'slamet' + k, sprite: 'slamet', x: 120 + dx, y: 101, tag: 'PAK SLAMET', tagColor: '#ef7d57' }], [
-          { together: [{ work: 'slametA' }, { work: 'slametB' }, C('k-13', [{ at: 0, camera: { x: 130, y: 80, zoom: VERT ? 1.5 : 1.9 }, dur: 600 }, { at: 0, camera: { x: R(130), y: 80, zoom: VERT ? 1.5 : 1.9 }, side: 'right', dur: 600 },
+          { together: [...(VERT ? [{ focus: 'left' }] : []), { work: 'slametA' }, { work: 'slametB' }, C('k-13', [{ at: 0, camera: { x: 130, y: 80, zoom: VERT ? 1.5 : 1.9 }, dur: 600 }, { at: 0, camera: { x: R(130), y: 80, zoom: VERT ? 1.5 : 1.9 }, side: 'right', dur: 600 },
             { at: 'kontraktor', kw: 'KONTRAKTOR *KECIL*' }])] },
           { together: [{ focus: 'left' }, { camera: { x: 56, y: 80, zoom: VERT ? 1.5 : 1.9 }, dur: 700 }, C('k-14', [{ at: 'amplop', pop: 'Aamp' }, { at: 'tangan', move: 'Aamp', to: 66, speed: 30 },
             { at: 'meja', kw: 'AMPLOP *DI ATAS MEJA*' }, { at: 'meja', emote: 'p2A', icon: 'note', dur: 1000 }])] },
@@ -216,8 +217,8 @@ const STORY = {
           ...[0, 1, 2].map(i => ({ id: `${S_(dx)}tt${i}`, sprite: 'tetes', x: 104 + dx, y: 62 + i * 9, scale: 1.4, depth: 10, hidden: true })),
           { id: S_(dx) + 'rak', sprite: 'rak_buku', x: v(148, 119) + dx, y: 101, depth: v(5, 4.5), hidden: true }],
           (dx, k) => [{ id: 'dinda' + k, sprite: 'dinda', x: 86 + dx, y: 101, tag: 'DINDA', tagColor: NAVY }], [
-          C('k-20', [...[0, 1, 2].flatMap(i => [{ at: 0.2 + i * 0.12, pop: 'Att' + i }, { at: 0.2 + i * 0.12, pop: 'Btt' + i }]), { at: 'bocor', kw: 'ATAP *BOCOR*' },
-            { at: 'basah', swap: 'Abuku', to: 'buku_basah' }, { at: 'basah', swap: 'Bbuku', to: 'buku_basah' }]),
+          { together: [...(VERT ? [{ focus: 'left' }] : []), C('k-20', [...[0, 1, 2].flatMap(i => [{ at: 0.2 + i * 0.12, pop: 'Att' + i }, { at: 0.2 + i * 0.12, pop: 'Btt' + i }]), { at: 'bocor', kw: 'ATAP *BOCOR*' },
+            { at: 'basah', swap: 'Abuku', to: 'buku_basah' }, { at: 'basah', swap: 'Bbuku', to: 'buku_basah' }])] },
           // jeda 1 detik tanpa narasi: tetes mengenai buku Dinda
           { together: [{ focus: 'left' }, { camera: { x: v(100, 95), y: 82, zoom: VERT ? 1.9 : 2.6 }, dur: 600 }, { sfx: 'tetes' }, { emote: 'dindaA', icon: 'sweat', dur: 1000 }] },
           C('k-21', [{ at: 'pungli', kw: '*PUNGLI* DANA SEKOLAH' }, { at: 'pungli', label: 'Sumber: ICW (via Databoks)', x: 100, y: 112, bg: '#333c57', size: 8, dur: 0 }]),
@@ -260,8 +261,8 @@ const STORY = {
       scenes: [
         peta([
           { only: 'short', stamp: 'BUKAN PEMBENARAN\nKORUPSI', color: '#333c57', size: 26, angle: 0, vol: 0.25, life: 2600, dur: 0, at: [0.5, 0.24] },
-          C('k-30', [...dua(0, cam('jali', 2.8), 1500), { at: 'melamun', emote: 'jaliB', icon: 'zzz', dur: 1200 }, { at: 'melamun', kw: 'BANG JALI *MELAMUN*' }], { only: 'long' }),
-          C('k-30s', [...dua(0, cam('jali', 2.8), 1500), { at: 'nganggur', emote: 'jaliB', icon: 'zzz', dur: 1200 }, { at: 'nganggur', kw: 'CALO *NGANGGUR*' }], { only: 'short' })], { c: cam('toko', 2.4), jeda: 0 }),
+          C('k-30', [...dua(0, cam('jali', 2.8), 1500, 'right'), { at: 'melamun', emote: 'jaliB', icon: 'zzz', dur: 1200 }, { at: 'melamun', kw: 'BANG JALI *MELAMUN*' }], { only: 'long' }),
+          C('k-30s', [...dua(0, cam('jali', 2.8), 1500, 'right'), { at: 'nganggur', emote: 'jaliB', icon: 'zzz', dur: 1200 }, { at: 'nganggur', kw: 'CALO *NGANGGUR*' }], { only: 'short' })], { c: cam('toko', 2.4), jeda: 0 }),
         dekat(dx => [{ sprite: 'building2', x: 60 + dx, y: 90, scale: 1.2 }, { sprite: 'table', x: v(128, 108) + dx, y: 101, depth: 5 }, { sprite: 'tree', x: 182 + dx },
           ...[1, 2, 3].map((n, i) => ({ id: `${S_(dx)}bk${i}`, sprite: `berkas_${n}`, x: v(108, 98) + i * v(6, 4) + dx, y: 88 - i * 3, depth: 9 + i, hidden: true }))],
           (dx, k) => [{ id: 'jali' + k, sprite: 'jali', x: 88 + dx, y: 101, tag: 'BANG JALI', tagColor: '#c98a1a' },
@@ -291,8 +292,8 @@ const STORY = {
             { at: 'pajak', label: 'ANTRE BAYAR PAJAK', x: R(96), y: 22, bg: NAVY, size: 10, dur: 0 }, { at: 'kelihatan', kw: 'RELA *BAYAR PAJAK*' }]),
           C('k-39', [{ at: 0, camera: { x: R(60), y: 50, zoom: 1.7 }, side: 'right', dur: 800 }, { at: 'investor', pop: 'Bmall' }, { at: 'datang', pop: 'Bbank' },
             { at: 'siluman', kw: 'INVESTOR *DATANG* (ilustrasi)' }]),
-          C('k-40', [{ at: 0, camera: { x: R(116), y: 60, zoom: 2.6 }, side: 'right', dur: 800 }, { at: 'jasa', tag: 'jaliB', text: 'BANG JALI · JASA RESMI', color: GREEN },
-            { at: 'resmi', label: 'JASA ANTAR DOKUMEN · RESMI', x: R(116), y: 44, bg: GREEN, size: 9, dur: 0 }, { at: 'bertarif', emote: 'jaliB', icon: 'note', dur: 1000 }]),
+          C('k-40', [{ at: 0, camera: { x: R(116), y: 60, zoom: 2.6 }, side: 'right', dur: 800 }, ...(VERT ? [{ at: 0, untag: ['dindaB', 'watiB'] }] : []), { at: 'jasa', tag: 'jaliB', text: v('BANG JALI · JASA RESMI', 'BANG JALI'), color: GREEN },
+            { at: 'resmi', label: 'JASA ANTAR DOKUMEN · RESMI', x: R(116), y: v(44, 88), bg: GREEN, size: v(9, 13), dur: 0 }, { at: 'bertarif', emote: 'jaliB', icon: 'note', dur: 1000 }]),
           { clear: true },
           { together: [{ focus: 'both' }, { camera: { x: 96, y: 56, zoom: 1.2 }, dur: 800 }, { camera: { x: R(96), y: 56, zoom: 1.2 }, side: 'right', dur: 800 },
             C('k-41', [skor(5), { at: 'rasa percaya', kw: 'YANG TUMBUH: *RASA PERCAYA*', keepKw: true }], { punch: true })] },
