@@ -128,3 +128,46 @@ Belum dicek: isi asli sumber, nomor bantuan, naskah (belum ada).
 
 Dicek: kelima gambar; semua 237 bingkai tokoh (126 pose utama diperbesar 4–5× beserta siluetnya, sisanya 3×); 42 wajah besar; semua latar dan benda dari `src/sprites-judol.js`; dua adegan diperkecil ke lebar HP 390 px; daftar aset dan kebutuhan Bab 1–12 di plan.md.
 Belum dicek: aset saat bergerak; peta Gang Kenanga di dalam mesin peta; kemiripan merek lewat pencarian gambar.
+
+## Cek ulang aset versi 2 (commit cd33968 + d8a1125) — 2026-12-24 — PERBAIKI
+**Nilai: 9,1/10** (versi 1: 8,5). Ketujuh WAJIB lama dan temuan kursi dari pemilik sudah beres. Tinggal satu perbaikan kecil: dasi Mas Cicil.
+
+| Yang diminta | Hasil |
+|---|---|
+| Kursi di semua pose duduk | **Beres.** 10 pose duduk di lembar tokoh dan 5 di gambar tempat: kursi terlihat, dudukan pas di badan, kaki kursi dan kaki tokoh di lantai, tidak menembus meja. Di balik meja makan, sandaran kursi terlihat di tiap orang |
+| Bagian bawah tokoh hilang di balik benda | **Tidak ada lagi.** Meja makan bertaplak, loket besar dan loket kecil berpanel penuh. Di ruang pabrik tidak ada tokoh di balik mesin |
+| 1. Warna loket | Beres: persik, merah muda, emas. Teal tinggal di Puskesmas dan bantuan |
+| 2. Jempol | Beres: miring, ada kepalan, garis getar satu sisi, contoh menuju tombol SETOR LAGI terbaca |
+| 3. Wajah di kaca | Beres: kaca kosong, wajah lapisan terpisah (tegang hanya 16:9 untuk pembuka; letih, sedih, menangis) |
+| 4. Pose Andi, pita | Beres: meluncur, menempel, mengetuk, menarik kabel, kabel lepas, menyapu. Badan menyatu dan tetap mirip Andi. Pita utuh dan tergunting ada |
+| 5. Kalender | Beres: polos |
+| 6. Dapur 9:16 | Beres: wajah di tengah layar, amplop di tengah, telur terakhir milik Nisa |
+| 7. "Rp 0" | Beres |
+
+1. [WAJIB] Mas Cicil, semua pose (`jd_rompi` badan kecil dan wajah besar di `src/sprites-judol.js`) dan uang di tangannya (`jd_uang`) — dasi merah di kemeja putih berbentuk salib, terbaca bahkan di ukuran kecil. Ia penjebak pinjaman ilegal, jadi bisa dianggap menyindir agama. Tanda "+" putih di uang hijaunya menguatkan kesan itu. (Sudah ada di versi 1, terlewat olehku.) → Hapus piksel samping di baris 2 (`tor(-1, 2)`, `tor(1, 2)`) dan batang samping di wajah besar; jadikan dasi kupu-kupu atau dasi lurus melebar ke bawah, warna merah muda/ungu. Uang pakai bunga seperti `uang berbunga` atau kotak polos.
+2. [SARAN] Rumah "Penuh" — mulut Nisa tertutup bakul nasi, terlihat seperti kumis putih, padahal ini gambar paling bahagia. → Geser bakul ke sela kursi atau turunkan 4–5 sel.
+3. [SARAN] Wulan menyamping (sedih, amplop) — mata dan mulut kanan masih menyatu dengan kepang. → Mundurkan kepang 1–2 sel ke belakang bahu.
+4. [SARAN] Gunting Bos Zonk — dua bilah tanpa lubang pegangan, terbaca garpu. → Tambah dua lingkaran pegangan.
+5. [SARAN] Kabel dicabut — ujung kabel di tangan Andi menggantung, sementara sisa kabel lama masih tergambar di lantai. → Satu kabel yang tersambung ke mesin.
+6. [SARAN] `bos_duduk_kursi*` — kursinya hampir tertutup jubah struk (belum dipakai di lembar). → Tampilkan sandaran atau jangan dipakai. Pose `*_duduk_meja` kakinya lurus: hanya untuk di balik meja tertutup.
+7. [SARAN] Untuk tahap animasi — di 9:16 kaca ada jauh di atas Andi, jadi pose menempel butuh pijakan di tepi kaca. Pergelangan jempol harus keluar dari tepi layar. "CEPAT DAN MUDAH" tetap diberi label "ilustrasi · pinjaman ilegal".
+8. [SARAN] Sisa kecil — potongan pipa ungu polos di atap kaca; bulan sabit di luar tetapi purnama di jendela.
+
+Saran lama yang sudah beres: mimik kecil, ketel Bos Zonk, celah cangkir Mas Hampir, kartu bantuan, kumis Hendra dari samping, "MIE", deret angka di pipa, tabungan dan tas Nisa, sapu Andi, `ceritaBaru()`.
+
+### Papan "JUDI ONLEN" (nama dari pemilik, bukan temuan)
+**Risiko naik sedikit di dalam video, naik jelas di cover, TikTok, dan detik pertama short.** Judulnya sendiri sudah menyebut judi online, jadi topiknya memang sudah terbaca sistem. Bedanya, papan neon besar + lampu + "HAMPIR MENANG" kalau dilihat sebagai gambar diam mirip iklan situs judi. Ejaan "onlen" lucu bagi penonton, tetapi bagi sistem bisa tampak seperti akal-akalan menghindari saringan. Ini penilaianku, bukan bunyi aturan.
+
+[SARAN] Supaya nama itu tetap dipakai dengan aman:
+1. Tulis selalu lengkap **"PABRIK JUDI ONLEN"**, bergaya papan pabrik (pelat, baut, asap), bukan neon berkedip. Kata PABRIK sama besarnya.
+2. **Cover:** tanpa papan itu. Judul sudah menjelaskan; isi cover dengan Hendra, layar HP, dan cap KALAH.
+3. **Detik 0–3 tiap short:** jangan dibuka dengan papan. Buka dengan orang atau kertas KALAH, papan menyusul ±2–3 detik dan tidak memenuhi layar.
+4. Di gambar yang sama selalu ada bantahannya: kertas KALAH, papan DISETOR, atau label "ilustrasi".
+5. Papan jadi lapisan terpisah, sehingga bisa disembunyikan untuk versi TikTok bila short pertama dibatasi.
+6. Judul, caption, dan tagar memakai ejaan biasa "judi online", tanpa "onlen". Bantuan 119 ekstensi 8 di baris pertama deskripsi.
+7. Unggah satu short dulu, lihat statusnya, baru sisanya.
+
+Batas usia 18+ di YouTube tetap mungkin walau semua ini dipatuhi. Pengecualian edukasi di TikTok tetap belum terkonfirmasi.
+
+Dicek: ketujuh gambar versi cd33968 (tokoh, tempat, tempat2, benda, benda2, dua contoh adegan) dan perubahan d8a1125; 126 bingkai duduk 3–4× dan bingkai Andi 5×; tiap adegan bermeja, loket, dan kaca diperbesar 3–4×.
+Belum dicek: papan "Judi Onlen" (belum jadi); aset saat bergerak; loket dan menempel di kaca dalam 9:16 (belum ada contohnya); halaman aturan resmi YouTube dan TikTok (tidak bisa dibuka dari sini).
