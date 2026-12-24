@@ -220,7 +220,7 @@ TEKS: SATU KOTAK LAGI · label: ilustrasi
 ADEGAN: «Lampu» `jd_jalur_0` sampai `jd_jalur_6`, berhenti sebelum bintang, bingkai dekat **tanpa papan pabrik** (lapisan papan baru dinyalakan sesudah detik 3) | «kerusakan» teknisi tidak ada, hanya Mas Hampir | «terjebak» Andi berdiri di depan jalur lampu, wajah Hendra di kaca
 
 **j4-j · NARATOR (long)**
-UCAP: Andi menemukan sebabnya waktu mencari pintu keluar, di mesin paling sibuk di pabrik itu. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
+UCAP: Waktu mencari pintu keluar, Andi menemukan sebabnya di mesin paling sibuk di pabrik itu. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
 TEKS: HAMPIR MENANG! · label: ilustrasi
 ADEGAN: «Andi» Andi mengetuk-ngetuk dinding pabrik, mencari pintu | «mesin» `jd_latar_hampir`, kamera masuk bersama Andi | «cepat» `jd_jalur_0`–`3` | «melambat» `jd_jalur_4`, `5` | «berhenti» `jd_jalur_6` (peluit pabrik)
 
@@ -610,8 +610,8 @@ TEKS: Berapa?
 ADEGAN: «Berapa» Wulan tidak bergerak, hanya matanya ke layar
 
 **j10-6 · HENDRA**
-UCAP: [ashamed] Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan.
-TEKS: Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan.
+UCAP: [ashamed] Semuanya. Tabungan Nisa juga. Aku sampai ngutang.
+TEKS: Semuanya. Tabungan Nisa juga. Aku sampai ngutang.
 ADEGAN: «Semuanya» papan kas terpantul di layar HP, Wulan membacanya pelan | «ngutang» `jd_hendra_lelah_mengaku_nangis`
 
 **j10-7 · WULAN**
@@ -665,7 +665,7 @@ TEKS: 1 CERITA
 ADEGAN: «cerita» `jd_kunci_cerita_buka` | «dapur» Hendra dan Wulan duduk bersebelahan | «meja itu» meja dapur dari atas, satu lampu
 
 **j11-2S · NARATOR (short)**
-UCAP: Kunci pertama, cerita. Hendra mengaku ke istrinya, Wulan, bahwa uang belanja mereka habis untuk judi online.
+UCAP: Kunci pertama, cerita. Hendra mengaku semuanya ke istrinya, Wulan.
 TEKS: 1 CERITA · HENDRA · WULAN
 ADEGAN: «cerita» `jd_kunci_cerita_buka` | «mengaku» `jd_hendra_lelah_mengaku` | «Wulan» `jd_wulan_rangkul`
 

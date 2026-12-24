@@ -53,7 +53,7 @@ Di kolom sebelahnya ada target, dan satu kata ditulis paling besar. Besok.
 
 Besoknya Hendra memang kembali, karena stoples itu tinggal kurang seratus ribu. Kali ini ia tidak menang, tapi anehnya juga tidak merasa kalah.
 
-Andi menemukan sebabnya waktu mencari pintu keluar, di mesin paling sibuk di pabrik itu. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
+Waktu mencari pintu keluar, Andi menemukan sebabnya di mesin paling sibuk di pabrik itu. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
 
 Penjaganya bernama Mas Hampir. Kopinya hampir diminum, gajinya hampir naik, dan sudah sembilan tahun ini ia hampir pulang.
 
@@ -169,7 +169,7 @@ Sesudah Nisa tidur, Wulan mengangkat amplop itu, dan tangannya berhenti. Terlalu
 
 **Wulan:** "Berapa?"
 
-**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan."
+**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai ngutang."
 
 **Wulan:** "Tiap malam kamu bilang sudah makan. Ternyata ini?"
 
@@ -367,7 +367,7 @@ Sesudah Nisa tidur, Wulan mengangkat amplop itu, dan tangannya berhenti. Terlalu
 
 **Wulan:** "Berapa?"
 
-**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan."
+**Hendra:** "Semuanya. Tabungan Nisa juga. Aku sampai ngutang."
 
 **Wulan:** "Tiap malam kamu bilang sudah makan. Ternyata ini?"
 
@@ -383,7 +383,7 @@ Kalau malam ini kamu yang duduk di kursi Hendra, dua kata terakhirnya tadi sudah
 
 Pintu keluar dari judi online itu ada, tapi gagangnya tidak di dalam. Kuncinya empat, semuanya dipegang orang di luar.
 
-Kunci pertama, cerita. Hendra mengaku ke istrinya, Wulan, bahwa uang belanja mereka habis untuk judi online.
+Kunci pertama, cerita. Hendra mengaku semuanya ke istrinya, Wulan.
 
 Kunci kedua, titip. Ha pe, rekening, dan dompet digitalnya dipegang Wulan dulu, dan aplikasinya dihapus.
 
