@@ -546,6 +546,7 @@ class Movie extends Phaser.Scene {
     this.mode = this.split ? (sc.focus || 'both') : 'left';
     this.vSide = sc.focus === 'right' ? 1 : 0;
     this.fitWidth = sc.fit === 'width';
+    this.vGeser = sc.vGeser ?? STORY.vGeser;                              // 9:16 (vLow): seberapa jauh pandangan diturunkan (per adegan)
     this.ctl.forEach(c => c.cam.setBackgroundColor(sky.camBg || '#000000'));
 
     // kamera & wilayah
@@ -1391,7 +1392,7 @@ class Movie extends Phaser.Scene {
         z = zs + (z - zs) * f;
       }
       cam.setZoom(base * z * breathe);
-      const yOff = this.extY && this.V ? (STORY.vGeser ?? 0.17) * H / z : 0;     // vLow 9:16: pandangan diturunkan -> kaki tokoh ±55–60% tinggi layar, di atas teks
+      const yOff = this.extY && this.V ? (this.vGeser ?? 0.17) * H / z : 0;     // vLow 9:16: pandangan diturunkan -> kaki tokoh ±55–60% tinggi layar, di atas teks
       cam.centerOn((c.x + Math.sin(time / 3000 + c.phase) * 0.8) * S, (c.y + yOff) * S);
     });
 
@@ -1553,7 +1554,7 @@ class Movie extends Phaser.Scene {
     const col = st.color || '#e43b44';
     const [fx, fy] = st.at || [0.5, 0.42];
     const t = this.uobj(this.add.text(this.GW * fx, this.GH * fy, st.stamp, {
-      fontFamily: FONT, fontSize: `${this.V ? 44 : 52}px`, color: col, stroke: '#f4f4f4', strokeThickness: 8,
+      fontFamily: FONT, fontSize: `${st.size || (this.V ? 44 : 52)}px`, align: 'center', color: col, stroke: '#f4f4f4', strokeThickness: 8,
       backgroundColor: '#f4f4f4', padding: { x: 18, y: 14 },
     }).setOrigin(0.5).setDepth(190).setAngle(st.angle ?? -10).setScale(2.6).setAlpha(0));
     const border = this.uobj(this.add.rectangle(t.x, t.y, t.width + 10, t.height + 10).setStrokeStyle(8, Phaser.Display.Color.HexStringToColor(col).color).setDepth(191).setAngle(t.angle).setScale(2.6).setAlpha(0));
