@@ -1,10 +1,62 @@
 {
-  "NARATOR": {"suara": "Charon", "tempo": 1.2},
-  "HENDRA": {"suara": "Enceladus", "tempo": 1.05},
-  "WULAN": {"suara": "Sulafat", "tempo": 1.05},
-  "NISA": {"suara": "Leda", "tempo": 1.05, "nada": 1.19},
-  "BOS ZONK": {"suara": "Algieba", "tempo": 1.05},
-  "MAS HAMPIR": {"suara": "Zubenelgenubi", "tempo": 1.05},
-  "MAS CICIL": {"suara": "Achird", "tempo": 1.05},
-  "MBAK UMPAN": {"suara": "Laomedeia", "tempo": 1.05}
+ "NARATOR": {
+  "suara": "Charon",
+  "tempo": 1.2
+ },
+ "HENDRA": {
+  "suara": "Enceladus",
+  "tempo": 1.05
+ },
+ "WULAN": {
+  "suara": "Sulafat",
+  "tempo": 1.05
+ },
+ "NISA": {
+  "suara": "Leda",
+  "tempo": 1.05,
+  "nada": 1.19
+ },
+ "BOS ZONK": {
+  "suara": "Algieba",
+  "tempo": 1.05
+ },
+ "MAS HAMPIR": {
+  "suara": "Zubenelgenubi",
+  "tempo": 1.05
+ },
+ "MAS CICIL": {
+  "suara": "Achird",
+  "tempo": 1.05
+ },
+ "MBAK UMPAN": {
+  "suara": "Laomedeia",
+  "tempo": 1.05
+ },
+ "tempo_khusus": {
+  "j9-4": 1.12,
+  "j9-5": 1.12,
+  "j9-6": 1.12,
+  "j10-j": 1.12,
+  "j10-2": 1.12,
+  "j10-9": 1.12,
+  "j10-k": 1.12,
+  "j10-4": 1.0,
+  "j10-5": 1.0,
+  "j10-6": 1.0,
+  "j12-7": 1.12
+ },
+ "jeda": {
+  "j9-3": 0.7,
+  "j9-4": 1.0,
+  "j10-1": 0.8,
+  "j10-2": 0.7,
+  "j10-3": 0.8,
+  "j10-4": 0.9,
+  "j10-5": 0.8,
+  "j10-6": 0.9,
+  "j10-7": 0.9,
+  "j10-8": 1.2,
+  "j10-9": 0.8,
+  "j12-6": 1.0
+ }
 }
