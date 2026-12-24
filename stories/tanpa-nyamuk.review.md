@@ -147,3 +147,29 @@ G. [SARAN] Short Bab 5 — chip pembuka "BUKAN HARIMAU / NYAMUK!" selebar layar 
 
 Dicek: 156 kalimat long dicocokkan ke audio kedua pratinjau (semua ada dan urut, jeda terpanjang 2,7 dtk antar-bab); lembar kontak tiap 1,6 dtk seluruh film × 2 format; 35 frame besar; frame rapat Bab 5, 8, 9, 10, 11; semua cue kata dicocokkan ke teks ucapan (4 kalimat tidak cocok, lihat A); layar hitam hanya kedip transisi ≤ 0,27 dtk; `vo-lines --changed` = 0; 8 short 9:16 diputar utuh di pemutar (1 frame/±2 dtk, 0 error).
 Belum dicek: berkas MP4 short (belum ada) dan 1080p baru; lafal dan rasa suara (tidak bisa mendengar).
+
+## Gerbang C cek singkat potongan Bab 8 dan 9 (commit 6575153) — 2026-12-24 — PERBAIKI (1 WAJIB kecil di Bab 9)
+**Nilai: 16:9 = 9,0 · 9:16 = 8,9.** Bab 8 LULUS. Bab 9 tersisa satu hal yang baru terlihat setelah label dan kisi ikon dibetulkan.
+
+| Diperiksa | Hasil |
+|---|---|
+| Bab 8 kartu "BEBAN DENGUE NASIONAL / RATUSAN JUTA US$ / studi 2015–2017" | ✔ tanpa angka rincian, utuh dan terbaca di dua format, tampil ±5 dtk, cocok dengan F08 dan ucapan |
+| Bab 8 wajah Bu Ningsih pada "de be de" | ✔ muncul bersama katanya |
+| Bab 9 label ANOPHELES tepat kata | ✔ waktunya: kata mulai ±26,3 dtk, label 26,5 dtk, sama di dua format · ✘ letaknya, lihat WAJIB |
+| Bab 9 ikon bertumpuk | ✔ kisi hilang di 16:9 saat Aedes/Anopheles |
+| Bab 9 "88 JENIS (±2,5%)" | ✔ F19: 88 dari 3.578 = 2,46%; tiga ikon merah dari seratus |
+| Bab 10 n10-3 (kode) | ✔ `'wol-ba'` ada di teks ucapan "wol-ba-ki-a", `nyW` ada di adegan itu, muncul di "bakteri" lalu melompat |
+
+1. [WAJIB] Bab 9 n9-8, potongan dtk 24,1–27,7 — tulisan ANOPHELES menempel pada **Bidan Yuli**. Di 9:16 label merahnya tepat di atas kepala Yuli ±1,2 dtk, persis cara nama "BIDAN YULI" ditampilkan sebelumnya, jadi ia seperti diberi nama Anopheles. Di 16:9 kata kunci ANOPHELES menutupi mata Yuli ±3 dtk. → Tiga perubahan kecil di `stories/tanpa-nyamuk.js`:
+   - label ANOPHELES: `x: v(170, 161), y: v(69, 47)` (di 9:16 pindah ke atas nyamuknya);
+   - n9-8, khusus 16:9: `{ move: 'yuli', to: 182, dur: 350 }` sebelum `cam(...)`;
+   - n9-9, khusus 16:9: `{ move: 'yuli', to: 160, dur: 900 }` supaya ia kembali.
+
+   Sudah saya coba di pemutar tanpa mengubah berkas: kedua format bersih, 0 error, adegan sesudahnya tidak berubah.
+
+**Aman untuk render 1080p dan 8 short?** Belum dengan commit 6575153. **Aman begitu tiga perubahan di atas masuk persis**; tidak perlu potongan baru atau cek ulang sebelum render. Master lama (20 Des) tetap jangan diunggah.
+
+SARAN (boleh dilewati): 9:16 n9-9 s.d. n9-10 — sisa kolom ikon terpotong di tepi kanan; sembunyikan kisi di n9-8 untuk dua format, bukan hanya 16:9. 16:9 n9-5 — kata kunci menutupi satu dari tiga ikon merah.
+
+Dicek: keempat potongan (lembar kontak tiap 1,5 dtk; rapat 0,2 dtk dan 1/30 dtk di n9-8), waktu suara dicocokkan lewat korelasi audio, `vo-lines --changed` = 0, uji usulan di pemutar dua format.
+Belum dicek: Bab 10 dalam gambar; lafal (tidak bisa mendengar); long utuh setelah commit ini.
