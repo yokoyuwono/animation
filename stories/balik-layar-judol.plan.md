@@ -161,6 +161,6 @@ Untuk keluarga: menemani lebih menolong daripada melunasi utangnya diam-diam *(p
 
 SARAN 9–16 juga diambil. Durasi: Bab 5, 6, 7 dipangkas 5 dtk, Bab 11 jadi 75 dtk; total tetap ±9,7 menit.
 
-## Suara per tokoh (contoh, menunggu persetujuan pemilik)
+## Suara per tokoh (DISETUJUI pemilik, 24 Des 2026)
 Contoh Bab 10: `renders/judol-dapur-contoh-suara.mp3`. Narator Charon (±1,15–1,2×); Hendra Enceladus; Wulan Sulafat; Nisa Leda, nada dinaikkan ×1,19 (`rubberband`); tokoh ±1,0–1,05×.
 Emosi: penanda pendek berkurung di awal kalimat (`[ashamed, quietly]`, `[crying]`, `[gently]`). Kalimat arahan panjang ikut terbaca, jangan dipakai. Selalu cek lewat transkripsi.

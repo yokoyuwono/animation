@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T05:34:19+00:00",
+ "updated": "2026-12-24T05:38:32+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Baca Pikiran LULUS: 9:16 9,3 dan 16:9 9,3",
-   "video": "baca-pikiran",
-   "progress": 1,
-   "since": "2026-12-24T05:01:54+00:00"
+   "state": "working",
+   "task": "Cek ulang Gerbang C tanpa-nyamuk",
+   "video": "tanpa-nyamuk",
+   "progress": 0.1,
+   "since": "2026-12-24T05:34:23+00:00"
   },
   {
    "id": "visual-animasi",
@@ -46,9 +46,9 @@
   {
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
-   "stage": "gerbang-a",
-   "note": "Skema lulus cek (9,1). Contoh suara per tokoh sudah dikirim, menunggu pendapatmu",
-   "since": "2026-12-24T05:34:16+00:00"
+   "stage": "naskah",
+   "note": "Skema dan suara disetujui. Vino menggambar aset; naskah ditulis setelah aset kamu setujui",
+   "since": "2026-12-24T05:38:32+00:00"
   },
   {
    "id": "paylater-2",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T01:21:12+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Rekaman 9:16 paylater-2 LULUS 9,3/10; sekarang cek 16:9"
-  },
-  {
-   "t": "2026-12-24T01:22:52+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Paylater-2: 9:16 LULUS 9,3 · 16:9 PERBAIKI 8,5 (6 WAJIB letak kartu)"
-  },
-  {
    "t": "2026-12-24T01:23:34+00:00",
    "agent": "sutradara",
    "msg": "Paylater vs Menabung (versi baru): ok-animasi — Draf vertikal 8:36 lulus cek (9,3). Tonton lalu putuskan; versi 16:9 masih diperbaiki Vino."
@@ -447,6 +437,16 @@
    "t": "2026-12-24T05:34:19+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Memperbaiki temuan cek render Tanpa Koruptor"
+  },
+  {
+   "t": "2026-12-24T05:34:23+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek ulang Gerbang C tanpa-nyamuk"
+  },
+  {
+   "t": "2026-12-24T05:38:32+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Skema dan suara disetujui. Vino menggambar aset; naskah ditulis setelah aset kamu setujui"
   }
  ]
 }
