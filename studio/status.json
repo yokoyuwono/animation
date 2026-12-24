@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T05:02:36+00:00",
+ "updated": "2026-12-24T05:34:19+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "working",
-   "task": "Memperbaiki temuan cek render Tanpa Nyamuk",
-   "video": "tanpa-nyamuk",
-   "progress": 0.2,
-   "since": "2026-12-24T05:02:36+00:00"
+   "task": "Memperbaiki temuan cek render Tanpa Koruptor",
+   "video": "tanpa-koruptor",
+   "progress": 0.1,
+   "since": "2026-12-24T05:34:19+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
    "stage": "gerbang-a",
-   "note": "Skema lulus cek (9,1). Menunggu persetujuanmu soal twist Bab 9 sebelum aset digambar",
-   "since": "2026-12-24T04:50:48+00:00"
+   "note": "Skema lulus cek (9,1). Contoh suara per tokoh sudah dikirim, menunggu pendapatmu",
+   "since": "2026-12-24T05:34:16+00:00"
   },
   {
    "id": "paylater-2",
@@ -117,8 +117,8 @@
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
    "stage": "gerbang-c",
-   "note": "Belum lulus cek render: teks dan tokoh terpotong, terutama versi vertikal. Diperbaiki Vino",
-   "since": "2026-12-24T04:44:57+00:00"
+   "note": "7 perbaikan selesai, pratinjau baru sedang dicek ulang Cakra",
+   "since": "2026-12-24T05:34:16+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -180,8 +180,8 @@
    "id": "tanpa-koruptor",
    "title": "Andaikan Indonesia Tanpa Koruptor",
    "stage": "gerbang-c",
-   "note": "16:9 tinggal 1 perbaikan; vertikal dan short perlu ditata ulang. Antre Vino",
-   "since": "2026-12-24T04:44:57+00:00"
+   "note": "Vino sedang memperbaiki: strip hitam 16:9 dan penataan vertikal",
+   "since": "2026-12-24T05:34:16+00:00"
   },
   {
    "id": "tanpa-nasi",
@@ -248,26 +248,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-24T00:58:51+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang B paylater-2 (9:16) LULUS 9,2/10, siap rekam long"
-  },
-  {
-   "t": "2026-12-24T01:01:42+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Merekam ulang draf long 9:16 paylater-2"
-  },
-  {
-   "t": "2026-12-24T01:16:40+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Draf long 9:16 + 16:9 paylater-2 jadi, menunggu cek 16:9 dan persetujuan"
-  },
-  {
-   "t": "2026-12-24T01:17:09+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang B paylater-2: rekaman draf 9:16, lalu 16:9"
-  },
   {
    "t": "2026-12-24T01:21:12+00:00",
    "agent": "checker-reviewer",
@@ -447,6 +427,26 @@
    "t": "2026-12-24T05:02:36+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Memperbaiki temuan cek render Tanpa Nyamuk"
+  },
+  {
+   "t": "2026-12-24T05:34:16+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: gerbang-c — 7 perbaikan selesai, pratinjau baru sedang dicek ulang Cakra"
+  },
+  {
+   "t": "2026-12-24T05:34:16+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Indonesia Tanpa Koruptor: gerbang-c — Vino sedang memperbaiki: strip hitam 16:9 dan penataan vertikal"
+  },
+  {
+   "t": "2026-12-24T05:34:16+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: gerbang-a — Skema lulus cek (9,1). Contoh suara per tokoh sudah dikirim, menunggu pendapatmu"
+  },
+  {
+   "t": "2026-12-24T05:34:19+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Memperbaiki temuan cek render Tanpa Koruptor"
   }
  ]
 }
