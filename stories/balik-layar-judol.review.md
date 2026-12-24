@@ -323,7 +323,7 @@ Belum dicek: sinkron per kata lewat transkripsi, suara dengan telinga, mutu 1080
 - Lengan terangkat masih ±1,7 kali pose berdiri bila diluruskan. Itu wajar karena sikunya menekuk, dan sebanding dengan tokoh lain.
 
 ### A. Aset: tokoh lain
-Bentuk kepala dan sepatu semua tokoh sama di semua pose berdiri yang diukur (selisih kepala paling banyak 11 dari 242 piksel, hanya saat menunduk). Tebal lengan 3 dan telapak 3×3 di semua pose. Telapak terbuka Nisa dan Mas Hampir hanya bertambah 2 sel jari. Yang berbeda hanya panjang lengan, dari bahu ke tengah telapak:
+Bentuk kepala dan sepatu semua tokoh sama di semua pose berdiri yang diukur (selisih kepala paling banyak 11 dari 242 piksel, hanya saat menunduk). Tebal lengan 3 dan telapak 3×3 di semua pose, kecuali tangan yang menggenggam kamera, buket, dan HP: lebih besar 1 sel. Telapak terbuka Nisa dan Mas Hampir hanya bertambah 2 sel jari. Yang berbeda hanya panjang lengan, dari bahu ke tengah telapak:
 
 | Pose | Berdiri | Pose ini | Penilaian |
 |---|---|---|---|
@@ -353,5 +353,5 @@ Bentuk kepala dan sepatu semua tokoh sama di semua pose berdiri yang diukur (sel
 4. [SARAN] `jd_wulan_amplop` dan `jd_hendra_tekan_*` — lengan terpanjang di antara tokoh lain. → Dekatkan amplop dan HP 2–3 sel ke badan sebelum bab yang menampilkan Wulan dari dekat.
 5. [SARAN] Hendra kecil, 1,7–2,5 — keringatnya berbentuk silang biru. → Samakan dengan tetesan di wajah besarnya.
 
-Dicek: piksel dan koordinat semua pose Andi serta 10 tokoh lain; kedua MP4 per 0,67 detik; semua pergantian pose Andi per 0,03–0,13 detik; delapan bingkai kertas diperbesar; kesamaan suara dengan versi lama.
+Dicek: piksel dan koordinat semua pose Andi serta 8 tokoh lain (11 kostum); kedua MP4 per 0,67 detik; semua pergantian pose Andi per 0,03–0,13 detik; delapan bingkai kertas diperbesar; kesamaan suara dengan versi lama.
 Belum dicek: tinggi kaki pose duduk tokoh lain terhadap pose berdiri dalam sel; sinkron per kata lewat transkripsi; suara dengan telinga; mutu 1080p.
