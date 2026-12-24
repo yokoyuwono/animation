@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:26:04+00:00",
+ "updated": "2026-12-24T22:49:24+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Tangan Andi dirapikan, menunggu persetujuan aset",
+   "task": "Bab 1 Judi Online dibuat ulang (tangan dan kaki Andi baru), siap dicek",
    "video": "balik-layar-judol",
    "progress": null,
-   "since": "2026-12-24T22:26:04+00:00"
+   "since": "2026-12-24T22:49:24+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T06:08:18+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Aset judi online 8,5 (7 perbaikan); Tanpa Nyamuk tinggal 1 label di Bab 9"
-  },
-  {
-   "t": "2026-12-24T06:09:10+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Aset versi 1 sudah kamu lihat; 7 perbaikan dari Cakra dikerjakan Vino"
-  },
-  {
    "t": "2026-12-24T06:09:10+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: gerbang-c — Lulus setelah 1 geseran label di Bab 9; render akhir setelah aset judi online"
@@ -447,6 +437,16 @@
    "t": "2026-12-24T22:26:04+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Tangan Andi dirapikan, menunggu persetujuan aset"
+  },
+  {
+   "t": "2026-12-24T22:40:58+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Menyamakan badan Andi, lalu membuat ulang Bab 1"
+  },
+  {
+   "t": "2026-12-24T22:49:24+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Bab 1 Judi Online dibuat ulang (tangan dan kaki Andi baru), siap dicek"
   }
  ]
 }
