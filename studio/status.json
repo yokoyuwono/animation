@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:08:18+00:00",
+ "updated": "2026-12-24T06:09:10+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -16,20 +16,20 @@
    "name": "Cakra",
    "role": "Checker & Reviewer",
    "state": "done",
-   "task": "Aset judi online 8,5 (7 perbaikan); Tanpa Nyamuk tinggal 1 label di Bab 9",
-   "video": "tanpa-nyamuk",
-   "progress": 1,
-   "since": "2026-12-24T06:08:18+00:00"
+   "task": "Aset judi online 8,5 dan potongan Tanpa Nyamuk selesai dicek",
+   "video": "balik-layar-judol",
+   "progress": null,
+   "since": "2026-12-24T06:09:10+00:00"
   },
   {
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "working",
-   "task": "Aset Di Balik Layar Judi Online jadi, menunggu cek Cakra",
+   "task": "Memperbaiki 7 temuan aset Balik Layar Judi Online",
    "video": "balik-layar-judol",
-   "progress": 1,
-   "since": "2026-12-24T05:58:12+00:00"
+   "progress": 0.6,
+   "since": "2026-12-24T06:09:10+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -47,8 +47,8 @@
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
    "stage": "naskah",
-   "note": "Skema dan suara disetujui. Vino menggambar aset; naskah ditulis setelah aset kamu setujui",
-   "since": "2026-12-24T05:38:32+00:00"
+   "note": "Aset versi 1 sudah kamu lihat; 7 perbaikan dari Cakra dikerjakan Vino",
+   "since": "2026-12-24T06:09:10+00:00"
   },
   {
    "id": "paylater-2",
@@ -117,8 +117,8 @@
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
    "stage": "gerbang-c",
-   "note": "Hampir lulus (8,8): tinggal 1 kartu angka di Bab 8. Dikerjakan Vino setelah aset judi online",
-   "since": "2026-12-24T05:48:49+00:00"
+   "note": "Lulus setelah 1 geseran label di Bab 9; render akhir setelah aset judi online",
+   "since": "2026-12-24T06:09:10+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -248,26 +248,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-24T04:31:35+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Merapikan sisa temuan Baca Pikiran"
-  },
-  {
-   "t": "2026-12-24T04:31:35+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang C tanpa-nasi"
-  },
-  {
-   "t": "2026-12-24T04:39:43+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: ide — Rina sedang riset fakta dan menyusun skema bab"
-  },
-  {
-   "t": "2026-12-24T04:39:55+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Riset fakta & skema bab sedang dikerjakan"
-  },
   {
    "t": "2026-12-24T04:39:55+00:00",
    "agent": "riset-naskah",
@@ -447,6 +427,26 @@
    "t": "2026-12-24T06:08:18+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Aset judi online 8,5 (7 perbaikan); Tanpa Nyamuk tinggal 1 label di Bab 9"
+  },
+  {
+   "t": "2026-12-24T06:09:10+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Aset versi 1 sudah kamu lihat; 7 perbaikan dari Cakra dikerjakan Vino"
+  },
+  {
+   "t": "2026-12-24T06:09:10+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: gerbang-c — Lulus setelah 1 geseran label di Bab 9; render akhir setelah aset judi online"
+  },
+  {
+   "t": "2026-12-24T06:09:10+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Memperbaiki 7 temuan aset Balik Layar Judi Online"
+  },
+  {
+   "t": "2026-12-24T06:09:10+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Aset judi online 8,5 dan potongan Tanpa Nyamuk selesai dicek"
   }
  ]
 }
