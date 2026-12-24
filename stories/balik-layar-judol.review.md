@@ -219,3 +219,36 @@ Dasi Mas Cicil sekarang kupu-kupu ungu di semua pose, tanda "+" di uangnya hilan
 
 Dicek: seluruh `naskah.md` dan `narasi.md` dibanding plan, riset, dan review ini; skrip panjang baris, pemicu, dan kesamaan dua berkas; hitungan uang; tiga pencarian web (PPATK 2026, 119 ekstensi 8, aliran ke luar negeri); lembar tokoh, tempat, dan papan 2100f05 diperbesar.
 Belum dicek: halaman sumber asli (hanya cuplikan pencarian); nomor bantuan belum dicoba ditelepon; keberadaan tiap nama aset `jd_…` di naskah (dicek di Gerbang B).
+
+## Gerbang A (cek ulang NASKAH draf 2, commit ead28dd) — 2026-12-24 — LULUS
+**Nilai: 9,5/10.** Kelima WAJIB selesai dan hampir semua SARAN ikut dikerjakan. Tidak ada WAJIB baru. Siap dikirim ke pemilik.
+
+| Yang diperiksa | Hasil |
+|---|---|
+| 5 WAJIB draf 1 | **Selesai semua.** j11-8 dan j11-8b tidak lagi menyebut Hendra kambuh, dan "tidak perlu menunggu parah" lebih baik dari usulanku. jk-s menyebut "hubungi orang terdekat". Short 5 punya j7-1S. Papan jadi pelat dan tidak ada di detik 0–3 sembilan short. Semua penanda emosi satu kata atau dua kata |
+| Sambungan setelah pemangkasan | **Mulus.** Dibaca utuh sekali jalan. Yang membaik: pipa kering → hening (6 → 7), "cuma menjawab nol" → pintu dapur (9 → 10), kartu bantuan pindah ke sesudah kunci TELEPON sehingga "diputar Hendra sendiri" langsung disambut "Pintunya sudah terbuka" |
+| Uang dengan stoples Rp300.000 | **Cocok.** Bab 6: 700.000 + 300.000 + 2.450.000 = 3.450.000. Sumber: amplop 1.150.000 + stoples 300.000 + uang tarikan 450.000 + tabungan 2.450.000 + pinjaman 3.500.000 = **7.850.000**. Kembali 650.000, bersih 7.200.000 = 48 × 150.000. Isi stoples juga cocok: 200.000 → 300.000 ("kurang 100 ribu lagi") → 0 |
+| Short 5 berdiri sendiri | **Ya.** Pabrik, Hendra, dan Mas Cicil dikenalkan dalam dua kalimat pertama; loketnya terbuka sekali saja; "bukan bagian dari pabrik itu" tetap terucap |
+| Aturan baris | 131 baris, tidak ada yang lewat 180 huruf, tanpa angka di UCAP, semua pemicu «kata» ada, `narasi.md` sama persis dengan `naskah.md` |
+| Nama aset | 165 nama `jd_…` di naskah dicocokkan dengan sprite yang benar-benar terbentuk: semua ada |
+| Aset 5a47648 | **Lulus.** Kartu terbaca satu baris "119 EKSTENSI 8", tidak bisa lagi dibaca 1198. Bus kuning cerah, satu kursi kosong terlihat jelas, dua bingkai lambaian berbeda |
+
+### Durasi short (sudah termasuk kartu penutup)
+| Short | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Perkiraan (dtk) | 51 | 52 | 50 | 61 | 55 | 60 | 51 | 59 | 60 |
+| Bila Charon lambat (62 ms/huruf) | 58 | 60 | 59 | 71 | 63 | 70 | 60 | 65 | 71 |
+
+Lewat 60 detik tidak merusak, jadi jangan dipangkas sekarang. Ukur dulu setelah suara jadi; bila satu short lewat ±65 detik, pangkas sesuai nomor 1.
+
+### SARAN (tidak menahan)
+1. [SARAN] Pangkasan cadangan. **Short 4**, j6-8 versi short: "Isi stoples wisata pun menyusul, dan busnya berangkat tanpa Nisa." (−4 sampai −5 dtk). **Short 6**, j8-7 jadi (long) (−6 dtk). **Short 9**, j11-2S: "Kunci pertama, cerita. Hendra mengaku semuanya ke istrinya, Wulan." (−2 dtk; yang ini boleh langsung dipakai karena pembukanya sudah menyebut judi online). Short 8 jangan dipangkas, jedanya bagian dari cerita.
+2. [SARAN] j4-1 — "waktu mencari pintu keluar, di mesin paling sibuk di pabrik itu" tersandung karena keterangannya bertumpuk. → "Waktu mencari pintu keluar, Andi menemukan sebabnya di mesin paling sibuk di pabrik itu."
+3. [SARAN] j10-6 — dengan usulanku kemarin, tiga jawaban Hendra (j10-4, j10-6, j10-8) semuanya memuat "Lan". → "Semuanya. Tabungan Nisa juga. Aku sampai ngutang."
+4. [SARAN] j8-s (short 6) — "KALAH di balik tulisan yang masih manis" berarti tulisan manisnya ada di detik 0–3. → KALAH paling besar dan terbaca lebih dulu; BONUS dan MAIN LAGI jangan terbaca sebelum detik 3.
+5. [SARAN] j11-4 (long) — label kecil OJK 157 dan SAPA 129 muncul tepat sebelum kartu lengkap berisi nomor yang sama. → Hapus labelnya, biarkan kartu j11-10 yang menampilkan.
+6. [SARAN] Untuk Vino, Bab 6 — di contoh peta bus pada lembar aset, Andi berdiri di sebelah gapura. Di cerita ia sedang di dalam pipa. → Jangan pasang Andi di peta sampai Bab 11.
+7. [SARAN] Untuk Kara, tetap berlaku — siapkan kata yang diblokir di komentar dan sematkan nomor bantuan.
+
+Dicek: selisih draf 1 dan 2 baris per baris; `narasi.md` bagian A dan B dibaca utuh; skrip panjang, pemicu, kesamaan berkas, dan durasi; tabel uang di riset; lembar `renders/aset_balik-layar-judol_tambahan.png` diperbesar; nama aset lewat pembuatan sprite sungguhan.
+Belum dicek: halaman sumber E5 (Rina juga baru membaca cuplikannya, dan naskah tidak menyebut angkanya); nomor bantuan belum dicoba ditelepon; durasi asli baru ada setelah suara dibuat.
