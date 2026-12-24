@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T04:50:19+00:00",
+ "updated": "2026-12-24T04:50:48+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -47,8 +47,8 @@
    "id": "balik-layar-judol",
    "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
    "stage": "gerbang-a",
-   "note": "Skema draf 2 selesai: 8 temuan dibereskan, menunggu cek ulang",
-   "since": "2026-12-24T04:49:21+00:00"
+   "note": "Skema lulus cek (9,1). Menunggu persetujuanmu soal twist Bab 9 sebelum aset digambar",
+   "since": "2026-12-24T04:50:48+00:00"
   },
   {
    "id": "paylater-2",
@@ -250,11 +250,6 @@
   {
    "t": "2026-12-24T00:33:59+00:00",
    "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: menunggu pemilik memilih thumbnail & judul"
-  },
-  {
-   "t": "2026-12-24T00:33:59+00:00",
-   "agent": "sutradara",
    "msg": "Andaikan Sekolah Libur Setahun: gerbang-d — Gerbang C & D lulus. Tinggal pilih thumbnail dan judul."
   },
   {
@@ -446,6 +441,11 @@
    "t": "2026-12-24T04:50:19+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Gerbang A skema Judi Online LULUS 9,1/10"
+  },
+  {
+   "t": "2026-12-24T04:50:48+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: gerbang-a — Skema lulus cek (9,1). Menunggu persetujuanmu soal twist Bab 9 sebelum aset digambar"
   }
  ]
 }
