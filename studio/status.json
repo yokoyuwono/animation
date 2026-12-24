@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:48:31+00:00",
+ "updated": "2026-12-24T14:55:16+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Naskah Judi Online draf 2 lulus cek: 9,5. Aset tambahan lulus",
+   "state": "blocked",
+   "task": "Bab 1 Judi Online: 9,1 dan 9,0, tinggal 3 perbaikan letak",
    "video": "balik-layar-judol",
    "progress": 1,
-   "since": "2026-12-24T11:24:32+00:00"
+   "since": "2026-12-24T14:55:16+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T05:48:49+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: gerbang-c — Hampir lulus (8,8): tinggal 1 kartu angka di Bab 8. Dikerjakan Vino setelah aset judi online"
-  },
-  {
-   "t": "2026-12-24T05:48:49+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Indonesia Tanpa Koruptor: gerbang-c — Dijeda sementara; dilanjutkan Vino setelah aset judi online dan Tanpa Nyamuk"
-  },
-  {
    "t": "2026-12-24T05:48:56+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Tanpa Nyamuk 8,8: tinggal 1 kartu di Bab 8, antre di Vino"
@@ -447,6 +437,16 @@
    "t": "2026-12-24T14:48:31+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: animasi — Bab 1 dari 12 sudah dianimasikan, sedang menunggu cek mutu"
+  },
+  {
+   "t": "2026-12-24T14:49:14+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B Bab 1 Judi Online"
+  },
+  {
+   "t": "2026-12-24T14:55:16+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Bab 1 Judi Online: 9,1 dan 9,0, tinggal 3 perbaikan letak"
   }
  ]
 }

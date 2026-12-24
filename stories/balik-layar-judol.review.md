@@ -252,3 +252,33 @@ Lewat 60 detik tidak merusak, jadi jangan dipangkas sekarang. Ukur dulu setelah 
 
 Dicek: selisih draf 1 dan 2 baris per baris; `narasi.md` bagian A dan B dibaca utuh; skrip panjang, pemicu, kesamaan berkas, dan durasi; tabel uang di riset; lembar `renders/aset_balik-layar-judol_tambahan.png` diperbesar; nama aset lewat pembuatan sprite sungguhan.
 Belum dicek: halaman sumber E5 (Rina juga baru membaca cuplikannya, dan naskah tidak menyebut angkanya); nomor bantuan belum dicoba ditelepon; durasi asli baru ada setelah suara dibuat.
+
+## Gerbang B (Bab 1, commit 198f6f7) — 2026-12-24 — PERBAIKI
+**Nilai: 9:16 9,1 · 16:9 9,0.** Hook-nya kuat dan mengikuti naskah. Tiga WAJIB di bawah hanya soal letak, tidak mengubah koreografi.
+
+| Yang diperiksa | Hasil |
+|---|---|
+| Bingkai pertama tanpa suara | **Lulus.** Wajah tegang + HP "HAMPIR MENANG!" langsung terbaca di dua format |
+| Menembus layar (3,9–4,5) | **Lulus, bagian terbaik.** Layar membesar sampai penuh warna, lalu wajah yang sama terlihat dari balik kaca. Tidak ada bingkai kosong yang mengganggu |
+| Sinkron | **Selaras** di titik yang bisa diukur: jeda suara 1,5 ("karena"), 3,8 ("di balik"), dan 17,7 ("ayo") cocok dengan pergantian gambar. Cap KALAH mendarat di ±6,1 |
+| Papan pelat | **Lulus.** Baru tampil di 10,5 (16:9) dan ±13 (9:16) |
+| Label | "ilustrasi" ada di adegan cerita, "PPATK, Jan-Jun 2026, rata-rata" di bawah angka. Terpotong sekali, lihat WAJIB 1 |
+| Anatomi dan pose | Tidak ada kepala lepas atau pose duduk tanpa kursi. Andi di peta bermasalah, lihat WAJIB 2 |
+| Sapuan di "ayo" | **Setuju, pertahankan.** Selesai dalam ±0,3 dtk, tepat di katanya; awan akan memakan hampir seluruh sisa adegan |
+| Kesan hook | **9/10.** Tiap ±2 detik ada kejadian baru, dan kontras HAMPIR MENANG → KALAH dipahami sebelum detik 7. Bagian terlemah 17,0–17,8 |
+
+### WAJIB
+1. [WAJIB] 9:16, 0,0–0,9 — label "ilustrasi" tertutup janggut Hendra, terbaca "ilustras", tepat di bingkai pertama. → Naikkan lapisannya ke atas wajah, atau pindahkan ke bawah BULAN 3 seperti di 16:9.
+2. [WAJIB] Dua format, 17,9–19,5 — Andi menutupi huruf "GG." di gapura dan kakinya menggantung di depan tiang, terpisah dari bayangannya. → Geser Andi ke kiri sampai lepas dari gapura, dan tempelkan kakinya ke bayangan.
+3. [WAJIB] 16:9, 10,5–12,9 dan 15,5–16,4 — di tepi kanan terlihat loket yang sudah terbuka dengan tulisan terpotong "LOKET SE". Di Bab 7 tembok itu baru terbuka, jadi kejutannya bocor. → Tutup dengan tembok bata atau tanah sampai Bab 7.
+
+### SARAN
+4. [SARAN] 17,0–17,8 — Andi hanya berdiri tersenyum. Di 9:16 wajah tegang Hendra juga masih besar, padahal label sudah BULAN 1. → Beri Andi satu gerak, mis. menoleh ke penonton lalu melambai mengajak.
+5. [SARAN] Keringat Hendra (dari detik 0) berbentuk seperti botol biru di samping telinga. → Tetesan runcing di atas, letakkan di pelipis.
+6. [SARAN] 16:9, 11,5–14,9 — Andi menutupi bintang, padahal bintang itu inti "hampir menang", dan "TUTUP?" menimpa kakinya. → Geser Andi ke kanan ±1 badan.
+7. [SARAN] 16:9, 12,9–13,9 — kertas KALAH menempel di samping tangan, tidak terpegang. → Geser sampai jarinya menimpa tepi kertas.
+8. [SARAN] 16:9, 3,7–3,9 — wajah yang mendekat menutupi "HAM" dan "MEN" sekejap. → Kurangi geserannya.
+9. [SARAN] 0,0–0,3 — gambar diam. → Mulai getaran HP dari bingkai pertama.
+
+Dicek: kedua MP4 per 0,5 detik, ditambah per 0,1 detik di 0–1,4, 3,2–4,8, 5,5–6,9 (9:16), dan 17–18,6; bingkai penuh yang diperbesar; durasi 19,97 dtk; keras suara −14 LUFS (9:16).
+Belum dicek: letak tiap kata lewat transkripsi (model tidak bisa diunduh di sesi ini, jadi sinkron dinilai dari jeda suara dan tabel waktu kata); kualitas suara dengan telinga; mutu 1080p, karena ini pratinjau 720p.
