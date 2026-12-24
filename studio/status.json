@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:12:50+00:00",
+ "updated": "2026-12-24T11:17:25+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Aset Balik Layar Judi Online versi 2: 9,1, tinggal dasi Mas Cicil",
+   "state": "blocked",
+   "task": "Gerbang A naskah Judi Online: 9,2, 5 perbaikan kecil. Aset lulus 9,4",
    "video": "balik-layar-judol",
    "progress": 1,
-   "since": "2026-12-24T10:59:42+00:00"
+   "since": "2026-12-24T11:17:25+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T04:49:21+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: gerbang-a — Skema draf 2 selesai: 8 temuan dibereskan, menunggu cek ulang"
-  },
-  {
-   "t": "2026-12-24T04:49:48+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang A skema Judi Online: cek ulang"
-  },
-  {
    "t": "2026-12-24T04:50:19+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Gerbang A skema Judi Online LULUS 9,1/10"
@@ -447,6 +437,16 @@
    "t": "2026-12-24T11:12:50+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: gerbang-a — Naskah 12 bab jadi (±9,7 menit, 9 short), menunggu cek Cakra"
+  },
+  {
+   "t": "2026-12-24T11:13:25+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang A naskah Balik Layar Judi Online"
+  },
+  {
+   "t": "2026-12-24T11:17:25+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Gerbang A naskah Judi Online: 9,2, 5 perbaikan kecil. Aset lulus 9,4"
   }
  ]
 }

@@ -173,3 +173,49 @@ Batas usia 18+ di YouTube tetap mungkin walau semua ini dipatuhi. Pengecualian e
 
 Dicek: ketujuh gambar versi cd33968 (tokoh, tempat, tempat2, benda, benda2, dua contoh adegan) dan perubahan d8a1125; 126 bingkai duduk 3–4× dan bingkai Andi 5×; tiap adegan bermeja, loket, dan kaca diperbesar 3–4×.
 Belum dicek: aset saat bergerak; loket dan menempel di kaca dalam 9:16 (belum ada contohnya); halaman aturan resmi YouTube dan TikTok (tidak bisa dibuka dari sini).
+
+## Gerbang A (NASKAH draf 1, commit fa0cd9a) — 2026-12-24 — PERBAIKI
+**Nilai: 9,2/10.** Ceritanya sudah utuh, hangat, dan tidak menggurui; ini naskah terkuat seri ini sejauh yang kuperiksa. Lima WAJIB di bawah kecil (±6 baris), jadi cukup cek ulang baris itu saja.
+
+| Yang diperiksa | Hasil |
+|---|---|
+| Satu cerita mengalir | **Lulus.** Dibaca dari `narasi.md` tanpa judul bab: sebelas sambungan semuanya sebab-akibat (terompet, bunga, pipa kering, sulur, gelap, cahaya). Pertanyaan "apa pabriknya tutup?" ditanam di Bab 1, dikuatkan di 5, dijawab di 9 |
+| Hook dan punchline | Hook Bab 1 **9/10** (kejadian, angka nyata, pertanyaan terbuka). Tiap bab punya punchline sendiri; terkuat "Saya? Rugi, dong." (5), "empat detik" (7), jempol (9), "Buat Ayah beli sandal" (10) |
+| Tempo Charon | Narator 48–169 huruf, tidak ada yang lewat 180. Dialog 7–73 huruf. Potongan tiga beruntun hanya di dialog pengakuan, dan di sana memang pas |
+| Uang | Cocok di semua baris: 50.000 → 450.000 → 900.000 → 4.350.000 → 7.850.000; kembali 150.000 + 500.000 = 650.000; 7.200.000 ÷ 150.000 = 48 |
+| Waktu dan tokoh | Cocok. Kilas balik hook terpasang lagi di Bab 6. Wulan selalu "Mas Hendra", Hendra "Lan" |
+| Versi aman C1, D1, D3 | **Dipatuhi** di ucapan, tulisan, dan label. Kalimat kuatnya hanya ada di tabel cadangan |
+| Fakta dan label | ±Rp85 juta tiap menit dan ±Rp97 ribu sekali setor kuhitung ulang: benar. Angka dasarnya masih yang terbaru (PPATK, Jan–Jun 2026) |
+| Korban tidak ditertawakan | **Lulus.** Semua lelucon mengenai Bos Zonk, Mas Hampir, dan Mas Cicil. Sesudah j9-1 tidak ada lelucon sampai Hendra selamat |
+| `narasi.md` = `naskah.md` | 128 baris sama persis; semua pemicu «kata» ada di ucapannya |
+
+### WAJIB
+1. [WAJIB] j11-8 — "Kambuh bukan berarti gagal, tapi tanda bahwa kunci keempat juga perlu." Hendra tidak kambuh: jarinya bergerak, lalu ia memanggil Wulan. Itu justru berhasil. Kalimatnya juga memberi kesan berobat baru perlu setelah kambuh. → "Keinginan itu memang bisa datang lagi, dan itu bukan berarti gagal. Karena itulah ada kunci keempat, obati. Di puskesmas, petugasnya tidak memarahi, cuma bertanya sudah berapa lama." TEKS: 4 OBATI · BISA DATANG LAGI, BUKAN GAGAL.
+2. [WAJIB] jk-s (dipakai 9 short) — "belum tersambung? hubungi orang terdekat" hilang, padahal plan menulis "jangan dihapus". FAQ Kemenkes sendiri menyebut panggilan bisa terkendala tergantung operator dan lokasi. → "Kalau terasa berat, telepon satu satu sembilan ekstensi delapan. Gratis. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de." (+±2,5 dtk).
+3. [WAJIB] Short 5, j7-1 — loketnya sudah terlihat di pembuka, lalu "tembok sebelah terbuka" lagi, dan "pabrik" serta "ke sini" belum pernah dikenalkan di short ini. → j7-1 jadi (long); tambah j7-1S: "Penjaganya Mas Cicil. Loketnya di gedung sebelah, bukan bagian dari judi online itu, tapi jendelanya menghadap tepat ke sana."
+4. [WAJIB] j3-s (short 1) — papan JUDI ONLEN muncul di ±detik 2, bertentangan dengan keputusan pemilik sesudah draf ini: papan tidak dipakai di detik 0–3 short. → «judi online» ganti `jd_hp_kalah` atau HP Hendra. Di j1-3 dan j12-6 papannya jadi pelat "PABRIK JUDI ONLEN": lampunya tidak berkedip, cukup asap atau baut bergetar.
+5. [WAJIB] Penanda emosi j2-3 `[cheerfully]` dan j3-1 `[very cheerful]` — di contoh suara, penanda itu ikut terucap ("ceria"). → `[excited]`. Pendekkan juga yang berupa kalimat: j2-6, j3-8 (`[warm, like a motivational speaker]` → `[warm]`), j6-4 (`[avoiding her eyes]` → `[quietly]`), j6-9.
+
+### Penilaian khusus
+- **Benang stoples, sandal, kebun binatang: pertahankan.** Inilah yang membuat uang hilang terasa sebagai sesuatu yang hilang. Dua tambalan kecil supaya bayarannya jelas:
+  - [SARAN] "Kebun binatang" baru disebut di punchline j6-10. → Tanam di j2-j: "wisata sekolah anaknya, Nisa, **ke kebun binatang**, yang masih kurang dua ratus ribu."
+  - [SARAN] j5-3 "sandal baru" tidak jelas untuk siapa, padahal dibayar di Bab 10. → "cukup untuk wisata Nisa dan mengganti sandalnya sendiri yang putus."
+- **"Aku sampai pinjam": isinya wajib ada, kata-katanya perlu diganti.** Tanpa itu, "utang belum lunas" di Bab 12 muncul tiba-tiba. Tetapi "pinjam" terdengar menggantung (pinjam apa?). [SARAN] → "Semuanya. Tabungan Nisa juga. Aku sampai ngutang, Lan."
+- **Andi tidak bersuara: setuju, ini pilihan yang kuat.** Diamnya baru terasa di j9-3, saat ia berteriak dan tidak ada yang mendengar. Dua hal yang perlu menemaninya:
+  - [SARAN] Di versi panjang, Andi tidak pernah disebut terjebak atau mencari jalan keluar sampai j5-k, sehingga pintu di Bab 11 kurang ditunggu. → Satu anak kalimat di Bab 3 atau 4, mis. sesudah j4-1: Andi juga belum menemukan pintu keluarnya.
+  - [SARAN] Ia masuk di BULAN 1 dan keluar di BULAN 7, tetapi kopinya masih di meja. Plan punya penjelasannya, naskah belum. → j11-k: "Buatnya, rasanya cuma satu malam."
+
+### SARAN lain
+6. [SARAN] j11-10 (kartu 10 dtk) memotong cerita tepat sesudah pintu terbuka. → Pindahkan ke sesudah j11-4 (kunci TELEPON); "diputar Hendra sendiri" lalu langsung disambut "Pintunya sudah terbuka".
+7. [SARAN] Short 3 punya dua akhir. → j5-6 jadi (long); short berhenti di "Saya? Rugi, dong." lalu penutup.
+8. [SARAN] j8-s (short 6) kalah kuat dari pembuka lain, dan tidak menyebut judi. → "Semua layar judi online di kota ini sebentar lagi jujur, karena Andi, yang terjebak di dalam ha pe Hendra, baru menemukan kabelnya." Tiga detik pertama tampilkan kabel atau kata KALAH, bukan BONUS dan MAIN LAGI.
+9. [SARAN] Pola "satu … lalu satu kata" dipakai tiga kali: Besok (j3-9), Kalah (j8-6), Nol (j9-k). → j9-k: "Layar Hendra cuma menjawab nol." "Tepat saat itu" juga dua kali (j9-k, j12-j).
+10. [SARAN] j1-3 "apa pabriknya tutup?" — kata "pabrik" belum pernah terdengar. → "apa pabrik di baliknya tutup?" j5-6: "tahu" apa? → "tahu isi tempat ini".
+11. [SARAN] Riset — "luar negeri" (j6-5, j6-10) dirujuk ke E1, padahal E1 tidak menyebutnya. Faktanya ada: PPATK, 2024, sebagian dana mengalir ke antara lain Kamboja, Thailand, dan Filipina ([Tirto](https://tirto.id/ppatk-rp5-t-hasil-judi-online-dilarikan-ke-thailand-kamboja-gZGd), [detik](https://www.detik.com/sumut/hukum-dan-kriminal/d-7396283/triliunan-rupiah-uang-judi-online-di-indonesia-mengalir-ke-20-negara)). → Tambahkan ke tabel E. Tabel I juga belum memuat isi stoples: pecah angka 1.000.000 di Bab 6, totalnya tetap.
+12. [SARAN] Untuk Kara — kolom komentar topik ini rawan diisi promosi judi. Siapkan kata yang diblokir dan sematkan nomor bantuan.
+
+### Aset 2100f05: LULUS (9,4)
+Dasi Mas Cicil sekarang kupu-kupu ungu di semua pose, tanda "+" di uangnya hilang. Mulut Nisa terlihat, gunting punya pegangan, kabel tersambung ke mesin, Wulan menyamping bersih dari kepang. Papan pelat "PABRIK JUDI ONLEN" terbaca dan jauh lebih aman daripada neon. Tidak ada temuan WAJIB. Lima aset kecil di akhir naskah (kartu dua baris, angka kas, stoples kosong, dan lain-lain) masih harus dibuat.
+
+Dicek: seluruh `naskah.md` dan `narasi.md` dibanding plan, riset, dan review ini; skrip panjang baris, pemicu, dan kesamaan dua berkas; hitungan uang; tiga pencarian web (PPATK 2026, 119 ekstensi 8, aliran ke luar negeri); lembar tokoh, tempat, dan papan 2100f05 diperbesar.
+Belum dicek: halaman sumber asli (hanya cuplikan pencarian); nomor bantuan belum dicoba ditelepon; keberadaan tiap nama aset `jd_…` di naskah (dicek di Gerbang B).
