@@ -82,7 +82,7 @@ slMimik = function (G, cx, cy, L, ex, hd = 0) {
   if (ex === 'jd_letih') { dua(s => { const a = s < 0 ? -6 : 2; r(a, 1, a + 4, 1, S2); r(a, 2, a + 4, 2, K); r(a, 4, a + 4, 4, hdMix(S, '#5a4a9a', 0.5)); p(a + 2, 5, hdMix(S, '#5a4a9a', 0.35)); }); alis([[2, -1], [3, -1], [4, -1], [5, 0]]); r(-1, 6, 2, 7, K); r(0, 7, 1, 7, '#a0405a'); }
   else if (ex === 'jd_sendu') { dua(s => { const a = s < 0 ? -5 : hd > 1 ? 1 : 3; r(a, 1, a + 2, 3, K); p(a, 1, W); p(a + 2, 3, '#6a7298'); }); alis([[2, -2], [3, -2], [4, -1], [5, -1], [6, 0]]); r(-1, 6, 1, 6, K); p(-2, 7, K); p(2, 7, K); }
   else if (ex === 'jd_nangis') { dua(s => { const a = s < 0 ? -6 : 2; r(a, 1, a + 4, 1, S2); r(a, 2, a + 4, 2, K); p(s * 6, 1, K); r(s * 5 - (s < 0 ? 0 : 1), 3, s * 5 + (s < 0 ? 1 : 0), 7, SL_AIR); p(s * 5, 5, '#e0fbff'); }); alis(sedih); r(-1, 6, 1, 6, K); p(-2, 7, K); p(2, 7, K); p(0, 7, S2); }
-  else if (ex === 'jd_tegang') { dua(s => { const a = s < 0 ? -6 : 2; r(a, -1, a + 4, 3, K); r(a + 1, 0, a + 3, 2, W); r(a + 2, 1, a + 2, 2, K); }); alis([[2, -4], [3, -4], [4, -3], [5, -3]]); r(-2, 6, 2, 7, K); r(-1, 6, 1, 6, W); r(8 - hd, -4, 10 - hd, -3, SL_AIR); r(9 - hd, -5, 9 - hd, -2, SL_AIR); }
+  else if (ex === 'jd_tegang') { dua(s => { const a = s < 0 ? -6 : 2; r(a, -1, a + 4, 3, K); r(a + 1, 0, a + 3, 2, W); r(a + 2, 1, a + 2, 2, K); }); alis([[2, -4], [3, -4], [4, -3], [5, -3]]); r(-2, 6, 2, 7, K); r(-1, 6, 1, 6, W); r(9 - hd, -6, 9 - hd, -5, SL_AIR); r(8 - hd, -4, 10 - hd, -2, SL_AIR); p(8 - hd, -3, '#e0fbff'); }
   else if (ex === 'jd_marah') { dua(s => { const a = s < 0 ? -6 : 2; r(a, 1, a + 4, 3, W); r(s < 0 ? -4 : 3, 1, s < 0 ? -3 : 4, 3, K); r(a, 4, a + 4, 4, S2); }); alis([[1, 0], [2, 0], [2, -1], [3, -1], [4, -1], [4, -2], [5, -2], [6, -3], [5, -3]]); r(-3, 6, 3, 6, K); r(-2, 7, 2, 7, W); p(-3, 7, K); p(3, 7, K); r(-2, 8, 2, 8, K); }
   else if (ex === 'jd_curiga') { dua(s => { const a = s < 0 ? -6 : 2; r(a, 0, a + 4, 0, K); r(a, 1, a + 4, 2, W); r(a + 3, 1, a + 4, 2, K); r(a, 3, a + 4, 3, S2); }); [[-6, -1], [-5, -1], [-4, -1], [-3, -1], [-2, -1], [2, -4], [3, -5], [4, -5], [5, -4], [6, -3]].forEach(([x, y]) => p(x, y, A)); r(0, 6, 3, 6, K); p(4, 5, K); }
   else if (ex === 'jd_licik') { dua(s => { const a = s < 0 ? -6 : 2; r(a, 0, a + 4, 0, S2); r(a, 1, a + 4, 1, K); r(a + 1, 2, a + 3, 3, K); p(a + 1, 2, W); }); [[-6, -2], [-5, -2], [-4, -1], [-3, -1], [2, -3], [3, -4], [4, -4], [5, -3]].forEach(([x, y]) => p(x, y, A)); r(-3, 6, 3, 6, K); r(-2, 7, 3, 7, W); p(1, 7, JD_U.kuning); r(-1, 8, 2, 8, K); p(4, 5, K); }
@@ -91,10 +91,10 @@ slMimik = function (G, cx, cy, L, ex, hd = 0) {
 // ---------- pose ----------
 const jdAmplopKecil = (T, x, y, w = 13, h = 9) => { T.rect(x, y, x + w - 1, y + h - 1, '#fff0c4'); };
 const jdHiasAmplop = (G, x, y, w = 13) => { G.line(x + 1, y + 1, x + (w >> 1), y + 4, '#c9a060'); G.line(x + (w >> 1), y + 4, x + w - 2, y + 1, '#c9a060'); jdBunga(G, x + w - 4, y + 6, 1, '#ff5f9a'); };
-const jdHPdatar = lampu => ({ dpn: (G, a) => { const [x, y] = a.J([11, 5]).map(Math.round); slLapis(G, T => T.poly([[x - 3, y - 1], [x + 6, y - 4], [x + 7, y - 2], [x - 2, y + 2]], '#2b2f4a')); G.line(x - 2, y - 2, x + 5, y - 4, lampu); } });
+const jdHPdatar = lampu => ({ dpn: (G, a) => { const [x, y] = a.J([9, 5]).map(Math.round); slLapis(G, T => T.poly([[x - 3, y - 1], [x + 6, y - 4], [x + 7, y - 2], [x - 2, y + 2]], '#2b2f4a')); G.line(x - 2, y - 2, x + 5, y - 4, lampu); } });
 Object.assign(SL_PEGANG, {
   jd_hp0: jdHPdatar('#8fe0ff'), jd_hp1: jdHPdatar('#ffe98a'), jd_hp2: jdHPdatar('#ff9ac8'),
-  jd_amplop: { blk: (G, a) => { const [x, y] = a.J([15, -4]).map(Math.round); slLapis(G, T => jdAmplopKecil(T, x - 4, y - 10, 15, 11), { tepi: PL_K }); jdHiasAmplop(G, x - 4, y - 10, 15); } },
+  jd_amplop: { blk: (G, a) => { const [x, y] = a.J([12, -4]).map(Math.round); slLapis(G, T => jdAmplopKecil(T, x - 4, y - 10, 15, 11), { tepi: PL_K }); jdHiasAmplop(G, x - 4, y - 10, 15); } },
   jd_masuk: { blk: (G, a) => { const x = Math.round(a.sx) - 6, y = Math.round(a.sy) + 6; slLapis(G, T => T.rect(x + 5, y - 6, x + 11, y + 2, '#7ac08a')); G.rect(x + 7, y - 4, x + 9, y - 3, '#d8f4d8'); slLapis(G, T => jdAmplopKecil(T, x, y - 1, 13, 9), { tepi: PL_K }); G.line(x + 1, y, x + 11, y, '#c9a060'); jdBunga(G, x + 4, y + 4, 1, '#ff5f9a'); } },
   // teko di tangan kanan miring ke kiri, kopi mengucur ke cangkir di depan dada
   jd_teko: { dpn: (G, a) => { const x = Math.round(a.sx) + 10, y = Math.round(a.sy) + 5, u = Math.round(a.sx) - 2, v = Math.round(a.sy) + 14; slLapis(G, T => { T.rect(u - 4, v - 5, u + 3, v, '#ffffff'); T.rect(u - 6, v - 4, u - 5, v - 1, '#ffffff'); }, { tepi: PL_K }); G.rect(u - 3, v - 5, u + 2, v - 5, '#5a3420');
@@ -114,12 +114,12 @@ Object.assign(SL_PEGANG, {
 const JD_KURSI = PL_DUDUK.kursi;
 Object.assign(SL_POSE, {
   // jempol di atas HP: 0 terangkat, 1 bergetar, 2 menekan
-  jd_tekan0: { L: [[2, 7], [9, 7]], R: [[8, 3], [13, 0]], benda: 'jd_hp0', atas: true, hadap: 3, hy: 2, hx: 1 },
-  jd_tekan1: { L: [[2, 7], [9, 7]], R: [[8, 3], [14, 1]], benda: 'jd_hp1', atas: true, hadap: 3, hy: 2, hx: 1 },
-  jd_tekan2: { L: [[2, 7], [9, 7]], R: [[8, 4], [13, 2.4]], benda: 'jd_hp2', atas: true, hadap: 3, hy: 2, hx: 1 },
+  jd_tekan0: { L: [[1, 7], [7, 7]], R: [[8, 3], [11, 0]], benda: 'jd_hp0', atas: true, hadap: 3, hy: 2, hx: 1 },
+  jd_tekan1: { L: [[1, 7], [7, 7]], R: [[8, 3], [12, 1]], benda: 'jd_hp1', atas: true, hadap: 3, hy: 2, hx: 1 },
+  jd_tekan2: { L: [[1, 7], [7, 7]], R: [[8, 4], [11, 2.4]], benda: 'jd_hp2', atas: true, hadap: 3, hy: 2, hx: 1 },
   jd_mengaku: { L: [[-7, 5], [2, 8]], R: [[8, 5], [4, 8]], atas: true, hadap: 2, hy: 2, hx: 1 },
   jd_tutup_muka: { L: [[-9, 4], [-4, -4]], R: [[9, 4], [4, -4]], atas: true, hy: 2 },
-  jd_amplop: { L: [[-8, 5], [-1, 6]], R: [[12, 3], [15, -4]], benda: 'jd_amplop', atas: true, hadap: 1, hx: 0 },
+  jd_amplop: { L: [[-8, 5], [-1, 6]], R: [[10, 3], [12, -4]], benda: 'jd_amplop', atas: true, hadap: 1, hx: 0 },
   jd_tutup: { L: [[-7, 5], [-6, 9]], R: [[8, 4], [14, 6]], telapakR: false, atas: true, hadap: 2, lean: 3, hx: 1 },
   jd_rangkul: { L: [[-7, 5], [-3, 8]], R: [[9, 2], [15, 2]], atas: true, hadap: 2, hx: 1 },
   jd_masuk: { L: [[-9, 5], [-6, 8]], R: [[11, 3], [7, 0]], benda: 'jd_masuk', atas: true, hy: 0 },
@@ -230,7 +230,7 @@ function jdAndi(pose, ex, f = 0) {
     lengan([17, 32], [12, 32 - g / 2], [9, 28 + g]); tangan(8, 25 + g); lengan([29, 32], [35, 32 + g / 2], [39, 28 - g]); tangan(40, 25 - g);
     for (const [x, y] of [[3, 36], [12, 46], [50, 26]]) G.rect(x, y - g, x + 1, y + 3 - g, '#ffffff');
   } else if (pose === 'tempel' || pose === 'ketuk') {           // menempel di kaca dari sisi pabrik (telapak setinggi dagu) atau mengetuk
-    const g = f ? 3 : 0; badan(); lengan([21, 35], [16, 37], [14, 32]); telapak(14, 29, 1); lengan([35, 35], [40, 37], [42, 32 - g]);
+    const g = f ? 3 : 0; badan(); lengan([21, 35], [16, 37], [14, 32]); telapak(14, 29, 1); lengan([35, 35], [40, 37 - g], [42, 32 - g]);   // mengetuk: siku ikut naik, panjang lengan tetap
     if (pose === 'tempel') telapak(42, 29, -1); else { tangan(42, 29 - g); if (f) for (const [x, y] of [[46, 22], [48, 26], [42, 19]]) G.rect(x, y, x + 1, y + 1, '#ffffff'); }
   } else if (pose === 'panik') {                                // dua tangan memegang pipi
     badan(); lengan([21, 35], [16, 36], [16, 31]); tangan(17, 29); lengan([35, 35], [40, 36], [40, 31]); tangan(39, 29);
