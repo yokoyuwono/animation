@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:53:38+00:00",
+ "updated": "2026-12-24T04:31:24+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -101,16 +101,16 @@
   {
    "id": "baca-pikiran",
    "title": "Andaikan Semua Orang Bisa Baca Pikiran",
-   "stage": "gerbang-b",
-   "note": "Bab 1-12 LULUS Gerbang B, menunggu persetujuan pemilik",
-   "since": "2026-12-22T11:23:42+00:00"
+   "stage": "animasi",
+   "note": "Lulus cek; Vino membereskan sisa kecil sebelum kamu tonton",
+   "since": "2026-12-24T04:31:24+00:00"
   },
   {
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
-   "stage": "gerbang-b",
-   "note": "Cakra cek hook Bab 1",
-   "since": "2026-12-10T02:48:15+00:00"
+   "stage": "render",
+   "note": "Long dua format sudah jadi; short bersuara dikerjakan Vino",
+   "since": "2026-12-24T04:31:24+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -171,16 +171,16 @@
   {
    "id": "tanpa-koruptor",
    "title": "Andaikan Indonesia Tanpa Koruptor",
-   "stage": "render",
-   "note": "Suara + animasi jadi · antre render setelah Tanpa Nasi",
-   "since": "2026-12-08T14:46:44+00:00"
+   "stage": "gerbang-c",
+   "note": "Long dua format + 8 short sudah jadi; antre dicek Cakra, lalu thumbnail & caption",
+   "since": "2026-12-24T04:31:24+00:00"
   },
   {
    "id": "tanpa-nasi",
    "title": "Andaikan Berhenti Makan Nasi Setahun",
-   "stage": "render",
-   "note": "Suara + animasi jadi · render long + short berjalan",
-   "since": "2026-12-08T14:46:44+00:00"
+   "stage": "gerbang-c",
+   "note": "Long dua format + 8 short sudah jadi; sedang dicek Cakra, lalu thumbnail & caption",
+   "since": "2026-12-24T04:31:24+00:00"
   },
   {
    "id": "rupiah-7000",
@@ -240,26 +240,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T18:38:57+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang A paylater-2: naskah"
-  },
-  {
-   "t": "2026-12-23T18:41:33+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Gerbang A paylater-2 PERBAIKI: 3 temuan wajib, hook 8,5"
-  },
-  {
-   "t": "2026-12-23T18:42:28+00:00",
-   "agent": "riset-naskah",
-   "msg": "Mulai: Naskah Paylater-2 draf 2 (3 WAJIB + SARAN)"
-  },
-  {
-   "t": "2026-12-23T18:42:31+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Membuat aset tambahan Paylater vs Menabung"
-  },
   {
    "t": "2026-12-23T18:45:01+00:00",
    "agent": "riset-naskah",
@@ -439,6 +419,26 @@
    "t": "2026-12-24T01:53:38+00:00",
    "agent": "sutradara",
    "msg": "Paylater vs Menabung (versi baru): ok-animasi — Draf 8:36 lulus cek: vertikal 9,3 dan 16:9 9,2. Tonton lalu putuskan."
+  },
+  {
+   "t": "2026-12-24T04:31:24+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Berhenti Makan Nasi Setahun: gerbang-c — Long dua format + 8 short sudah jadi; sedang dicek Cakra, lalu thumbnail & caption"
+  },
+  {
+   "t": "2026-12-24T04:31:24+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Indonesia Tanpa Koruptor: gerbang-c — Long dua format + 8 short sudah jadi; antre dicek Cakra, lalu thumbnail & caption"
+  },
+  {
+   "t": "2026-12-24T04:31:24+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: render — Long dua format sudah jadi; short bersuara dikerjakan Vino"
+  },
+  {
+   "t": "2026-12-24T04:31:24+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Orang Bisa Baca Pikiran: animasi — Lulus cek; Vino membereskan sisa kecil sebelum kamu tonton"
   }
  ]
 }
