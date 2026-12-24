@@ -38,7 +38,7 @@ const SKIES = {
 const MOVIE_OPTS = { format: 'h', chapter: null };
 const SFX_NAMES = ['pop', 'tick', 'notif', 'kaching', 'stamp', 'coin', 'buzz', 'scratch', 'success', 'gunting', 'tetes', 'jangkrik', 'ombak'];
 const MUSIC_VOL = 0.22, SFX_VOL = 0.55;
-const ceritaBaru = () => !!(STORY.pikiran || STORY.sekolah || STORY.paylater2);   // aturan tata layar cerita bersuara asli (baca-pikiran, sekolah-libur); cerita lama tidak berubah
+const ceritaBaru = () => !!(STORY.pikiran || STORY.sekolah || STORY.paylater2 || STORY.judol);   // aturan tata layar cerita bersuara asli (baca-pikiran, sekolah-libur); cerita lama tidak berubah
 
 class Movie extends Phaser.Scene {
   constructor() { super('movie'); }
