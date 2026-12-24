@@ -115,3 +115,35 @@ Dicek: record.js bab-1 h & v → ffmpeg fps=1 (lembar kontak) & fps=10 (luminans
 **Ukuran:** master 229 MB dan 173 MB, di atas batas GitHub, tetapi memang di-`.gitignore`; pratinjau 45 & 41 MB aman. Unggah master lewat R2 setelah lulus.
 Dicek: ffprobe; vo-lines --changed = 0; 156 kalimat long dicocokkan ke audio kedua format, semua ada dan urut (yang tidak ada hanya kalimat khusus short); hening, layar hitam/beku (beku 2,8 dtk hanya di kartu kutipan), kata terakhir; lembar kontak 16:9 tiap 1,25 dtk dan 9:16 tiap 1,6 dtk; 67 frame besar.
 Belum dicek: 8 short (Bab 3–10, belum ada); menonton utuh dengan suara; lafal; berkas pratinjau 720p.
+
+## Gerbang C cek ulang (kode f2ce169, pratinjau 720p d4e918e) — 2026-12-24 — PERBAIKI
+**Nilai: long 16:9 = 8,8 · long 9:16 = 8,7** (sebelumnya 7,8 dan 6,8). Ketujuh WAJIB lama selesai. Tersisa **satu WAJIB baru**, murah dan tanpa suara baru, yang baru terlihat setelah struk tidak lagi menutupinya.
+
+**WAJIB lama: 7/7 SELESAI**
+1. Stempel Bab 10 "BUKAN REKAYASA / GENETIK" utuh dua baris di kedua format (421,5–423), pas dengan ucapannya.
+2. Bab 9: Andi dan Bidan Yuli utuh, label di atas kepala masing-masing.
+3–4. Bab 8: struk hilang sebelum kartu muncul; judul "ANTI-NYAMUK SETAHUN" muat di kertas.
+5. Bab 6: kantong pakan dan toples di samping, wajah Pak Tarno bersih.
+6. Bab 5 9:16: Papua, titik kasus, Bidan Yuli, dan bola dunia terlihat.
+7. Bab 2 dan 10 9:16: label nama muat di layar.
+
+**WAJIB baru (kedua format + short Bab 8)**
+1. [WAJIB] Bab 8 n8-7 s.d. n8-8, dtk ±344–350 — kartu "BEBAN DENGUE NASIONAL (studi 2015–2017)" menampilkan batang Obat **3**, Rawat inap **5**, Hari kerja hilang **4**: tanpa satuan, dan rinciannya tidak ada di riset (F08 hanya memuat total). Penonton akan membacanya sebagai data studi. Ini sudah ada sejak versi lama dan terlewat di cek saya sebelumnya karena tertutup struk. → ganti dengan kartu tanpa rincian, mis. `counter: 'BEBAN DENGUE SETAHUN'`, `value: 'RATUSAN JUTA US$'`, `src: 'studi 2015–2017'`; obat, rawat inap, dan hari kerja cukup ikon atau label tanpa angka.
+
+**Teks n8-7 "RATUSAN JUTA DOLAR":** cocok dengan ucapan ("ditaksir ratusan juta dolar setahun") dan sumber F08 (US$381 juta dan US$681 juta). Tahun studi terbaca di judul kartu di kedua format; saat kartu diganti, tahunnya **harus tetap ada**.
+
+**SARAN (kerjakan A–B sekalian, sisanya boleh dilewati)**
+A. [SARAN] Bab 9 n9-8, dtk 387–390 — cue `'Anopheles'` tidak ditemukan di teks ucapan ("a-no-fe-les"), jadi menyala di detik 0 saat kamera masih bergerak. Akibatnya di 9:16 label ANOPHELES hilang (hanya AEDES berlabel), di 16:9 label muncul ±2 dtk sebelum diucapkan. → `at: 'a-no-fe'` untuk nyamuk dan labelnya. Sebab yang sama: n8-6 `'DBD'` → `'de be de'` dan n10-3 `'Wolbachia'` → `'wol-ba'` (lompatan nyamuk tidak terlihat). n5-1 `'DBD'` biarkan, dialognya memang pas di awal.
+B. [SARAN] Bab 9 n9-8 16:9 — nyamuk Aedes dan labelnya bertumpuk dengan kisi ikon. → sembunyikan kisi atau geser kamera ke kanan (di 9:16 sudah bersih).
+C. [SARAN] Bab 9 n9-3 s.d. n9-7 16:9 — kata kunci menutupi baris bawah kisi, termasuk satu dari tiga ikon merah; kepala Andi dan Yuli mengintip di tepi bawah. → kisi naik/diperkecil sedikit.
+D. [SARAN] Bab 10 n10-5 16:9 — stempel menutupi badan nyamuk Wolbachia ±1,3 dtk. → geser stempel ke kanan atas.
+E. [SARAN] 9:16 — sepatu baru (353,7–354,8) terpotong tepi kanan; Bidan Yuli separuh badan di tepi kanan (187–191); titik kota terakhir tertutup kata kunci (438–439).
+F. [SARAN] 9:16 — catatan "Simulasi · ilustrasi" bertumpuk dengan lencana TANPA/ADA NYAMUK sepanjang film. → `noteY` ke tepi bawah seperti Baca Pikiran.
+G. [SARAN] Short Bab 5 — chip pembuka "BUKAN HARIMAU / NYAMUK!" selebar layar dan mepet terpotong di kiri. → "HARIMAU?" + "NYAMUK!". Short Bab 4 — label rantai masih tertinggal di bawah papan skor dan jam saat penutup. → `clearLabels` di n4-o.
+
+**SARAN lama:** 8, 9, 11, 13, 15 selesai (skor akhir tampil ±2,7 dtk sampai "empat lawan dua"; suara −14,3 LUFS, puncak −1,3 dBFS; 100 ikon utuh di kedua format). 12 sebagian (butir A). 10 dan 14 membaik.
+
+**Lanjut render?** Belum. Setelah WAJIB 1 (sebaiknya bersama A–B) diperbaiki, cukup kirim potongan Bab 8 dan Bab 9 dua format; bila bersih, aman langsung render long 1080p dan 8 short tanpa pratinjau penuh lagi. Master 1080p lama (20 Des) jangan diunggah.
+
+Dicek: 156 kalimat long dicocokkan ke audio kedua pratinjau (semua ada dan urut, jeda terpanjang 2,7 dtk antar-bab); lembar kontak tiap 1,6 dtk seluruh film × 2 format; 35 frame besar; frame rapat Bab 5, 8, 9, 10, 11; semua cue kata dicocokkan ke teks ucapan (4 kalimat tidak cocok, lihat A); layar hitam hanya kedip transisi ≤ 0,27 dtk; `vo-lines --changed` = 0; 8 short 9:16 diputar utuh di pemutar (1 frame/±2 dtk, 0 error).
+Belum dicek: berkas MP4 short (belum ada) dan 1080p baru; lafal dan rasa suara (tidak bisa mendengar).

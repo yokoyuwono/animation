@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T05:38:32+00:00",
+ "updated": "2026-12-24T05:48:11+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "working",
-   "task": "Cek ulang Gerbang C tanpa-nyamuk",
+   "state": "blocked",
+   "task": "Tanpa Nyamuk: 16:9 8,8 dan 9:16 8,7, sisa 1 WAJIB (kartu Bab 8)",
    "video": "tanpa-nyamuk",
-   "progress": 0.1,
-   "since": "2026-12-24T05:34:23+00:00"
+   "progress": 0.9,
+   "since": "2026-12-24T05:48:11+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,11 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T01:23:34+00:00",
-   "agent": "sutradara",
-   "msg": "Paylater vs Menabung (versi baru): ok-animasi — Draf vertikal 8:36 lulus cek (9,3). Tonton lalu putuskan; versi 16:9 masih diperbaiki Vino."
-  },
-  {
    "t": "2026-12-24T01:23:35+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Memperbaiki 6 titik 16:9 paylater-2"
@@ -447,6 +442,11 @@
    "t": "2026-12-24T05:38:32+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Skema dan suara disetujui. Vino menggambar aset; naskah ditulis setelah aset kamu setujui"
+  },
+  {
+   "t": "2026-12-24T05:48:11+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Tanpa Nyamuk: 16:9 8,8 dan 9:16 8,7, sisa 1 WAJIB (kartu Bab 8)"
   }
  ]
 }
