@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T05:48:11+00:00",
+ "updated": "2026-12-24T05:48:49+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -117,8 +117,8 @@
    "id": "tanpa-nyamuk",
    "title": "Andaikan Semua Nyamuk Hilang dari Indonesia",
    "stage": "gerbang-c",
-   "note": "7 perbaikan selesai, pratinjau baru sedang dicek ulang Cakra",
-   "since": "2026-12-24T05:34:16+00:00"
+   "note": "Hampir lulus (8,8): tinggal 1 kartu angka di Bab 8. Dikerjakan Vino setelah aset judi online",
+   "since": "2026-12-24T05:48:49+00:00"
   },
   {
    "id": "borobudur-hari-ini",
@@ -180,8 +180,8 @@
    "id": "tanpa-koruptor",
    "title": "Andaikan Indonesia Tanpa Koruptor",
    "stage": "gerbang-c",
-   "note": "Vino sedang memperbaiki: strip hitam 16:9 dan penataan vertikal",
-   "since": "2026-12-24T05:34:16+00:00"
+   "note": "Dijeda sementara; dilanjutkan Vino setelah aset judi online dan Tanpa Nyamuk",
+   "since": "2026-12-24T05:48:49+00:00"
   },
   {
    "id": "tanpa-nasi",
@@ -248,16 +248,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-24T01:23:35+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Memperbaiki 6 titik 16:9 paylater-2"
-  },
-  {
-   "t": "2026-12-24T01:50:01+00:00",
-   "agent": "visual-animasi",
-   "msg": "Menunggu: Draf 16:9 paylater-2 diperbaiki, menunggu cek ulang"
-  },
   {
    "t": "2026-12-24T01:50:41+00:00",
    "agent": "checker-reviewer",
@@ -447,6 +437,16 @@
    "t": "2026-12-24T05:48:11+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Tanpa Nyamuk: 16:9 8,8 dan 9:16 8,7, sisa 1 WAJIB (kartu Bab 8)"
+  },
+  {
+   "t": "2026-12-24T05:48:49+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: gerbang-c — Hampir lulus (8,8): tinggal 1 kartu angka di Bab 8. Dikerjakan Vino setelah aset judi online"
+  },
+  {
+   "t": "2026-12-24T05:48:49+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Indonesia Tanpa Koruptor: gerbang-c — Dijeda sementara; dilanjutkan Vino setelah aset judi online dan Tanpa Nyamuk"
   }
  ]
 }
