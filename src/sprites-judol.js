@@ -244,7 +244,7 @@ function jdAndi(pose, ex, f = 0) {
   }
   return bpTepi(G.g);
 }
-const JD_ANDI = [['meluncur_0', 'meluncur', 'teriak', 0], ['meluncur_1', 'meluncur', 'teriak', 1], ['meluncur_senang', 'meluncur', 'senang', 0], ['tempel', 'tempel', 'jd_sendu', 0], ['tempel_teriak', 'tempel', 'teriak', 0], ['ketuk_0', 'ketuk', 'teriak', 0], ['ketuk_1', 'ketuk', 'teriak', 1], ['sapu_0', 'sapu', 'jd_letih', 0], ['sapu_1', 'sapu', 'jd_letih', 1], ['cabut_0', 'cabut', 'jd_marah', 0], ['cabut_1', 'cabut', 'jd_marah', 1], ['cabut_lepas', 'cabut', 'senang', 2]];
+const JD_ANDI = [['meluncur_0', 'meluncur', 'teriak', 0], ['meluncur_1', 'meluncur', 'teriak', 1], ['meluncur_senang', 'meluncur', 'senang', 0], ['tempel', 'tempel', 'jd_sendu', 0], ['tempel_teriak', 'tempel', 'teriak', 0], ['ajak', 'tempel', 'senang', 0], ['ketuk_0', 'ketuk', 'teriak', 0], ['ketuk_1', 'ketuk', 'teriak', 1], ['sapu_0', 'sapu', 'jd_letih', 0], ['sapu_1', 'sapu', 'jd_letih', 1], ['cabut_0', 'cabut', 'jd_marah', 0], ['cabut_1', 'cabut', 'jd_marah', 1], ['cabut_lepas', 'cabut', 'senang', 2]];
 
 function buildJudolTokoh(scene, { pasang, jalan, add, kanvas }) {
   const F = [0, 1, 2], P0 = ['diam', 'jalan1', 'jalan2'];

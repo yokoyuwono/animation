@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:05:13+00:00",
+ "updated": "2026-12-24T15:08:35+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -26,10 +26,10 @@
    "name": "Vino",
    "role": "Visual & Animasi",
    "state": "done",
-   "task": "Perbaikan Bab 1 Judi Online selesai, siap dicek ulang",
+   "task": "Bab 1 Judi Online dirapikan, menunggu pemilik",
    "video": "balik-layar-judol",
    "progress": 0.08,
-   "since": "2026-12-24T15:04:13+00:00"
+   "since": "2026-12-24T15:08:35+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -249,11 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T05:58:46+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Cek aset Balik Layar Judi Online"
-  },
-  {
    "t": "2026-12-24T06:05:01+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Aset Balik Layar Judi Online: 8,5, PERBAIKI, 6 WAJIB"
@@ -447,6 +442,11 @@
    "t": "2026-12-24T15:05:13+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Bab 1 Judi Online lulus cek: 9,4 di dua format"
+  },
+  {
+   "t": "2026-12-24T15:08:35+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Bab 1 Judi Online dirapikan, menunggu pemilik"
   }
  ]
 }

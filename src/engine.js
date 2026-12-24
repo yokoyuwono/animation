@@ -1780,7 +1780,7 @@ class Movie extends Phaser.Scene {
     const sz = st.ukuran || 18;
     const g = this.uobj(this.add.graphics().setDepth(170));
     const txt = this.uobj(this.add.text(0, 0, this.bungkus(st.text, st.lebar || 15), { fontFamily: FONT, fontSize: `${sz}px`, color: '#3a2416', align: 'center', lineSpacing: 8 }).setOrigin(0.5).setDepth(170.1));
-    const e = { id, jenis: 'ucap', g, txt, bw: txt.width + 30, bh: txt.height + 24, dx: st.dx || 0, dy: st.dy || 0, arah: st.arah, muncul: 0, parts: [g, txt] };
+    const e = { id, jenis: 'ucap', g, txt, bw: txt.width + 30, bh: txt.height + 24, dx: st.dx || 0, dy: st.dy || 0, arah: st.arah, kepala: st.kepala, muncul: 0, parts: [g, txt] };
     this.gelembung.push(e);
     this.tweens.add({ targets: e, muncul: 1, duration: 180, ease: 'Back.out' });
     if (st.life) this.time.delayedCall(st.life, () => this.buangGelembung(e));
