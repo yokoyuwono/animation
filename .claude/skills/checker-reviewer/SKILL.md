@@ -37,6 +37,7 @@ Bacaan wajib: `CLAUDE.md` (preferensi & etika), `STUDIO.md` (alur & file serah-t
 - Uji siluet: isi sprite satu warna; pose rebahan, duduk, dan memanjat harus tetap terbaca sebagai satu orang.
 - Tokoh khas dan beda dari video lain, nama tidak bentrok, momen inti di konsep punya aset, tanpa merek asli.
 - Pose duduk selalu tampak duduk di sesuatu: kursi terlihat di lembar tokoh dan di semua gambar tempat, dudukan pas di badan, kaki menyentuh lantai (temuan pemilik di aset judi online). Tanpa kursi = WAJIB.
+- **Proporsi tangan sama di semua pose:** telapak dan tebal lengan seukuran pose berdiri tokoh itu; lengan terangkat berujung paling jauh sekitar puncak kepala. Bandingkan pose baru berdampingan dengan pose berdiri (temuan pemilik: Andi mengangkat tangan). Melanggar = WAJIB.
 
 ## Gerbang B — Animasi tanpa suara (`stories/<nama>.js`, sprite)
 Jalankan server dulu: `(python3 -m http.server 8123 >/dev/null 2>&1 &)`. Matikan setelah selesai: `pkill -f "http.server 8123"`.
