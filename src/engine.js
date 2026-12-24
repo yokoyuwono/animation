@@ -552,7 +552,7 @@ class Movie extends Phaser.Scene {
     const regions = this.split ? [[0, W], [W, 2 * W]] : [[0, SW], [0, SW]];
     const vps = this.viewports(this.mode);
     // 9:16 (STORY.vLow): kamera boleh turun di bawah dunia; tanah/lantai diulang ke bawah -> tokoh tidak tertutup teks bawah
-    this.extY = (this.V && STORY.vLow && !this.fitWidth && !sc.map && !sc.noExt) ? 40 : 0;
+    this.extY = ((this.V ? STORY.vLow && !this.fitWidth : STORY.hLow) && !sc.map && !sc.noExt) ? 40 : 0;   // STORY.hLow: 16:9 juga boleh turun (kaki tokoh di y > 108)
     this.extTop = (this.extY && sc.bgImage && sc.langit) || 0;   // { langit: 24 } (opsional, 9:16): langit/dinding diperpanjang ke atas -> adegan lebar tanpa lantai kosong yang luas
     this.ctl.forEach((c, i) => {
       c.region = regions[i];
@@ -1391,7 +1391,7 @@ class Movie extends Phaser.Scene {
         z = zs + (z - zs) * f;
       }
       cam.setZoom(base * z * breathe);
-      const yOff = this.extY ? (STORY.vGeser ?? 0.17) * H / z : 0;     // vLow 9:16: pandangan diturunkan -> kaki tokoh ±55–60% tinggi layar, di atas teks
+      const yOff = this.extY && this.V ? (STORY.vGeser ?? 0.17) * H / z : 0;     // vLow 9:16: pandangan diturunkan -> kaki tokoh ±55–60% tinggi layar, di atas teks
       cam.centerOn((c.x + Math.sin(time / 3000 + c.phase) * 0.8) * S, (c.y + yOff) * S);
     });
 
