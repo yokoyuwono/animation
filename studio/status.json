@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:04:13+00:00",
+ "updated": "2026-12-24T15:05:13+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Bab 1 Judi Online: 9,1 dan 9,0, tinggal 3 perbaikan letak",
+   "state": "done",
+   "task": "Bab 1 Judi Online lulus cek: 9,4 di dua format",
    "video": "balik-layar-judol",
    "progress": 1,
-   "since": "2026-12-24T14:55:16+00:00"
+   "since": "2026-12-24T15:05:13+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T05:48:56+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Menggambar aset Balik Layar Judi Online"
-  },
-  {
-   "t": "2026-12-24T05:58:12+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Aset Di Balik Layar Judi Online jadi, menunggu cek Cakra"
-  },
-  {
    "t": "2026-12-24T05:58:46+00:00",
    "agent": "checker-reviewer",
    "msg": "Mulai: Cek aset Balik Layar Judi Online"
@@ -447,6 +437,16 @@
    "t": "2026-12-24T15:04:13+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Perbaikan Bab 1 Judi Online selesai, siap dicek ulang"
+  },
+  {
+   "t": "2026-12-24T15:04:47+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek ulang Bab 1 Judi Online"
+  },
+  {
+   "t": "2026-12-24T15:05:13+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Bab 1 Judi Online lulus cek: 9,4 di dua format"
   }
  ]
 }

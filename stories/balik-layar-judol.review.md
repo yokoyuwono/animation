@@ -282,3 +282,25 @@ Belum dicek: halaman sumber E5 (Rina juga baru membaca cuplikannya, dan naskah t
 
 Dicek: kedua MP4 per 0,5 detik, ditambah per 0,1 detik di 0–1,4, 3,2–4,8, 5,5–6,9 (9:16), dan 17–18,6; bingkai penuh yang diperbesar; durasi 19,97 dtk; keras suara −14 LUFS (9:16).
 Belum dicek: letak tiap kata lewat transkripsi (model tidak bisa diunduh di sesi ini, jadi sinkron dinilai dari jeda suara dan tabel waktu kata); kualitas suara dengan telinga; mutu 1080p, karena ini pratinjau 720p.
+
+## Gerbang B (cek ulang Bab 1, commit 3c80118) — 2026-12-24 — LULUS
+**Nilai: 9:16 9,4 · 16:9 9,4.** Ketiga WAJIB selesai, tidak ada kerusakan baru yang merusak.
+
+| Titik | Hasil |
+|---|---|
+| Label 9:16 | **Beres.** "ilustrasi" di bawah BULAN, utuh sejak bingkai pertama sampai akhir |
+| Andi dan gapura (18,0–19,97) | **Beres.** "GG. KENANGA" terbaca utuh, kaki menyentuh bayangan. Saat melambai di 9:16, lengannya hanya menyentuh sudut gapura |
+| Tembok bata 16:9 | **Beres.** Loket dan "LOKET SE" tidak terlihat lagi |
+| Keringat | **Beres.** Terbaca sebagai tetesan di pelipis |
+| HP dan wajah (±3,6) | **Beres.** Wajah turun sebelum HP membesar, "HAMPIR MENANG!" tidak tertutup |
+| Kertas KALAH | **Beres.** Tepinya tertimpa tangan, terbaca dipegang |
+| Bintang | **Beres** di 16:9. Di 9:16 ujung bawahnya tersentuh rambut, masih terbaca |
+| "TUTUP?" 16:9 | Terbaca, tetapi masih menimpa kaki Andi (13,1–14,5) |
+
+### SARAN (tidak menahan)
+1. [SARAN] Dua format, 17,0–18,5 — ajakan Andi memakai wajah berteriak dengan alis turun dan satu kepalan, jadi terkesan marah, bukan mengajak. → Pakai wajah senyum dengan tangan terbuka. Paling layak dikerjakan, karena ini kalimat khas channel.
+2. [SARAN] Dua format, 18,0–18,5 — ekor balon "Ayo kita lihat!" menggantung jauh di atas kepala Andi, baru menempel sesudah ia berhenti melambai. → Turunkan balonnya sejak awal.
+3. [SARAN] 16:9, 13,1–14,5 — geser teks sedikit ke kiri atau naikkan kamera supaya kaki Andi bebas.
+
+Dicek: kedua MP4 per 0,5 detik di bagian awal, per 0,2–0,4 detik di 10,4–19,97, per 0,1 detik di 3,2–4,4 (16:9), dan tujuh bingkai diperbesar.
+Belum dicek: sinkron per kata lewat transkripsi, suara dengan telinga, mutu 1080p.
