@@ -75,9 +75,9 @@ Object.entries(JD_LOOK).forEach(([k, L]) => { L.pl = true; L.jd = true; Object.d
 const jdMimik0 = slMimik;
 slMimik = function (G, cx, cy, L, ex, hd = 0) {
   if (!L.jd) return jdMimik0(G, cx, cy, L, ex, hd);
-  if (!/^jd_/.test(ex || '')) { jdMimik0(G, cx, cy, L, ex, hd); if (L.kumis2 && !['panik', 'teriak', 'senang'].includes(ex)) { G.rect(cx - 2 + hd, cy + 4, cx + 2 + hd, cy + 4, hdDark(L.H, 0.1)); G.px(cx + hd, cy + 4, L.S); } return; }
+  if (!/^jd_/.test(ex || '')) { jdMimik0(G, cx, cy, hd > 1 && L.oli ? { ...L, oli: false } : L, ex, hd); if (L.kumis2 && !['panik', 'teriak', 'senang'].includes(ex)) { G.rect(cx - 2 + hd, cy + 4, cx + 2 + hd, cy + 4, hdDark(L.H, 0.1)); G.px(cx + hd, cy + 4, L.S); } return; }
   const K = PL_K, W = '#ffffff', S = L.S, S2 = hdDark(S, 0.26), A = L.rambut === 'kerudung' ? hdDark(S, 0.62) : L.H === '#4a2a86' ? '#3a206a' : hdDark(L.H, 0.2);
-  const p = (x, y, c) => G.px(cx + x + hd, cy + y, c), r = (a, b, c, d, v) => G.rect(cx + a + hd, cy + b, cx + c + hd, cy + d, v), dua = f => { f(-1); f(1); }, alis = l => l.forEach(([x, y]) => dua(s => p(s * x, y, A)));
+  const p = (x, y, c) => { if (hd < 2 || x < 0 || c === SL_AIR || (G.g[cy + y] || [])[cx + x + hd]) G.px(cx + x + hd, cy + y, c); }, r = (a, b, c, d, v) => { for (let y = b; y <= d; y++) for (let x = a; x <= c; x++) p(x, y, v); }, dua = f => { f(-1); f(1); }, alis = l => l.forEach(([x, y]) => dua(s => p(s * x, y, A)));
   const sedih = [[2, -3], [3, -3], [4, -2], [5, -2], [6, -1]];
   if (ex === 'jd_letih') { dua(s => { const a = s < 0 ? -6 : 2; r(a, 1, a + 4, 1, S2); r(a, 2, a + 4, 2, K); r(a, 4, a + 4, 4, hdMix(S, '#5a4a9a', 0.5)); p(a + 2, 5, hdMix(S, '#5a4a9a', 0.35)); }); alis([[2, -1], [3, -1], [4, -1], [5, 0]]); r(-1, 6, 2, 7, K); r(0, 7, 1, 7, '#a0405a'); }
   else if (ex === 'jd_sendu') { dua(s => { const a = s < 0 ? -5 : hd > 1 ? 1 : 3; r(a, 1, a + 2, 3, K); p(a, 1, W); p(a + 2, 3, '#6a7298'); }); alis([[2, -2], [3, -2], [4, -1], [5, -1], [6, 0]]); r(-1, 6, 1, 6, K); p(-2, 7, K); p(2, 7, K); }
@@ -221,6 +221,11 @@ function jdAndi(pose, ex, f = 0) {
     slLapis(G, T => T.poly([[20, 31], [36, 31], [37, 43], [19, 43]], U)); G.rect(24, 38, 32, 42, hdDark(U, 0.16)); G.rect(27, 33, 27, 36, '#e8e8ea'); G.rect(30, 33, 30, 36, '#e8e8ea');
     lengan([21, 34], [11, 33], [9, 24]); lengan([35, 34], [45, 33], [47, 24 - g]); telapak(8, 20); if (pose === 'ketuk') { slLapis(G, T => T.ell(48, 19 - g, 4, 4, S)); for (const i of [0, 2]) G.rect(46, 18 - g + i, 49, 18 - g + i, hdDark(S, 0.22)); if (f) for (const [x, y] of [[53, 8], [55, 13], [47, 6]]) G.rect(x, y, x + 1, y + 1, '#ffffff'); } else telapak(48, 20);
     syal(28, 31, [[30, 32], [35, 32], [35, 41], [31, 41]]); kepala(28, 21);
+  } else if (pose === 'sapu') {                                 // menyapu konfeti: f 0 sapu ditarik, 1 disorong; badan membungkuk sedikit
+    const g = f ? 5 : 0; kaki([22, 41], [18, 46], hdDark(B, 0.12), [[17, 47], [12, 48, 20, 50]]); kaki([28, 41], [31, 46], B, [[32, 47], [29, 48, 37, 50]]); slLapis(G, T => T.poly([[16, 30], [30, 29], [32, 42], [19, 43]], U));
+    slLapis(G, T => T.batang(32, 20, 41 + g, 43, 2, '#c08a50')); slLapis(G, T => T.poly([[38 + g, 41], [44 + g, 40], [50 + g, 50], [38 + g, 50]], '#e8b84a')); for (let i = 0; i < 4; i++) G.line(40 + i * 2 + g, 44, 40 + i * 3 + g, 50, '#a87820'); G.rect(39 + g, 42, 44 + g, 42, '#e8593f');
+    const q = f ? 2 : 0; lengan([29, 33], [34, 39], [37 + q, 36]); tangan(38 + q, 35); lengan([18, 33], [24, 38], [33, 29]); tangan(35, 28); syal(23, 29, [[14, 30], [19, 30], [16, 40], [11, 38]]); kepala(24, 19);
+    [[1, 48], [4, 45], [7, 49], [51, 45], [54, 48], [48, 47]].forEach(([x, y], i) => G.rect(Math.min(55, x + (i > 2 ? (f ? 2 : 0) : 0)), y - (f && i > 2 ? 2 : 0), Math.min(56, x + 1 + (i > 2 && f ? 2 : 0)), y - (f && i > 2 ? 2 : 0), [JD_U.pink, JD_U.cyan, JD_U.kuning, '#7af0b0', JD_U.pink, JD_U.cyan][i]));
   } else if (f < 2) {                                           // cabut f 0/1: menarik kabel, badan condong ke belakang
     const g = f; for (let x = 40; x < 57; x++) G.rect(x, 31 - Math.round((x - 40) * 0.12), x, 33 - Math.round((x - 40) * 0.12), '#1c2434'); for (let x = 41; x < 57; x++) G.px(x, 31 - Math.round((x - 40) * 0.12), '#6a7298');
     kaki([24, 40], [18, 44], hdDark(B, 0.12), [[15, 46], [10, 48, 17, 50]]); slLapis(G, T => T.poly([[12 - g, 29], [24 - g, 27], [29, 41], [19, 43]], U)); kaki([26, 41], [33, 43], B, [[37, 47], [37, 46, 44, 50]]);
@@ -232,7 +237,7 @@ function jdAndi(pose, ex, f = 0) {
   }
   return bpTepi(G.g);
 }
-const JD_ANDI = [['meluncur_0', 'meluncur', 'teriak', 0], ['meluncur_1', 'meluncur', 'teriak', 1], ['meluncur_senang', 'meluncur', 'senang', 0], ['tempel', 'tempel', 'jd_sendu', 0], ['tempel_teriak', 'tempel', 'teriak', 0], ['ketuk_0', 'ketuk', 'teriak', 0], ['ketuk_1', 'ketuk', 'teriak', 1], ['cabut_0', 'cabut', 'jd_marah', 0], ['cabut_1', 'cabut', 'jd_marah', 1], ['cabut_lepas', 'cabut', 'senang', 2]];
+const JD_ANDI = [['meluncur_0', 'meluncur', 'teriak', 0], ['meluncur_1', 'meluncur', 'teriak', 1], ['meluncur_senang', 'meluncur', 'senang', 0], ['tempel', 'tempel', 'jd_sendu', 0], ['tempel_teriak', 'tempel', 'teriak', 0], ['ketuk_0', 'ketuk', 'teriak', 0], ['ketuk_1', 'ketuk', 'teriak', 1], ['sapu_0', 'sapu', 'jd_letih', 0], ['sapu_1', 'sapu', 'jd_letih', 1], ['cabut_0', 'cabut', 'jd_marah', 0], ['cabut_1', 'cabut', 'jd_marah', 1], ['cabut_lepas', 'cabut', 'senang', 2]];
 
 function buildJudolTokoh(scene, { pasang, jalan, add, kanvas }) {
   const F = [0, 1, 2], P0 = ['diam', 'jalan1', 'jalan2'];
