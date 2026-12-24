@@ -636,5 +636,7 @@ function buildJudolTextures(scene) {
   if (!ada('jd_latar_kota_malam_ext')) { const P = hdPainter(320, EXT); P.rect(0, 0, 320, EXT, '#12153c'); const r = mapRand(6); for (let y = 3; y < EXT; y += 9) for (let x = 4; x < 320; x += 8) if (r() < 0.3) P.rect(x, y, 4, 5, r() < 0.6 ? '#ffd86b' : '#ff7ac0'); P.toTexture(scene, 'jd_latar_kota_malam_ext'); }
   // tempat utama
   for (const n of [1, 2, 3]) { const P = hdPainter(640, 360), Q = hdPainter(180, 320); jdBelahH(P, n); jdBelahVRumah(Q, n); P.toTexture(scene, `jd_belah_h_${n}`); Q.toTexture(scene, `jd_belah_v_rumah_${n}`); } { const Q = hdPainter(180, 320); jdBelahVPabrik(Q); Q.toTexture(scene, 'jd_belah_v_pabrik'); }
+  // potongan dari aset yang sama (bukan gambar baru): pipa samping dari jd_latar_atap_kaca, baut dari pojok pelat
+  for (const [k, dari, x, y, w, h] of [['pipa_samping', 'jd_latar_atap_kaca', 0, 0, 16, 108], ['baut', 'jd_papan_belah_h_hd', 5, 9, 8, 8]]) if (!ada(`jd_${k}`)) { const t = scene.textures.createCanvas(`jd_${k}`, w, h); t.getContext().drawImage(scene.textures.get(dari).getSourceImage(), x, y, w, h, 0, 0, w, h); t.refresh(); }
 }
 if (typeof module !== 'undefined') module.exports = { JD_PAL, JD_PAPAN, JD_PETA, JD_PROP, JD_LATAR, buildJudolTextures };
