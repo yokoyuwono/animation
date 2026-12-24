@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T04:31:24+00:00",
+ "updated": "2026-12-24T04:39:43+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,21 +15,21 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Paylater-2: 9:16 LULUS 9,3 · 16:9 LULUS 9,2",
-   "video": "paylater-2",
-   "progress": 1,
-   "since": "2026-12-24T01:53:02+00:00"
+   "state": "working",
+   "task": "Gerbang C tanpa-nasi",
+   "video": "tanpa-nasi",
+   "progress": 0.05,
+   "since": "2026-12-24T04:31:35+00:00"
   },
   {
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "waiting",
-   "task": "Draf 16:9 paylater-2 diperbaiki, menunggu cek ulang",
-   "video": "paylater-2",
-   "progress": 0.95,
-   "since": "2026-12-24T01:50:01+00:00"
+   "state": "working",
+   "task": "Merapikan sisa temuan Baca Pikiran",
+   "video": "baca-pikiran",
+   "progress": 0.1,
+   "since": "2026-12-24T04:31:35+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -43,6 +43,13 @@
   }
  ],
  "videos": [
+  {
+   "id": "balik-layar-judol",
+   "title": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online",
+   "stage": "ide",
+   "note": "Rina sedang riset fakta dan menyusun skema bab",
+   "since": "2026-12-24T04:39:43+00:00"
+  },
   {
    "id": "paylater-2",
    "title": "Paylater vs Menabung (versi baru)",
@@ -241,21 +248,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-23T18:45:01+00:00",
-   "agent": "riset-naskah",
-   "msg": "Selesai: Naskah Paylater-2 draf 2: ±9,1 mnt, siap cek ulang Gerbang A"
-  },
-  {
-   "t": "2026-12-23T18:45:01+00:00",
-   "agent": "sutradara",
-   "msg": "Paylater vs Menabung (versi baru): gerbang-a — Naskah draf 2 siap dicek ulang Cakra"
-  },
-  {
-   "t": "2026-12-23T18:45:27+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang A paylater-2: cek ulang draf 2"
-  },
-  {
    "t": "2026-12-23T18:45:59+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Gerbang A paylater-2 draf 2 LULUS, hook 9/10"
@@ -439,6 +431,21 @@
    "t": "2026-12-24T04:31:24+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Orang Bisa Baca Pikiran: animasi — Lulus cek; Vino membereskan sisa kecil sebelum kamu tonton"
+  },
+  {
+   "t": "2026-12-24T04:31:35+00:00",
+   "agent": "visual-animasi",
+   "msg": "Mulai: Merapikan sisa temuan Baca Pikiran"
+  },
+  {
+   "t": "2026-12-24T04:31:35+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang C tanpa-nasi"
+  },
+  {
+   "t": "2026-12-24T04:39:43+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: ide — Rina sedang riset fakta dan menyusun skema bab"
   }
  ]
 }
