@@ -167,7 +167,9 @@ Saran lama yang sudah beres: mimik kecil, ketel Bos Zonk, celah cangkir Mas Hamp
 6. Judul, caption, dan tagar memakai ejaan biasa "judi online", tanpa "onlen". Bantuan 119 ekstensi 8 di baris pertama deskripsi.
 7. Unggah satu short dulu, lihat statusnya, baru sisanya.
 
+**Papan jadi (commit 6a40679), sudah dilihat:** terbaca jelas, rapi di 16:9 dan 9:16, tidak ada huruf terpotong. Gambar utama sudah "PABRIK JUDI ONLEN". Yang masih "JUDI ONLEN" saja dan berlampu: ruang jalur lampu, contoh pabrik 16:9, dan semua pabrik 9:16; di sinilah saran nomor 1 berlaku. Contoh pabrik 16:9 jangan dijadikan cover. Di Bab 4, mesin lampu perlu label kecil "HAMPIR MENANG" karena nama itu tidak lagi ada di ruangannya.
+
 Batas usia 18+ di YouTube tetap mungkin walau semua ini dipatuhi. Pengecualian edukasi di TikTok tetap belum terkonfirmasi.
 
 Dicek: ketujuh gambar versi cd33968 (tokoh, tempat, tempat2, benda, benda2, dua contoh adegan) dan perubahan d8a1125; 126 bingkai duduk 3–4× dan bingkai Andi 5×; tiap adegan bermeja, loket, dan kaca diperbesar 3–4×.
-Belum dicek: papan "Judi Onlen" (belum jadi); aset saat bergerak; loket dan menempel di kaca dalam 9:16 (belum ada contohnya); halaman aturan resmi YouTube dan TikTok (tidak bisa dibuka dari sini).
+Belum dicek: aset saat bergerak; loket dan menempel di kaca dalam 9:16 (belum ada contohnya); halaman aturan resmi YouTube dan TikTok (tidak bisa dibuka dari sini).
