@@ -355,12 +355,15 @@ function jdHampirMenang(P) {
 }
 // ---------- papan nama pabrik: LAPISAN TERPISAH, latarnya polos. Tidak ditaruh = tersembunyi ----------
 // Tekstur: jd_papan_<tempat> (gaya bawaan) · jd_papan_<tempat>_neon · jd_papan_<tempat>_pelat. Ganti gaya semua adegan: JD_PAPAN_GAYA.
-// tempat -> [lebar, tinggi, x tengah, y bawah] di latarnya: hampir = jd_latar_hampir, belah_h = jd_belah_h_*, belah_v = jd_belah_v_pabrik
-const JD_PAPAN_GAYA = 'neon';
-const JD_PAPAN = { hampir: [212, 48, 160, 60], belah_h: [184, 32, 285, 278], belah_v: [132, 48, 90, 176] };
+// tempat -> [lebar, tinggi, x tengah, y bawah] di latarnya: hampir = jd_latar_hampir, belah_h = jd_belah_h_*, belah_v = jd_belah_v_pabrik,
+// hampir_v = jd_latar_hampir bila dipotong tegak untuk 9:16 (papan sempit, kamera di tengah ruang)
+// Aturan: papan TIDAK tampil di cover dan di detik 0-3 tiap short (baru muncul sesudahnya); selalu lapisan sendiri, jangan digambar ke latar.
+const JD_PAPAN_GAYA = 'pelat';                                  // pilihan pemilik
+const JD_PAPAN = { hampir: [212, 48, 160, 60], belah_h: [184, 32, 285, 278], belah_v: [132, 48, 90, 176], hampir_v: [88, 56, 160, 60] };
 function jdPapanNeon(P, k) {
   const kotak = (x, y, w, h, t) => { P.rect(x, y, w, h, '#120828'); P.rect(x, y, w, t, JD_U.cyan); P.rect(x, y + h - t, w, t, JD_U.cyan); };
-  if (k === 'hampir') { kotak(4, 10, 204, 30, 2); jdNeon(P, 'JUDI ONLEN', 106, 15, JD_U.pink, 4); for (let i = 0; i < 17; i++) { const c = i % 2 ? '#ffe14a' : '#fff6c8'; P.rect(6 + i * 12.4, 7, 3, 3, c); P.rect(6 + i * 12.4, 41, 3, 3, c); } }
+  if (k === 'hampir_v') { kotak(4, 10, 80, 40, 1); jdNeon(P, 'JUDI', 44, 13, JD_U.pink, 3); jdNeon(P, 'ONLEN', 44, 32, JD_U.pink, 2); }
+  else if (k === 'hampir') { kotak(4, 10, 204, 30, 2); jdNeon(P, 'JUDI ONLEN', 106, 15, JD_U.pink, 4); for (let i = 0; i < 17; i++) { const c = i % 2 ? '#ffe14a' : '#fff6c8'; P.rect(6 + i * 12.4, 7, 3, 3, c); P.rect(6 + i * 12.4, 41, 3, 3, c); } }
   else if (k === 'belah_h') { kotak(4, 4, 176, 24, 1); jdNeon(P, 'PABRIK JUDI ONLEN', 92, 11, JD_U.pink, 2); }
   else { kotak(4, 4, 124, 40, 1); jdNeon(P, 'JUDI', 66, 7, JD_U.pink, 3); jdNeon(P, 'ONLEN', 66, 26, JD_U.pink, 3); for (const x of [10, 119]) for (let i = 0; i < 4; i++) P.rect(x, 9 + i * 9, 3, 3, i % 2 ? '#fff3d8' : JD_U.kuning); }
 }
@@ -372,7 +375,7 @@ function jdPapanPelat(P, k) {                                   // pelat logam d
   P.rect(x0, y0, w, 1, '#dfe4ec'); P.rect(x0, y0, 1, h, '#c4cad6'); P.rect(x0, y0 + h - 1, w, 1, '#454c60'); P.rect(x0 + w - 1, y0, 1, h, '#525a6e');
   for (const bx of [x0 + 5, x0 + w - 6]) for (const by of [y0 + 5, y0 + h - 6]) { for (let j = 3; j < 9; j++) if (by + j < y0 + h - 1 && r() < 0.8) P.px(bx + 1, by + j, '#9a5a38'); P.ell(bx, by, 2, 2, '#4a5166'); P.rect(bx - 1, by - 1, 2, 2, '#e4e8f0'); P.px(bx, by, '#8a92a4'); }
   const cap = (t, y, s) => jdTeks(P, t, W / 2, y, '#2c3146', s, '#cdd3de');
-  if (k === 'belah_h') cap('PABRIK JUDI ONLEN', y0 + 8, 2); else { const s = k === 'hampir' ? 3 : 2, t = 5 * s, g = k === 'hampir' ? 4 : 6, y = y0 + Math.round((h - t * 2 - g) / 2); cap('PABRIK', y, s); cap('JUDI ONLEN', y + t + g, s); }
+  if (k === 'belah_h') cap('PABRIK JUDI ONLEN', y0 + 8, 2); else if (k === 'hampir_v') ['PABRIK', 'JUDI', 'ONLEN'].forEach((t, i) => cap(t, y0 + 4 + i * 14, 2)); else { const s = k === 'hampir' ? 3 : 2, t = 5 * s, g = k === 'hampir' ? 4 : 6, y = y0 + Math.round((h - t * 2 - g) / 2); cap('PABRIK', y, s); cap('JUDI ONLEN', y + t + g, s); }
 }
 function jdGudang(P) {
   jdPabrik(P); P.rect(98, 24, 124, 18, '#1a0e38'); jdNeon(P, 'GUDANG PESTA', 160, 28, JD_U.kuning, 2); for (const s of [0, 1]) { const X = s ? 214 : 6; for (const y of [58, 88, 118]) { P.rect(X, y, 100, 4, '#8a5cf0'); P.rect(X, y + 4, 100, 1, '#1a0e38'); } P.rect(X, 44, 4, 90, '#6a45b8'); P.rect(X + 96, 44, 4, 90, '#6a45b8');
@@ -521,7 +524,7 @@ const jdJempol = (P, f = 0) => {
   if (f === 3) for (const [x0, y0, x1, y1] of [[2, 32, 8, 30], [30, 1, 28, 6], [4, 6, 10, 12]]) P.line(x0, y0, x1, y1, '#ffffff', 3);
 };
 const jdKertasHasil = (P, cap) => { P.rect(0, 0, 72, 74, '#fffdf6'); for (let x = 0; x < 72; x += 4) P.rect(x, 74, 2, 2, '#fffdf6'); jdTeks(P, 'HASIL', 36, 6, '#5a4a7a', 2); for (const y of [24, 30, 36]) P.rect(10, y, 52 - y % 9, 2, '#c8c0d4'); if (cap) { P.rect(4, 44, 64, 21, '#e43b44'); P.rect(6, 46, 60, 17, '#fffdf6'); jdTeks(P, 'KALAH', 36, 50, '#e43b44', 2); } };
-const jdPapanKas = (P, mode) => { P.rect(0, 0, 150, 78, '#5a35b0'); P.rect(0, 0, 150, 2, '#a878f0'); P.rect(4, 5, 142, 68, '#120828'); jdTeks(P, 'DISETOR', 40, 12, '#ff9ac8', 1); jdTeks(P, 'KEMBALI', 40, 42, '#7af0b0', 1); if (mode === 'terbuka') { jdTeks(P, '7.850.000', 75, 22, '#ffffff', 3); jdTeks(P, '650.000', 75, 52, '#7af0b0', 3); } else { jdTeks(P, '50.000', 75, 22, '#ffffff', 3); } if (mode === 'terpal') { for (let x = -2; x < 152; x++) { const h = 26 + Math.round(Math.sin(x / 9) * 3); for (let y = 0; y < h; y++) P.px(x, 50 + y, (x + 3) % 14 < 3 ? '#2f6a8a' : (x + 3) % 14 > 10 ? '#4f9ab8' : '#3f86a6'); } P.rect(0, 50, 150, 2, '#a8d8e8'); for (const x of [10, 74, 138]) P.ell(x, 54, 2, 2, '#ffe14a'); } P.rect(6, 70, 138, 1, '#2e1a5c'); };
+const jdPapanKas = (P, mode, angka = '50.000') => { P.rect(0, 0, 150, 78, '#5a35b0'); P.rect(0, 0, 150, 2, '#a878f0'); P.rect(4, 5, 142, 68, '#120828'); jdTeks(P, 'DISETOR', 40, 12, '#ff9ac8', 1); jdTeks(P, 'KEMBALI', 40, 42, '#7af0b0', 1); if (mode === 'terbuka') { jdTeks(P, '7.850.000', 75, 22, '#ffffff', 3); jdTeks(P, '650.000', 75, 52, '#7af0b0', 3); } else { jdTeks(P, angka, 75, 22, '#ffffff', 3); } if (mode === 'terpal') { for (let x = -2; x < 152; x++) { const h = 26 + Math.round(Math.sin(x / 9) * 3); for (let y = 0; y < h; y++) P.px(x, 50 + y, (x + 3) % 14 < 3 ? '#2f6a8a' : (x + 3) % 14 > 10 ? '#4f9ab8' : '#3f86a6'); } P.rect(0, 50, 150, 2, '#a8d8e8'); for (const x of [10, 74, 138]) P.ell(x, 54, 2, 2, '#ffe14a'); } P.rect(6, 70, 138, 1, '#2e1a5c'); };
 const jdKata = [['HAMPIR MENANG', 'KALAH'], ['BONUS', 'UANGMU SENDIRI'], ['MAIN LAGI', 'SETOR LAGI']];
 function jdPapanKata(P, i, f) {                                 // f 0 kata manis · 1 luntur · 2 kata jujur muncul · 3 jujur
   const [a, b] = jdKata[i], manis = [JD_U.pink, '#ff9a3c', '#8a5cf0'][i]; const A = hdPainter(152, 34), B = hdPainter(152, 34); A.rect(0, 0, 152, 34, manis); A.rect(0, 0, 152, 2, hdLite(manis, 0.5)); A.rect(3, 4, 146, 27, '#1a0e38'); jdTeks(A, a, 76, 12, '#ffe98a', 2, manis); B.rect(0, 0, 152, 34, '#8a8498'); B.rect(3, 3, 146, 28, '#fffdf6'); jdTeks(B, b, 76, 12, '#d8283c', 2);
@@ -542,9 +545,27 @@ const jdPita = (P, f) => { for (const x of [2, 162]) { P.rect(x, 4, 6, 62, JD_U.
   if (!f) { for (let x = 8; x < 162; x++) k(x, 20 + Math.round(Math.sin((x - 8) / 154 * 3.14) * 7)); for (const s of [-1, 1]) { P.ell(85 + s * 13, 26, 12, 8, C); P.ell(85 + s * 14, 27, 6, 3, '#b82a54'); for (let j = 0; j < 20; j++) P.rect(85 + s * (4 + j * 0.5) - 3, 34 + j, 7, 1, C); } P.ell(85, 28, 6, 6, '#ff8aa8'); }
   else for (const s of [-1, 1]) for (let i = 0; i < 58; i++) { const x = s < 0 ? 8 + i : 161 - i, y = 20 + Math.round((i / 57) ** 2 * 34 + Math.sin(i / 6) * 2); if (i < 54 || y % 4 < 2) k(x, y); } };
 // tabungan wisata Nisa: stoples bening berlabel; isi 0..2
-const jdTabungan = (P, n) => { P.rect(4, 8, 40, 44, '#dff0f6'); P.rect(6, 6, 36, 4, '#a8c8d8'); P.rect(2, 0, 44, 7, '#ff7ab0'); P.rect(18, 2, 12, 2, '#7a2a50'); for (let i = 0; i < [2, 6, 11][n]; i++) P.rect(8 + (i % 3) * 2, 46 - i * 3, 28, 4, i % 2 ? '#8fd0a0' : '#ffb0a0'); P.rect(7, 26, 34, 13, '#fff6d8'); jdTeks(P, 'WISATA', 24, 30, '#7a2a50'); P.rect(6, 10, 2, 38, '#ffffff'); };
+const jdTabungan = (P, n) => { P.rect(4, 8, 40, 44, '#dff0f6'); P.rect(6, 6, 36, 4, '#a8c8d8'); P.rect(2, 0, 44, 7, '#ff7ab0'); P.rect(18, 2, 12, 2, '#7a2a50'); for (let i = 0; i < [2, 6, 11, 0][n]; i++) P.rect(8 + (i % 3) * 2, 46 - i * 3, 28, 4, i % 2 ? '#8fd0a0' : '#ffb0a0'); P.rect(7, 26, 34, 13, '#fff6d8'); jdTeks(P, 'WISATA', 24, 30, '#7a2a50'); P.rect(6, 10, 2, 38, '#ffffff'); };
 const jdMartabak = P => { P.rect(2, 16, 66, 14, '#f4ece0'); P.rect(0, 12, 70, 6, '#ffffff'); P.rect(2, 28, 66, 2, '#c8b8a0'); for (let i = 0; i < 5; i++) { const x = 6 + i * 12; P.rect(x, 4, 11, 11, '#e0a04a'); P.rect(x, 4, 11, 3, '#c07a30'); P.rect(x + 1, 8, 9, 3, '#5a3020'); P.rect(x + 1, 11, 9, 2, '#f8e0a0'); P.px(x + 3, 9, '#ffe9a0'); P.px(x + 7, 9, '#ffe9a0'); } jdTeks(P, 'MARTABAK', 35, 20, '#e8593f'); };
+// ---------- benda tambahan dari naskah ----------
+// kartu bantuan versi short: hanya dua pesan besar (nomor dan puskesmas); kalimat darurat diucapkan, tidak ditulis
+const jdKartuBantuan2 = P => { P.rect(0, 0, 176, 128, '#1f6a60'); P.rect(3, 3, 170, 122, '#f4fff8'); P.rect(3, 3, 170, 24, '#2f9a8a'); jdTeks(P, 'BERAT? TELEPON', 88, 10, '#ffffff', 2); jdTeks(P, '119', 45, 38, '#c8323c', 6); jdTeks(P, 'EKSTENSI', 126, 36, '#1f4a50', 2); jdTeks(P, '8', 100, 51, '#c8323c', 4); P.rect(114, 54, 50, 16, '#2f9a5a'); P.rect(114, 54, 50, 1, '#8fe0a8'); jdTeks(P, 'GRATIS', 139, 60, '#ffffff', 1); P.rect(12, 79, 152, 1, '#a8d0c4'); jdTeks(P, 'ATAU KE', 88, 86, '#1f4a50', 2); jdTeks(P, 'PUSKESMAS', 88, 102, '#1f8a7a', 3); };
+// coretan spidol Andi: naik miring ke kanan, garis bawah goyang. coret = dicoret habis
+function jdCoretan(P, t, c, coret) {
+  const W = P.W, naik = x => Math.round((W - x) / 13); let X = Math.round((W - bpLebar(t, 2)) / 2);
+  for (const h of t) { const w = bpLebar(h, 2); if (h !== ' ') jdTeks(P, h, X + w / 2, 3 + naik(X), c, 2); X += h === ' ' ? 6 : w + 2; }
+  if (coret) P.line(2, 9 + naik(2), W - 4, 8, '#e43b44', 2); else for (let x = 8; x < W - 8; x++) P.rect(x, 17 + naik(x), 1, 2, c);
+}
+// bingkai foto: tengahnya tembus pandang (48x58), wajah 44x56 ditaruh di belakangnya, alas wajah = alas bingkai - 21
+const jdBingkai = P => { const c = '#ffd23f'; P.rect(0, 0, 62, 4, c); P.rect(0, 0, 4, 84, c); P.rect(58, 0, 4, 84, c); P.rect(0, 64, 62, 20, c); P.rect(0, 0, 62, 1, '#fff3b0'); P.rect(0, 0, 1, 84, '#fff3b0'); P.rect(0, 83, 62, 1, '#b8842a'); P.rect(61, 0, 1, 84, '#b8842a'); P.rect(4, 4, 54, 1, '#b8842a'); P.rect(4, 4, 1, 60, '#b8842a'); P.rect(4, 67, 54, 14, '#7a1e58'); jdTeks(P, 'CONTOH', 31, 72, '#ffe98a', 1); };
+// daftar utang di kulkas: baris polos tanpa angka; n = jumlah baris yang sudah dicoret
+const jdUtang = (P, n) => { P.rect(0, 5, 62, 70, '#fffaf0'); P.rect(0, 74, 62, 1, '#d8c8b0'); P.rect(24, 0, 14, 9, '#e8593f'); P.rect(24, 0, 14, 1, '#ffb0a0'); jdTeks(P, 'UTANG', 31, 12, '#c82a3a', 2); P.rect(6, 24, 50, 1, '#d8c8b0'); for (let i = 0; i < 6; i++) { const y = 29 + i * 7, w = [30, 24, 33, 27, 31, 22][i], beres = i < n; P.rect(8, y, 4, 4, beres ? '#5cb04a' : '#c8b8a0'); if (!beres) P.rect(9, y + 1, 2, 2, '#fffaf0'); P.rect(18, y + 1, w, 2, beres ? '#c8c0b4' : '#5a4a6a'); if (beres) P.line(16, y + 3, 20 + w, y, '#e43b44', 1); } };
+// bayangan bus wisata lewat di depan gapura: satu warna gelap, kepala anak-anak di jendela. Dua bingkai: roda
+const jdBus = (P, f) => { const c = '#1c2340', k = '#46527e'; P.rect(3, 0, 104, 36, c); P.rect(0, 3, 112, 31, c); P.rect(108, 16, 6, 18, c); for (let i = 0; i < 6; i++) { P.rect(6 + i * 15, 6, 12, 12, k); P.ell(12 + i * 15, 14, 3, 3, c); P.rect(8 + i * 15, 16, 8, 2, c); } P.rect(97, 6, 12, 17, k); P.rect(4, 24, 100, 1, '#2f3a60'); for (const x of [22, 86]) { P.ell(x, 36, 8, 8, '#12162c'); P.ell(x, 36, 3, 3, k); if (f) P.rect(x - 5, 36, 11, 1, k); else P.rect(x, 31, 1, 11, k); } P.rect(111, 24, 3, 4, '#ffd86b'); };
 const JD_PROP = {
+  kartu_bantuan_2: [176, 128, jdKartuBantuan2], ...Object.fromEntries([['450', '450.000'], ['900', '900.000'], ['4350', '4.350.000'], ['7850', '7.850.000']].map(([k, a]) => [`kas_terpal_${k}`, [150, 80, P => jdPapanKas(P, 'terpal', a)]])),
+  coret_nanti: [134, 34, P => jdCoretan(P, 'DITAGIH NANTI', '#ff7a2c')], coret_nanti_habis: [134, 34, P => jdCoretan(P, 'DITAGIH NANTI', '#c89a80', true)], coret_sudah: [130, 34, P => jdCoretan(P, 'SUDAH DITAGIH', '#e43b44')], coret_sisa: [104, 32, P => jdCoretan(P, 'SISA 50.000', '#ff7a2c')],
+  bingkai_contoh: [62, 84, jdBingkai], utang_0: [62, 75, P => jdUtang(P, 0)], utang_3: [62, 75, P => jdUtang(P, 3)], tabungan_kosong: [48, 52, P => jdTabungan(P, 3)], bus_bayangan_0: [115, 45, P => jdBus(P, 0)], bus_bayangan_1: [115, 45, P => jdBus(P, 1)],
   amplop_tebal: [70, 70, P => jdAmplop(P, 3, 24, 64, 42, 6)], amplop_tipis: [70, 54, P => jdAmplop(P, 3, 9, 64, 42, 1)], amplop_kosong: [70, 66, P => jdAmplop(P, 3, 21, 64, 42, 0, true)], stiker_bunga: [28, 28, P => { P.ell(14, 14, 13, 13, '#ffffff'); jdBunga(P, 14, 14, 6, '#ff5f9a'); }], uang_bunga: [48, 28, P => jdUang(P, 0, 0, 3)],
   ...Object.fromEntries(Object.entries(jdLayar).map(([k, f]) => [`hp_${k}`, [90, 160, P => jdLayarHP(P, f)]])), ...Object.fromEntries([0, 1, 2, 3].map(f => [`jempol_${f}`, [150, 122, P => jdJempol(P, f)]])),
   kertas: [72, 76, P => jdKertasHasil(P)], kertas_kalah: [72, 76, P => jdKertasHasil(P, true)], stempel_kalah: [96, 40, P => { P.rect(0, 0, 96, 40, '#e43b44'); P.rect(3, 3, 90, 34, '#fffaf4'); P.rect(5, 5, 86, 30, '#e43b44'); P.rect(7, 7, 82, 26, '#fffaf4'); jdTeks(P, 'KALAH', 48, 13, '#e43b44', 3); }],
