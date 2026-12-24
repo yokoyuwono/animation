@@ -332,3 +332,36 @@ Waktu "long" = detik di video long utuh (±8,6 menit). Tanda ✔ = usulan sudah 
 
 Dicek: rekaman long utuh Bab 1–9 dan 9–12, sembilan short, ucapan = narasi, jangkar kata dibanding hening di audio, `pace.js` (jeda terlama 2,4 dtk, yang disengaja), galat konsol, perbaikan WAJIB 1–2.
 Belum dicek: bunyi suara didengar langsung (hanya diukur), 16:9, usulan tanpa tanda ✔.
+
+## Gerbang B — cek ulang, 9:16 bersuara (commit 9f4aa94) — 2026-12-24 — LULUS
+**Nilai 9,2/10** (sebelumnya 8,4). Ketujuh WAJIB beres, tidak ada WAJIB baru. Rekaman long 9:16 boleh dijalankan.
+
+| WAJIB | Hasil |
+|---|---|
+| 1. Papan «Cuma» dan jangkar kata | Beres. Papan terbuka 5,63 dtk setelah kalimat mulai, tepat saat katanya terdengar (5,63). Kotak 977 RIBU jatuh di «muat» |
+| 2. Suara kokok dan dengung | Beres, benar-benar terputar (lihat bawah) |
+| 3. Kartu di wajah (12 titik) | Beres semua. Koin Bab 8 kini hilang setelah sampai |
+| 4. Tokoh salah tempat (7 titik) | Beres semua, termasuk tiang lampu di POIN PENENTU |
+| 5. Pembuka short 11 | Beres. Senter menyapu, wajah panik 1,5 dtk, struk tersorot. Skor hook 6,5 → 8,5 |
+| 6. Jendela Arif Bab 5 | Beres, hanya kamarnya yang gelap |
+| 7. Pita gelap Bab 7 | Beres, tidak muncul lagi di long maupun short 7 |
+
+**SARAN utama:** 1–5, 7, 9, 10 beres. 6 separuh (Tombol tidak dobel lagi, jari belum ada). 8 belum (Arif menarik tanpa menyentuh, Montir hanya berdiri); tidak menahan.
+
+**Yang sengaja dibiarkan Vino: semuanya boleh lewat**
+- Stempel di punggung kepala (bank): tidak ada wajah yang tertutup; wajah Arif saat DISETUJUI kelihatan.
+- Tiket dan struk di Tombol (Bab 4): saat itu yang dibicarakan memang tiket dan struknya.
+- Montir di balik Tombol (Bab 8): Montir bukan pusat adegan dan wajahnya tetap terbaca.
+- Jari Reza (SARAN 6): wajah tergoda yang membesar sudah menyampaikan godaannya.
+
+**Suara, direkam dari keluaran mesin secara langsung (Bab 8 dan 12 long):** pola `kokok` ditemukan di rekaman pada keempat pemanggilan Bab 12 dan `dengung` pada kedua pemanggilan Bab 8, tepat waktu. `dengung` sangat pelan dibanding musik dan suara.
+
+**Sisa [SARAN], boleh menyusul**
+1. [SARAN] Bab 10 baris 4 → 5: sekitar 1 dtk setelah DITOLAK, saat stempelnya masih memudar, Petugas sudah tertawa lebar. Tahan wajah prihatinnya sampai «bisa membaik».
+2. [SARAN] Bab 3: kartu CUMA 400 RIBU (±1,4 dtk) dan 4,8 JUTA (±2,6 dtk) menutup sebagian wajah Tombol. Naikkan sedikit.
+3. [SARAN] `dengung` Bab 8: naikkan volumenya kira-kira dua kali supaya lelucon sinetronnya terdengar.
+4. [SARAN] Short 7: umur di tag REZA, 23 masih tertutup stempel LUNAS. Geser stempelnya ke kanan.
+
+Dicek: rekaman long Bab 1–12 (empat potong yang tumpang tindih, jadi semua sambungan ikut), pembuka sembilan short, tepi layar di semua rekaman, jangkar kata dibanding hening audio, `cek-tutup.js` 12 bab long, galat konsol nol, diff mesin.
+Cerita lama tidak dibuka ulang: tambahan mesin hanya langkah `senter` (tidak dipakai cerita lain) dan lantai cadangan khusus cerita ini.
+Belum dicek: 16:9, isi tengah short secara terpisah (adegannya sama dengan long), volume dinilai lewat ukuran, bukan didengar.
