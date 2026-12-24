@@ -1,0 +1,10 @@
+{
+  "NARATOR": {"suara": "Charon", "tempo": 1.2},
+  "HENDRA": {"suara": "Enceladus", "tempo": 1.05},
+  "WULAN": {"suara": "Sulafat", "tempo": 1.05},
+  "NISA": {"suara": "Leda", "tempo": 1.05, "nada": 1.19},
+  "BOS ZONK": {"suara": "Algieba", "tempo": 1.05},
+  "MAS HAMPIR": {"suara": "Zubenelgenubi", "tempo": 1.05},
+  "MAS CICIL": {"suara": "Achird", "tempo": 1.05},
+  "MBAK UMPAN": {"suara": "Laomedeia", "tempo": 1.05}
+}
