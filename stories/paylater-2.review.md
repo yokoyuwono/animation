@@ -373,3 +373,30 @@ Belum dicek: 16:9, isi tengah short secara terpisah (adegannya sama dengan long)
 - **Bab 8:** beres. `dengung` sekitar 4 kali lebih kuat dari rekaman mesin sebelumnya (283,8 dan 302,8 dtk) dan tetap di bawah suara narator.
 - **Short 7:** stempel LUNAS tidak muncul di film panjang; dicek saat short direkam.
 - **Sapuan seluruh film (tiap 1 dtk):** tidak ada layar kosong (hitam hanya di 0,07 dtk terakhir), sambungan antar-bab wajar, semua kalimat ada dan berurutan, teks cocok dengan ucapan, papan «Cuma» terbuka tepat di katanya (510,8). Suara -14,1 LUFS, puncak -1,2 dBFS.
+
+## Gerbang B — 16:9, rekaman draf (`renders/paylater-2_draf_long_h.mp4`, commit 62664b4) — 2026-12-24 — PERBAIKI
+**Nilai 8,5/10. 6 WAJIB**, semuanya letak kartu/balon khusus 16:9. Baris merujuk ke `stories/paylater-2.js`; dalam `v(a, b)`, ubah angka pertama saja supaya 9:16 tidak berubah. Usulan angka belum diuji.
+
+1. [WAJIB] Bab 10, baris 995 dan 1009 (380–381,3 dan 402,4–405 dtk): balon Petugas menutup wajahnya sendiri, termasuk di «Ini bukan tidak, Mas. Ini belum.» Usul: taruh balon di samping kepalanya, atau turunkan kepala dengan menaikkan pusat kamera ±12 supaya ada ruang di atas.
+2. [WAJIB] Bab 10, baris 1003–1004 (389,5–397 dtk): RIWAYAT KREDIT dan RIWAYAT TELAT menutup separuh wajah Petugas ±7 dtk; RIWAYAT TELAT juga menempel tepi kiri. Usul: pindah ke kanan Petugas (x ±0,76) atau perkecil dan naikkan ke y ±0,1.
+3. [WAJIB] Bab 12, baris 1106 (472–478 dtk): papan 5 : 4 menutup sebagian tulisan NABUNG dan BAYAR NANTI, dan menutup mata Arif saat ia melompat bersorak (474,3–475,2). Usul: satu baris NABUNG 5 : 4 BAYAR NANTI di y ±0,14, ukuran angka ±50.
+4. [WAJIB] Bab 12, baris 1119 (488,5–489,5 dtk): Tombol terpotong tepi atas, lalu balon «Kangen, Kak?» menutup wajahnya. Ini momen godaan terakhir. Usul: kamera lebih naik, balon di sisi kiri Tombol.
+5. [WAJIB] Bab 11, tulisan kunci tidak terbaca:
+   - baris 1062 (425–425,8): gambar monitor menutup tulisan BELANJA LAGI 26,3. Pindahkan monitor ke sisi kanan.
+   - kartu BUNGA (430,3–432,9): tertindih label «angka ilustrasi». Turunkan ketiga kartu ±0,04 dan beri jarak.
+   - baris 1076 (447–449): UNTUK HAL… menutup BELUM DIPUNYA, lalu «+1 BAN ANDI LUNAS TEPAT WAKTU» menutup UANG YANG dan terpotong tepi kanan. Kecilkan dan jarakkan kedua kartu, pendekkan label jadi «+1 BAN LUNAS».
+6. [WAJIB] Kartu di wajah tokoh yang sedang dibicarakan:
+   - Bab 6, baris 715 (208,3–209,5): CICILAN menutup mata dan mulut Tombol, dan centang menimpa tulisan 10 KALI BAYAR. Geser kartu ke x ±0,72 dan centang ke bawahnya.
+   - Bab 8, baris 855 (292–294): DANA DARURAT menutup wajah Bendahara.
+   - Bab 10, baris 983 (370,3–371,5): UANG MUKA: CUKUP menutup wajah Bendahara. Untuk keduanya, geser ayam/kamera ke kiri atau kecilkan kartu.
+
+**[SARAN]**
+7. Bab 3 (75–79): 12 x 400.000 dan 4,8 JUTA menutup Tombol sepenuhnya, tinggal ujung tangannya. Sembunyikan Tombol sementara atau geser.
+8. Bab 6 (209,5–214): mata Tombol terpotong tepi atas. Boleh sebagai lelucon «kebesaran», tetapi kedipannya hilang.
+9. Bab 2 (36–38): NAMA, BU KOS, ANDI, dan papan PERUMAHAN bertumpuk.
+10. Bab 4 (113–114): deret 400 + 220 + 280 + 300 saling memotong; beri jarak.
+11. Bab 5 (169–170) TERSINGGUNG menyentuh wajah Arif; Bab 9 (351,5–352,5) balon promo menutup sebagian mata Tombol; Bab 9 (330–331,6) amplop menutup kepala Ibu bagian atas.
+12. Bab 10 (377,5–378,6) TABUNGAN 55 JUTA menutup UANG MUKA di daftar; Bab 12 (477–478) 20 TAHUN menyentuh dagu Reza.
+
+**Yang sudah baik:** tidak ada ruang kosong di sisi maupun layar kosong; kaki tokoh umumnya terlihat, dan pemotongan yang ada berasal dari kamera dekat; semua kalimat ada dan berurutan, teks cocok dengan ucapan; sambungan 12 bab wajar; suara -14,1 LUFS, puncak -1,3 dBFS.
+Dicek: seluruh film tiap 0,5 dtk, 75 bingkai ukuran penuh, letak tiap kalimat di jalur suara, layar hitam/beku, volume. Belum dicek: suara didengar langsung, gerak di antara cuplikan 0,5 dtk.

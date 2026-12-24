@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:21:12+00:00",
+ "updated": "2026-12-24T01:22:52+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "working",
-   "task": "Rekaman 9:16 paylater-2 LULUS 9,3/10; sekarang cek 16:9",
+   "state": "blocked",
+   "task": "Paylater-2: 9:16 LULUS 9,3 · 16:9 PERBAIKI 8,5 (6 WAJIB letak kartu)",
    "video": "paylater-2",
-   "progress": 0.4,
-   "since": "2026-12-24T01:21:12+00:00"
+   "progress": 1,
+   "since": "2026-12-24T01:22:52+00:00"
   },
   {
    "id": "visual-animasi",
@@ -240,11 +240,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-23T14:35:00+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Aset paylater-2 LULUS 9/10, semua tubuh menyambung"
-  },
-  {
    "t": "2026-12-23T14:42:23+00:00",
    "agent": "visual-animasi",
    "msg": "Menunggu: Aset Paylater rapi (5 saran), menunggu pemilik"
@@ -438,6 +433,11 @@
    "t": "2026-12-24T01:21:12+00:00",
    "agent": "checker-reviewer",
    "msg": "Mulai: Rekaman 9:16 paylater-2 LULUS 9,3/10; sekarang cek 16:9"
+  },
+  {
+   "t": "2026-12-24T01:22:52+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Paylater-2: 9:16 LULUS 9,3 · 16:9 PERBAIKI 8,5 (6 WAJIB letak kartu)"
   }
  ]
 }
