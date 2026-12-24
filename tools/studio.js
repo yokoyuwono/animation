@@ -5,7 +5,10 @@
 //        agen  : riset-naskah | checker-reviewer | visual-animasi | cover-copywriting
 //        status: idle | working | waiting | done | blocked
 //   node tools/studio.js video <nama> <tahap> "<catatan>" [--title "Judul"]
+//             [--tonton <https://…>]  link menonton yang tampil di tombol "Tonton"
 //        tahap : ide naskah gerbang-a ok-naskah animasi gerbang-b ok-animasi suara render gerbang-c cover gerbang-d siap-unggah terbit
+//   node tools/studio.js pilih <nama> <file.json|hapus>   -> pilihan untuk pemilik (tampil di "Perlu keputusanmu")
+//        isi: [{ "nama": "Thumbnail", "opsi": [{ "l": "Ilustrasi A", "img": "lib/pilih/x.webp", "saran": true }] }, { "nama": "Judul", "opsi": [{ "l": "…" }] }]
 //   node tools/studio.js log <agen|sutradara> "<pesan>"
 //   node tools/studio.js show            -> ringkasan
 //   node tools/studio.js json            -> isi status (untuk disalin ke database halaman Pixel Office)
@@ -36,13 +39,23 @@ if (cmd === 'agent') {
   addLog(s, id, `${{ idle: 'Istirahat', working: 'Mulai', waiting: 'Menunggu', done: 'Selesai', blocked: 'Terhambat' }[state]}: ${task}`);
   save(s);
 } else if (cmd === 'video') {
-  const title = opt(args, 'title');
+  const title = opt(args, 'title'), tonton = opt(args, 'tonton');
   const [id, stage, note = ''] = args;
   if (!STAGES.includes(stage)) die(`tahap harus salah satu: ${STAGES.join(' ')}`);
   let v = s.videos.find(x => x.id === id);
   if (!v) { v = { id, title: title || id }; s.videos.unshift(v); }
-  Object.assign(v, { stage, note, since: now() }, title ? { title } : {});
+  Object.assign(v, { stage, note, since: now() }, title ? { title } : {}, tonton ? { tonton } : {});
   addLog(s, 'sutradara', `${v.title}: ${stage} — ${note}`);
+  save(s);
+} else if (cmd === 'pilih') {
+  const [id, file] = args, v = s.videos.find(x => x.id === id) || die(`video tidak dikenal: ${id}`);
+  if (!file) die('pakai: pilih <nama> <file.json|hapus>');
+  if (file === 'hapus') delete v.pilih;
+  else {
+    const p = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!Array.isArray(p) || !p.every(g => g.nama && Array.isArray(g.opsi) && g.opsi.length && g.opsi.every(o => o.l))) die('isi pilihan tidak sesuai (lihat contoh di atas)');
+    v.pilih = p; addLog(s, 'sutradara', `${v.title}: menunggu pemilik memilih ${p.map(g => g.nama.toLowerCase()).join(' & ')}`);
+  }
   save(s);
 } else if (cmd === 'log') {
   const [agent, msg] = args; if (!msg) die('pakai: log <agen> "<pesan>"');

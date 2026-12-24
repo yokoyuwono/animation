@@ -27,7 +27,8 @@ yang diubah lewat `tools/studio.js`. Halaman membaca salinan data di database ar
 ## Perintah
 ```
 node tools/studio.js agent <id> <status> "<tugas singkat>" [--video <nama>] [--progress 0..1]
-node tools/studio.js video <nama> <tahap> "<catatan>" [--title "Judul video"]
+node tools/studio.js video <nama> <tahap> "<catatan>" [--title "Judul video"] [--tonton "https://…"]
+node tools/studio.js pilih <nama> <file.json|hapus>   # pilihan untuk pemilik (thumbnail, judul, dll.)
 node tools/studio.js log <id|sutradara> "<pesan>"
 node tools/studio.js show     # ringkasan
 node tools/studio.js json     # isi untuk disinkronkan
@@ -38,6 +39,12 @@ node tools/studio.js json     # isi untuk disinkronkan
 - **Ada kemajuan berarti** (per bab, per batch suara, sebelum/sesudah render): ulangi dengan `--progress`.
 - **Selesai:** `done "<hasil>"`. **Butuh keputusan pemilik:** `waiting "<apa yang ditunggu>"`. **Terhambat:** `blocked "<alasan>"`.
 - **Tahap video:** agen yang memulai tahap boleh memindahkannya. Sutradara memindahkan tahap setelah gerbang LULUS atau pemilik setuju.
+- **Pemilik harus memilih sesuatu** (thumbnail, judul): `pilih <nama> <file.json>`, supaya muncul di "Perlu keputusanmu" lengkap dengan gambarnya.
+  Isi: `[{ "nama": "Thumbnail", "opsi": [{ "l": "1 · Nama", "img": "lib/pilih/<nama>-a.webp", "saran": true }] }, { "nama": "Judul", "opsi": [{ "l": "…" }] }]`.
+  Gambar (webp 960x540) ikut diunggah ke artifact di `lib/pilih/`. Jawabannya datang sebagai perintah `setujui` dengan `pilihan` "Thumbnail: … · Judul: …"; setelah diproses jalankan `pilih <nama> hapus`.
+- **Ada video untuk ditonton sebelum memutuskan:** isi `--tonton` dengan link R2, supaya tombol "Tonton dulu" muncul.
+- Agen `waiting`/`blocked` hanya tampil sebagai keputusan pemilik bila tidak ada agen lain yang sedang `working` di video yang sama. Karena itu `--video` wajib benar.
+- Catatan video (`video … "<catatan>"`) dibaca pemilik di HP: tulis keadaan sekarang dalam 1 kalimat biasa dan perbarui tiap tahap.
 - Teks tugas singkat (±60 huruf) dan dalam bahasa Indonesia. Jangan menulis rahasia/kunci di status.
 
 ## Sinkron ke halaman (agar berubah langsung)

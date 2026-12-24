@@ -47,17 +47,15 @@ Rina: ide                           → PEMILIK setuju ide
 Halaman: **https://claude.ai/artifact/XTsaidoJGVg3zpDDS4AUph** (artifact "Pixel Office", slug `f6b2ab70-1915-4445-b14a-1fca313abed2`).
 Kode halaman di `studio/pixel-office.html`; data di `studio/status.json`.
 
-Isi halaman:
-- 4 meja agen yang bergerak sesuai status:
-  - bekerja → mengetik, layar beraktivitas
-  - menunggu → tanda tanya dan jam pasir
-  - selesai → tangan terangkat dan centang
-  - terhambat → tanda seru merah
-  - santai → zzz
-- Sutradara berjalan ke meja yang sedang bekerja.
-- Lampu di atas pintu menyala bila ada yang menunggu pemilik.
-- Papan dinding = jalur produksi tiap video.
-- Di bawah adegan: kartu agen, jalur produksi, dan catatan kerja.
+Halaman dirancang untuk HP dulu: bilah bawah berisi **Kantor · Produksi · Perintah · Aktivitas · Animasi** (di laptop jadi bilah atas).
+
+- **Kantor** (`#studio`): kantor HD (`studio/kantor-hd.js`), kotak **Perlu keputusanmu**, dan kartu 4 agen.
+  - Sentuh tokoh = lembar detail agen; pintu = keputusan; papan LED = daftar video per tahap; rak piala = siap unggah; jendela, lampu, kucing, robot = mainan.
+  - Pose mengikuti status: bekerja, menunggu, selesai, terhambat, santai. Papan nama di pintu menyala bila ada yang menunggu pemilik.
+- **Produksi** (`#produksi`): semua video dengan saringan tahap; sentuh video = catatan, bab yang bisa ditonton, perintah, dan langkah berikutnya.
+- **Perintah**: lembar kirim perintah; aksi terisi otomatis sesuai tahap video, ada catatan cepat, draf tersimpan.
+- **Aktivitas** (`#aktivitas`): antrian perintah + balasan Sutradara, dan catatan kerja.
+- **Animasi** (`#animasi`): galeri & pemutar bab, dengan tombol "Minta revisi bab ini".
 
 Memperbarui status (setiap agen wajib, dari Bash):
 ```
@@ -72,12 +70,9 @@ Sinkron ke halaman (agar berubah langsung tanpa terbit ulang):
 2. `db_get` artifact `f6b2ab70-1915-4445-b14a-1fca313abed2`, path `studio/status` → ambil `version`.
 3. `db_write` op `set`, path `studio/status`, `data` = JSON tadi, `ifVersion` = version tadi.
 
-Dashboard (non-pixel kecuali adegan kantor):
-- kotak **Perlu keputusanmu** untuk menyetujui atau meminta revisi
-- formulir **Kirim perintah** dengan antrian (`perintah/<id>` di database halaman)
-- **Generator cepat**: Claude di halaman membuat ide, judul & hook, atau caption, lalu hasilnya bisa dijadikan perintah
-- tab **Animasi**: semua cerita & bab langsung dalam daftar, pratinjau bergerak per bab, pemutar klip, dan unduhan kualitas penuh.
-  Isinya dibuat `node tools/galeri.js` (klip ringan di `studio/lib/`, tidak di-commit kecuali `library.json`), lalu file `lib/...` + `index.html` diterbitkan ke artifact Pixel Office.
+Keputusan pemilik muncul dari tahap `ok-naskah`/`ok-animasi`, dari agen yang menunggu, atau dari `node tools/studio.js pilih <nama> <file.json>` (mis. thumbnail & judul).
+**Cari ide baru** (di Produksi) memakai Claude di halaman untuk menulis ide, judul & hook, atau caption, lalu hasilnya bisa dikirim sebagai perintah.
+Isi galeri dibuat `node tools/galeri.js` (klip ringan di `studio/lib/`, tidak di-commit kecuali `library.json`), lalu file `lib/...`, `index.html` (dari `studio/pixel-office.html`), dan `kantor-hd.js` diunggah ke artifact Pixel Office.
 
 Perintah membangunkan sesi Claude yang aktif lewat komentar. Bila tidak ada sesi aktif, perintah menunggu di antrian
 sampai pemilik menulis "cek antrian". Cara memprosesnya ada di skill `studio-status`.

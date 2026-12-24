@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T23:56:57+00:00",
+ "updated": "2026-12-24T00:36:30+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Gerbang B paylater-2 Bab 1-12 (9:16): 8,4/10, PERBAIKI — 7 WAJIB untuk Vino",
+   "state": "working",
+   "task": "Gerbang B paylater-2: cek ulang 7 WAJIB (9:16)",
    "video": "paylater-2",
-   "progress": 1,
-   "since": "2026-12-23T23:56:57+00:00"
+   "progress": 0.05,
+   "since": "2026-12-24T00:35:34+00:00"
   },
   {
    "id": "visual-animasi",
@@ -47,15 +47,55 @@
    "id": "paylater-2",
    "title": "Paylater vs Menabung (versi baru)",
    "stage": "animasi",
-   "note": "Naskah draf 2 LULUS (hook 9/10). Bab 1 dianimasikan, suara menunggu izin",
-   "since": "2026-12-23T18:47:00+00:00"
+   "note": "Suara Charon + animasi Bab 1-12 jadi; perbaikan sedang dicek ulang Cakra",
+   "since": "2026-12-24T00:36:30+00:00"
   },
   {
    "id": "sekolah-libur",
    "title": "Andaikan Sekolah Libur Setahun",
    "stage": "gerbang-d",
-   "note": "Gerbang C & D lulus; menunggu pemilik memilih thumbnail & judul",
-   "since": "2026-12-23T12:55:05+00:00"
+   "note": "Gerbang C & D lulus. Tinggal pilih thumbnail dan judul.",
+   "since": "2026-12-24T00:33:59+00:00",
+   "pilih": [
+    {
+     "nama": "Thumbnail",
+     "opsi": [
+      {
+       "l": "1 · Ambil anak kami",
+       "img": "lib/pilih/sekolah-libur-ilustrasi-a.webp",
+       "saran": true
+      },
+      {
+       "l": "2 · Memeluk seragam",
+       "img": "lib/pilih/sekolah-libur-ilustrasi-b.webp"
+      },
+      {
+       "l": "3 · Ibu menyerah",
+       "img": "lib/pilih/sekolah-libur-varian-a.webp"
+      },
+      {
+       "l": "4 · Kok kangen?",
+       "img": "lib/pilih/sekolah-libur-varian-b.webp"
+      }
+     ]
+    },
+    {
+     "nama": "Judul",
+     "opsi": [
+      {
+       "l": "Andaikan Sekolah Libur Setahun: Kenapa Malah Orang Tua yang Demo?",
+       "saran": true
+      },
+      {
+       "l": "Sekolah Libur Setahun, Kok Si Juara Rebahan Memeluk Seragamnya?"
+      },
+      {
+       "l": "Andaikan Sekolah Libur 1 Tahun: Enaknya Tahan Berapa Bulan?"
+      }
+     ]
+    }
+   ],
+   "tonton": "https://video.penguinarmy.my.id/sekolah-libur_long_9x16.mp4?v=efda90"
   },
   {
    "id": "baca-pikiran",
@@ -199,26 +239,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-23T12:53:56+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Selesai: Gerbang C LULUS: 11 video final 1080p"
-  },
-  {
-   "t": "2026-12-23T12:53:56+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: render — Gerbang C LULUS: 2 long + 9 short 1080p siap; menunggu Sutradara"
-  },
-  {
-   "t": "2026-12-23T12:55:05+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Sekolah Libur Setahun: gerbang-d — Gerbang C & D lulus; menunggu pemilik memilih thumbnail & judul"
-  },
-  {
-   "t": "2026-12-23T13:43:29+00:00",
-   "agent": "sutradara",
-   "msg": "paylater-2: animasi — Versi baru: aset HD sedang dibuat"
-  },
   {
    "t": "2026-12-23T13:45:31+00:00",
    "agent": "visual-animasi",
@@ -398,6 +418,26 @@
    "t": "2026-12-23T23:56:57+00:00",
    "agent": "checker-reviewer",
    "msg": "Terhambat: Gerbang B paylater-2 Bab 1-12 (9:16): 8,4/10, PERBAIKI — 7 WAJIB untuk Vino"
+  },
+  {
+   "t": "2026-12-24T00:33:59+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: menunggu pemilik memilih thumbnail & judul"
+  },
+  {
+   "t": "2026-12-24T00:33:59+00:00",
+   "agent": "sutradara",
+   "msg": "Andaikan Sekolah Libur Setahun: gerbang-d — Gerbang C & D lulus. Tinggal pilih thumbnail dan judul."
+  },
+  {
+   "t": "2026-12-24T00:35:34+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B paylater-2: cek ulang 7 WAJIB (9:16)"
+  },
+  {
+   "t": "2026-12-24T00:36:30+00:00",
+   "agent": "sutradara",
+   "msg": "Paylater vs Menabung (versi baru): animasi — Suara Charon + animasi Bab 1-12 jadi; perbaikan sedang dicek ulang Cakra"
   }
  ]
 }
