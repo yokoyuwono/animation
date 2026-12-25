@@ -480,3 +480,25 @@ Belum dicek: pelafalan suara dengan telinga/transkrip (model transkrip tidak bis
 
 Dicek: lembar 1 fps ketiga video, bingkai rapat 0,03 sampai 0,2 dtk pada tulisan baru, lembar banding, hening (tidak ada ≥0,4 dtk), kenyaringan (-14,0 sampai -14,1 LUFS).
 Belum dicek: pelafalan suara dengan telinga/transkrip.
+
+## Cek aset layar HP baru (commit d8fff87, belum dipasang) — 2026-12-25 — PERBAIKI (tampilan sudah layak dilihat pemilik)
+
+**Nilai aset: 9,2.** Bentuk dan simbol lolos; satu hal wajib menyangkut angka saldo sebelum dipasang.
+
+| Yang dicek | Hasil |
+|---|---|
+| Langsung dikenali sebagai judi online | Ya: petak 5 kolom, 7, permata, lonceng, ceri, tombol putar, TARUHAN dan SALDO. Jauh lebih jelas dari satu bintang yang lama |
+| Simbol di ukuran video | Dikecilkan ke lebar layar 360 px (9:16) dan 640 px (16:9): 7, lonceng, ceri, mahkota, dan permata tetap terbeda |
+| "Hampir" | Terbaca: empat angka 7 sebaris, yang kelima lonceng berkotak merah, dan satu 7 meleset tepat di bawahnya |
+| Tulisan utama | HAMPIR MENANG! dan KALAH tetap paling besar; petak meredup saat kalah |
+| Meniru gim tertentu | Tidak terlihat: simbol slot klasik umum, digambar sendiri, tanpa tokoh, logo, atau nama |
+| Menggiurkan / seperti iklan | Tidak: tanpa koin, kilau, pengali, bonus, atau tombol MAIN LAGI; DAPAT 150.000 abu-abu datar |
+
+1. [WAJIB sebelum dipasang] `src/sprites-judol-hp.js` `JDS_KEADAAN` + kunci `ganti` — saldo tertanam tetap di tiap gambar, sehingga salah di cerita: (a) Bab 3 (`stories/balik-layar-judol.js` baris 479-480) urutannya polos → kalah → hampir, jadi saldo tampak 150.000 → 50.000 → **100.000, malah naik**; (b) Bab 2 (baris 287) saldo 150.000 sudah ada sebelum Hendra menyetor, padahal ia "cuma lima puluh ribu" → buat saldo per adegan (varian atau parameter): Bab 2 saldo 0 lalu 50.000; Bab 3 HAMPIR tidak boleh lebih tinggi dari KALAH sebelumnya.
+2. [SARAN] Saldo turun baru terasa bila dua gambar berurutan; dalam satu gambar hanya angka merah muda → tampilkan "-50.000" kecil sesaat di atas SALDO saat taruhan jalan.
+3. [SARAN] Saat dipasang, sesuaikan letak jari di Bab 2: tombol sekarang bulat di kanan bawah, bukan bilah tengah.
+4. [SARAN] Putaran memakai buram halus, sedikit beda dari gaya pixel → buram bertingkat 2-3 langkah warna.
+5. [SARAN] Pada HAMPIR MENANG!, tombol hijau menyala jadi titik paling cerah kedua → redupkan sedikit supaya mata ke deretan 7.
+
+Dicek: lembar aset (penuh, diperbesar, dan dikecilkan), kode gambar, pemakaian kunci jd_hp_* di cerita.
+Belum dicek: gerak putaran di dalam video dan pemasangan (belum ada rekaman).
