@@ -450,3 +450,33 @@ Belum dicek: sinkron per kata lewat transkripsi, suara dengan telinga, mutu 1080
 
 Dicek: lembar kontak 1 fps ketiga video; bingkai rapat di hook short, papan, 150.000, bohong, kamera turun, coretan, penutup; awal dan sambungan video gabungan (v dan h); lembar aset; ukuran lengan dari data pose; hening, kenyaringan, jeda visual.
 Belum dicek: pelafalan suara dengan telinga/transkrip (model transkrip tidak bisa diunduh); cerita lama tidak dirender ulang, keamanan engine dinilai dari kode.
+
+## Gerbang B (cek ulang tulisan Bab 1-3 dan short 1, commit 06f3bdf) — 2026-12-25 — PERBAIKI (short saja)
+
+**Nilai:** gabungan Bab 1-3 9:16 **9,4** (LULUS) · 16:9 **9,4** (LULUS) · short **9,2** (1 WAJIB, kurang ±0,3 dtk) · kejelasan untuk penonton awam **9,3** (sebelumnya tulisan HASIL, DITAGIH NANTI, dan KEMBALI masih mengundang tanya).
+
+| Tulisan | Terbaca utuh | Catatan |
+|---|---|---|
+| JUDI ONLEN di HP | sejak detik 0 | Huruf ramping tapi jelas; di HP kecil di meja memang tidak terbaca, tidak mengganggu |
+| HASIL JUDOL + KALAH | 5,4 sampai 7,3 (cap ±1,1 dtk) | Langsung dimengerti |
+| DISETOR KE JUDOL | 9,9 sampai 11,3 (±1,4 dtk) | Utuh di dua format |
+| 2 BULAN SEBELUMNYA | 19 sampai 20+ | Tidak menutupi Andi |
+| CONTOH PEMENANG | 90,1 sampai 91,8 (±1,7 dtk) | 16:9 utuh; hanya dua bingkai pertama saat masuk yang menyentuh tepi bawah |
+| HENDRA MAIN LAGI BESOK | 122,8 sampai 124,3 (±1,5 dtk) | Baris muncul bertahap, BESOK paling besar |
+| NANTI DIAMBIL LAGI (long) | 124,75 sampai 125,95 (±1,2 dtk) | Cukup |
+| NANTI DIAMBIL LAGI (short) | 42,97 sampai 43,90 (**±0,95 dtk**) | Lihat WAJIB |
+| DISETOR / DITERIMA (short) | 29,2 sampai 30,9 untuk 650.000 | Jelas; DITERIMA lebih mudah dari KEMBALI |
+
+1. [WAJIB, lanjutan] short 42,97 sampai 43,90 — coretan "NANTI DIAMBIL LAGI" terbaca bersih ±0,95 dtk, belum mencapai batas 1,2 dtk di aturan naskah, karena foto CONTOH PEMENANG keburu menutupinya; kalimatnya kini juga lebih panjang → tambah jeda ±0,3 dtk sebelum foto jatuh (atau tunda masuknya foto).
+2. [SARAN] 9:16 78,7 sampai 81,7 dan short ±11 sampai 13,5 — papan PABRIK menutup kata DATANG, sehingga "SELAMAT" tersisa separuh di atasnya dan bertumpuk dengan label BULAN 1 → padamkan neon saat papan turun, supaya hanya ada satu tulisan utama.
+3. [SARAN] short 47,5 sampai 49,5 — papan DISETOR/DITERIMA kosong bisa terkira belum selesai → isi tanda "?" di kedua barisnya.
+4. [SARAN] 9:16 33 sampai 34,4 — label "WULAN, PENJAHIT" hampir menyentuh tepi kanan → geser sedikit ke kiri.
+
+**Temuan lama:** label Hendra tidak lagi tertutup HP (short 0,9 sampai 1,8) · papan PABRIK bebas dari label BULAN · urutan panitia 16:9 tetap · jendela memperlihatkan wajah Hendra (16:9 87) · KURANG 100 RIBU tidak lagi menumpuk di dahi Wulan · label Andi berjarak dan malam meredup di Bab 1-2. Semuanya masuk rekaman gabungan.
+
+**Kesan iklan judi:** tidak. Short dibuka keluarga makan martabak; HP baru masuk di 1,9 bersama tulisan UANG JUDI ONLINE dan wajah Hendra yang murung, tanpa kilau atau angka hadiah. Pembuka long menampilkan HAMPIR MENANG! di samping wajah panik dan dibantah HASIL JUDOL: KALAH dalam 6 detik.
+
+**Sebagai penonton awam:** alur uang (disetor, diterima, diambil lagi) terbaca tanpa penjelasan tambahan. Yang masih perlu narasi hanya kaitan 150.000 dengan "biaya iklan", dan itu dijawab Bos Zonk beberapa detik kemudian.
+
+Dicek: lembar 1 fps ketiga video, bingkai rapat 0,03 sampai 0,2 dtk pada tulisan baru, lembar banding, hening (tidak ada ≥0,4 dtk), kenyaringan (-14,0 sampai -14,1 LUFS).
+Belum dicek: pelafalan suara dengan telinga/transkrip.
