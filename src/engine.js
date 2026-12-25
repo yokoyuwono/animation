@@ -1625,7 +1625,7 @@ class Movie extends Phaser.Scene {
     if (st.kaki !== undefined) a.tagKaki = st.kaki;   // { kaki: 4 } (opsional): label menempel di badan, 4 piksel dunia di atas telapak (bukan di atas kepala)
     if (st.color) a.tagText.setBackgroundColor(st.color);
     const base = S / 2.5;
-    if (st.dari) a.tagText.setAlign('center');            // { dari: 0.5 } (opsional): muncul membesar dari kecil, tidak terpotong tepi layar; baris rata tengah
+    if (st.dari) a.tagText.setAlign('center').setLineSpacing(2);            // { dari: 0.5 } (opsional): muncul membesar dari kecil, tidak terpotong tepi layar; baris rata tengah
     a.tagText.setScale(base * (st.dari ?? 1.5));
     await this.tween({ targets: a.tagText, scale: base, duration: 250, ease: 'Back.out' });
     await this.wait(st.dur ?? 0);

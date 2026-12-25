@@ -305,8 +305,11 @@ const jdSorotLantai = (P, x, y, rx, c, a = 0.2) => { for (let j = -8; j <= 8; j+
 
 // ---------- RUMAH: ruang makan & dapur, tiga tahap (1 penuh, 2 berkurang, 3 kosong) ----------
 // malam di rumah: ruangan meredup ke biru tua, kolam cahaya lampu yang hangat di atas meja (cx, cy); jendela dikecualikan
-function jdMalamHangat(P, cx, cy, [a, b, w, h] = [0, 0, 0, 0]) {
-  const D = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; P.g.forEach((r, y) => r.forEach((v, x) => { if (!v || v[0] !== '#' || (x >= a && x < a + w && y >= b && y < b + h)) return; const t = Math.max(0, Math.min(1, (Math.hypot(x - cx, (y - cy) * 1.05) - 14) / 118)) * 12, q = Math.min(12, Math.floor(t + (D[(y & 3) * 4 + (x & 3)] + 0.5) / 16)) / 12; r[x] = hdMix(hdMix(v, '#ff9a3c', 0.2 * (1 - q)), '#1a1646', 0.2 + 0.46 * q); }));
+// tahap 1-3: makin redup dan makin dingin tiap bulan, kolam cahaya mengecil
+const JD_MALAM = [[0.2, 0.46, 118, 0.2], [0.27, 0.47, 106, 0.15], [0.35, 0.45, 94, 0.09]];
+function jdMalamHangat(P, cx, cy, [a, b, w, h] = [0, 0, 0, 0], tahap = 1) {
+  const [dasar, tepi, R, hangat] = JD_MALAM[tahap - 1];
+  const D = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; P.g.forEach((r, y) => r.forEach((v, x) => { if (!v || v[0] !== '#' || (x >= a && x < a + w && y >= b && y < b + h)) return; const t = Math.max(0, Math.min(1, (Math.hypot(x - cx, (y - cy) * 1.05) - 14) / R)) * 12, q = Math.min(12, Math.floor(t + (D[(y & 3) * 4 + (x & 3)] + 0.5) / 16)) / 12; r[x] = hdMix(hdMix(v, '#ff9a3c', hangat * (1 - q)), '#1a1646', dasar + tepi * q); }));
 }
 function jdDapur(P, tahap = 1, malam) {
   bpDinding(P, '#ffdf9a', '#d8904a', 98, 130); for (let x = 12; x < 320; x += 24) for (let y = 12; y < 96; y += 20) jdBunga(P, x + (y / 20 & 1) * 12, y, 1, '#ffc470'); bpLantai(P, 130, '#e0a868', '#d09658');
@@ -333,8 +336,7 @@ function jdDapur(P, tahap = 1, malam) {
   bpKayu(P, 196, 106, 58, 5, '#a8683a', 5); P.rect(200, 111, 4, 33, '#7a4a2a'); P.rect(246, 111, 4, 33, '#7a4a2a'); P.rect(206, 100, 38, 6, '#2b3a66'); P.rect(236, 84, 8, 17, '#2b3a66'); P.rect(208, 82, 36, 8, '#2b3a66'); P.rect(208, 90, 6, 7, '#2b3a66'); P.rect(210, 97, 2, 4, '#c9d2e0'); P.rect(208, 82, 36, 1, '#6a80b8'); P.rect(219, 85, 12, 2, '#ffd23f'); if (tahap < 3) { P.rect(196, 102, 20, 4, '#ff9ac1'); P.rect(194, 105, 14, 18, '#ff9ac1'); P.rect(194, 121, 14, 2, '#ffffff'); }
   jdLampuGantung(P, 160, 14, 1);
   if (tahap === 3) { P.line(120, 6, 126, 20, '#e0b870'); P.line(126, 20, 122, 30, '#e0b870'); }
-  if (malam && tahap === 1) { jdMalamHangat(P, 160, 96, [214, 28, 46, 40]); plMalamJendela(P, 214, 28, 46, 40); P.ell(160, 26, 5, 3, '#fff6c8'); }
-  else if (malam) { const R = [210, 176, 142][tahap - 1]; plGelap(P, [[160, 78, R]], [[214, 28, 46, 40]]); plMalamJendela(P, 214, 28, 46, 40); P.ell(160, 26, 5, 3, '#fff6c8'); }
+  if (malam) { jdMalamHangat(P, 160, 96, [214, 28, 46, 40], tahap); plMalamJendela(P, 214, 28, 46, 40); P.ell(160, 26, 5, 3, '#fff6c8'); }
 }
 // meja makan di depan tokoh: 1 penuh, 2 berkurang, 3 kosong
 function jdMeja(P, tahap) {
@@ -686,7 +688,7 @@ function buildJudolTextures(scene) {
   Object.keys(JD_KACA).forEach(ex => [['v', 152], ['h', 264]].forEach(([n, w]) => { const P = hdPainter(w, 104); jdPanelKaca(P, w, 104, ex); P.toTexture(scene, `jd_kaca_${n}_${ex}`); }));
   // sambungan ke bawah untuk 9:16 (67 sel)
   const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } }), gl = c => hdMix(c, '#141c48', 0.46), pb = ['#3a2470', '#331d64'];
-  const lantai = { dapur_1: ['#e0a868', '#d09658'], dapur_2: ['#e0a868', '#d09658'], dapur_3: ['#e0a868', '#d09658'], bengkel: ['#a8a49c', '#9a968e'], bengkel_malam: [gl('#a8a49c'), gl('#9a968e')], puskesmas: ['#e8efe8', '#d4e2da'], sambutan: pb, hampir: pb, atap_kaca: pb, gudang: pb, pipa: pb, loket: ['#f8dcc4', '#ecc8ac'], ruang_kata: pb, ruang_kata_mati: pb, pintu: pb, pintu_buka: pb }; for (const n of [1, 2, 3]) lantai[`dapur_${n}_malam`] = n === 1 ? ['#e0a868', '#d09658'].map(c => hdMix(c, '#1a1646', 0.64)) : [gl('#e0a868'), gl('#d09658')];
+  const lantai = { dapur_1: ['#e0a868', '#d09658'], dapur_2: ['#e0a868', '#d09658'], dapur_3: ['#e0a868', '#d09658'], bengkel: ['#a8a49c', '#9a968e'], bengkel_malam: [gl('#a8a49c'), gl('#9a968e')], puskesmas: ['#e8efe8', '#d4e2da'], sambutan: pb, hampir: pb, atap_kaca: pb, gudang: pb, pipa: pb, loket: ['#f8dcc4', '#ecc8ac'], ruang_kata: pb, ruang_kata_mati: pb, pintu: pb, pintu_buka: pb }; for (const n of [1, 2, 3]) lantai[`dapur_${n}_malam`] = ['#e0a868', '#d09658'].map(c => hdMix(c, '#1a1646', JD_MALAM[n - 1][0] + JD_MALAM[n - 1][1] - 0.02));
   Object.entries(lantai).forEach(([k, [a, b]]) => { if (ada(`jd_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), 130, a, b, 180 + EXT); if (k === 'sambutan') for (let y = 0; y < EXT; y++) { const w = 30 + (y + 50) * 0.9; P.rect(160 - w, y, w * 2, 1, '#c02a78'); P.rect(160 - w, y, 3, 1, JD_U.kuning); P.rect(160 + w - 3, y, 3, 1, JD_U.kuning); } P.toTexture(scene, `jd_latar_${k}_ext`); });
   for (const s of ['', '_malam', '_pagi']) { const k = `jd_latar_gang${s}_ext`; if (ada(k)) continue; const f = c => s === '_malam' ? hdMix(c, '#141c48', 0.5) : s ? hdMix(c, '#ffb070', 0.1) : c, P = hdPainter(320, EXT); P.rect(0, 0, 320, EXT, f('#7a808e')); P.noise(0, 0, 320, EXT, f('#7a808e'), f('#6c7280'), 0.12, 4); P.rect(0, 38, 320, 4, f('#b8c0c8')); P.rect(0, 42, 320, 25, f('#5cb060')); P.toTexture(scene, k); }
   for (const s of ['', '_mati']) if (!ada(`jd_latar_langit${s}_ext`)) { const P = hdPainter(320, 250), Q = hdPainter(320, EXT); jdLangit(P); for (let y = 0; y < EXT; y++) for (let x = 0; x < 320; x++) Q.px(x, y, P.g[180 + y][x]); Q.toTexture(scene, `jd_latar_langit${s}_ext`); }
