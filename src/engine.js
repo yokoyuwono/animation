@@ -1984,7 +1984,7 @@ class Movie extends Phaser.Scene {
     const kunci = k => (this.textures.exists(`${k}_hd`) ? `${k}_hd` : k);
     if (st.hapus) { const g = G[id]; if (!g) return; delete G[id]; g.tw && g.tw.stop(); const d = { naik: [0, -1], turun: [0, 1], kiri: [-1, 0], kanan: [1, 0] }[st.hapus];
       this.tweens.add({ targets: g.c, ...(d ? { x: g.c.x + d[0] * GW, y: g.c.y + d[1] * GH, angle: g.c.angle + (st.sudut ?? 8) } : st.hapus === 'pop' ? { scale: 0 } : { alpha: 0 }), duration: st.dur ?? (d ? 320 : 160), ease: d ? 'Quad.easeIn' : 'Linear', onComplete: () => g.c.destroy() }); return; }
-    if (!st.at) { const g = G[id]; if (!g) return; if (st.key) g.im.setTexture(kunci(st.key)); if (st.saja) return;   // saja: true = ganti gambar tanpa mengganggu gerak yang sedang jalan
+    if (!st.at) { const g = G[id]; if (!g) return; if (st.key && g.ulang) { g.ulang.remove(); g.ulang = null; } if (st.key) g.im.setTexture(kunci(st.key)); if (st.saja) return;   // saja: true = ganti gambar tanpa mengganggu gerak yang sedang jalan
       if (st.teks !== undefined) g.im.setText(st.teks); if (st.warna) g.im.setColor(st.warna);
       if (st.ke) g.p = st.ke; if (st.skala !== undefined) g.s = st.skala; if (st.sudut !== undefined) g.a = st.sudut; g.tw && g.tw.stop();
       g.tw = this.tweens.add({ targets: g.c, x: g.p[0] * GW, y: g.p[1] * GH, scaleX: g.s * (st.sx ?? 1), scaleY: g.s * (st.sy ?? 1), angle: g.a, duration: st.dur ?? 220, ease: st.ease || 'Quad.easeOut' }); return; }
@@ -1998,6 +1998,7 @@ class Movie extends Phaser.Scene {
     }
     const n = this.add.container(0, 0, isi), c = this.uobj(this.add.container(st.at[0] * GW, st.at[1] * GH, [n]).setDepth(st.depth ?? 155)), s = st.skala ?? 1, a = st.sudut || 0, m = st.masuk || 'pop', d = luar[m];
     const g = G[id] = { c, n, im, p: st.at, s, a }; c.setScale(s).setAngle(a);
+    if (st.ulang) { let u = 0; const e = g.ulang = this.time.addEvent({ delay: st.tiap ?? 70, loop: true, callback: () => { if (!im.active) return e.remove(); im.setTexture(kunci(st.ulang[++u % st.ulang.length])); } }); }   // ulang: [kunci...], tiap: ms = gambar berganti terus sejak muncul, berhenti saat key diganti
     if (st.diam !== true) this.tweens.add({ targets: n, y: (st.key ? 0.7 : 4), angle: 0.7, duration: 620 + Math.random() * 160, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     if (m === 'langsung') return;
     if (d) { c.x += d[0] * GW; c.y += d[1] * GH; g.tw = this.tweens.add({ targets: c, x: g.p[0] * GW, y: g.p[1] * GH, duration: st.dur ?? 300, ease: 'Back.easeOut', easeParams: [1.1] }); }
