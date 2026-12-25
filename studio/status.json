@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:56:40+00:00",
+ "updated": "2026-12-25T03:23:09+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -25,11 +25,11 @@
    "id": "visual-animasi",
    "name": "Vino",
    "role": "Visual & Animasi",
-   "state": "working",
-   "task": "Memperjelas tulisan Bab 1-3 judi online, sedang merekam",
+   "state": "done",
+   "task": "Tulisan Bab 1-3 judi online diperjelas dan direkam ulang; menunggu cek",
    "video": "balik-layar-judol",
    "progress": null,
-   "since": "2026-12-25T02:56:40+00:00"
+   "since": "2026-12-25T03:23:09+00:00"
   },
   {
    "id": "cover-copywriting",
@@ -249,11 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T11:17:25+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Gerbang A naskah Judi Online: 9,2, 5 perbaikan kecil. Aset lulus 9,4"
-  },
-  {
    "t": "2026-12-24T11:18:02+00:00",
    "agent": "riset-naskah",
    "msg": "Mulai: Naskah Balik Layar Judi Online draf 2"
@@ -447,6 +442,11 @@
    "t": "2026-12-25T02:56:40+00:00",
    "agent": "visual-animasi",
    "msg": "Mulai: Memperjelas tulisan Bab 1-3 judi online, sedang merekam"
+  },
+  {
+   "t": "2026-12-25T03:23:09+00:00",
+   "agent": "visual-animasi",
+   "msg": "Selesai: Tulisan Bab 1-3 judi online diperjelas dan direkam ulang; menunggu cek"
   }
  ]
 }

@@ -191,7 +191,7 @@ const STORY = {
           // pelat bergetar, satu baut kendur, asap mengepul
           di('tutup', 0, { sfx: 'buzz' }, { shake: 260, kuat: 0.008 }, { smoke: 'asap1' }, { smoke: 'asap2' }), ...[-1.6, 1.8, -1.4, 1.2].map((s, i) => di('tutup', i * 70, { gerak: 'papan', sudut: s, dur: 65 })), di('tutup', 290, { gerak: 'papan', sudut: 2.2, dy: 0.6, dur: 220, ease: 'Bounce.easeOut' }),
           di('tutup', 40, { show: 'baut', dur: 30 }, { gerak: 'baut', sudut: 70, dy: 2.2, dur: 420, ease: 'Bounce.easeOut' }), di('tutup', 60, jadi('andi', 'jd_andi_panik'), { hide: 'lembar', dur: 120 }), goyang('andi', 'tutup', 80, 3, 6, 120),
-          di('andaikan', -60, kw('')), di('andaikan', 0, cam([92, 54, 1.02], [96, 54, 1.06], 900, 'Cubic.easeInOut')), di('andaikan', 60, { bigHook: 'ANDAIKAN\nKITA TAHU', size: v(62, 50), y: v(232, 612), dim: 0.42, dur: 1250 }),
+          di('andaikan', -60, kw('')), di('andaikan', 0, cam([92, 54, 1.02], [96, 54, 1.06], 900, 'Cubic.easeInOut')), di('andaikan', 60, { bigHook: 'ANDAIKAN\nKITA TAHU', size: v(62, 44), y: v(232, 584), dim: 0.42, dur: v(1250, 960) }),
           di('andaikan', 0, { smoke: 'asap1', on: false }, { smoke: 'asap2', on: false }), di('andaikan', 250, { gerak: 'papan', dur: 300, ease: 'Back.easeOut' }), di('andaikan', 200, { gerak: 'baut', dur: 260 }), di('andaikan', 460, { hide: 'baut', dur: 60 }),
           di('kita tahu', 0, jadi('andi', 'jd_andi_ketuk_0')), ...[1, 0, 1, 0, 1, 0].map((f, i) => di('kita tahu', 160 + i * 170, jadi('andi', `jd_andi_ketuk_${f}`))),
           di('di balik layar', 60, cam([105, 82, 1.86], [98, 66, 1.26], 640, 'Cubic.easeInOut')), di('judi', -130, jadi('andi', 'jd_andi_siap_ajak')), di('judi', -60, jadi('andi', 'jd_andi_senang')), lonjak('andi', 'judi', -40, v(2, 0.8)), di('judi', 160, jadi('andi', 'jd_andi_siap_ajak')), ...[0, 1, 0, 1, 0].map((f, i) => di('judi', 230 + i * 170, jadi('andi', `jd_andi_ajak_${f}`))), di('judi', 120, jadi('hendra', 'jd_hendra_tekan_1')))),
@@ -449,7 +449,7 @@ const STORY = {
       // Bos Zonk bicara; TARGET: KEMBALI BESOK; coretan Andi
       ...['long', 'short'].map(c => ({ ...tempat('arsip', [
         L('j3-8',
-          di('', 0, { tint: 0.4, color: '#120828', dur: 160 }, ...(c === 'long' ? [{ hide: 'kasl', dur: 160 }] : []), cam([96, 66, 1.7], [96, 66, 1.2], 900)), G('muka', '', -30, { key: 'jd_bos_face_biasa', at: v([0.29, 0.64], [0.5, 0.775]), skala: v(8.2, 9.2), masuk: 'naik', dur: 220, depth: 150, diam: true }), ...[0, 1, 2, 3, 4, 5, 6].flatMap(i => [G('muka', '', 260 + i * 190, { key: i % 2 ? 'jd_bos_face_biasa' : 'jd_bos_face_senang', dur: 60 })]).flat(), kotak(c === 'long' ? 'BOS ZONK' : 'BOS ZONK, PEMILIK PABRIK', 'Itu bukan hadiah.', v([0.71, 0.33], [0.5, 0.235]), v(26, 27), '#8a2460'),
+          di('', 0, { tint: 0.4, color: '#120828', dur: 160 }, cam([96, 66, 1.7], [96, 66, 1.2], 900)), G('muka', '', -30, { key: 'jd_bos_face_biasa', at: v([0.29, 0.64], [0.5, 0.775]), skala: v(8.2, 9.2), masuk: 'naik', dur: 220, depth: 150, diam: true }), ...[0, 1, 2, 3, 4, 5, 6].flatMap(i => [G('muka', '', 260 + i * 190, { key: i % 2 ? 'jd_bos_face_biasa' : 'jd_bos_face_senang', dur: 60 })]).flat(), kotak(c === 'long' ? 'BOS ZONK' : 'BOS ZONK, PEMILIK PABRIK', 'Itu bukan hadiah.', v([0.71, 0.33], [0.5, 0.235]), v(26, 27), '#8a2460'),
           G('muka', 'hadiah', 0, { key: 'jd_bos_face_senang', sudut: 3, dur: 160 }), G('muka', 'hadiah', 500, { sudut: 0, dur: 200 }), G('kt', 'itu ongkos', -40, { teks: 'Itu ongkos supaya\ndia kembali.', dur: 60 }), G('kn', 'itu ongkos', -40, { ke: v([0.71, 0.2], [0.5, 0.167]), dur: 60 }), di('itu ongkos', 0, { sfx: 'pop', vol: 0.6 }), ...[0, 1, 2, 3].map(i => G('muka', 'itu ongkos', 60 + i * 200, { key: i % 2 ? 'jd_bos_face_senang' : 'jd_bos_face_biasa', dur: 60 })).flat(),
           G('muka', 'supaya', 260, { ke: v([0.3, 0.62], [0.5, 0.77]), skala: v(8.8, 9.8), sudut: -3, dur: 380 }), G('muka', 'kembali', -40, { key: 'jd_bos_face_licik', skala: v(9.4, 10.3), sudut: -4, dur: 160 }), di('kembali', 0, { tint: 0.62, color: '#120828', dur: 200 }, { sfx: 'dengung', vol: 0.5 })),
         napas(c === 'long' ? 300 : 180),
@@ -469,7 +469,7 @@ const STORY = {
         ]),
       ], {
         clock: 'BULAN 1', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[96, 70, 1.9], [96, 66, 1.16]]), awal: [jadi('bos', 'jd_bos_buku')],
-        actors: [{ id: 'bos', sprite: 'jd_bos', x: 96, y: 97, depth: 12 }], props: c === 'long' ? [KASL('jd_kas_terpal')] : [],
+        actors: [{ id: 'bos', sprite: 'jd_bos', x: 96, y: 97, depth: 12 }], props: [],
       }), only: c, transition: c === 'long' ? 'sambung' : 'hard' })),
       // LONG: besoknya ia memang kembali
       { ...tempat('dapur_1_malam', [
