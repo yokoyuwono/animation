@@ -565,7 +565,7 @@ class Movie extends Phaser.Scene {
       c.z = init.zoom ?? 1;
       // peta/bumi (fit width): tanpa batas agar gambar tetap di tengah layar tinggi
       if (this.fitWidth) c.cam.removeBounds();
-      else c.cam.setBounds(c.region[0] * S, -this.extTop * S, (c.region[1] - c.region[0]) * S, (H + this.extY + this.extTop) * S);
+      else c.cam.setBounds(c.region[0] * S, -this.extTop * S, (c.region[1] - c.region[0]) * S, (H + this.extY + this.extTop + (sc.bawah || 0)) * S);   // { bawah: 110 } (opsional): kamera boleh turun jauh ke ruang di bawah lantai
     });
 
     // langit
