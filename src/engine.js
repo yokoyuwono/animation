@@ -1984,7 +1984,8 @@ class Movie extends Phaser.Scene {
     const kunci = k => (this.textures.exists(`${k}_hd`) ? `${k}_hd` : k);
     if (st.hapus) { const g = G[id]; if (!g) return; delete G[id]; g.tw && g.tw.stop(); const d = { naik: [0, -1], turun: [0, 1], kiri: [-1, 0], kanan: [1, 0] }[st.hapus];
       this.tweens.add({ targets: g.c, ...(d ? { x: g.c.x + d[0] * GW, y: g.c.y + d[1] * GH, angle: g.c.angle + (st.sudut ?? 8) } : st.hapus === 'pop' ? { scale: 0 } : { alpha: 0 }), duration: st.dur ?? (d ? 320 : 160), ease: d ? 'Quad.easeIn' : 'Linear', onComplete: () => g.c.destroy() }); return; }
-    if (!st.at) { const g = G[id]; if (!g) return; if (st.key) g.im.setTexture(kunci(st.key)); if (st.teks !== undefined) g.im.setText(st.teks); if (st.warna) g.im.setColor(st.warna);
+    if (!st.at) { const g = G[id]; if (!g) return; if (st.key) g.im.setTexture(kunci(st.key)); if (st.saja) return;   // saja: true = ganti gambar tanpa mengganggu gerak yang sedang jalan
+      if (st.teks !== undefined) g.im.setText(st.teks); if (st.warna) g.im.setColor(st.warna);
       if (st.ke) g.p = st.ke; if (st.skala !== undefined) g.s = st.skala; if (st.sudut !== undefined) g.a = st.sudut; g.tw && g.tw.stop();
       g.tw = this.tweens.add({ targets: g.c, x: g.p[0] * GW, y: g.p[1] * GH, scaleX: g.s * (st.sx ?? 1), scaleY: g.s * (st.sy ?? 1), angle: g.a, duration: st.dur ?? 220, ease: st.ease || 'Quad.easeOut' }); return; }
     if (G[id]) G[id].c.destroy();

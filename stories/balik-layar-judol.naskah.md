@@ -36,7 +36,7 @@ Tiap baris punya **id · PENUTUR**, lalu:
 - **Label "ilustrasi"** selalu tampil di adegan pabrik Bab 1, 3, 4, 5, 6, 8. Bab 7: "ilustrasi · pinjaman ilegal".
 - **Papan pabrik:** pelat logam **PABRIK JUDI ONLEN** (keputusan pemilik), lapisan `jd_papan_…` di atas latar. Tidak menyala dan tidak berkedip; geraknya hanya baut bergetar dan asap. **Tidak tampil di detik 0–3 short mana pun.**
 - **Waktu di dalam pabrik:** berbulan-bulan di rumah terasa satu malam bagi Andi (ditanam di j4-6, dibayar di j11-k dan j12-1).
-- **Layar HP judi:** selalu ada bilah nama aplikasi kecil **JUDI ONLEN** di atas layar (`jd_hp_*`), kecuali layar mati.
+- **Layar HP judi:** bilah nama aplikasi kecil **JUDI ONLEN** di atas layar, kecuali layar mati. Layar permainan memakai bentuk slot `jdHP(keadaan, saldo)` (`src/sprites-judol-hp.js`): `diam`, `putar_0-2`, `hampir`, `kalah`, `dapat`, `habis`; menggantikan `jd_hp_polos`, `jd_hp_hampir`, `jd_hp_kalah`, `jd_hp_saldo0` di semua ADEGAN. Simbol selalu berputar dulu sebelum hasil muncul. Angka saldo per adegan: tabel di `balik-layar-judol.plan.md`.
 - **Satu tulisan utama per momen**, terbaca minimal 1,2 dtk; tulisan lain digilir. Label ilustrasi dan sumber tetap ada, kecil.
 - **Bunyi:** HAMPIR MENANG memakai stempel, peluit, dan mesin pabrik. Tidak ada bunyi mesin judi, koin berjatuhan, atau kilau hadiah.
 
@@ -158,7 +158,7 @@ ADEGAN: «Selamat» `jd_umpan_senang`, label MBAK UMPAN | «Judi Onlen» papan p
 
 **j3-2 · NARATOR**
 UCAP: Di atas sana, lima puluh ribu Hendra kembali jadi seratus lima puluh ribu. Entah kebetulan, entah tidak. Yang jelas, pabrik ini tahu cara memakainya.
-TEKS: 50.000 → 150.000 · label: ilustrasi
+TEKS: DAPAT 150.000 (di layar HP, datar) · label: ilustrasi
 ADEGAN: «Di atas» kaca atap, wajah Hendra kaget lalu lega | «seratus lima puluh» angka kecil saja, tanpa kilau atau konfeti | «kebetulan» Mbak Umpan mengangkat bahu | «memakainya» fotonya diberi `jd_bingkai_contoh` (CONTOH PEMENANG)
 
 **j3-2S · NARATOR (short)**

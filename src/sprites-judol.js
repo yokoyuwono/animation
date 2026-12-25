@@ -728,5 +728,6 @@ function buildJudolTextures(scene) {
   if (!ada('jd_bayang')) { const t = scene.textures.createCanvas('jd_bayang', 26, 7), c = t.getContext(); c.fillStyle = 'rgba(16,20,48,0.34)'; [[6, 14], [3, 20], [1, 24], [0, 26], [1, 24], [3, 20], [6, 14]].forEach(([x, w], y) => c.fillRect(x, y, w, 1)); t.refresh(); }
   // potongan dari aset yang sama (bukan gambar baru): pipa samping dari jd_latar_atap_kaca, baut dari pojok pelat
   for (const [k, dari, x, y, w, h] of [['pipa_samping', 'jd_latar_atap_kaca', 0, 0, 16, 108], ['baut', 'jd_papan_belah_h_hd', 5, 9, 8, 8]]) if (!ada(`jd_${k}`)) { const t = scene.textures.createCanvas(`jd_${k}`, w, h); t.getContext().drawImage(scene.textures.get(dari).getSourceImage(), x, y, w, h, 0, 0, w, h); t.refresh(); }
+  if (typeof buildJudolHP === 'function') buildJudolHP(scene);   // layar HP bentuk slot (src/sprites-judol-hp.js)
 }
 if (typeof module !== 'undefined') module.exports = { JD_PAL, JD_PAPAN, JD_PETA, JD_PROP, JD_LATAR, buildJudolTextures };

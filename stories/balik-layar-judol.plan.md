@@ -182,3 +182,31 @@ Orang pabrik (DISETUJUI pemilik, contoh `renders/judol-pabrik-contoh-suara.mp3`)
 | Coretan Andi | DITAGIH NANTI / SUDAH DITAGIH | NANTI DIAMBIL LAGI / SUDAH DIAMBIL (Bab 8) |
 
 **Satu tulisan utama per momen**, minimal 1,2 dtk. Ucapan tidak berubah.
+
+## Layar HP bentuk slot dan saldo per adegan (disetujui pemilik, 25 Des 2026)
+Aturan: saldo tidak pernah naik sesudah KALAH atau HAMPIR MENANG; naik hanya karena setoran atau DAPAT, dan itu terlihat. Taruhan sudah dipotong saat simbol berputar ("-50.000" sesaat di baris TARUHAN). Semua angka ilustrasi.
+
+| Adegan | Keadaan layar | Saldo | Taruhan |
+|---|---|---|---|
+| Bab 1 hook (BULAN 3) | putar, HAMPIR MENANG! | 100.000 jadi 50.000 | 50.000 |
+| Bab 2, "Cuma lima puluh ribu" | siap main | 0, lalu 50.000 setelah setor | 50.000 |
+| Bab 2, tombol ditekan | putar (hasil belum terlihat) | 50.000 jadi 0 | 50.000 |
+| Bab 3, di atas kaca | putar, DAPAT 150.000 | 0 jadi 150.000; ditarik tunai, kembali 0 | 50.000 |
+| Short 1, martabak | siap main | 150.000 (sebelum ditarik) | 50.000 |
+| Bab 3, besoknya | siap main, KALAH, HAMPIR MENANG! | 100.000, 50.000, 0 | 50.000 |
+
+Setoran 100.000 "besoknya" termasuk 400.000 uang belanja yang disebut di Bab 4, jadi DISETOR tetap 50.000 lalu 450.000.
+
+Usulan untuk Bab 4-12, dipastikan saat babnya dianimasikan:
+
+| Adegan | Keadaan layar | Saldo | Taruhan |
+|---|---|---|---|
+| Bab 4 j4-6, begadang | HAMPIR MENANG! berulang | mulai 300.000 (sisa setoran), turun 50.000 tiap main sampai 0 | 50.000 |
+| Bab 5 j5-1, rugi yang dirayakan | putar, keluar 4.000 | 20.000, 10.000, 14.000 (bersih turun 6.000) | 10.000 |
+| Bab 5 j5-3, tarik lalu masuk lagi | siap main | 500.000 ditarik jadi 0; setor 450.000; turun sampai 0 | 50.000 |
+| Bab 6, kilasan hook | HAMPIR MENANG! | 50.000, sama persis dengan Bab 1 | 50.000 |
+| Bab 7 j7, loket | SALDO 0, SETOR LAGI | 0 | - |
+| Bab 8, layar jujur | HAMPIR MENANG! luntur jadi KALAH | angka tidak berubah: 50.000 | 50.000 |
+| Bab 9, jempol turun | KALAH, SETOR LAGI | 0 | - |
+| Bab 10 | SALDO 0 | 0 | - |
+| Bab 12 | layar mati | tidak ada angka | - |

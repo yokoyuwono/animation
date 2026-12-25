@@ -1,4 +1,4 @@
-// CONTOH ASET (belum dipasang ke cerita): layar HP judi online berbentuk permainan slot umum, menunggu persetujuan pemilik.
+// Layar HP judi online berbentuk permainan slot umum (disetujui pemilik 25 Des 2026). Dipakai lewat jdHP(keadaan, saldo, o): saldo ditentukan tiap adegan.
 // Bingkai & ukuran sama dengan jd_hp_* (90x160 sel), tetapi digambar 2x lebih rapat (180x320) agar simbol terbaca. Simbol digambar sendiri.
 // Etika: saldo selalu tampak turun; tanpa hujan koin, kilau besar, angka pengali, bonus, atau ajakan main.
 const JDS_K = '#1a1030';
@@ -17,6 +17,7 @@ const JDS_SIMBOL = {
 const jdsIkon = (() => { const C = {}; return k => C[k] || (C[k] = (() => { const P = hdPainter(28, 28); JDS_SIMBOL[k]({ ...P, px: (x, y, c) => P.px(x + 1, y + 1, c), rect: (x, y, w, h, c) => P.rect(x + 1, y + 1, w, h, c), ell: (x, y, a, b, c) => P.ell(x + 1, y + 1, a, b, c), line: (a, b, c, d, e, t) => P.line(a + 1, b + 1, c + 1, d + 1, e, t) }); P.outline(JDS_K); return P.g; })()); })();
 const JDS_A = [['merah', 'lonceng', 'hijau', 'ceri', 'mahkota'], ['bintang', 'biru', 'ceri', 'ungu', 'merah'], ['ceri', 'mahkota', 'biru', 'lonceng', 'hijau'], ['ungu', 'hijau', 'bintang', 'merah', 'biru']];
 const JDS_7 = [['merah', 'lonceng', 'hijau', 'ceri', 'mahkota'], ['bintang', 'biru', 'ceri', 'ungu', 'merah'], ['tujuh', 'tujuh', 'tujuh', 'tujuh', 'lonceng'], ['ceri', 'mahkota', 'biru', 'merah', 'tujuh']];
+const JDS_K1 = [['bintang', 'ungu', 'ceri', 'hijau', 'lonceng'], ['merah', 'biru', 'mahkota', 'tujuh', 'ceri'], ['hijau', 'lonceng', 'bintang', 'ceri', 'mahkota'], ['biru', 'merah', 'ungu', 'lonceng', 'bintang']];
 const JDS_C = [['ungu', 'lonceng', 'merah', 'biru', 'mahkota'], ['bintang', 'hijau', 'mahkota', 'ungu', 'merah'], ['ceri', 'ceri', 'ceri', 'biru', 'hijau'], ['merah', 'mahkota', 'biru', 'lonceng', 'bintang']];
 // o: isi (4x5 simbol), putar 0-2, garis (baris menyala), redup, pesan, saldo, turun, taruhan, tombol 'putar'|'mati'|'setor'
 function jdsLayar(P, o) {
@@ -29,7 +30,10 @@ function jdsLayar(P, o) {
   const sel = hdPainter(140, 112);
   for (let c = 0; c < 5; c++) sel.rect(c * 28, 0, 28, 112, c % 2 ? latar2 : latar);
   for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++) { const k = o.isi[(r + (o.putar != null ? c * 2 + o.putar : 0)) % 4][(c + (o.putar || 0)) % 5]; jdsIkon(k).forEach((b, y) => b.forEach((v, x) => { if (!v) return; const Y = r * 28 + y + (o.putar != null ? (o.putar * 9 + c * 5) % 28 : 0); sel.px(c * 28 + x, Y % 112, o.redup ? hdMix(v, '#34313f', 0.62) : v); })); }
-  if (o.putar != null) { const s = sel.g.map(r => r.slice()); for (let c = 0; c < 5; c++) { for (let x = c * 28; x < c * 28 + 28; x++) for (let y = 0; y < 112; y++) { const a = [0, 0, 0]; let n = 0; for (let d = 0; d <= 18; d++) { const h = hdHex(s[(y - d + 112) % 112][x]), w = 1 + d / 8; h.forEach((v, i) => { a[i] += v * w; }); n += w; } sel.g[y][x] = '#' + a.map(v => Math.round(v / n).toString(16).padStart(2, '0')).join(''); } } }
+  if (o.putar != null) {   // buram bertingkat: tiga bayangan kasar ke bawah, bukan buram halus
+    const s = sel.g.map(r => r.slice()), dasar = x => (Math.floor(x / 28) % 2 ? latar2 : latar), kasar = h => '#' + hdHex(h).map(v => Math.min(255, Math.round(v / 24) * 24).toString(16).padStart(2, '0')).join('');
+    for (let y = 0; y < 112; y++) for (let x = 0; x < 140; x++) { const Y = Math.floor(y / 4) * 4, X = Math.floor(x / 2) * 2, amb = d => s[(Y - d + 114) % 112][X]; let c = dasar(x); for (const [d, k] of [[18, 0.3], [9, 0.55], [0, 0.6]]) { const w = amb(d); if (w !== dasar(x)) c = hdMix(c, w, k); } sel.g[y][x] = c === dasar(x) ? c : kasar(c); }
+  }
   sel.g.forEach((b, y) => b.forEach((v, x) => P.px(18 + x + Math.floor(x / 28), RY + 4 + y, v)));
   for (let c = 1; c < 5; c++) P.rect(17 + c * 29, RY + 3, 1, 114, hdDark(em, 0.3));
   if (o.garis != null) { const y = RY + 4 + o.garis * 28; P.rect(17, y, 146, 1, '#e8344e'); P.rect(17, y + 27, 146, 1, '#e8344e'); if (o.kurang) { const x = 18 + 4 * 29; for (const [a, b, w, h] of [[0, 0, 28, 2], [0, 26, 28, 2], [0, 0, 2, 28], [26, 0, 2, 28]]) P.rect(x + a, y + b, w, h, '#e8344e'); } }
@@ -38,7 +42,7 @@ function jdsLayar(P, o) {
   // baris tombol
   if (o.tombol === 'setor') { P.rect(18, 182, 144, 56, '#5a1030'); P.rect(18, 180, 144, 54, '#c82a50'); P.rect(18, 180, 144, 2, '#e87a94'); jdTeks(P, 'SETOR', 90, 186, '#ffffff', 4); jdTeks(P, 'LAGI', 90, 210, '#ffffff', 4); }
   else {
-    const mt = o.tombol === 'mati', c = mt ? '#5a566c' : '#2fa060', cx = 134, cy = 209;
+    const rd = o.tombol === 'redup', mt = o.tombol === 'mati' || rd, c = rd ? '#3d5c58' : mt ? '#5a566c' : '#2fa060', cx = 134, cy = 209;
     P.ell(cx, cy + 2, 29, 29, '#140a28'); P.ell(cx, cy, 29, 29, mt ? '#8a869a' : '#f0d080'); P.ell(cx, cy, 26, 26, hdDark(c, 0.35)); P.ell(cx, cy - 1, 25, 24, c);
     for (let a = 0; a < 300; a += 3) { const q = (a - 60) * Math.PI / 180; P.rect(Math.round(cx + Math.cos(q) * 13) - 1, Math.round(cy + Math.sin(q) * 13) - 1, 4, 4, mt ? '#b8b4c4' : '#ffffff'); }
     jdsPoly(P, [[cx + 1, cy - 21], [cx + 1, cy - 4], [cx + 12, cy - 12]], mt ? '#b8b4c4' : '#ffffff');
@@ -48,22 +52,27 @@ function jdsLayar(P, o) {
   // taruhan & saldo
   P.rect(12, 243, 156, 53, '#120a26'); P.rect(12, 243, 156, 1, '#4a3a78'); P.rect(12, 263, 156, 1, '#2e2250');
   const kiri = (t, x, y, w, k) => jdTeks(P, t, x + bpLebar(t, k) / 2, y, w, k), kanan = (t, x, y, w, k) => jdTeks(P, t, x - bpLebar(t, k) / 2, y, w, k);
-  kiri('TARUHAN', 17, 248, '#a89ad0', 2); kanan(o.taruhan || '50.000', 163, 248, '#d8ccf4', 2);
+  kiri('TARUHAN', 17, 248, '#a89ad0', 2); kanan((o.potong ? '-' : '') + o.taruhan, 163, 248, o.potong ? '#ff6a78' : '#d8ccf4', 2);
   kiri('SALDO', 17, 275, '#a89ad0', 2); kanan(o.saldo, 164, 272, o.saldo === '0' ? '#ff6a78' : o.turun ? '#ffb4b0' : '#ffffff', 3);
 }
-const JDS_HAMPIR = ['#1a0e38', '#ff4fa0', [['HAMPIR', JD_U.kuning, 4], ['MENANG!', '#ffffff', 4, '#e83f90']]];
-const JDS_KEADAAN = {   // kunci -> keadaan; `ganti` = kunci lama yang diganti bila nanti disetujui
-  slot_diam: { ganti: 'polos', isi: JDS_A, saldo: '150.000' },
-  slot_putar_0: { isi: JDS_A, putar: 0, saldo: '100.000', turun: true, tombol: 'mati' }, slot_putar_1: { isi: JDS_A, putar: 1, saldo: '100.000', turun: true, tombol: 'mati' }, slot_putar_2: { isi: JDS_A, putar: 2, saldo: '100.000', turun: true, tombol: 'mati' },
-  slot_hampir: { ganti: 'hampir', isi: JDS_7, garis: 2, kurang: true, saldo: '100.000', turun: true, pesan: JDS_HAMPIR },
-  slot_kalah: { ganti: 'kalah', isi: JDS_7, redup: true, saldo: '50.000', turun: true, tombol: 'mati', pesan: ['#ffffff', '#e43b44', [['KALAH', '#d8283a', 6]]] },
-  slot_menang: { isi: JDS_C, saldo: '150.000', tombol: 'mati', pesan: ['#e8e4ee', '#8a869a', [['DAPAT', '#4a4660', 3], ['150.000', '#2a2640', 4]]] },
-  slot_saldo0: { ganti: 'saldo0', isi: JDS_7, redup: true, saldo: '0', tombol: 'setor', pesan: ['#1a1638', '#5a566c', [['SALDO', '#a89ad0', 3], ['0', '#ffffff', 6]]] },
+// keadaan tanpa angka; angka saldo, taruhan, dan hasil selalu diberikan adegannya (tabel saldo: stories/balik-layar-judol.plan.md)
+const JDS_KEADAAN = {
+  diam: { isi: JDS_A }, ...Object.fromEntries([0, 1, 2].map(f => [`putar_${f}`, { isi: JDS_A, putar: f, tombol: 'mati', turun: true }])),
+  hampir: { isi: JDS_7, garis: 2, kurang: true, tombol: 'redup', turun: true, pesan: () => ['#1a0e38', '#ff4fa0', [['HAMPIR', JD_U.kuning, 4], ['MENANG!', '#ffffff', 4, '#e83f90']]] },
+  kalah: { isi: JDS_K1, redup: true, tombol: 'mati', turun: true, pesan: () => ['#ffffff', '#e43b44', [['KALAH', '#d8283a', 6]]] },
+  dapat: { isi: JDS_C, tombol: 'mati', pesan: o => ['#e8e4ee', '#8a869a', [['DAPAT', '#4a4660', 3], [o.dapat, '#2a2640', 4]]] },
+  habis: { isi: JDS_7, redup: true, tombol: 'setor', pesan: () => ['#1a1638', '#5a566c', [['SALDO', '#a89ad0', 3], ['0', '#ffffff', 6]]] },
 };
 const jdsGambar = o => { const Q = hdPainter(180, 320), P = hdPainter(184, 324); jdsLayar(Q, o); Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.g[y + 2][x + 2] = v; })); P.outline(); return P; };
-// dipanggil setelah buildJudolTextures: membuat jd_hp_slot_*. Dengan ganti = true dipanggil SEBELUM buildJudolTextures: kunci lama (jd_hp_polos/hampir/kalah/saldo0) memakai gambar baru.
-function buildJudolHP(scene, ganti) {
-  const pasang = (k, P) => { if (scene.textures.exists(`${k}_hd`)) return; P.toTexture(scene, `${k}_hd`); const cv = scene.textures.get(`${k}_hd`).getSourceImage(), f = scene.textures.get(`${k}_hd`).get(); if (f && f.setSize) { f.setSize(92, 162, 0, 0); f.u0 = 0; f.v0 = 0; f.u1 = 1; f.v1 = 1; } const t = scene.textures.createCanvas(k, 37, 65); t.getContext().drawImage(cv, 0, 0, 37, 65); t.refresh(); };
-  Object.entries(JDS_KEADAAN).forEach(([k, o]) => { const P = jdsGambar(o); pasang(`jd_hp_${k}`, P); if (ganti && o.ganti) pasang(`jd_hp_${o.ganti}`, P); });
+// jdHP('hampir', 50000, { taruhan: 50000, potong: true, dapat: 150000 }) -> kunci gambar; dipanggil saat cerita dimuat, dibuat sekali di buildJudolHP. potong: '-50.000' di baris taruhan
+const JDS_PAKAI = {}, jdsRp = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+function jdHP(keadaan, saldo, { taruhan = 50000, potong = false, dapat = 0 } = {}) {
+  const K = JDS_KEADAAN[keadaan]; if (!K) throw new Error('keadaan layar HP tidak dikenal: ' + keadaan);
+  const k = `jd_hp_slot_${keadaan}_${saldo}_${taruhan}${potong ? '_potong' : ''}${dapat ? `_${dapat}` : ''}`, o = { ...K, saldo: jdsRp(saldo), taruhan: jdsRp(taruhan), potong, dapat: jdsRp(dapat) };
+  JDS_PAKAI[k] = { ...o, pesan: K.pesan && K.pesan(o) }; return k;
 }
-if (typeof module !== 'undefined') module.exports = { JDS_KEADAAN, JDS_SIMBOL, buildJudolHP };
+function buildJudolHP(scene) {
+  Object.entries(JDS_PAKAI).forEach(([k, o]) => { if (scene.textures.exists(`${k}_hd`)) return; jdsGambar(o).toTexture(scene, `${k}_hd`); const t = scene.textures.get(`${k}_hd`), f = t.get(); if (f && f.setSize) { f.setSize(92, 162, 0, 0); f.u0 = 0; f.v0 = 0; f.u1 = 1; f.v1 = 1; }   // 2x lebih rapat, dilaporkan seukuran jd_hp_* lama
+    const kc = scene.textures.createCanvas(k, 37, 65); kc.getContext().drawImage(t.getSourceImage(), 0, 0, 37, 65); kc.refresh(); });
+}
+if (typeof module !== 'undefined') module.exports = { JDS_KEADAAN, JDS_SIMBOL, jdHP, buildJudolHP };
