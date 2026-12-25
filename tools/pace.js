@@ -36,7 +36,7 @@ function cueTimes(st) {   // waktu (ms, relatif awal langkah) tiap cue visual
 if (STORY.pikiran || STORY.sekolah || STORY.kataCue) {
   const man = fs.existsSync(`${STORY.audioDir}/manifest.json`) ? JSON.parse(fs.readFileSync(`${STORY.audioDir}/manifest.json`, 'utf8')) : {};
   const berat = t => [...t].reduce((n, c) => n + (/[.?!]/.test(c) ? 5 : c === ',' ? 3 : 1), 0); let kal = '', J = null;
-  const ms = q => { if (!STORY.kataCue) return q.ms ?? 0; if (!q.at) return q.geser || 0; const i = kal.indexOf(q.at.toLowerCase()); if (i < 0) console.log('  KATA TIDAK ADA:', q.at, '|', kal.slice(0, 50)); if (J) return ukur(i) + (q.geser || 0); return berat(kal.slice(0, Math.max(0, i))) / berat(kal.replace(/[.?!"]+$/, '')) * (lama - 320) + (q.geser || 0); };
+  const ms = q => { if (!STORY.kataCue) return q.ms ?? 0; if (!q.at) return q.geser || 0; const i = kal.indexOf((typeof q.at === "number" ? "" : q.at).toLowerCase()); if (i < 0) console.log('  KATA TIDAK ADA:', q.at, '|', kal.slice(0, 50)); if (J) return ukur(i) + (q.geser || 0); return berat(kal.slice(0, Math.max(0, i))) / berat(kal.replace(/[.?!"]+$/, '')) * (lama - 320) + (q.geser || 0); };
   const ukur = i => { const b = J.findIndex(([n]) => n > i); if (b < 0) return J[J.length - 1][1]; if (!b) return J[0][1]; const [a, x] = J[b - 1], [c, y] = J[b]; return x + (y - x) * (i - a) / Math.max(1, c - a); };
   let lama = 0;
   const V = [...CUE_VIS, 'pikir', 'ucap', 'stiker', 'dongak', 'latar', 'sisi', 'skorMini', 'hujanKertas', 'kilat', 'siluet', 'sorak', 'konfeti', 'gerak', 'lempar', 'airMata', 'gambar', 'hadap'].filter(k => k !== 'hadap');
