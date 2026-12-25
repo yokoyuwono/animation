@@ -421,3 +421,32 @@ Belum dicek: sinkron per kata lewat transkripsi (dinilai dari tabel waktu kata);
 
 Dicek: kedua MP4 di titik yang berubah per 0,03–0,2 detik, adegan malam per 1,2–1,6 detik; gabungan Bab 1–2 per 2 detik; −14,1 LUFS; tidak ada hening 0,4 detik atau lebih.
 Belum dicek: sinkron per kata lewat transkripsi, suara dengan telinga, mutu 1080p.
+
+## Gerbang B (Bab 3 dan short 1, commit 4d1c443) — 2026-12-25 — PERBAIKI
+
+**Nilai:** long 9:16 **9,3** · long 16:9 **9,2** · short **9,0** · aset **9,3** · hook short 9,0. Long dan aset sudah layak; yang tertahan hanya short (1 WAJIB).
+
+| Yang dicek | Hasil |
+|---|---|
+| Panjang lengan (sel; berdiri: Umpan/Wulan 8,2 · Hendra/Bos 9,1 · Nisa 6,4) | Umpan bahu 9,8/9,8, silakan 9,9/11,6 · Wulan makan 10,0/9,5 · Hendra makan 10,7/9,9, garuk 10,7/11,8 · Nisa makan 8,0/7,7 · Bos buku 13,5/10,8. Semua di bawah acuan yang sudah diterima (12,0 sampai 15,1); telapak tetap kecil, tidak ada tangan membesar |
+| Sambungan badan dan kursi | Kepala, leher, bahu menyambung; semua pose duduk punya kursi |
+| Kemenangan 150.000 | Angka kecil abu tanpa kilau (15,9 sampai 17,4); short menutupnya dengan DISETOR 7.850.000 / KEMBALI 650.000 (24 sampai 30,5) |
+| Bohong pertama | Terasa: alis Wulan naik (29,0), Hendra menggaruk dan menunduk (30,6), Nisa tetap tertawa, BOHONG PERTAMA (34) |
+| Kamera turun ke ruang catatan | 35,6 sampai 36,6: meja, lantai, kabel, atap, ruang Bos; Bos berada di tengah pada kedua format |
+| Short berdiri sendiri | Ya. Martabak, uang judi online, biaya iklan terbaca dalam 4 detik; papan pabrik baru muncul setelah detik 10 |
+| Kartu bantuan | 119 ekstensi 8 tampil ±10 dtk (49 sampai 58,9), dua kalimat tambahan masing-masing ±2,5 dtk |
+| Gabungan Bab 1-3 | Sambungan ±67,5 mulus (siluet yang sama, lalu lampu menyala); pembuka Bab 1 yang lebih redup tetap terbaca, wajah Hendra jelas |
+| Suara | Tidak ada hening ≥0,4 dtk; ketiga video Bab 3 -14,0 LUFS |
+| engine.js | `bawah` dan jarak baris `dari` hanya aktif bila ditulis; cerita lain tidak memakainya |
+
+1. [WAJIB] short 42,4 sampai 42,9 — coretan "DITAGIH NANTI" hanya terbaca ±0,45 dtk, masuk bersamaan dengan Andi, lalu hilang; tampak seperti kedipan, padahal ini bantahan untuk 150.000 di buku (di long 1,1 dtk dan terbaca) → tahan minimal 1,2 dtk: munculkan segera setelah kata "Besok", atau biarkan menempel di buku sampai foto CONTOH jatuh.
+2. [SARAN, sekalian dirender] short 1,9 sampai 3,0 — HP menutupi label "HENDRA, 39 MONTIR" dan menyisakan potongan "HE" di detik hook → hilangkan label tepat saat HP masuk, atau geser HP ke bawah.
+3. [SARAN] long 9:16 ±11,7 sampai 13,2 dan short ±11,8 sampai 13,3 — label BULAN 1/ilustrasi menindih huruf P pada papan PABRIK saat kamera mendekat → turunkan papan sedikit atau kurangi zoom.
+4. [SARAN] long 16:9 8,9 — Petugas pindah dari kanan ke kiri Bos Zonk dalam satu potongan → pertahankan urutan berdiri seperti 9:16.
+5. [SARAN] long 16:9 17,7 sampai 19,5 — jendela hanya memperlihatkan leher Hendra → turunkan kamera sedikit agar jendela keluar, atau mundur sampai wajahnya terlihat.
+6. [SARAN] long 28,4 (9:16) — "KURANG 100 RIBU LAGI" menumpuk sekejap di dahi Wulan → hapus teks 0,2 dtk lebih awal.
+7. [SARAN] long 63,3 sampai akhir — layar "HAMPIR MENANG!" berbintik warna menutup bab ±3 dtk → redupkan setelah 1,5 dtk atau akhiri di wajah Hendra yang merapat.
+8. [SARAN] `src/sprites-judol.js` `jdPapanKas` — cabang kosong/disetor tertulis berulang, tidak berpengaruh ke gambar → rapikan.
+
+Dicek: lembar kontak 1 fps ketiga video; bingkai rapat di hook short, papan, 150.000, bohong, kamera turun, coretan, penutup; awal dan sambungan video gabungan (v dan h); lembar aset; ukuran lengan dari data pose; hening, kenyaringan, jeda visual.
+Belum dicek: pelafalan suara dengan telinga/transkrip (model transkrip tidak bisa diunduh); cerita lama tidak dirender ulang, keamanan engine dinilai dari kode.
