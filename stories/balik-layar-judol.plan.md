@@ -109,11 +109,11 @@ Bab 3–11, masing-masing ±45–60 dtk termasuk kartu bantuan. Tiap short perlu
 
 ## Kartu bantuan
 **Tampil minimal 6 detik di long (Bab 11, diulang di Bab 12) dan 4 detik di tiap short.** Layar diam, tidak ada teks lain:
-> **Berat? Telepon 119 ekstensi 8 · gratis**
+> **Susah berhenti judi? Telepon 119 ekstensi 8 · gratis**
 > atau datang ke **puskesmas**
-> *Belum tersambung? Hubungi orang terdekat. Darurat: langsung ke IGD.*
+> *Belum tersambung? Hubungi orang terdekat.* (hanya kartu lengkap Bab 11 dan 12; tidak ada di short)
 
-Bila 4 detik terasa sesak di 9:16, baris ketiga diucapkan narator, jangan dihapus.
+Di short, papan "?" membalik menjadi kartu di "Dan kalau" dan kartu diam sampai selesai.
 Isi empat kunci Bab 11:
 1. **CERITA** ke satu orang yang dipercaya.
 2. **TITIP** HP, rekening, dan dompet digital untuk sementara; hapus aplikasinya.

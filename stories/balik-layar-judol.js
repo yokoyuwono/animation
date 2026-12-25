@@ -30,8 +30,8 @@ const SP = {
   'j3-8': 'Itu bukan hadiah. Itu ongkos supaya dia kembali.',
   'j3-9': 'Di kolom sebelahnya ada target, dan satu kata ditulis paling besar. Besok.',
   'j3-k': 'Besoknya Hendra memang kembali, karena stoples itu tinggal kurang seratus ribu. Kali ini ia tidak menang, tapi anehnya juga tidak merasa kalah.',
-  'j3-o': 'Kalau ada yang bercerita baru menang, coba tanya pelan-pelan. Sejak awal, sudah berapa yang ia setor?',
-  'jk-s': 'Kalau terasa berat, telepon satu satu sembilan ekstensi delapan. Gratis. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de.',
+  'j3-o': 'Kalau ada temanmu cerita pernah menang, coba tanya pelan-pelan. Sejak awal, sudah berapa yang ia setor?',
+  'jk-s': 'Dan kalau kamu atau temanmu susah berhenti main judi, ada yang siap mendengarkan. Telepon satu satu sembilan ekstensi delapan. Gratis.',
 };
 const TAMPIL = {};
 const WAKTU_KATA = {   // { kata: ms } awal kata di audio jadi
@@ -56,8 +56,8 @@ const WAKTU_KATA = {   // { kata: ms } awal kata di audio jadi
   'j3-8': { itu: 0, bukan: 580, hadiah: 1390, 'itu ongkos': 2670, ongkos: 2980, supaya: 3540, kembali: 4100 },
   'j3-9': { di: 0, kolom: 110, sebelahnya: 460, target: 1340, 'dan satu': 2320, kata: 2800, ditulis: 3160, 'paling besar': 3620, besok: 4830 },
   'j3-k': { besoknya: 0, hendra: 560, memang: 920, kembali: 1240, karena: 2350, stoples: 2690, tinggal: 3300, kurang: 3590, 'seratus ribu': 3870, 'kali ini': 5060, tidak: 5650, menang: 5920, tapi: 6720, anehnya: 6980, 'tidak merasa': 7460, merasa: 7910, kalah: 8270 },
-  'j3-o': { kalau: 0, bercerita: 780, menang: 1410, 'coba tanya': 2050, tanya: 2270, pelan: 2490, 'sejak awal': 3280, 'sudah berapa': 4020, berapa: 4280, setor: 4860 },
-  'jk-s': { 'kalau terasa': 0, telepon: 1140, gratis: 3470, 'kalau belum': 4600, 'belum tersambung': 4770, hubungi: 5690, 'kalau darurat': 7020, darurat: 7170 },
+  'j3-o': { kalau: 0, temanmu: 370, cerita: 760, pernah: 1040, menang: 1310, 'coba tanya': 1960, tanya: 2170, pelan: 2370, 'sejak awal': 3240, 'sudah berapa': 4120, berapa: 4390, setor: 4950 },
+  'jk-s': { dan: 0, kalau: 140, kamu: 400, atau: 610, temanmu: 740, susah: 1090, berhenti: 1430, judi: 2080, ada: 2930, siap: 3260, mendengarkan: 3500, telepon: 4460, ekstensi: 5760, delapan: 6330, gratis: 7080 },
   // j2-3, j2-6, j2-8 = suara tokoh sementara: pemicunya hanya awal baris ('') atau pecahan panjang baris (0..1), jadi ikut menyesuaikan bila suaranya diganti
 };
 const VERT = typeof location !== 'undefined' && location.hash.split('--')[1] === 'v';
@@ -467,7 +467,7 @@ const STORY = {
         { gambar: 'crt', key: 'jd_coret_nanti', at: v([0.61, 0.68], [0.52, 0.505]), skala: v(3.1, 2.75), masuk: 'hantam', depth: 149 }, ...(c === 'long' ? [] : [napas(480)]), { gambar: 'andi', key: 'jd_andi_curiga', at: v([0.95, 0.83], [0.72, 0.82]), skala: v(9.5, 10), sudut: -5, masuk: 'kanan', dur: 260, depth: 151, diam: true }, napas(c === 'long' ? 1200 : 640),
         ...(c === 'long' ? [] : [
           L('j3-o',
-            G('andi', '', 0, { hapus: 'kanan' }), G('ft', 'kalau', 260, { key: 'jd_foto_contoh', at: [0.5, 0.42], skala: 5, sudut: -5, masuk: 'turun', dur: 280, depth: 150 }), G('crt', 'kalau', 400, { hapus: 'turun', dur: 300 }), G('buku', 'kalau', 400, { hapus: 'turun', dur: 300 }), di('kalau', 360, { sfx: 'pop' }), gGoyang('ft', 'bercerita', 0, 4, 4, 150), G('ft', 'menang', 0, { skala: 5.4, sudut: 0, dur: 160 }),
+            G('andi', '', 0, { hapus: 'kanan' }), G('ft', 'kalau', 260, { key: 'jd_foto_contoh', at: [0.5, 0.42], skala: 5, sudut: -5, masuk: 'turun', dur: 280, depth: 150 }), G('crt', 'kalau', 400, { hapus: 'turun', dur: 300 }), G('buku', 'kalau', 400, { hapus: 'turun', dur: 300 }), di('kalau', 360, { sfx: 'pop' }), gGoyang('ft', 'cerita', 0, 4, 4, 150), G('ft', 'menang', 0, { skala: 5.4, sudut: 0, dur: 160 }),
             G('ft', 'sejak awal', -200, { hapus: 'naik', dur: 300 }), di('sejak awal', -40, { hide: 'bos', dur: 200 }, { tint: 0.3, color: '#120828', dur: 260 }), G('ft', 'tanya', 0, { sudut: -4, dur: 260 }), G('ft', 'pelan', 0, { sudut: 3, dur: 300 }),
             G('kas', 'sejak awal', 60, { key: 'jd_kas_tanya', at: [0.5, 0.52], skala: 3.4, masuk: 'pop', dur: 260, depth: 149 }), di('sejak awal', 60, { sfx: 'pop', vol: 0.5 }), G('tny', 'sudah berapa', -80, { teks: 'SUDAH BERAPA\nYANG DISETOR?', at: [0.5, 0.27], ukuran: 40, warna: '#ffcd75', masuk: 'pop' }), di('sudah berapa', -40, { sfx: 'tick' }), G('kas', 'berapa', 0, { skala: 3.7, sudut: -1.5, dur: 130 }), G('kas', 'setor', 0, { skala: 3.5, sudut: 1, dur: 200 })),
           napas(120),
@@ -490,14 +490,14 @@ const STORY = {
         actors: [{ id: 'hendra', sprite: 'jd_hendra', x: 61, y: 101, depth: 13 }],
         props: [{ sprite: 'jd_meja_malam', x: 112, y: 108, scale: T, depth: 12, still: true }, { id: 'stoples', sprite: 'jd_tabungan_2', x: v(88, 86), y: 87, scale: 0.6, depth: 12.4, still: true }, { sprite: 'jd_martabak_sisa', x: v(108, 101), y: 88, scale: 0.55, depth: 12.5, still: true }, { sprite: 'jd_kursi_depan', x: 124, y: 87, scale: T, depth: 9.5, still: true }, { sprite: 'jd_kursi_depan', x: 107, y: 87, scale: T, depth: 9.5, still: true }, { id: 'cahaya', sprite: 'jd_cahaya_hp', x: HPX - 1, y: HPY + 11, scale: 1.35, depth: 12.95, still: true }],
       }), only: 'long', transition: 'swipe' },
-      // SHORT: kartu bantuan, diam sampai selesai
+      // SHORT: papan "?" membalik jadi kartu bantuan di "Dan kalau", lalu diam sampai selesai
       { ...tempat('arsip', [
         L('jk-s',
-          G('b1', 'belum tersambung', -60, { teks: 'BELUM TERSAMBUNG?\nHUBUNGI ORANG\nTERDEKAT', at: [0.5, 0.735], ukuran: 31, bg: '#120828', warna: '#ffffff', masuk: 'pudar', dur: 160, diam: true }), G('b1', 'kalau darurat', 60, { hapus: 'pudar', dur: 80 }), G('b2', 'darurat', 0, { teks: 'DARURAT?\nLANGSUNG KE IGD', at: [0.5, 0.72], ukuran: 34, bg: '#120828', warna: '#ff8a6b', masuk: 'pudar', dur: 160, diam: true })),
+          G('tny', '', 0, { hapus: 'naik', dur: 260 }), G('kas', '', 0, { sx: 0.02, sudut: 0, dur: 160, ease: 'Sine.easeIn' }), G('kas', '', 200, { key: 'jd_kartu_bantuan_2', ke: [0.5, 0.45], skala: 2.85, dur: 300, ease: 'Sine.easeOut' }), di('', 170, { sfx: 'pop', vol: 0.6 }), di('', 0, { tint: 0.72, color: '#120828', dur: 300 })),
         napas(200),
       ], {
-        endPause: 0, camera: awalKam([[96, 54, 1.1], [96, 54, 1.04]]), awal: [{ tint: 0.72, color: '#120828', dur: 0 }, { gambar: 'kartu', key: 'jd_kartu_bantuan_2', at: [0.5, 0.43], skala: 2.85, masuk: 'langsung', depth: 150, diam: true }],
-      }), only: 'short', transition: 'hard' },
+        endPause: 0, camera: awalKam([[96, 66, 1.7], [96, 66, 1.2]]), awal: [{ tint: 0.3, color: '#120828', dur: 0 }, { gambar: 'kas', key: 'jd_kas_tanya', at: [0.5, 0.52], skala: 3.5, sudut: 1, masuk: 'langsung', depth: 149, diam: true }, { gambar: 'tny', teks: 'SUDAH BERAPA\nYANG DISETOR?', at: [0.5, 0.27], ukuran: 40, warna: '#ffcd75', masuk: 'langsung', diam: true }],
+      }), only: 'short', transition: 'sambung' },
     ] },
     // @@BAB (Bab 3 dan seterusnya)
   ],
