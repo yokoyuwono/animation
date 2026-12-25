@@ -207,7 +207,7 @@ TEKS: —
 ADEGAN: «Besoknya» malam lagi, `jd_hendra_duduk_tekan_1` | «stoples» stoples WISATA di sampingnya | «tidak merasa» Hendra malah merapatkan kursinya ke layar
 
 **j3-o · NARATOR (short)**
-UCAP: Kalau ada yang bercerita baru menang, coba tanya pelan-pelan. Sejak awal, sudah berapa yang ia setor?
+UCAP: Kalau ada temanmu cerita pernah menang, coba tanya pelan-pelan. Sejak awal, sudah berapa yang ia setor?
 TEKS: SUDAH BERAPA YANG DISETOR?
 ADEGAN: «tanya» foto CONTOH PEMENANG naik keluar | «berapa» papan kas DISETOR/DITERIMA yang masih kosong di bawah pertanyaan
 
@@ -687,7 +687,7 @@ TEKS: 3 TELEPON · 119 EKSTENSI 8
 ADEGAN: «telepon» `jd_kunci_telepon_buka`, angka besar 119 EKSTENSI 8 (diucapkan di kartu penutup) | «malam-malam» Hendra di teras, HP lama tanpa aplikasi di telinga
 
 **j11-10 · NARATOR (long)**
-UCAP: Kalau di rumahmu ada pintu seperti ini, nomornya ada di layar. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de.
+UCAP: Kalau di rumahmu ada pintu seperti ini, nomornya ada di layar. Kalau belum tersambung, hubungi orang terdekat.
 TEKS: `jd_kartu_bantuan` lengkap (4 baris)
 ADEGAN: «Kalau di rumahmu» kartu bantuan muncul dan **diam sampai baris ini selesai (±8 dtk)**, tidak ada teks atau gerak lain
 
@@ -782,9 +782,9 @@ ADEGAN: «Tahu» meja dapur Hendra dari luar jendela | «satu orang» dua kursi 
 
 ## Kartu bantuan untuk semua short
 **jk-s · NARATOR (short)**
-UCAP: Kalau terasa berat, telepon satu satu sembilan ekstensi delapan. Gratis. Kalau belum tersambung, hubungi orang terdekat. Kalau darurat, langsung ke i ge de.
-TEKS: di kartu: 119 EKSTENSI 8 · GRATIS · ATAU KE PUSKESMAS · di bawah kartu: BELUM TERSAMBUNG? HUBUNGI ORANG TERDEKAT → DARURAT? LANGSUNG KE IGD
-ADEGAN: «Kalau terasa» `jd_kartu_bantuan_2` muncul sejak kata pertama dan diam sampai selesai (±8 dtk) | «belum tersambung» baris teks pertama muncul di bawah kartu | «darurat» diganti baris kedua. Kartunya sendiri tidak berubah
+UCAP: Dan kalau kamu atau temanmu susah berhenti main judi, ada yang siap mendengarkan. Telepon satu satu sembilan ekstensi delapan. Gratis.
+TEKS: di kartu: judul SUSAH BERHENTI JUDI? · 119 EKSTENSI 8 · GRATIS · ATAU KE PUSKESMAS (tanpa teks lain di bawah kartu)
+ADEGAN: «Dan kalau» `jd_kartu_bantuan_2` muncul sejak kata pertama dan diam sampai selesai
 
 Satu rekaman dipakai untuk 9 short.
 
