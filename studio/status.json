@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:00:19+00:00",
+ "updated": "2026-12-25T00:03:43+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "done",
-   "task": "Bab 1 Judi Online versi baru LULUS: aset 9,2, video 9,3/9,4, anatomi diukur dalam sel",
+   "state": "blocked",
+   "task": "Bab 2 Judi Online: 9,0 dan 9,2, tinggal pose jatuh Andi dan label tertutup",
    "video": "balik-layar-judol",
-   "progress": 1,
-   "since": "2026-12-24T22:55:33+00:00"
+   "progress": null,
+   "since": "2026-12-25T00:03:43+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T10:55:44+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Aset versi 2 sudah dikirim (kursi, loket, pose Andi dibetulkan). Menunggu pendapatmu dan cek ulang Cakra"
-  },
-  {
-   "t": "2026-12-24T10:55:44+00:00",
-   "agent": "sutradara",
-   "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: render — Lulus cek; render akhir 1080p dan 8 short sedang dikerjakan"
-  },
-  {
    "t": "2026-12-24T10:56:02+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Semua Nyamuk Hilang dari Indonesia: render — Dijeda: lulus cek, siap render akhir. Dilanjutkan setelah judi online"
@@ -447,6 +437,16 @@
    "t": "2026-12-25T00:00:19+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Bab 2 judi online jadi (9:16 dan 16:9), menunggu periksa Cakra"
+  },
+  {
+   "t": "2026-12-25T00:01:30+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Gerbang B Bab 2 Judi Online"
+  },
+  {
+   "t": "2026-12-25T00:03:43+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Terhambat: Bab 2 Judi Online: 9,0 dan 9,2, tinggal pose jatuh Andi dan label tertutup"
   }
  ]
 }

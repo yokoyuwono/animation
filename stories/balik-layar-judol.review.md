@@ -355,3 +355,44 @@ Bentuk kepala dan sepatu semua tokoh sama di semua pose berdiri yang diukur (sel
 
 Dicek: piksel dan koordinat semua pose Andi serta 8 tokoh lain (11 kostum); kedua MP4 per 0,67 detik; semua pergantian pose Andi per 0,03–0,13 detik; delapan bingkai kertas diperbesar; kesamaan suara dengan versi lama.
 Belum dicek: tinggi kaki pose duduk tokoh lain terhadap pose berdiri dalam sel; sinkron per kata lewat transkripsi; suara dengan telinga; mutu 1080p.
+
+## Gerbang B (Bab 2, commit 0df6e27) — 2026-12-25 — PERBAIKI
+**Nilai: aset 9,0 · video 9:16 9,0 · 16:9 9,2.** Ceritanya kuat. Tinggal dua WAJIB kecil.
+
+### Aset (diukur dalam sel)
+| Pose baru | Hasil |
+|---|---|
+| Andi duduk (5 pose) | **Lulus.** Rambut dan kacamata sama persis dengan berdiri, tangan 3×3, kaki 7 sel + sepatu 2, sama dengan berdiri. Semuanya berkursi |
+| Andi jatuh 0/1 | **Tidak lulus**, lihat WAJIB 1. Kepala sama (2 piksel beda karena mimik), tetapi kedua kaki terentang mendatar ke samping; ujung ke ujung 31 sel, berdiri 14. Bahu ke ujung jari ±12,6, dan 16,3 pada tangan yang terangkat |
+| Nisa menempel bunga | **Lulus.** Lengan 7,4–9,5 (berdiri 6,4), berkursi |
+| Hendra menarik uang | **Lulus.** Lengan 11–14,3 (berdiri 9,1), berkursi |
+| Perbaikan Hendra dan Wulan | HP 16,9 → 15,1 · amplop 14,2 → 12,0 |
+| Amplop, gambar gajah, meja, lorong pipa | **Lulus.** Tulisan terbaca, tanpa merek |
+
+### Video
+| Titik | Hasil |
+|---|---|
+| Kehangatan keluarga (4–17,5) | **Lulus, bagian terbaik.** Bus wisata, gambar gajah, stoples, dan bunga di amplop membuat uang itu terasa berarti sebelum ditarik |
+| Sambungan Bab 1–2 (18,5–20,5) | **Lulus.** Posisi Andi, gapura, dan kamera menyambung di dua format |
+| Label Andi (9:16) | Terpotong 24,6–24,8 saat kamera bergeser, sesudah itu utuh sampai 26,5. SARAN 5 |
+| Andi tersedot (35,6–36,8) | **Lulus.** Kaget, terangkat, mengecil, syal menyusul, kursi kosong dan kopi mengepul. Arah akhirnya lihat SARAN 2 |
+| Kamera menyelam (40,8–41,25) | Terbaca sebagai gerak cepat; wajah Hendra besar hanya ±0,07 detik. SARAN 3 |
+| Tulisan di layar HP (±35) | Itu "50.000" yang sedang mengecil. SARAN 1 |
+| Ruang hening | Tidak ada. Jeda gambar terlama 2,1 detik (alat pace) |
+| Lima perbaikan Bab 1 | **Beres**, dilihat sekilas. Saat mengetuk, siku kini ikut naik |
+
+### WAJIB
+1. [WAJIB] Dua format, 44,1–45,3, `jd_andi_jatuh_0/1` — kaki terentang seperti split, tidak wajar untuk orang yang jatuh terduduk. Pose itu juga sudah muncul saat Andi masih di udara, dan debunya mendahului (44,10–44,17). → Tekuk lutut ke arah penonton: paha pendek, dua telapak sepatu di depan badan, lebar total ±20 sel. Tangan menapak dekat pinggul. Pertahankan pose meluncur sampai menyentuh karpet, baru ganti pose dan munculkan debu.
+2. [WAJIB] 9:16, 6,2–9,3 — gambar gajah menutupi label, terbaca "ilustra", tepat saat angka KURANG 200 RIBU tampil. Terulang di 34,1–34,8 oleh lembar uang. → Naikkan lapisan label di atas semua gambar, atau geser gambarnya ke kanan/bawah.
+
+### SARAN
+1. [SARAN] Dua format, 34,93–35,07 — "50.000" yang mengecil menjadi coretan gelap di atas "KURANG SEDIKIT". Hanya ±0,1 detik, tetapi terlihat kotor. → Hilangkan tulisannya begitu uang mulai tersedot (±34,7).
+2. [SARAN] Dua format, 36,5–36,73 — Andi mengecil tepat di depan amplop, dan syalnya menghilang di tepi meja, jadi sekilas ia masuk ke amplop, bukan HP. → Lengkungkan jalurnya lewat atas amplop dan akhiri di layar HP; beri kilau kecil di layar.
+3. [SARAN] 41,17–41,23, terutama 9:16 — kamera berhenti dengan HP di tepi kiri dan separuh wajah Hendra. → Pusatkan layar HP.
+4. [SARAN] 9:16, 15–17,4 dan 32–35,5 — potongan bawah dada Nisa dan Hendra terlihat menggantung di tengah layar. → Turunkan sampai tepi layar, atau tutup dengan kotak dialog.
+5. [SARAN] 9:16, 24,6–24,8 — munculkan label Andi sesudah kamera tiba.
+6. [SARAN] 17,5–40 — ruangan masih seterang siang; di 9:16 jendela malamnya baru terlihat ±39. → Gelapkan sudut ruangan sedikit.
+7. [SARAN] 43,83–44,03 — ruang karpet kosong ±0,2 detik sebelum Andi jatuh. → Mulai jatuhnya lebih awal.
+
+Dicek: kedua MP4 per 1 detik; per 0,1–0,2 detik di 6,2–9,8 dan 17,2–18,8 (9:16), 24–27 (9:16), 29–31,6 (9:16), 34,2–37,2, 40,3–46,4; tiap bingkai di 36,3–36,8, 40,8–41,3 (dua format), 43,75–44,35 dan 45,2–45,7 (9:16); sambungan gabungan 18,4–20,8; −14 LUFS.
+Belum dicek: sinkron per kata lewat transkripsi (dinilai dari tabel waktu kata); suara dengan telinga; mutu 1080p.
