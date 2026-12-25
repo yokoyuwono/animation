@@ -502,3 +502,28 @@ Belum dicek: pelafalan suara dengan telinga/transkrip.
 
 Dicek: lembar aset (penuh, diperbesar, dan dikecilkan), kode gambar, pemakaian kunci jd_hp_* di cerita.
 Belum dicek: gerak putaran di dalam video dan pemasangan (belum ada rekaman).
+
+## Gerbang B (cek ulang Bab 1-3 dan short 1 dengan layar HP baru, commit 7b642ce) — 2026-12-25 — LULUS
+
+**Nilai:** gabungan 9:16 **9,4** · gabungan 16:9 **9,4** · short **9,3** · hook Bab 1 **9,3** (sebelumnya 9,2). Tidak ada WAJIB.
+
+| Yang diminta | Hasil |
+|---|---|
+| Saldo tiap adegan | Cocok dengan tabel plan dan ucapan. Bab 1: 50.000 setelah taruhan. Bab 2: 0 → 50.000 ("cuma lima puluh ribu") → 0. Bab 3: 0 → DAPAT 150.000. Besoknya: 100.000 → 50.000 (KALAH) → 0 (HAMPIR MENANG!); tidak pernah naik setelah kalah. DISETOR 50.000 dan 7.850.000/650.000 tetap |
+| Putaran | Terbaca: kolom berganti tiap 2 bingkai, tombol abu-abu, "-50.000" merah sesaat. Tanpa kilau; tidak menggiurkan |
+| Jempol | Tepat menutup tombol putar di dua format (53,2 sampai 53,4), lalu mundur |
+| DAPAT 150.000 | 84,4 sampai 86,1 (short 16,1 sampai 17,9): abu-abu datar, terbaca di ukuran asli, langsung dimengerti |
+| Coretan short | 42,8 sampai 44,1 = **±1,3 dtk bersih** (batas 1,2). WAJIB lama selesai |
+| Neon | Padam saat papan turun; sisa SELAMAT hanya bayangan samar |
+| Label Wulan 9:16 | Dua baris, utuh, tidak menyentuh tepi |
+| Satu tulisan utama | Terpenuhi; papan "?" di penutup short juga sudah masuk |
+
+**Hook Bab 1: sedikit lebih kuat.** Penonton langsung mengenali judi slot, lalu melihat hasilnya jatuh, jadi wajah panik Hendra kini punya sebab. Harganya: bingkai pertama tidak lagi punya tulisan besar, dan 0,2 detik pertama layarnya diam.
+
+1. [SARAN] 0,00 sampai 0,23 — gambar putaran masih beku (baru berganti di bingkai ke-8), sehingga efek mulainya hilang → jalankan putaran sejak bingkai pertama dan munculkan HAMPIR MENANG! di ±0,4 dtk.
+2. [SARAN] 0,0 sampai 0,6 — wajah Hendra sudah kaget sebelum hasil keluar → pakai wajah tegang/menunggu saat berputar, lalu kaget saat hasil muncul.
+3. [SARAN] short 1,9 sampai 3,2 — SALDO masih 150.000 padahal martabaknya sudah dibeli dari uang itu → ubah jadi 0; sekaligus mengurangi kesan "punya banyak" di detik hook.
+4. [SARAN] 9:16 134,4 sampai 135,1 — HP menutupi rambut dan sebagian dahi Hendra saat kamera mendekat → naikkan HP sedikit.
+
+Dicek: lembar 1 fps ketiga video; bingkai rapat hook, jempol, DAPAT, besoknya, coretan; selisih antarbingkai putaran; saldo terhadap plan dan naskah; hening (tidak ada ≥0,4 dtk), kenyaringan -14,1 LUFS; opsi baru `saja` di engine.js hanya aktif bila ditulis.
+Belum dicek: pelafalan suara dengan telinga/transkrip; saldo usulan Bab 4-12 (belum dianimasikan).
