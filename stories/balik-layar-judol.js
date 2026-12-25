@@ -44,7 +44,7 @@ const WAKTU_KATA = {   // { kata: ms } awal kata di audio jadi
   'j2-5': { andi: 0, 'yang malam': 650, bertamu: 1130, baru: 2000, mau: 2280, menyeruput: 2490, kopinya: 3030, waktu: 3655, hendra: 3990, menarik: 4290, selembar: 4690, uang: 5090, dari: 5370, amplop: 5580, berbunga: 5990 },
   'j2-7': { tombolnya: 0, ditekan: 400, uangnya: 1115, tersedot: 1600, 'ke dalam': 2060, layar: 2330, dan: 2950, andi: 3225, ikut: 3430 },
   'j2-k': { andi: 0, meluncur: 290, lewat: 690, pipa: 910, panjang: 1455, sekali: 1780, lalu: 2575, mendarat: 2750, karpet: 3300, merah: 3590, ujungnya: 4420, 'ada yang': 5105, sudah: 5330, menunggu: 5540 },
-  // Bab 3: diukur dengan menyejajarkan suara jadi ke ucapan pembanding (DTW), ketelitian +-60 ms. j3-4 & j3-5 sementara: hanya pecahan panjang baris
+  // Bab 3: diukur dengan menyejajarkan suara jadi ke ucapan pembanding (DTW), ketelitian +-60 ms.
   'j3-s': { martabak: 0, dibeli: 630, uang: 1450, 'judi online': 1670, 'dan di': 2660, pabriknya: 2890, dicatat: 3400, biaya: 4160, iklan: 4460, andi: 5450, melihat: 5730, bukunya: 6080, karena: 6730, terjebak: 7130, 'di dalam': 7510, 'ha pe': 7830, hendra: 8080 },
   'j3-j': { yang: 0, menunggu: 250, ternyata: 740, panitia: 1260, penyambutan: 1660, lengkap: 2650, pita: 3240, kamera: 3720, 'bukan untuk': 4600, andi: 5130, tapi: 5720, 'lima puluh': 6430, ribu: 6990, baru: 7430, masuk: 7630 },
   'j3-1': { selamat: 0, datang: 350, pabrik: 810, 'judi onlen': 1440, onlen: 1750, senyum: 2450, dulu: 2860, ya: 3130 },
@@ -58,7 +58,12 @@ const WAKTU_KATA = {   // { kata: ms } awal kata di audio jadi
   'j3-k': { besoknya: 0, hendra: 560, memang: 920, kembali: 1240, karena: 2350, stoples: 2690, tinggal: 3300, kurang: 3590, 'seratus ribu': 3870, 'kali ini': 5060, tidak: 5650, menang: 5920, tapi: 6720, anehnya: 6980, 'tidak merasa': 7460, merasa: 7910, kalah: 8270 },
   'j3-o': { kalau: 0, temanmu: 370, cerita: 760, pernah: 1040, menang: 1310, 'coba tanya': 1960, tanya: 2170, pelan: 2370, 'sejak awal': 3240, 'sudah berapa': 4120, berapa: 4390, setor: 4950 },
   'jk-s': { dan: 0, kalau: 140, kamu: 400, atau: 610, temanmu: 740, susah: 1090, berhenti: 1430, judi: 2080, ada: 2930, siap: 3260, mendengarkan: 3500, telepon: 4460, ekstensi: 5760, delapan: 6330, gratis: 7080 },
-  // j2-3, j2-6, j2-8 = suara tokoh sementara: pemicunya hanya awal baris ('') atau pecahan panjang baris (0..1), jadi ikut menyesuaikan bila suaranya diganti
+  // baris tokoh (suara final): penggal diukur dari jeda hening berkas jadi, kata di dalam penggal dibagi menurut suku kata (+-80 ms)
+  'j2-3': { biar: 40, uang: 430, betah: 1100, 'di rumah': 1420, bu: 1820 },
+  'j2-6': { cuma: 0, lima: 290, puluh: 594, ribu: 930 },
+  'j2-8': { lho: 0, andi: 786, pulang: 1029, kok: 1342, nggak: 1470, pamit: 1641 },
+  'j3-4': { dari: 0, mana: 230, mas: 480, hendra: 650 },
+  'j3-5': { ada: 0, bayar: 390, lebih: 710, 'di bengkel': 1010, lan: 1480 },
 };
 const VERT = typeof location !== 'undefined' && location.hash.split('--')[1] === 'v';
 const T = 1.5;   // 1 sel tokoh = 1 sel latar
@@ -265,7 +270,7 @@ const STORY = {
         napas(680),
         L('j2-3',
           di('', 0, { untag: 'wulan' }, { tint: 0.28, color: '#5a2a10', dur: 160 }), G('muka', '', -30, { key: 'jd_nisa_face_senang', at: v([0.28, 0.66], [0.5, 0.775]), skala: v(8.2, 9.4), masuk: 'naik', dur: 220, depth: 150 }), bicara('muka', 'jd_nisa_face_biasa', 'jd_nisa_face_senang', 170, 10), kotak('NISA', 'Biar uangnya betah\ndi rumah, Bu.', v([0.7, 0.3], [0.5, 0.21]), v(24, 22), '#2f9a72'),
-          G('muka', 0.2, 0, { sudut: -4, dur: 200 }), G('ub', 0.36, 0, { key: 'jd_uang_bunga', at: v([0.7, 0.66], [0.5, 0.38]), skala: v(4.4, 4.2), sudut: -8, masuk: 'pop', depth: 152 }), di(0.36, 0, { sfx: 'pop' }), G('muka', 0.5, 0, { sudut: 4, dur: 220 }), gGoyang('ub', 0.55, 0, 4, 7, 120), G('muka', 0.8, 0, { sudut: 0, skala: v(8.6, 9.7), dur: 220 })),
+          G('muka', 'uang', -160, { sudut: -4, dur: 200 }), G('ub', 'uang', -40, { key: 'jd_uang_bunga', at: v([0.7, 0.66], [0.5, 0.38]), skala: v(4.4, 4.2), sudut: -8, masuk: 'pop', depth: 152 }), di('uang', -40, { sfx: 'pop' }), G('muka', 'betah', 0, { sudut: 4, dur: 220 }), gGoyang('ub', 'betah', 60, 4, 7, 120), G('muka', 'bu', -60, { sudut: 0, skala: v(8.6, 9.7), dur: 220 })),
         napas(260),
       ], {
         clock: 'BULAN 1', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[106, 70, 1.5], [102, 72, 1.02]]), awal: [jadi('nisa', 'jd_nisa_duduk_meja_senang'), jadi('wulan', 'jd_wulan_senang')],
@@ -289,7 +294,7 @@ const STORY = {
         napas(140),
         L('j2-6',
           G('ub', '', 0, { hapus: 'naik' }), G('amp', '', 0, { hapus: 'turun' }), di('', 0, { tint: 0.45, color: '#2a1650', dur: 160 }, jadi('hendra', 'jd_hendra_duduk_tekan_0')),
-          G('hp', '', 0, { key: HPJ('diam', 0), at: HPB2, skala: 3.05, masuk: 'naik', dur: 240, depth: 148 }), G('hp', 0.55, 0, { key: HPJ('diam', 50000), saja: true }), di(0.55, 0, { sfx: 'tick' }), G('jmp', 0.55, 160, { key: 'jd_jempol_0', at: v([0.96, 1.05], [0.93, 0.72]), skala: 3, masuk: 'naik', dur: 260, depth: 152 }), G('muka', '', -20, { key: 'jd_hendra_face_sendu', at: v([0.24, 0.72], [0.27, 0.835]), skala: v(7.6, 7), masuk: 'naik', dur: 220, depth: 150 }),
+          G('hp', '', 0, { key: HPJ('diam', 0), at: HPB2, skala: 3.05, masuk: 'naik', dur: 240, depth: 148 }), G('hp', 'puluh', 0, { key: HPJ('diam', 50000), saja: true }), di('puluh', 0, { sfx: 'tick' }), G('jmp', 'ribu', 0, { key: 'jd_jempol_0', at: v([0.96, 1.05], [0.93, 0.72]), skala: 3, masuk: 'naik', dur: 260, depth: 152 }), G('muka', '', -20, { key: 'jd_hendra_face_sendu', at: v([0.24, 0.72], [0.27, 0.835]), skala: v(7.6, 7), masuk: 'naik', dur: 220, depth: 150 }),
           kotak('HENDRA', 'Cuma lima\npuluh ribu.', v([0.27, 0.25], [0.74, 0.92]), v(24, 21), '#3a5a9a'), ...[-1, 1, -1, 1].flatMap((s, i) => G('muka', 0.12 + i * 0.2, 0, { sudut: s * 2, sy: s > 0 ? 1.02 : 1, dur: 150 }))),
         napas(260),
         potong('dan', -420, L('j2-7',
@@ -311,7 +316,7 @@ const STORY = {
         { gerak: 'kursi', dur: 160 }, { move: 'wulan', to: v(137, 129), dur: 620 }, { camera: cam([112, 74, 1.8], [114, 76, 1.12]).camera, dur: 420, ease: 'Cubic.easeInOut' },
         L('j2-8',
           di('', 120, jadi('wulan', 'jd_wulan_curiga'), { gerak: 'wulan', dy: -2.4, dur: 100 }), di('', 230, { gerak: 'wulan', dur: 150 }), kotak('WULAN', 'Lho, Andi pulang\nkok nggak pamit?', v([0.36, 0.27], [0.5, 0.235]), v(24, 22), '#a83a6a'), di('', 60, jadi('hendra', 'jd_hendra_duduk_tekan_0')),
-          di(0.32, 0, cam([116, 75, 2.15], [114, 77, 1.24], 900)), di(0.34, 0, { gerak: 'wulan', sudut: -4, dx: -1.4, dur: 220 }), di(0.45, 0, { gerak: 'kopi', dy: -1, dur: 120 }), di(0.5, 0, { gerak: 'kopi', dur: 140 }), di(0.6, 0, { sfx: 'tick' }), di(0.68, 0, { gerak: 'wulan', sudut: 3, dx: 0, dur: 240 })),
+          di('andi', -340, { gerak: 'wulan', sudut: 3, dx: 1, dur: 180 }, { sfx: 'tick', vol: 0.5 }), di('andi', -60, cam([116, 75, 2.15], [114, 77, 1.24], 900)), di('andi', -20, { gerak: 'wulan', sudut: -4, dx: -1.4, dur: 220 }), di('pulang', 0, { gerak: 'kopi', dy: -1, dur: 120 }), di('pulang', 120, { gerak: 'kopi', dur: 140 }), di('kok', 0, { sfx: 'tick' }), di('nggak', 0, { gerak: 'wulan', sudut: 3, dx: 0, dur: 240 })),
         ...[{ gambar: 'kt', hapus: 'pop', dur: 100 }, { gambar: 'kn', hapus: 'pop', dur: 100 }, { sfx: 'dengung', vol: 0.5 }], { camera: cam([HPX, 82, 2.4], [HPX, 86, 1.6]).camera, dur: 300, ease: 'Sine.easeInOut' }, { camera: cam([HPX, HPY, 9], [HPX, HPY, 5]).camera, dur: 330, ease: 'Cubic.easeIn' },
       ], {
         clock: 'BULAN 1', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[88, 75, 1.7], [83, 77, 1.04]]), awal: [jadi('hendra', 'jd_hendra_duduk_tekan_2'), jadi('andi', 'jd_andi_duduk_panik'), jadi('terbang', 'jd_andi_meluncur_0'), { gerak: 'syal', dur: 0 }],
@@ -353,7 +358,7 @@ const STORY = {
       { ...tempat('dapur_1_malam', [
         L('j3-s',
           di('', 0, cam(null, [106, 76, 1.0], 1100, 'Cubic.easeOut')), lonjak('nisa', '', 240, 2.4), lonjak('wulan', '', 420, 1.8), di('martabak', 220, { tag: 'hendra', text: 'HENDRA, 39\nMONTIR', dari: 0.5, color: '#3a5a9a' }), lonjak('hendra', 'dibeli', 0, 2),
-          di('uang', 40, { untag: 'hendra' }), G('hp', 'judi online', -40, { key: HPJ('diam', 0), at: [0.77, 0.23], skala: 2.1, sudut: 5, masuk: 'naik', dur: 240, depth: 148 }), di('judi online', 0, { sfx: 'buzz', vol: 0.5 }), G('uj', 'judi online', 60, { teks: 'UANG JUDI\nONLINE', at: [0.3, 0.26], ukuran: 34, warna: '#ff8a6b', masuk: 'pop' }), di('judi online', 120, jadi('hendra', 'jd_hendra_duduk_makan_sendu')), gGoyang('hp', 'judi online', 260, 4, 4, 90),
+          di('uang', 40, { untag: 'hendra' }), G('hp', 'judi online', -40, { key: HPJ('diam', 0), at: [0.77, 0.23], skala: 2.1, sudut: 5, masuk: 'naik', dur: 240, depth: 148 }), di('judi online', 0, { sfx: 'buzz', vol: 0.5 }), G('uj', 'judi online', 60, { teks: 'UANG JUDI\nONLINE', at: [0.31, 0.26], ukuran: 31, warna: '#ff8a6b', masuk: 'pop' }), di('judi online', 120, jadi('hendra', 'jd_hendra_duduk_makan_sendu')), gGoyang('hp', 'judi online', 260, 4, 4, 90),
           G('uj', 'pabriknya', 60, { hapus: 'pop' }), G('hp', 'pabriknya', 60, { hapus: 'kanan' }), di('pabriknya', 0, { tint: 0.5, color: '#2a1650', dur: 240 }), G('buku', 'dicatat', -90, { key: 'jd_buku_iklan', at: [0.5, 0.4], skala: 4.9, sudut: -4, masuk: 'turun', dur: 260, depth: 150 }), di('dicatat', 110, { sfx: 'stamp', vol: 0.6 }, { shake: 160, kuat: 0.007 }),
           G('buku', 'biaya', -20, { skala: 5.7, sudut: 2, dur: 120 }), di('biaya', 0, { sfx: 'stamp' }, { shake: 200, kuat: 0.01 }), G('buku', 'iklan', 0, { skala: 5.4, sudut: -1, dur: 200 }),
           G('buku', 'andi', -120, { ke: [0.38, 0.33], skala: 4.3, sudut: -5, dur: 260 }), G('andi', 'andi', -110, { key: 'jd_andi_curiga', at: [0.73, 0.76], skala: 10.5, sudut: -4, masuk: 'kanan', dur: 260, depth: 151, diam: true }), G('na', 'andi', 40, { teks: 'ANDI', at: [0.3, 0.7], ukuran: 30, warna: '#ffffff', bg: '#6a45b8', masuk: 'pop', depth: 152 }), G('andi', 'melihat', 60, { ke: [0.69, 0.755], sudut: -8, dur: 220 }),
@@ -425,11 +430,11 @@ const STORY = {
         napas(420), { gambar: 'krg', hapus: 'pop', dur: 120 }, napas(160),
         L('j3-4',
           di('', 0, { tint: 0.3, color: '#5a2a10', dur: 160 }), G('muka', '', -30, { key: 'jd_wulan_face_senang', at: v([0.28, 0.66], [0.5, 0.775]), skala: v(8.2, 9.4), masuk: 'naik', dur: 200, depth: 150, diam: true }), G('pt', '', 20, { key: 'jd_potong_martabak', at: v([0.44, 0.86], [0.8, 0.86]), skala: v(6, 5.6), sudut: 8, masuk: 'naik', dur: 220, depth: 152 }), kotak('WULAN', 'Dari mana,\nMas Hendra?', v([0.72, 0.34], [0.5, 0.22]), v(28, 26), '#a83a6a'),
-          G('muka', 0.45, 0, { key: 'jd_wulan_face_curiga', sudut: -3, dur: 120 }), G('pt', 0.45, 0, { sudut: -4, dur: 160 }), di(0.45, 0, { sfx: 'tick' })),
+          G('muka', 'mas', 0, { key: 'jd_wulan_face_curiga', sudut: -3, dur: 120 }), G('pt', 'mas', 0, { sudut: -4, dur: 160 }), di('mas', 0, { sfx: 'tick' })),
         napas(420),
         L('j3-5',
           tutupKotak('', 0), G('muka', '', 0, { hapus: 'kiri', dur: 220 }), G('pt', '', 0, { hapus: 'turun', dur: 220 }), di('', 0, { tint: 0, dur: 160 }, cam([80, 72, 3], [91, 72, 1.86], 260, 'Cubic.easeOut'), jadi('hendra', 'jd_hendra_duduk_garuk'), jadi('wulan', 'jd_wulan_duduk_makan_curiga')), G('kt', '', 130, { teks: 'Ada yang bayar lebih\ndi bengkel, Lan.', at: v([0.275, 0.31], [0.5, 0.215]), ukuran: v(24, 23), warna: '#3a2416', bg: '#fff3d8', masuk: 'pop', dur: 160, depth: 171, diam: true }), G('kn', '', 180, { teks: 'HENDRA', at: v([0.275, 0.182], [0.5, 0.147]), ukuran: 17, warna: '#ffffff', bg: '#3a5a9a', masuk: 'pop', dur: 140, depth: 172, diam: true }),
-          di(0.3, 0, { gerak: 'hendra', sudut: -4, dur: 180 }), di(0.55, 0, { gerak: 'hendra', sudut: 3, dur: 200 }), di(0.8, 0, { gerak: 'hendra', dur: 160 }), di(0.86, 0, jadi('hendra', 'jd_hendra_duduk_makan_sendu'))),
+          di('bayar', 60, { gerak: 'hendra', sudut: -4, dur: 180 }), di('di bengkel', 0, { gerak: 'hendra', sudut: 3, dur: 200 }), di('lan', -80, { gerak: 'hendra', dur: 160 }), di('lan', 40, jadi('hendra', 'jd_hendra_duduk_makan_sendu'))),
         napas(260),
         L('j3-6',
           tutupKotak('', 0), di('', 0, cam([98, 74, 2.3], [98, 74, 1.4], 700)), G('bhg', 'pertama', -80, { teks: 'BOHONG\nPERTAMA', at: v([0.17, 0.33], [0.5, 0.24]), ukuran: v(38, 42), warna: '#ff8a6b', masuk: 'hantam' }), ...[0, 1, 2].flatMap(i => [...di('', 120 + i * 420, { gerak: 'hendra', sy: 0.97, sx: 1.02, dur: 190 }), ...di('', 320 + i * 420, { gerak: 'hendra', dur: 180 })]), lonjak('nisa', 'pertama', 160, 3), lonjak('nisa', 'kecil', 0, 2.4), goyang('nisa', 'kecil', 300, 3, 4, 130),
@@ -469,7 +474,7 @@ const STORY = {
           L('j3-o',
             G('andi', '', 0, { hapus: 'kanan' }), G('ft', 'kalau', 260, { key: 'jd_foto_contoh', at: [0.5, 0.42], skala: 5, sudut: -5, masuk: 'turun', dur: 280, depth: 150 }), G('crt', 'kalau', 400, { hapus: 'turun', dur: 300 }), G('buku', 'kalau', 400, { hapus: 'turun', dur: 300 }), di('kalau', 360, { sfx: 'pop' }), gGoyang('ft', 'cerita', 0, 4, 4, 150), G('ft', 'menang', 0, { skala: 5.4, sudut: 0, dur: 160 }),
             G('ft', 'sejak awal', -200, { hapus: 'naik', dur: 300 }), di('sejak awal', -40, { hide: 'bos', dur: 200 }, { tint: 0.3, color: '#120828', dur: 260 }), G('ft', 'tanya', 0, { sudut: -4, dur: 260 }), G('ft', 'pelan', 0, { sudut: 3, dur: 300 }),
-            G('kas', 'sejak awal', 60, { key: 'jd_kas_tanya', at: [0.5, 0.52], skala: 3.4, masuk: 'pop', dur: 260, depth: 149 }), di('sejak awal', 60, { sfx: 'pop', vol: 0.5 }), G('tny', 'sudah berapa', -80, { teks: 'SUDAH BERAPA\nYANG DISETOR?', at: [0.5, 0.27], ukuran: 40, warna: '#ffcd75', masuk: 'pop' }), di('sudah berapa', -40, { sfx: 'tick' }), G('kas', 'berapa', 0, { skala: 3.7, sudut: -1.5, dur: 130 }), G('kas', 'setor', 0, { skala: 3.5, sudut: 1, dur: 200 })),
+            G('kas', 'sejak awal', 60, { key: 'jd_kas_tanya', at: [0.5, 0.52], skala: 3.4, masuk: 'pop', dur: 260, depth: 149 }), di('sejak awal', 60, { sfx: 'pop', vol: 0.5 }), G('tny', 'sudah berapa', -80, { teks: 'SUDAH BERAPA\nYANG DISETOR?', at: [0.5, 0.27], ukuran: 37, warna: '#ffcd75', masuk: 'pop' }), di('sudah berapa', -40, { sfx: 'tick' }), G('kas', 'berapa', 0, { skala: 3.7, sudut: -1.5, dur: 130 }), G('kas', 'setor', 0, { skala: 3.5, sudut: 1, dur: 200 })),
           napas(120),
         ]),
       ], {
@@ -493,10 +498,11 @@ const STORY = {
       // SHORT: papan "?" membalik jadi kartu bantuan di "Dan kalau", lalu diam sampai selesai
       { ...tempat('arsip', [
         L('jk-s',
-          G('tny', '', 0, { hapus: 'naik', dur: 260 }), G('kas', '', 0, { sx: 0.02, sudut: 0, dur: 160, ease: 'Sine.easeIn' }), G('kas', '', 200, { key: 'jd_kartu_bantuan_2', ke: [0.5, 0.45], skala: 2.85, dur: 300, ease: 'Sine.easeOut' }), di('', 170, { sfx: 'pop', vol: 0.6 }), di('', 0, { tint: 0.72, color: '#120828', dur: 300 })),
+          G('tny', '', 0, { hapus: 'naik', dur: 260 }), G('kas', '', 0, { sx: 0.02, sudut: 0, dur: 160, ease: 'Sine.easeIn' }), G('kas', '', 200, { key: 'jd_kartu_bantuan_2', ke: [0.5, 0.45], skala: 2.85, dur: 300, ease: 'Sine.easeOut' }), di('', 170, { sfx: 'pop', vol: 0.6 }), di('', 0, { tint: 0.72, color: '#120828', dur: 300 }),
+          G('grt', 'gratis', -40, { key: 'jd_label_gratis', at: [0.5, 0.493], skala: 2.85, masuk: 'langsung', depth: 150, diam: true }), G('grt', 'gratis', 0, { skala: 3.5, dur: 150, ease: 'Quad.easeOut' }), G('grt', 'gratis', 190, { skala: 2.85, dur: 260 }), G('grt', 'gratis', 470, { hapus: 'pudar', dur: 60 })),
         napas(200),
       ], {
-        endPause: 0, camera: awalKam([[96, 66, 1.7], [96, 66, 1.2]]), awal: [{ tint: 0.3, color: '#120828', dur: 0 }, { gambar: 'kas', key: 'jd_kas_tanya', at: [0.5, 0.52], skala: 3.5, sudut: 1, masuk: 'langsung', depth: 149, diam: true }, { gambar: 'tny', teks: 'SUDAH BERAPA\nYANG DISETOR?', at: [0.5, 0.27], ukuran: 40, warna: '#ffcd75', masuk: 'langsung', diam: true }],
+        endPause: 0, camera: awalKam([[96, 66, 1.7], [96, 66, 1.2]]), awal: [{ tint: 0.3, color: '#120828', dur: 0 }, { gambar: 'kas', key: 'jd_kas_tanya', at: [0.5, 0.52], skala: 3.5, sudut: 1, masuk: 'langsung', depth: 149, diam: true }, { gambar: 'tny', teks: 'SUDAH BERAPA\nYANG DISETOR?', at: [0.5, 0.27], ukuran: 37, warna: '#ffcd75', masuk: 'langsung', diam: true }],
       }), only: 'short', transition: 'sambung' },
     ] },
     // @@BAB (Bab 3 dan seterusnya)
