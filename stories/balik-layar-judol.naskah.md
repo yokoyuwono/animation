@@ -32,10 +32,12 @@ Tiap baris punya **id · PENUTUR**, lalu:
 
 ## Jam, papan kas, dan label
 - **Jam:** Bab 1 BULAN 3 · Bab 2–3 BULAN 1 · Bab 4 BULAN 1 → 2 (label di j4-6) · Bab 5 BULAN 2 · Bab 6 BULAN 3 · Bab 7–10 BULAN 4 · Bab 11 BULAN 4 → 7 · Bab 12 SETAHUN KEMUDIAN.
-- **Papan kas pojok, sisi DISETOR** (label "ilustrasi"): Bab 3 50.000 · Bab 4 450.000 · Bab 5 900.000 · Bab 6 4.350.000 · Bab 7 7.850.000. Sisi KEMBALI tertutup terpal sampai Bab 8: 650.000.
+- **Papan kas pojok, sisi DISETOR** (label "ilustrasi"): Bab 3 50.000 · Bab 4 450.000 · Bab 5 900.000 · Bab 6 4.350.000 · Bab 7 7.850.000. Sisi DITERIMA tertutup terpal sampai Bab 8: 650.000.
 - **Label "ilustrasi"** selalu tampil di adegan pabrik Bab 1, 3, 4, 5, 6, 8. Bab 7: "ilustrasi · pinjaman ilegal".
 - **Papan pabrik:** pelat logam **PABRIK JUDI ONLEN** (keputusan pemilik), lapisan `jd_papan_…` di atas latar. Tidak menyala dan tidak berkedip; geraknya hanya baut bergetar dan asap. **Tidak tampil di detik 0–3 short mana pun.**
 - **Waktu di dalam pabrik:** berbulan-bulan di rumah terasa satu malam bagi Andi (ditanam di j4-6, dibayar di j11-k dan j12-1).
+- **Layar HP judi:** selalu ada bilah nama aplikasi kecil **JUDI ONLEN** di atas layar (`jd_hp_*`), kecuali layar mati.
+- **Satu tulisan utama per momen**, terbaca minimal 1,2 dtk; tulisan lain digilir. Label ilustrasi dan sumber tetap ada, kecil.
 - **Bunyi:** HAMPIR MENANG memakai stempel, peluit, dan mesin pabrik. Tidak ada bunyi mesin judi, koin berjatuhan, atau kilau hadiah.
 
 ## Durasi dan jumlah baris
@@ -56,7 +58,7 @@ Perkiraan dari panjang teks: Charon ×1,2 = 52 ms/huruf (terukur di Paylater 2),
 | Sandal Hendra yang putus, gantinya batal (5) | "Ini buat Ayah beli sandal" (10), sandal baru (12) |
 | Bohong pertama, "ada yang bayar lebih" (3), lalu "aku sudah makan" dan "dipinjam dulu buat bengkel" (6) | "Ternyata ini?" (10) |
 | Tabungan sekolah yang tidak ia bilang (6) | "Tabungan Nisa juga" (10) |
-| Biaya iklan, ditagih nanti (3) | Stempel × 48 (8, hanya gambar) |
+| Biaya iklan, nanti diambil lagi (3) | Stempel × 48 (8, hanya gambar) |
 | Kopi Andi (2), "pulang kok nggak pamit?" (2) | "Kopimu sudah dingin" (12) |
 | Andi mencari pintu keluar (4, 5) | Pintunya cuma bisa dibuka dari luar (11) |
 | Mas Hampir hampir pulang (4) | Pulang, tidak pakai hampir (12) |
@@ -69,18 +71,18 @@ Perkiraan dari panjang teks: Charon ×1,2 = 52 ms/huruf (terukur di Paylater 2),
 
 **j1-1 · NARATOR (long)**
 UCAP: Hendra sampai berdiri, karena layarnya bilang hampir menang. Di balik layar itu, kertas hasilnya sudah dicap kalah.
-TEKS: HAMPIR MENANG! → HASIL: KALAH · label: ilustrasi
+TEKS: HAMPIR MENANG! → HASIL JUDOL: KALAH · label: ilustrasi
 ADEGAN: «Hendra» `jd_latar_dapur_2_malam`, `jd_hendra_tekan_0` berdiri, `jd_hp_hampir` memenuhi sisi layar | «hampir menang» wajah besar `jd_hendra_face_tegang` | «Di balik» kamera menembus layar ke `jd_latar_atap_kaca` + `jd_kaca_h_tegang`, `jd_andi_tempel` di kaca | «dicap» `jd_kertas` jadi `jd_kertas_kalah` (stempel)
 
 **j1-2 · NARATOR (long)**
 UCAP: Tiap menit, rata-rata delapan puluh lima juta rupiah disetor ke layar seperti ini.
-TEKS: ±Rp85 JUTA TIAP MENIT · label: PPATK, Jan–Jun 2026, rata-rata
+TEKS: ±Rp85 JUTA TIAP MENIT DISETOR KE JUDOL · label: PPATK, Jan–Jun 2026, rata-rata
 ADEGAN: «Tiap menit» kamera mundur ke `jd_latar_langit`, penuh layar | «delapan puluh lima» angka besar di tengah | «disetor» lembar uang turun lewat pipa di kiri dan kanan
 
 **j1-3 · NARATOR (long)**
 UCAP: Kalau semua orang bisa melihat kertas itu, apa pabrik di baliknya tutup? Andaikan kita tahu yang terjadi di balik layar judi online, ayo kita lihat!
-TEKS: APA PABRIKNYA TUTUP? → bigHook: ANDAIKAN KITA TAHU
-ADEGAN: «Kalau» `jd_belah_h_1` utuh: rumah di atas, papan pelat `jd_papan_belah_h` (PABRIK JUDI ONLEN) di bawah | «tutup» pelatnya bergetar, satu bautnya kendur, asap mengepul dari cerobong | «Andaikan» jam mundur BULAN 3 → BULAN 1 | «ayo» awan → peta Gang Kenanga
+TEKS: APA PABRIKNYA TUTUP? → bigHook: ANDAIKAN KITA TAHU → 2 BULAN SEBELUMNYA
+ADEGAN: «Kalau» `jd_belah_h_1` utuh: rumah di atas, papan pelat `jd_papan_belah_h` (PABRIK JUDI ONLEN) di bawah | «tutup» pelatnya bergetar, satu bautnya kendur, asap mengepul dari cerobong | «ayo» peta Gang Kenanga, jam pojok mundur BULAN 3 → BULAN 1, tulisan 2 BULAN SEBELUMNYA bertahan sampai awal Bab 2
 
 **Yang terlihat (hook):** (1) HAMPIR MENANG! di atas, stempel KALAH di bawah; (2) langit layar dan satu angka nyata; (3) seluruh dunia cerita dalam satu gambar, plus pertanyaan yang baru dijawab di Bab 9.
 
@@ -91,8 +93,8 @@ ADEGAN: «Kalau» `jd_belah_h_1` utuh: rumah di atas, papan pelat `jd_papan_bela
 
 **j2-j · NARATOR (long)**
 UCAP: Dua bulan sebelumnya, Hendra belum tahu ada pabrik itu. Yang ia pikirkan cuma wisata sekolah anaknya, Nisa, ke kebun binatang, yang masih kurang dua ratus ribu.
-TEKS: BULAN 1 · HENDRA, 39, MONTIR · NISA, 8 · WISATA KEBUN BINATANG, KURANG 200 RIBU · label: ilustrasi
-ADEGAN: «Dua bulan» peta Gang Kenanga siang, label BULAN 1 | «Hendra» `jd_latar_bengkel`, `jd_hendra_montir_pas` | «wisata» `jd_sekolah_top` di peta, lalu `jd_latar_dapur_1` | «kebun binatang» tulisan KEBUN BINATANG di atas stoples | «kurang» `jd_tabungan_1` (stoples WISATA, terisi separuh) di meja
+TEKS: 2 BULAN SEBELUMNYA · HENDRA, 39, MONTIR · NISA, 8 · WISATA KEBUN BINATANG, KURANG 200 RIBU · label: ilustrasi
+ADEGAN: «Dua bulan» peta Gang Kenanga siang, tulisan 2 BULAN SEBELUMNYA, jam pojok BULAN 1 | «Hendra» `jd_latar_bengkel`, `jd_hendra_montir_pas` | «wisata» `jd_sekolah_top` di peta, lalu `jd_latar_dapur_1` | «kebun binatang» tulisan KEBUN BINATANG di atas stoples | «kurang» `jd_tabungan_1` (stoples WISATA, terisi separuh) di meja
 
 **j2-2 · NARATOR (long)**
 UCAP: Nisa malah tenang saja, sibuk menempelkan gambar bunga di amplop belanja ibunya.
@@ -157,12 +159,12 @@ ADEGAN: «Selamat» `jd_umpan_senang`, label MBAK UMPAN | «Judi Onlen» papan p
 **j3-2 · NARATOR**
 UCAP: Di atas sana, lima puluh ribu Hendra kembali jadi seratus lima puluh ribu. Entah kebetulan, entah tidak. Yang jelas, pabrik ini tahu cara memakainya.
 TEKS: 50.000 → 150.000 · label: ilustrasi
-ADEGAN: «Di atas» kaca atap, wajah Hendra kaget lalu lega | «seratus lima puluh» angka kecil saja, tanpa kilau atau konfeti | «kebetulan» Mbak Umpan mengangkat bahu | «memakainya» fotonya diberi `jd_bingkai_contoh`
+ADEGAN: «Di atas» kaca atap, wajah Hendra kaget lalu lega | «seratus lima puluh» angka kecil saja, tanpa kilau atau konfeti | «kebetulan» Mbak Umpan mengangkat bahu | «memakainya» fotonya diberi `jd_bingkai_contoh` (CONTOH PEMENANG)
 
 **j3-2S · NARATOR (short)**
 UCAP: Sampai akhir cerita ini, Hendra menyetor tujuh juta delapan ratus lima puluh ribu. Yang pernah kembali, enam ratus lima puluh ribu.
-TEKS: DISETOR 7.850.000 · KEMBALI 650.000 · label: ilustrasi
-ADEGAN: «Sampai akhir» `jd_kas_terbuka` turun menutupi angka 150.000 (stempel) | «kembali» baris KEMBALI menyala
+TEKS: DISETOR 7.850.000 · DITERIMA 650.000 · label: ilustrasi
+ADEGAN: «Sampai akhir» `jd_kas_terbuka` turun menutupi angka 150.000 (stempel) | «kembali» baris DITERIMA menyala
 
 **j3-3 · NARATOR (long)**
 UCAP: Di rumah, sebagian uang itu jadi martabak, dan sisanya masuk stoples wisata.
@@ -196,7 +198,7 @@ ADEGAN: «hadiah» wajah besar `jd_bos_face_senang` | «kembali» berubah `jd_bo
 
 **j3-9 · NARATOR**
 UCAP: Di kolom sebelahnya ada target, dan satu kata ditulis paling besar. Besok.
-TEKS: TARGET: KEMBALI BESOK · coretan Andi: DITAGIH NANTI
+TEKS: TARGET: HENDRA MAIN LAGI BESOK (BESOK paling besar) · coretan Andi: NANTI DIAMBIL LAGI
 ADEGAN: «kolom» `jd_buku_iklan_buka`, Andi mengintip dari samping | «Besok» zoom ke kata BESOK | setelahnya `jd_coret_nanti` muncul di sebelah 150.000
 
 **j3-k · NARATOR (long)**
@@ -207,7 +209,7 @@ ADEGAN: «Besoknya» malam lagi, `jd_hendra_duduk_tekan_1` | «stoples» stoples
 **j3-o · NARATOR (short)**
 UCAP: Kalau ada yang bercerita baru menang, coba tanya pelan-pelan. Sejak awal, sudah berapa yang ia setor?
 TEKS: SUDAH BERAPA YANG DISETOR?
-ADEGAN: «tanya» buku iklan tertutup pelan | «berapa» papan kas masih terlihat di belakang
+ADEGAN: «tanya» foto CONTOH PEMENANG naik keluar | «berapa» papan kas DISETOR/DITERIMA yang masih kosong di bawah pertanyaan
 
 ---
 
@@ -501,8 +503,8 @@ ADEGAN: «bagian» dari setumpuk uang, satu lembar diambil tangan Bos Zonk | «m
 
 **j8-8 · NARATOR**
 UCAP: Terpal papan kas ikut jatuh. Hendra menyetor tujuh juta delapan ratus lima puluh ribu, dan yang pernah kembali cuma enam ratus lima puluh ribu.
-TEKS: DISETOR 7.850.000 · KEMBALI 650.000 · label: ilustrasi · short saja: HENDRA, 39, MONTIR
-ADEGAN: «Terpal» `jd_kas_terpal_7850` → `jd_kas_terbuka` | «tujuh juta» angka DISETOR membesar | «enam ratus» angka KEMBALI menyala, jauh lebih kecil | setelahnya (long) buku merah terbuka, `jd_coret_nanti_habis` lalu `jd_coret_sudah`, stempel 150.000 × 48
+TEKS: DISETOR 7.850.000 · DITERIMA 650.000 · label: ilustrasi · short saja: HENDRA, 39, MONTIR
+ADEGAN: «Terpal» `jd_kas_terpal_7850` → `jd_kas_terbuka` | «tujuh juta» angka DISETOR membesar | «enam ratus» angka DITERIMA menyala, jauh lebih kecil | setelahnya (long) buku merah terbuka, `jd_coret_nanti_habis` lalu `jd_coret_sudah` (SUDAH DIAMBIL), stempel 150.000 × 48
 
 **j8-k · NARATOR (long)**
 UCAP: Sekarang semua orang sudah tahu, dan Andi duduk menghadap langit penuh layar, menunggu satu per satu dimatikan.

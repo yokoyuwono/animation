@@ -23,7 +23,7 @@ Riset dan hitungan: `balik-layar-judol.riset.md` (kode A1, C3, dst. merujuk ke s
 **Tempat pusat:** satu gambar **potongan melintang**: di atas rumah Hendra di Gang Kenanga, di bawahnya **Pabrik Judi Onlen**, dengan layar HP sebagai atap kaca pabrik dan pipa uang di antaranya. Tiap bab berangkat dari sini, kamera naik atau turun. Tidak pernah menampilkan dua dunia bertumpuk bersamaan di 9:16.
 **Warna:** rumah kuning hangat, pabrik ungu-neon. Makin lama lampu rumah makin redup dan pabrik makin terang.
 **Jam:** BULAN 3 (hook) → BULAN 1 → 2 → 3 → 4 → 7 → SETAHUN KEMUDIAN.
-**Tanpa skor.** Penggantinya **papan kas pojok: DISETOR / KEMBALI** (tabel I di riset, label "ilustrasi"). Papan itu tertutup terpal; Andi baru bisa membukanya di Bab 8, jadi sebelum itu totalnya hanya terlihat dari sisi DISETOR. Catatan bersih di Bab 3 dan 5 adalah coretan tangan Andi untuk satu kejadian itu saja, jadi kejutan total di Bab 8 tetap utuh.
+**Tanpa skor.** Penggantinya **papan kas pojok: DISETOR / DITERIMA** (tabel I di riset, label "ilustrasi"). Papan itu tertutup terpal; Andi baru bisa membukanya di Bab 8, jadi sebelum itu totalnya hanya terlihat dari sisi DISETOR. Catatan bersih di Bab 3 dan 5 adalah coretan tangan Andi untuk satu kejadian itu saja, jadi kejutan total di Bab 8 tetap utuh.
 
 **Satu pertanyaan pengikat (hook sampai Bab 9): "Kalau semua orang tahu, apa pabrik ini tutup?"**
 - Ditanam di hook, diingatkan di akhir Bab 5, diuji di Bab 8, dijawab di Bab 9.
@@ -40,7 +40,7 @@ Riset dan hitungan: `balik-layar-judol.riset.md` (kode A1, C3, dst. merujuk ke s
 | 5 Pesta untuk yang kalah | Setor 10 ribu, kembali 4 ribu, terompet berbunyi. Andi satu-satunya yang menghitung (C4). Hendra pernah menarik 500 ribu, dan **hampir semuanya masuk lagi** (450 ribu). "Bapak tidak ikut main?" "Saya? Rugi, dong." Andi: kalau orang di atas tahu, tempat ini pasti tutup | Pabrik: gudang konfeti | konfeti menutupi tulisan −6.000, Andi menyapunya; catatan bersih langsung muncul di sebelah angka 500 ribu | 40 dtk |
 | 6 Jejak bunga | Andi mengejar stiker bunga lewat pipa: toko yang tidak menjual apa-apa, nama orang yang tidak kenal, laut, lalu jadi angka (E1). Di atas, telur di piring berkurang: tiga, dua, satu dibagi tiga. Hendra bilang sudah makan. Tabungan sekolah Nisa, dikumpulkan sejak kelas satu, menyusul turun | Pipa bercabang ⇄ dapur | telur dan bunga bergantian; satu kali setor rata-rata ±Rp97 ribu (Jan–Jun 2026) | 50 dtk |
 | 7 Loket gedung sebelah | Pipa kering, pabrik hening tiga detik. Lalu tembok sebelah terbuka: Mas Cicil. "Cepat, mudah, dan kami ingat ibu Kakak." Uangnya lewat di tangan Hendra empat detik. Angka B3 hanya label kecil **di awal bab**, sebelum Hendra meminjam: "2024: 3,8 dari 8,8 juta pemain punya pinjaman di luar bank", dan hanya bila dokumennya sudah dibuka | Loket ⇄ bengkel malam | uang pinjaman tidak sempat mendarat, langsung masuk pipa; bunga merambat. Terima 3,5 juta, ditagih 4,9 juta: label "ilustrasi · pinjaman ilegal" | 45 dtk |
-| 8 Layar jujur *(klimaks)* | Andi menemukan Mesin Pemanis Kata dan mencabut kabelnya. Semua tulisan di semua HP jadi jujur: HAMPIR MENANG → KALAH. BONUS → UANGMU SENDIRI. MAIN LAGI → SETOR LAGI. Terpal jatuh: DISETOR 7.850.000, KEMBALI 650.000 | Ruang kata → seluruh kota di malam hari | teks berganti beruntun dari layar ke layar, konfeti berhenti di udara | 60 dtk |
+| 8 Layar jujur *(klimaks)* | Andi menemukan Mesin Pemanis Kata dan mencabut kabelnya. Semua tulisan di semua HP jadi jujur: HAMPIR MENANG → KALAH. BONUS → UANGMU SENDIRI. MAIN LAGI → SETOR LAGI. Terpal jatuh: DISETOR 7.850.000, DITERIMA 650.000 | Ruang kata → seluruh kota di malam hari | teks berganti beruntun dari layar ke layar, konfeti berhenti di udara | 60 dtk |
 | 9 Jempol itu | Andi menunggu pabriknya bangkrut. Bos Zonk malah menyeduh kopi: "Baca, kok. Tunggu." Hendra membaca semuanya, menangis, dan **jempolnya tetap turun**. Ini bukan lagi soal tahu atau bodoh; ini kecanduan, dan kecanduan perlu ditolong | Pabrik sunyi ⇄ wajah Hendra | tombol bertuliskan SETOR LAGI; jempol gemetar, berhenti, turun. Sesudahnya **sunyi**, tanpa bunyi atau kilau hadiah | 50 dtk |
 | 10 Amplop kosong | Nisa memasukkan uang jajannya ke amplop: "Buat Ayah beli sandal." Wulan memegang amplop yang terlalu ringan. Hendra mengaku, tanpa lelucon dan **tanpa angka statistik**. Wulan marah, lalu duduk di sebelahnya | Dapur, lampu satu | papan kas dibaca Wulan pelan-pelan; tangan Wulan menutup layar | 55 dtk |
 | 11 Dibuka dari luar | Pintu keluar pabrik ternyata tidak punya gagang di dalam. CERITA: mereka tidak sendirian; ucapan dan label: "4.623 perceraian pada 2025 tercatat karena faktor judi, **semua jenis judi**, BPS" (F1). Lalu TITIP, TELEPON, OBATI. Minggu ketiga jarinya bergerak lagi; ia memanggil Wulan. **Kunci terakhir diputar Hendra sendiri.** Andi keluar | Pabrik: pintu empat kunci ⇄ rumah, puskesmas | empat kunci: CERITA, TITIP, TELEPON, OBATI; kartu bantuan **6 detik** | 75 dtk |
@@ -168,3 +168,17 @@ Contoh Bab 10: `renders/judol-dapur-contoh-suara.mp3`. Narator Charon (±1,15–
 Emosi: penanda pendek berkurung di awal kalimat (`[ashamed, quietly]`, `[crying]`, `[gently]`). Kalimat arahan panjang ikut terbaca, jangan dipakai. Selalu cek lewat transkripsi.
 Orang pabrik (DISETUJUI pemilik, contoh `renders/judol-pabrik-contoh-suara.mp3`): Bos Zonk Algieba, Mbak Umpan Laomedeia, Mas Hampir Zubenelgenubi, Mas Cicil Achird; ±1,05×. Penanda `[cheerful]` ikut terucap ("ceria"), pakai `[excited]`. Andi tidak bersuara.
 **Papan pabrik (keputusan pemilik):** pelat logam "PABRIK JUDI ONLEN", bukan neon; tidak dipakai di cover dan detik 0–3 short.
+
+## Tulisan di layar (usul pemilik, 25 Des 2026; dicoba di Bab 1-3 dan short 1, berlaku untuk semua bab)
+| Tempat | Lama | Baru |
+|---|---|---|
+| Layar HP judi | tanpa judul | bilah kecil JUDI ONLEN |
+| Kertas mesin | HASIL | HASIL JUDOL |
+| Papan uang | DISETOR / KEMBALI | DISETOR / DITERIMA |
+| Buku target | KEMBALI BESOK | HENDRA MAIN LAGI BESOK |
+| Kilas balik Bab 1-2 | BULAN 1 | 2 BULAN SEBELUMNYA (jam pojok tetap) |
+| Bingkai foto | CONTOH | CONTOH PEMENANG |
+| Angka PPATK | TIAP MENIT | TIAP MENIT + DISETOR KE JUDOL |
+| Coretan Andi | DITAGIH NANTI / SUDAH DITAGIH | NANTI DIAMBIL LAGI / SUDAH DIAMBIL (Bab 8) |
+
+**Satu tulisan utama per momen**, minimal 1,2 dtk. Ucapan tidak berubah.

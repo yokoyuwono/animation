@@ -69,6 +69,12 @@ Status kerja dilaporkan lewat skill `studio-status` (id agen: `visual-animasi`; 
 7. **Kontras lewat sudut kamera yang sama** bila membandingkan dua waktu atau dua dunia.
 8. **Sinkron diukur, bukan dikira:** punchline maksimal 0,05 dtk setelah kata, tidak mendahului. Rekam dengan `tools/record-frames.js` supaya gambar awal tidak macet.
 
+### Satu tulisan utama per momen (WAJIB; dari masukan pemilik di judi online)
+- Tiap momen hanya punya satu tulisan utama. Tulisan lain digilir (yang lama keluar dulu) atau dihapus; label ilustrasi dan sumber tetap ada, kecil, di pinggir.
+- Tulisan utama terbaca minimal 1,2 dtk dan tidak menutupi wajah atau tulisan lain. Ukur dari rekaman, bukan dikira.
+- Tulisan pada benda (layar HP, buku, papan) ikut dihitung: tampilkan hanya bagian yang sedang dibicarakan.
+- Pakai kata yang langsung dipahami tanpa konteks (mis. "HASIL JUDOL", bukan "HASIL").
+
 ## 4. Suara (hanya setelah pemilik menyetujui animasi final)
 1. `node tools/vo-lines.js stories/<nama>.js --changed`: hanya kalimat baru/berubah.
 2. Catat kredit dengan `account_get_usage` sebelum dan sesudah.
