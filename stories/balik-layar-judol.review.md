@@ -527,3 +527,22 @@ Belum dicek: gerak putaran di dalam video dan pemasangan (belum ada rekaman).
 
 Dicek: lembar 1 fps ketiga video; bingkai rapat hook, jempol, DAPAT, besoknya, coretan; selisih antarbingkai putaran; saldo terhadap plan dan naskah; hening (tidak ada ≥0,4 dtk), kenyaringan -14,1 LUFS; opsi baru `saja` di engine.js hanya aktif bila ditulis.
 Belum dicek: pelafalan suara dengan telinga/transkrip; saldo usulan Bab 4-12 (belum dianimasikan).
+
+## Gerbang B (cek cepat short 1, penutup baru, commit 9a7e0ea) — 2026-12-25 — LULUS
+**Nilai 9,4** · `renders/balik-layar-judol_bab3_short.mp4`, 58,8 dtk, −14,1 LUFS
+
+| Yang diperiksa | Hasil |
+|---|---|
+| Alur penutup | "temanmu cerita pernah menang … berapa yang ia setor?" → "Dan kalau kamu atau temanmu susah berhenti main judi": menyambung, tidak melompat lagi |
+| Peralihan 49,7–50,3 | papan "?" menyempit lalu melebar jadi kartu di tempat yang sama, latar ikut meredup; mulus |
+| Kartu | terbaca penuh ±50,3–58,2 (±8 dtk), tidak terpotong; judul sama dengan ucapan |
+| Waktu kata | kartu datang di "Dan kalau"; nomor sudah tampil sebelum diucapkan (±54,2); ucapan habis ±57,5, sebelum layar memudar |
+| Sisa teks IGD / BELUM TERSAMBUNG | tidak ada, di layar maupun di baris suara |
+| Bagian lain (0–47 dtk) | tidak rusak; saldo 0 tampil di 2–3 dtk |
+
+1. [SARAN] 2,0–3,0 — "UANG JUDI ONLINE" menempel ke tepi kiri layar (tetap terbaca) → geser kanan sedikit atau kecilkan ±10%.
+2. [SARAN] 47,95 — "SUDAH BERAPA YANG DISETOR?" sesaat hampir menyentuh kedua tepi saat muncul → ukuran 40 ke 37.
+3. [SARAN] ±56,8 — kartu diam ±8 dtk → label GRATIS berdenyut sekali di kata "gratis".
+
+Dicek: lembar bingkai per 1 dtk seluruh short, per 0,2 dtk (42–50) dan 0,4 dtk (49,9–58,7), waktu kata dari cerita, kenyaringan, jeda hening, beda kode.
+Belum dicek: pelafalan dengan telinga (transkripsi oleh Sutradara); rekaman long dengan perubahan 9e2ff7e; nomor 119 ekstensi 8 dicoba ditelepon sehari sebelum terbit.
