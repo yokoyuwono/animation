@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:25:33+00:00",
+ "updated": "2026-12-25T00:27:37+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -15,11 +15,11 @@
    "id": "checker-reviewer",
    "name": "Cakra",
    "role": "Checker & Reviewer",
-   "state": "blocked",
-   "task": "Bab 2 Judi Online: 9,0 dan 9,2, tinggal pose jatuh Andi dan label tertutup",
+   "state": "done",
+   "task": "Bab 2 Judi Online lulus cek: 9,3 dan 9,4",
    "video": "balik-layar-judol",
-   "progress": null,
-   "since": "2026-12-25T00:03:43+00:00"
+   "progress": 1,
+   "since": "2026-12-25T00:27:37+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T10:56:02+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Fokus aset Balik Layar Judi Online"
-  },
-  {
-   "t": "2026-12-24T10:58:05+00:00",
-   "agent": "visual-animasi",
-   "msg": "Mulai: Aset judi online versi 2 jadi, menunggu cek Cakra"
-  },
-  {
    "t": "2026-12-24T10:59:08+00:00",
    "agent": "sutradara",
    "msg": "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online: naskah — Aset disetujui. Rina menulis naskah 12 bab dengan suara per tokoh"
@@ -447,6 +437,16 @@
    "t": "2026-12-25T00:25:33+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Bab 2 judi online diperbaiki, menunggu cek ulang Cakra"
+  },
+  {
+   "t": "2026-12-25T00:26:32+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek ulang Bab 2 Judi Online"
+  },
+  {
+   "t": "2026-12-25T00:27:37+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Bab 2 Judi Online lulus cek: 9,3 dan 9,4"
   }
  ]
 }

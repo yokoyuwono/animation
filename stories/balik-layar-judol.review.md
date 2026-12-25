@@ -396,3 +396,28 @@ Belum dicek: tinggi kaki pose duduk tokoh lain terhadap pose berdiri dalam sel; 
 
 Dicek: kedua MP4 per 1 detik; per 0,1–0,2 detik di 6,2–9,8 dan 17,2–18,8 (9:16), 24–27 (9:16), 29–31,6 (9:16), 34,2–37,2, 40,3–46,4; tiap bingkai di 36,3–36,8, 40,8–41,3 (dua format), 43,75–44,35 dan 45,2–45,7 (9:16); sambungan gabungan 18,4–20,8; −14 LUFS.
 Belum dicek: sinkron per kata lewat transkripsi (dinilai dari tabel waktu kata); suara dengan telinga; mutu 1080p.
+
+## Gerbang B (cek ulang Bab 2, commit 08f61b7) — 2026-12-25 — LULUS
+**Nilai: aset 9,3 · video 9:16 9,3 · 16:9 9,4.** Kedua WAJIB selesai, tidak ada kerusakan baru yang merusak.
+
+| Titik | Hasil |
+|---|---|
+| Andi jatuh (44,1–45,6) | **Beres.** Lutut menekuk ke arah penonton, sol sepatu di depan. Lebar kaki 31 → 19 sel, bahu ke ujung jari ±11 dan ±13 (sebelumnya 12,6 dan 16,3). Sol 7×5 lebih tinggi dari sepatu berdiri (6×2) karena dilihat dari bawah, wajar. Pose meluncur bertahan sampai mendarat; debu muncul bersamaan |
+| Label "ilustrasi" 9:16 | **Beres.** Utuh di 6,2–9,3 dan 34,1–34,8 |
+| "50.000" | **Beres.** Hilang sebelum uang mengecil |
+| Label Andi 9:16 | Tidak terpotong lagi, tetapi lihat SARAN 1 |
+| Tersedot (36,2–37,0) | **Beres.** Andi dan syal melengkung lewat atas amplop, masuk ke HP, ditutup kilau |
+| Kamera menyelam (40,8–41,4) | **Beres.** Berhenti sejenak di Hendra dan HP, lalu masuk; HP di tengah |
+| Potongan dada 9:16 | **Beres.** Nisa dan Hendra menempel ke tepi bawah |
+| Dapur malam | **Beres.** Sudut meredup, cahaya hangat di meja, semua wajah terbaca di dua format |
+| `src/engine.js` | **Aman.** Dua pilihan baru (`noteDepth`, `dari`) memakai nilai lama bila tidak diisi, dan tidak ada cerita lain yang mengisinya. Dinilai dari kode, cerita lama tidak direkam ulang |
+
+**Malam Bab 1 gaya lama:** tidak mengganggu bila ditonton berurutan. Di antaranya ada pabrik, peta siang, dan makan siang (±30 detik), dan jendela gelapnya tetap terlihat. Yang terasa terbalik hanya maknanya: BULAN 3 yang lebih suram justru lebih terang daripada BULAN 1.
+
+### SARAN (tidak menahan)
+1. [SARAN] 9:16, 25,0–26,5 — jarak dua baris label Andi terlalu rapat, komanya menempel pada huruf L di bawahnya. → Hapus koma atau tambah jarak baris.
+2. [SARAN] Sebelum bab yang memakai `dapur_2_malam` dan `dapur_3_malam` — terapkan malam baru, makin redup tiap bulan, lalu rekam ulang Bab 1 bersama render akhir.
+3. [SARAN] 36,87–36,97 — kilau turun ke bawah HP. → Tahan di layar.
+
+Dicek: kedua MP4 di titik yang berubah per 0,03–0,2 detik, adegan malam per 1,2–1,6 detik; gabungan Bab 1–2 per 2 detik; −14,1 LUFS; tidak ada hening 0,4 detik atau lebih.
+Belum dicek: sinkron per kata lewat transkripsi, suara dengan telinga, mutu 1080p.
