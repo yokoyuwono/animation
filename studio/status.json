@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:28:19+00:00",
+ "updated": "2026-12-25T08:30:19+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -16,10 +16,10 @@
    "name": "Cakra",
    "role": "Checker & Reviewer",
    "state": "done",
-   "task": "Short 1 Judi Online dengan penutup baru lulus cek: 9,4",
+   "task": "Bab 1-3 Judi Online dengan suara tokoh final lulus cek: 9,4 di dua format",
    "video": "balik-layar-judol",
    "progress": 1,
-   "since": "2026-12-25T07:15:54+00:00"
+   "since": "2026-12-25T08:30:19+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T14:55:16+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Terhambat: Bab 1 Judi Online: 9,1 dan 9,0, tinggal 3 perbaikan letak"
-  },
-  {
-   "t": "2026-12-24T15:04:13+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Perbaikan Bab 1 Judi Online selesai, siap dicek ulang"
-  },
-  {
    "t": "2026-12-24T15:04:47+00:00",
    "agent": "checker-reviewer",
    "msg": "Mulai: Cek ulang Bab 1 Judi Online"
@@ -447,6 +437,16 @@
    "t": "2026-12-25T08:28:19+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Bab 1-3 Judi Online direkam ulang dengan suara tokoh final; menunggu cek"
+  },
+  {
+   "t": "2026-12-25T08:29:05+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek gabungan Bab 1-3 Judi Online"
+  },
+  {
+   "t": "2026-12-25T08:30:19+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Bab 1-3 Judi Online dengan suara tokoh final lulus cek: 9,4 di dua format"
   }
  ]
 }

@@ -546,3 +546,22 @@ Belum dicek: pelafalan suara dengan telinga/transkrip; saldo usulan Bab 4-12 (be
 
 Dicek: lembar bingkai per 1 dtk seluruh short, per 0,2 dtk (42–50) dan 0,4 dtk (49,9–58,7), waktu kata dari cerita, kenyaringan, jeda hening, beda kode.
 Belum dicek: pelafalan dengan telinga (transkripsi oleh Sutradara); rekaman long dengan perubahan 9e2ff7e; nomor 119 ekstensi 8 dicoba ditelepon sehari sebelum terbit.
+
+## Gerbang B (cek cepat gabungan Bab 1–3, suara tokoh final, commit a8cf357) — 2026-12-25 — LULUS
+**Nilai: 9:16 9,4 · 16:9 9,4** · `renders/balik-layar-judol_bab1-3_v.mp4` dan `_h.mp4`, 137,1 dtk, −14,1 LUFS
+
+| Yang diperiksa | Hasil (dua format) |
+|---|---|
+| Hook 0–1,5 | gulungan berputar sejak bingkai pertama; wajah menunggu 0–0,3; HAMPIR MENANG! dan wajah kaget datang bersama di ±0,4 |
+| j2-3 (34,4) | balon di awal ucapan, uang muncul di "uang" (±34,8), Nisa bergerak di "betah" dan "Bu" |
+| j2-6 (51,4) | saldo 0 → 50.000 di "puluh" (±52,0), jempol di "ribu" |
+| j2-8 (58,7) | hening 0,5 dtk sesudah "Lho" wajar: Wulan melompat kecil lalu menengok kursi kosong, kamera mendekat di "Andi" |
+| j3-4 (97,9) | wajah curiga datang di "Mas" |
+| j3-5 (99,8) | balon berganti ke Hendra ±0,1 dtk setelah berkas suara mulai (awalnya masih pelan); gerak gelisah pas; menunduk di "Lan" |
+| Akhir Bab 3 di 9:16 | HP tidak menutupi dahi, mata, atau keringat |
+| Bagian lain | tidak rusak; bingkai diam terlama 1,0 dtk (kata BESOK sedang dibaca) |
+
+1. [SARAN] 9:16, 134,9–135,7 — tepi bawah HP menyentuh pucuk rambut Hendra → naikkan ±10 px.
+
+Dicek: lembar bingkai per 2 dtk seluruh video, per 0,1 dtk (hook), per 0,2–0,35 dtk (lima baris dan akhir Bab 3); letak suara diukur dengan mencocokkan berkas suara ke rekaman; bingkai diam; kenyaringan.
+Belum dicek: pelafalan dan rasa suara tokoh dengan telinga; short tidak direkam ulang di commit ini, jadi tiga saran kecilnya baru ada di kode.
