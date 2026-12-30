@@ -213,6 +213,8 @@ function jdWajah(key, ex) {
   else if (ex === 'jd_nangis') { mataTurun(true); dua(s => { const a = s * X; air(a + (s < 0 ? -3 : 1), 5, s < 0 ? 15 : 11); }); alis(3, -9, 11, -5); hidung(); mulutTurun(4, 12); r(-2, 15, 1, 15, hdDark(S, 0.2)); }
   else if (ex === 'jd_tegang') { dua(s => { const a = s * X; e(a, 1, 5, 6, K); e(a, 1, 4, 5, W); e(a, 1, 1.6, 2, K); r(a - 1, 0, a - 1, 0, W); }); alis(2, -9, 10, -7); hidung(); r(-5, 11, 4, 15, K); r(-4, 12, 3, 13, W); r(-2, 12, -2, 13, '#c9d2e0'); r(1, 12, 1, 13, '#c9d2e0'); r(15, -11, 15, -10, SL_AIR); r(14, -9, 16, -8, SL_AIR); r(13, -7, 17, -4, SL_AIR); r(14, -3, 16, -3, SL_AIR); r(14, -7, 14, -5, W); }
   else if (ex === 'jd_tunggu') { dua(s => { const a = s * X; e(a, 1, 5, 4, K); e(a, 1, 4, 3, W); r(a + 1, -1, a + 3, 2, K); r(a + 1, -1, a + 1, -1, W); r(a - 5, -4, a + 5, -3, S2); }); l(-12, -7, -3, -4, A, 2); l(2, -4, 11, -7, A, 2); r(-1, -3, -1, -2, S2); hidung(); r(-4, 13, 4, 13, K); r(-3, 14, 3, 14, M); }   // menunggu hasil: alis mengerut, mata ke layar HP, bibir rapat
+  else if (ex === 'jd_datar') { dua(s => { const a = s * X; e(a, 1, 5, 4, K); e(a, 1, 4, 3, W); r(a - 1, 0, a + 1, 3, K); r(a - 5, -3, a + 5, -2, S2); }); alis(3, -7, 11, -7); hidung(); r(-4, 13, 3, 13, K); }   // datar: biasa saja, tidak senang dan tidak kesal
+  else if (ex === 'jd_kesal') { dua(s => { const a = s * X; e(a, 1, 5, 4, K); e(a, 1, 4, 3, W); r(a - 1, 0, a + 1, 3, K); r(a - 5, -4, a + 5, -2, S2); r(a - 4, 6, a + 3, 7, hdMix(S, '#e8344e', 0.5)); }); alis(2, -2, 11, -8); r(-1, -4, -1, -2, S2); r(1, -4, 1, -2, S2); hidung(); r(-7, 11, 6, 16, K); r(-6, 12, 5, 15, W); for (const x of [-4, -1, 2]) r(x, 12, x, 15, '#8a94a8'); r(-6, 14, 5, 14, '#8a94a8'); }   // kesal: alis menukik, gigi gemeretak
   else if (ex === 'jd_marah') { dua(s => { const a = s * X; e(a, 1, 5, 4, K); e(a, 1, 4, 3, W); e(a, 1, 1.6, 2, K); r(a - 5, -4, a + 5, -2, S2); r(a - 4, 5, a + 3, 5, SL_AIR); }); r(9, 6, 10, 8, SL_AIR); alis(2, -3, 11, -7); hidung(); mulutTurun(5, 12); }
   else if (ex === 'jd_curiga') { dua(s => { const a = s * X; e(a, 1, 5, 4, K); e(a, 1, 4, 3, W); r(a + 1, 0, a + 3, 3, K); r(a + 1, 0, a + 1, 0, W); r(a - 5, -4, a + 5, s < 0 ? -1 : -3, S2); }); l(-12, -5, -3, -4, A, 2); l(2, -8, 11, -8, A, 2); hidung(); r(-3, 12, 5, 13, K); r(5, 11, 6, 12, K); }
   else if (ex === 'jd_licik') { dua(s => { const a = s * X; e(a, 1, 5, 4, K); e(a, 1, 4, 3, W); r(a, 0, a + 2, 3, K); r(a, 1, a, 1, W); r(a - 5, -4, a + 5, 0, S2); r(a - 5, 0, a + 5, 0, K); }); l(-12, -5, -3, -3, A, 2); l(2, -8, 11, -9, A, 2); hidung(); for (let y = 0; y <= 5; y++) { const h = [9, 9, 8, 6, 4, 2][y]; r(-h + 1, 9 + y, h, 9 + y, K); if (y && y < 4) r(-h + 2, 9 + y, h - 1, 9 + y, W); } r(3, 10, 5, 12, JD_U.kuning); r(10, 7, 11, 9, K); r(0, 17, 1, 18, A); r(-1, 16, 2, 16, A); }
@@ -266,7 +268,7 @@ function jdAndi(pose, ex, f = 0) {
   } else if (pose === 'ajak') {                                 // satu tangan melambai, satu santai
     badan({ lepas: 'R' }); lengan([35, 35], [40, 36], f ? [43, 32] : [41, 31]); telapak(f ? 45 : 42, f ? 29 : 28, -1);
   } else if (pose === 'garuk') {                                // menggaruk kepala (Bab 4)
-    badan({ lepas: 'R' }); lengan([35, 35], [41, 32], [40, 25]); tangan(38, f ? 20 : 22);
+    const g = f ? 1 : 0; badan({ lepas: 'R' }); lengan([35, 35], [40 + g, 29 + g], [39 + g, 25 + g]); tangan(38 + g, 23 + g);   // bahu-siku 7,8 + siku-telapak 6,3 = 14,1 sel di kedua bingkai; siku ikut bergerak
   } else if (pose === 'sapu') {                                 // menyapu konfeti: f 0 sapu ditarik, 1 disorong; kaki tetap
     const g = f ? 5 : 0, q = f ? 2 : 0; kaki([20, 45], [18, 48], B2, [14, 50, 19, 51]); kaki([28, 45], [30, 48], B, [29, 50, 34, 51]); badan({ dx: 10, dy: 13, kaki: false });
     slLapis(G, T => T.batang(26, 36, 42 + g, 45, 2, '#c08a50')); slLapis(G, T => T.poly([[38 + g, 42], [44 + g, 41], [49 + g, 51], [38 + g, 51]], '#e8b84a')); for (let i = 0; i < 4; i++) G.line(40 + i * 2 + g, 45, 40 + i * 3 + g, 51, '#a87820'); G.rect(39 + g, 43, 44 + g, 43, '#e8593f');
@@ -296,6 +298,7 @@ function buildJudolTokoh(scene, { pasang, jalan, add, kanvas }) {
     (JD_WAJAH[k] || []).forEach(ex => add(`${n}_face_${jdNama(ex)}`, kanvas(jdWajah(n, ex))));
   });
   JD_ADEGAN.forEach(([k, nama, pose, ex, kursi, o]) => pasang(`jd_${k}_${nama}`, jdRakit(k, pose, ex, { ...(kursi ? { pose: JD_KURSI } : {}), ...(o || {}) })));
+  ['jd_datar', 'jd_kesal'].forEach(ex => add(`jd_hendra_face_${jdNama(ex)}`, kanvas(jdWajah('jd_hendra', ex))));
   JD_ANDI.forEach(([n, pose, ex, f]) => pasang(`jd_andi_${n}`, jdAndi(pose, ex, f))); ['teriak', 'senang'].forEach(ex => pasang(`jd_andi_${ex}`, slAndi(ex))); ['jd_sendu', 'jd_marah', 'jd_curiga'].forEach(ex => pasang(`jd_andi_${jdNama(ex)}`, jdAndiMuka(ex)));
   jalan('jd_hampir_tas', F.map(f => jdRakit('hampir', P0[f], 'senang', { pose: { benda: 'jd_ransel' } })));
   jalan('jd_hampir_biasa_pulang_jalan', F.map(f => jdRakit('hampir_biasa', P0[f], 'senang', { pose: { benda: 'jd_ransel' } })));
@@ -425,7 +428,7 @@ function jdJalur(P, n = -1, bintang) {                          // strip lampu 2
 }
 function jdHampirMenang(P) {
   jdPabrik(P); 
-  const Q = hdPainter(252, 40); jdJalur(Q, 6); plTempel(P, Q.g, 34, 62);
+  const Q = hdPainter(252, 40); jdJalurMesin(Q); plTempel(P, Q.g, 34, 62);
   // pencetak kertas hasil (kiri) & corong uang (kanan)
   P.rect(2, 76, 32, 54, '#5a35b0'); P.rect(2, 76, 32, 2, '#a878f0'); P.rect(6, 82, 24, 8, '#120828'); P.rect(9, 84, 4, 4, '#7af0b0'); P.rect(3, 95, 30, 3, '#120828'); P.rect(5, 97, 26, 21, '#ffffff'); P.rect(8, 101, 20, 1, '#a8a0b8'); jdTeks(P, 'KALAH', 18, 108, '#e43b44'); P.rect(290, 76, 24, 54, '#5a35b0'); P.rect(290, 76, 24, 2, '#a878f0'); for (let j = 0; j < 14; j++) P.rect(288 + j / 2, 62 + j, 28 - j, 1, '#a878f0'); P.rect(295, 88, 14, 14, '#120828'); P.rect(297, 90, 10, 10, JD_U.cyan); P.rect(294, 108, 16, 4, JD_U.kuning);
   P.rect(34, 102, 252, 5, '#6a35c8'); for (const x of [60, 156, 254]) P.rect(x, 107, 6, 23, '#4a2a86');
@@ -539,7 +542,7 @@ function jdBelahH(P, tahap = 1, malam, tutup) {                 // 640x360 untuk
   const X = 50, Y = 208, W = 470, H = 146, Q = jdGeser(P, X, Y, W, H); P.rect(X - 6, Y - 2, W + 12, H + 8, '#120828'); for (let y = 0; y < H; y++) Q.rect(0, y, W, 1, hdMix('#24124c', '#4a2c90', y / H)); for (let x = 0; x < W; x += 47) { Q.rect(x, 0, 1, H, '#1a0e38'); Q.rect(x + 1, 0, 1, H, '#5f3ca8'); }
   Q.rect(0, H - 22, W, 22, '#331d64'); Q.rect(0, H - 22, W, 2, JD_U.pink); for (let x = 0; x < W; x += 16) Q.rect(x, H - 12, 8, 3, '#ffe14a');
   jdPipa(P, 322, 172, 322, 236, 18); jdPipa(P, 60, 240, 512, 240, 12); jdPipa(P, 76, 240, 76, 300, 12); jdPipa(P, 500, 240, 500, 300, 12); P.ell(322, 240, 15, 11, '#6a45b8'); P.ell(322, 239, 13, 9, '#b79af0'); jdKaca(P, 34, 186, 502, 20); P.rect(313, 184, 19, 24, '#6a45b8'); P.rect(316, 184, 4, 24, '#efe4ff');
-  const J = hdPainter(252, 40); jdJalur(J, 6); plTempel(P, J.g, X + 109, Y + 70); P.rect(X + 109, Y + 110, 252, 3, '#6a35c8');
+  const J = hdPainter(252, 40); jdJalurMesin(J); plTempel(P, J.g, X + 109, Y + 70); P.rect(X + 109, Y + 110, 252, 3, '#6a35c8');
   Q.rect(8, 92, 40, 32, '#5a35b0'); Q.rect(8, 92, 40, 2, '#a878f0'); Q.rect(13, 98, 30, 10, '#120828'); jdTeks(P, 'KALAH', X + 28, Y + 101, '#ff7a8a'); Q.rect(16, 112, 24, 9, '#ffffff'); Q.rect(430, 92, 36, 32, '#5a35b0'); Q.rect(434, 97, 28, 12, '#120828'); jdTeks(P, 'IKLAN', X + 448, Y + 101, JD_U.kuning); Q.rect(436, 112, 24, 9, JD_U.cyan);
   if (tutup) { for (let y = 200; y < 354; y += 7) for (let k = -1; k < 8; k++) { const x = 527 + k * 16 + ((y / 7 | 0) % 2) * 8, x0 = Math.max(526, x), w = Math.min(640, x + 15) - x0; if (w > 0) { P.rect(x0, y, w, 6, k % 3 ? '#8a4f42' : '#7d4539'); P.rect(x0, y, w, 1, '#a86a58'); } } return; }
   // gedung sebelah: loket, terpisah tembok
@@ -566,7 +569,7 @@ function jdBelahVPabrik(P) {                                    // 180x320 untuk
   P.rect(0, 0, 180, 320, '#120828'); P.rect(6, 4, 168, 118, '#23273f'); P.rect(6, 4, 168, 2, '#5a6288'); jdPanelTempel(P, 14, 10, 152, 104); P.rect(14, 113, 152, 1, '#ffffff');
   const Q = jdGeser(P, 0, 124, 180, 196); for (let y = 0; y < 196; y++) Q.rect(0, y, 180, 1, hdMix('#24124c', '#4a2c90', y / 196)); for (let x = 0; x < 180; x += 45) { Q.rect(x, 0, 1, 160, '#1a0e38'); Q.rect(x + 1, 0, 1, 160, '#5f3ca8'); }
   jdPipa(P, 164, 116, 164, 262, 14); jdPipa(P, 16, 116, 16, 262, 14); 
-  const J = hdPainter(252, 40); jdJalur(J, 6); for (let j = 0; j < 40; j++) for (let i = 0; i < 126; i++) P.px(28 + i, 178 + j, J.g[j][126 + i]); P.rect(28, 178, 1, 40, '#a878f0'); P.rect(28, 218, 126, 4, '#6a35c8'); for (const x of [36, 142]) P.rect(x, 222, 5, 40, '#4a2a86');
+  const J = hdPainter(252, 40); jdJalurMesin(J); for (let j = 0; j < 40; j++) for (let i = 0; i < 126; i++) P.px(28 + i, 178 + j, J.g[j][126 + i]); P.rect(28, 178, 1, 40, '#a878f0'); P.rect(28, 218, 126, 4, '#6a35c8'); for (const x of [36, 142]) P.rect(x, 222, 5, 40, '#4a2a86');
   P.rect(0, 262, 180, 58, '#331d64'); P.rect(0, 262, 180, 2, JD_U.pink); for (let y = 272; y < 320; y += 14) P.rect(0, y, 180, 1, '#2a1656'); for (let x = 0; x < 180; x += 16) P.rect(x, 266, 8, 3, '#ffe14a');
 }
 

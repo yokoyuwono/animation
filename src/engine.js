@@ -1994,7 +1994,8 @@ class Movie extends Phaser.Scene {
     else {
       im = this.add.text(0, 0, st.teks, { fontFamily: FONT, fontSize: `${st.ukuran || 34}px`, color: st.warna || '#ffffff', align: 'center', lineSpacing: 10, ...(st.bg ? { backgroundColor: st.bg, padding: { x: 14, y: 12 } } : { stroke: '#1a1c2c', strokeThickness: 10 }) }).setOrigin(0.5); isi = [im];
       if (st.sub) isi.push(this.add.text(0, im.height / 2 + 6, st.sub, { fontFamily: FONT, fontSize: `${st.ukSub || 15}px`, color: st.warnaSub || '#1a1c2c', backgroundColor: '#f4f4f4', padding: { x: 7, y: 6 }, align: 'center', lineSpacing: 5 }).setOrigin(0.5, 0));
-      const maks = Math.max(...isi.map(o => o.width)); if (maks > GW - 28) isi.forEach(o => { o.setScale((GW - 28) / maks); o.y *= (GW - 28) / maks; });
+      const maks = Math.max(...isi.map(o => o.width)); const batas = STORY.tepiTulisan ? GW * (1 - 2 * STORY.tepiTulisan) / (st.skala ?? 1) : GW - 28;   // STORY.tepiTulisan: jarak minimal tulisan ke tepi (pecahan lebar layar, opsional)
+      if (maks > batas) isi.forEach(o => { o.setScale(batas / maks); o.y *= batas / maks; });
     }
     const n = this.add.container(0, 0, isi), c = this.uobj(this.add.container(st.at[0] * GW, st.at[1] * GH, [n]).setDepth(st.depth ?? 155)), s = st.skala ?? 1, a = st.sudut || 0, m = st.masuk || 'pop', d = luar[m];
     const g = G[id] = { c, n, im, p: st.at, s, a }; c.setScale(s).setAngle(a);

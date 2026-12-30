@@ -210,3 +210,8 @@ Usulan untuk Bab 5-12, dipastikan saat babnya dianimasikan:
 | Bab 9, jempol turun | KALAH, SETOR LAGI | 0 | - |
 | Bab 10 | SALDO 0 | 0 | - |
 | Bab 12 | layar mati | tidak ada angka | - |
+
+## Aturan gambar untuk Bab 5 dan seterusnya
+- Tulisan: jarak minimal 5% lebar layar tiap sisi, 9:16 dan 16:9 (`tepiTulisan: 0.05` di cerita mengecilkan otomatis; bila jadi terlalu kecil, pecah dua baris).
+- Pose baru diukur sebelum merekam: bahu–siku–telapak 12–15 sel dan sama panjang di semua bingkai gerakan; siku ikut bergerak bersama tangan.
+- Ruang di dalam HP diperlihatkan sekali dengan bingkai HP berbilah JUDI ONLEN (`bingkaiHP`).

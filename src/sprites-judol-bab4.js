@@ -23,6 +23,13 @@ const jdMesin = (P, m) => {
   for (let x = 14; x < 60; x += 6) P.rect(x, 82, 3, 12, '#2a1458'); for (let x = 150; x < 196; x += 6) P.rect(x, 82, 3, 12, '#2a1458');
   P.rect(72, 81, 64, 14, '#2a1458'); P.rect(72, 81, 64, 1, '#8a5cf0'); for (let i = 0; i < 5; i++) P.ell(80 + i * 12, 88, 3, 3, (n >= i || (stop && i < 4)) ? '#7af0b0' : '#54348c'); for (const x of [4, 201]) for (const y of [80, 94]) P.px(x, y, '#c4a8ff');
 };
+// jalur lampu di latar pabrik (252x40), seragam dengan mesin: 7 7 7 7 menyala, bintang tidak
+function jdJalurMesin(P) {
+  P.rect(0, 0, 252, 40, '#d8a030'); P.rect(0, 0, 252, 1, '#f4d088'); P.rect(3, 3, 246, 34, JDS_K);
+  for (let i = 0; i < 5; i++) { const x = 4 + i * 49, akhir = i === 4, latar = akhir ? '#33254f' : i % 2 ? '#e2d4f8' : '#f4ecff'; P.rect(x, 4, 48, 32, latar); jdsIkon(akhir ? 'bintang' : 'tujuh').forEach((b, y) => b.forEach((v, q) => { if (v) P.px(x + 10 + q, 6 + y, akhir ? hdMix(v, latar, 0.42) : v); })); if (akhir) for (const [a, b, w, h] of [[0, 0, 48, 3], [0, 29, 48, 3], [0, 0, 3, 32], [45, 0, 3, 32]]) P.rect(x + a, 4 + b, w, h, '#e8344e'); }
+}
+// bingkai HP sepenuh layar (tengah kosong): ruangan pabrik ternyata ada di dalam HP. v 180x320, h 320x180
+const jdBingkaiHP = (P, W, H) => { const t = 6, B = '#23273f'; P.rect(0, 0, W, 5, B); P.rect(0, H - 14, W, 14, B); P.rect(0, 0, t, H, B); P.rect(W - t, 0, t, H, B); P.rect(1, 1, W - 2, 1, '#6a7298'); P.rect(1, 1, 1, H - 2, '#6a7298'); P.rect(t, 5, W - t * 2, 20, '#1c1240'); P.rect(t, 25, W - t * 2, 2, '#5a4a90'); jdTeks(P, 'JUDI ONLEN', W < H ? 116 : W / 2, 10, '#d8ccf4', 2); P.rect(W / 2 - 16, H - 9, 32, 3, '#5a6288'); P.rect(t - 1, 27, 1, H - 41, '#5a4a90'); P.rect(W - t, 27, 1, H - 41, '#5a4a90'); P.rect(t, H - 15, W - t * 2, 1, '#5a4a90'); };
 // pencetak hasil: kertas keluar dari celah atas
 const jdPencetak = (P, nyala) => { P.rect(0, 8, 56, 42, '#5a35b0'); P.rect(0, 8, 56, 2, '#a878f0'); P.rect(52, 10, 4, 40, '#3a1c7c'); P.rect(3, 3, 50, 7, '#23273f'); P.rect(3, 3, 50, 1, '#6a7298'); P.rect(6, 6, 44, 3, '#0c0e1c'); P.rect(6, 16, 40, 15, '#120828'); jdTeks(P, 'HASIL', 26, 21, nyala ? '#7af0b0' : '#4a3a78', 1); P.ell(12, 40, 4, 4, '#120828'); P.ell(12, 40, 3, 3, nyala ? '#e8344e' : '#5a2a48'); for (let x = 22; x < 46; x += 5) P.rect(x, 36, 3, 9, '#33186c'); P.rect(2, 50, 8, 3, '#120828'); P.rect(44, 50, 8, 3, '#120828'); };
 const jdOrang = (P, x, y, tidur) => { P.ell(x, y, 11, 11, '#c98f62'); for (let j = -11; j < -2; j++) { const w = Math.round(Math.sqrt(121 - j * j)); P.rect(x - w, y + j, w * 2 + 1, 1, '#2a2228'); } if (tidur) { P.rect(x - 7, y + 2, 5, 1, PL_K); P.rect(x + 2, y + 2, 5, 1, PL_K); P.rect(x - 2, y + 7, 4, 1, PL_K); } else { for (const s of [-7, 2]) { P.rect(x + s, y - 1, 6, 6, '#ffffff'); P.rect(x + s + 2, y + 1, 2, 4, PL_K); P.rect(x + s, y + 6, 6, 1, '#8a6a9a'); } P.rect(x - 2, y + 9, 4, 1, PL_K); } };
@@ -45,6 +52,9 @@ const jdCatatan = P => {   // papan jepit: dua kolom wajah, judul & keterangan
   for (const [x, t, c, bg] of [[13, 'KALAH BIASA', '#d8283a', '#f0d8d4'], [92, 'HAMPIR MENANG', '#8a2a78', '#e8d8f8']]) { P.rect(x, 26, 71, 66, bg); P.rect(x, 26, 71, 1, c); jdTeks(P, t, x + 35, 98, c, 1); }
 };
 Object.assign(JD_PROP, {
+  sorot_kolom: [75, 86, P => { for (const [x, y, w, h] of [[0, 0, 75, 3], [0, 83, 75, 3], [0, 0, 3, 86], [72, 0, 3, 86]]) P.rect(x, y, w, h, '#e8344e'); }], redup_kolom: [71, 84, P => P.rect(0, 0, 71, 84, 'rgba(255,250,240,0.62)')],
+  ...Object.fromEntries([0, 1].map(f => [`tombol_lagi_${f}`, [44, 46, P => { const y = f ? 24 : 21; P.ell(22, 25, 20, 19, '#1c1240'); P.ell(22, y, 20, 19, f ? '#5a8a80' : '#7fb8a8'); P.ell(22, y, 17, 16, f ? '#33564f' : '#3f6b62'); for (let a = 50; a < 315; a += 3) { const q = a * Math.PI / 180; P.rect(21 + Math.cos(q) * 9, y - 1 + Math.sin(q) * 9, 3, 3, '#ffffff'); } for (let i = 0; i < 10; i++) P.rect(34 - i, y - 11 + i, i + 1, 1, '#ffffff'); }]])),
+  bingkai_hp_v: [180, 320, P => jdBingkaiHP(P, 180, 320)], bingkai_hp_h: [320, 180, P => jdBingkaiHP(P, 320, 180)], ...Object.fromEntries([JD_U.pink, JD_U.cyan, JD_U.kuning, '#7af0b0', '#ffffff'].map((c, i) => [`butir_${i}`, [5, 3, P => P.rect(0, 0, 5, 3, c)]])),
   ...Object.fromEntries(['mati', 0, 1, 2, 3, 4, 'stop', 'stop_b', 'hampir'].map(m => [`mesin_${m}`, [208, 100, P => jdMesin(P, m)]])),
   pencetak_0: [56, 53, P => jdPencetak(P, false)], pencetak_1: [56, 53, P => jdPencetak(P, true)],
   kartu_tidur: [112, 84, P => jdKartuMalam(P, false)], kartu_begadang: [112, 84, P => jdKartuMalam(P, true)],

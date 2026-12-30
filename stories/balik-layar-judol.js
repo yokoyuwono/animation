@@ -153,6 +153,14 @@ const kedipMerah = (kata, geser, n, m = 'stop') => Array.from({ length: n }, (_,
 const ruangMesin = (steps, o = {}) => ({ ...tempat('mesin', steps, { note: ILUS, noteY: NY, endPause: 0, ...o, props: [...v([], [tegak('jd_belah_v_pabrik')]), kacaM, MESIN, ...(o.props || [])] }), ...v({}, { bgImage: '-', noExt: true }) });
 const PINTU = v(130, 118), pintuP = { id: 'pintu', sprite: 'jd_pintu_pabrik', x: PINTU, y: 78, scale: 1.2, depth: 3, still: true }, YM = v(100, 97), SM = v(T, 1.25);
 const UANG8 = UANG.slice(0, 8);   // 8 lembar x 50.000 = 400.000
+// aturan tulisan 9:16: jarak minimal 5% lebar layar tiap sisi -> baris terpanjang x ukuran <= +-490 (mis. 15 huruf = 32 px); lebih panjang = dua baris
+const TB = v([0.86, 0.6], [0.4, 0.86]), JP = f => [TB[0] + 43 * v(2, 1.7) / v(960, 540) + (f ? 0 : 0.055), TB[1] + 35 * v(2, 1.7) / v(540, 960) + (f ? 0 : 0.045)];
+const tekanLagi = (kata, t) => [...G('jp', kata, t, { key: 'jd_jempol_3', ke: JP(1), dur: 90 }), ...G('tb', kata, t + 70, { key: 'jd_tombol_lagi_1', dur: 40 }), ...di(kata, t + 70, { sfx: 'tick' }), ...G('jp', kata, t + 170, { key: 'jd_jempol_0', ke: JP(0), dur: 120 }), ...G('tb', kata, t + 170, { key: 'jd_tombol_lagi_0', dur: 40 })];
+const HPB = { key: v('jd_bingkai_hp_h', 'jd_bingkai_hp_v'), at: [0.5, 0.5], skala: 3.6, masuk: 'pudar', dur: 120, depth: 140, diam: true };   // bingkai HP mengelilingi ruangan
+const bingkaiHP = (kata, geser) => [...G('bhp', kata, geser, HPB), ...G('bhp', kata, geser + 130, { skala: 3, dur: 420, ease: 'Cubic.easeOut' }), ...di(kata, geser + 60, { sfx: 'pop', vol: 0.5 })];
+const MESINV = v([], [{ ...MESIN, id: 'mesinv', depth: 2, sprite: 'jd_mesin_stop' }]);   // Bab 1 & 3: mesin yang sama menutup jalur lampu lama
+const BUTIR = Array.from({ length: 34 }, (_, i) => ({ id: `bt${i}`, sprite: `jd_butir_${i % 5}`, x: PINTU - 4, y: 56, scale: v(0.75, 0.65), depth: 14, hidden: true, still: true }));
+const jatuhButir = (kata, geser) => BUTIR.flatMap((b, i) => { const a = i * 2.4, x = -v(17, 11) + Math.cos(a) * v(20, 13) * (0.35 + (i % 7) / 9), y = -14 + (i * 7 % 12), t = geser + (i % 17) * 55; return [...di(kata, t, { show: b.id, dur: 10 }), ...di(kata, t, { gerak: b.id, dx: x * 0.8, dy: y, sudut: i * 40, dur: 230, ease: 'Quad.easeOut' }), ...di(kata, t + 235, { gerak: b.id, dx: x, dy: 40 + (i * 5 % 9), sudut: i * 40 + (i % 2 ? 300 : -300), dur: 1500 + (i * 131 % 700), ease: 'Sine.easeIn' })]; });
 const JAM4 = typeof location !== 'undefined' && location.hash.split('--')[2] && location.hash.split('--')[3] !== 'long' ? undefined : 'BULAN 1';   // jam hanya di versi long
 const mainHP = (kata, geser, dari, n, ms) => Array.from({ length: n }, (_, i) => { const t = geser + i * ms, sisa = dari - (i + 1) * 50000, p = Math.floor(ms * 0.42 / 70); return [...Array.from({ length: p }, (_, k) => G('hp', kata, t + k * 70, { key: HPJ(`putar_${k % 3}`, sisa, { potong: true }), saja: true })).flat(), ...G('hp', kata, t + p * 70, { key: HPJ('hampir', sisa), sudut: i % 2 ? 2 : -2, dur: 70 }), ...di(kata, t, jadi('hendra', 'jd_hendra_duduk_tekan_2')), ...di(kata, t + 130, jadi('hendra', 'jd_hendra_duduk_tekan_0')), ...di(kata, t, { sfx: 'tick', vol: 0.5 })]; }).flat();
 
@@ -160,7 +168,7 @@ const STORY = {
   title: 'Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online',
   subtitle: '',
   hd: true, judol: true, paylater2: true, kataCue: true, tempo: 59, waktuKata: WAKTU_KATA,
-  vSwap: true, bigTags: true, vLow: true, hLow: true, vGeser: 0, noteDepth: 185, vTeks: 0.835, ukJam: 20, awalanJam: '', awanCepat: true, chapterCards: false, musikIkut: true,
+  vSwap: true, bigTags: true, vLow: true, hLow: true, tepiTulisan: 0.05, vGeser: 0, noteDepth: 185, vTeks: 0.835, ukJam: 20, awalanJam: '', awanCepat: true, chapterCards: false, musikIkut: true,
   captionStyle: 'keyword', sfx: true, sfxTambah: ['dengung', 'gunting'], audioDir: 'audio/balik-layar-judol', endPause: 350,
 
   chapters: [
@@ -206,7 +214,7 @@ const STORY = {
         clock: 'BULAN 3', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[96, 38, 2.5], [96, 24, 2.1]]),
         actors: [{ id: 'andi', sprite: 'andi', x: v(33, 87), y: v(100, vy(180) + 0.5), scale: v(2.3, 1.55), depth: 12 }],
         awal: [jadi('andi', 'jd_andi_tempel'), { kilat: 220, terang: 0.35 }],
-        props: v([kacaH], [tegak('jd_belah_v_pabrik'), kacaH]),
+        props: v([kacaH], [tegak('jd_belah_v_pabrik'), kacaH, ...MESINV]),
       }), transition: 'sambung', ...v({}, { bgImage: '-', noExt: true }) },
       // seluruh layar serupa, seluruh kota
       tempat('langit', [
@@ -244,7 +252,7 @@ const STORY = {
         actors: [{ id: 'hendra', sprite: 'jd_hendra_tekan', x: v(101, vx(118)), y: v(50, vy(197, -56)), scale: v(0.85, 1.15), depth: 6 }, { id: 'andi', sprite: 'andi', x: v(134, 109), y: v(101.5, vy(268)), scale: v(1, 1.25), depth: 12 }],
         awal: [jadi('hendra', 'jd_hendra_tekan_0')],
         props: [
-          ...v([], [tegak('jd_belah_v_rumah_1', -56), tegak('jd_belah_v_pabrik'), kacaH]),
+          ...v([], [tegak('jd_belah_v_rumah_1', -56), tegak('jd_belah_v_pabrik'), kacaH, ...MESINV]),
           { id: 'papan', sprite: v('jd_papan_belah_h', 'jd_papan_belah_v'), x: v(85.5, vx(90)), y: v(83.4, vy(176)), scale: v(0.75, FV / 0.4), depth: 8, still: true },
           { id: 'baut', sprite: 'jd_baut', x: v(60, vx(28)), y: v(78, vy(140)), scale: v(0.3, FV), depth: 9, hidden: true, still: true },
           { id: 'lembar', sprite: 'jd_kertas_kalah', x: v(145.6, 95.2), y: v(98.6, 88.5), scale: v(0.42, 0.5), depth: 11.9, hidden: true, still: true },
@@ -452,7 +460,7 @@ const STORY = {
       ], {
         clock: 'BULAN 1', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[96, 40, 1.5], [96, 38, 1.4]]), awal: [jadi('andi', 'jd_andi_siap'), jadi('umpan', 'jd_umpan_senang')],
         actors: [{ id: 'andi', sprite: 'andi', x: v(74, 84), y: v(100, 101), depth: 12 }, { id: 'umpan', sprite: 'jd_umpan', x: v(116, 107), y: v(100, 101), depth: 12 }],
-        props: v([{ ...kacaH }], [tegak('jd_belah_v_pabrik'), kacaH]),
+        props: v([{ ...kacaH }], [tegak('jd_belah_v_pabrik'), kacaH, ...MESINV]),
       }), ...v({}, { bgImage: '-', noExt: true }) },
       // LONG: di rumah, uang itu jadi martabak; bohong pertama Hendra; lalu kamera turun menembus lantai ke pabrik
       { ...tempat('dapur_1_malam', [
@@ -545,10 +553,10 @@ const STORY = {
       { ...ruangMesin([
         L('j4-s',
           lampu('', 0, [...lari(6, 75), [1, 105], [2, 150], ['stop', 0]]), di('', 0, { sfx: 'dengung', vol: 0.4 }), ...[0, 150, 300, 450, 555].map(t => di('', t, { sfx: 'tick', vol: 0.5 })), di('', 700, { sfx: 'buzz', vol: 0.6 }, { shake: 180, kuat: 0.006 }, ...lonjakKaca), di('', 815, { gerak: 'kaca', dur: 160 }), kedipMerah('', 850, 8),
-          G('u', '', 760, { teks: 'SATU KOTAK LAGI', at: [0.5, 0.425], ukuran: 34, warna: '#ffcd75', masuk: 'pop', diam: true }), di('sebelum', -60, cam(null, [101.5, 64, 1.16], 620, 'Cubic.easeInOut')), G('u', 'sebelum', -60, { ke: [0.5, 0.33], dur: 620 }), di('bintang', 60, { gerak: 'mesin', sudut: 0.8, dur: 90 }), di('bintang', 160, { gerak: 'mesin', dur: 130 }),
+          G('u', '', 760, { teks: 'SATU KOTAK LAGI', at: [0.5, 0.425], ukuran: 30, warna: '#ffcd75', masuk: 'pop', diam: true }), di('sebelum', -60, cam(null, [101.5, 64, 1.16], 620, 'Cubic.easeInOut')), G('u', 'sebelum', -60, { ke: [0.5, 0.33], dur: 620 }), di('bintang', 60, { gerak: 'mesin', sudut: 0.8, dur: 90 }), di('bintang', 160, { gerak: 'mesin', dur: 130 }),
           G('u', 'bukan', -40, { hapus: 'pop' }), di('dan', -40, cam(null, [98, 60, 1.03], 560, 'Cubic.easeInOut')), di('dan', 0, { move: 'hampir', to: 108, dur: 620 }), di('kerusakan', 0, jadi('hampir', 'jd_hampir_tegang')), lonjak('hampir', 'kerusakan', 0, 2),
           di('pekerjaannya', -80, jadi('mesin', 'jd_mesin_hampir'), { sfx: 'pop' }, jadi('hampir', 'jd_hampir_letih')), di('pekerjaannya', -60, { gerak: 'mesin', sy: 1.03, dur: 90 }), di('pekerjaannya', 50, { gerak: 'mesin', dur: 160 }), di('pekerjaannya', 500, { gerak: 'hampir', dy: 1.4, sy: 0.96, dur: 200 }), di('pekerjaannya', 720, { gerak: 'hampir', dur: 200 }),
-          di('andi', -200, { move: 'andi', to: 82, dur: 560 }), di('andi', -60, cam(null, [96, 50, 1], 700, 'Cubic.easeInOut'), jadi('mesin', 'jd_mesin_stop')), di('dari', -80, jadi('andi', 'jd_andi_panik')), G('u', 'dari', -40, { teks: 'TERJEBAK DI DALAM HP', at: [0.5, 0.425], ukuran: 27, warna: '#ffcd75', masuk: 'pop', diam: true }), di('hendra', 0, { gerak: 'kaca', sx: 1.03, sy: 1.04, dur: 130 }), di('hendra', 140, { gerak: 'kaca', dur: 160 }), di('tempat', 0, jadi('andi', 'jd_andi_ketuk_0')), ...[1, 0, 1, 0].map((f, i) => di('ia', i * 170, jadi('andi', `jd_andi_ketuk_${f}`))), di('terjebak', 0, { sfx: 'tick' }), goyang('andi', 'terjebak', 0, 2, 4, 110)),
+          di('andi', -200, { move: 'andi', to: 82, dur: 560 }), di('andi', -60, cam(null, [96, 50, 1], 700, 'Cubic.easeInOut'), jadi('mesin', 'jd_mesin_stop')), di('dari', -80, jadi('andi', 'jd_andi_panik')), bingkaiHP('menontonnya', 260), G('u', 'dari', -40, { teks: 'TERJEBAK\nDI DALAM HP', at: [0.5, 0.42], ukuran: 34, warna: '#ffcd75', masuk: 'pop', diam: true }), di('hendra', 0, { gerak: 'kaca', sx: 1.03, sy: 1.04, dur: 130 }), di('hendra', 140, { gerak: 'kaca', dur: 160 }), di('tempat', 0, jadi('andi', 'jd_andi_ketuk_0')), ...[1, 0, 1, 0].map((f, i) => di('ia', i * 170, jadi('andi', `jd_andi_ketuk_${f}`))), di('terjebak', 0, { sfx: 'tick' }), goyang('andi', 'terjebak', 0, 2, 4, 110)),
         napas(180),
       ], {
         camera: awalKam([[96, 54, 1], [96, 58, 1.02]]), awal: [jadi('mesin', 'jd_mesin_4')],
@@ -570,7 +578,7 @@ const STORY = {
           lampu('lampunya', 0, lari(15, 70)), ...[0, 1, 2, 3, 4].map(i => di('lampunya', i * 200, { sfx: 'tick', vol: 0.45 })), di('lampunya', -60, cam([106, 60, 1.28], [96, 60, 1.08], 800, 'Cubic.easeInOut')),
           lampu('cepat', 100, [[0, 130], [1, 150], [2, 170], [3, 190], [4, 220], [0, 260], [1, 300], [2, 330], ['stop', 0]]), ...[0, 280, 640, 1120, 1420].map(t => di('cepat', 100 + t, { sfx: 'tick', vol: 0.6 })),
           di('berhenti', 100, { sfx: 'buzz', vol: 0.7 }, { shake: 200, kuat: 0.008 }, ...lonjakKaca), di('berhenti', 215, { gerak: 'kaca', dur: 160 }), di('berhenti', 120, jadi('andi', 'jd_andi_panik')), kedipMerah('berhenti', 160, 2), di('satu', 0, jadi('mesin', 'jd_mesin_hampir'), { sfx: 'pop' }), di('satu', 20, { gerak: 'mesin', sy: 1.03, dur: 90 }), di('satu', 130, { gerak: 'mesin', dur: 160 }),
-          di('sebelum', -80, cam([114, 62, 1.42], [98, 62, 1.12], 620, 'Cubic.easeInOut'))),
+          di('sebelum', -80, cam([104, 54, 1.04], [96, 55, 1], 620, 'Cubic.easeInOut')), bingkaiHP('sebelum', -40)),
         { gerak: 'mesin', sudut: 0.7, dur: 110 }, { gerak: 'mesin', dur: 140 }, napas(520),
       ], {
         clock: 'BULAN 1', camera: awalKam([[92, 60, 1.3], [96, 60, 1.1]]), awal: [jadi('andi', 'jd_andi_curiga')],
@@ -594,8 +602,8 @@ const STORY = {
       ruangMesin([
         L('j4-2',
           di('', 0, cam([82, 62, 1.24], [94, 66, 1.06], 900)), di('rekaan', 0, { gerak: 'cetak', sy: 0.95, dur: 110 }), di('rekaan', 120, { gerak: 'cetak', dur: 140 }), di('kertas', -160, jadi('cetak', 'jd_pencetak_1'), cam([62, 66, 1.7], [87, 78, 1.4], 480, 'Cubic.easeInOut')), goyang('cetak', 'kertas', 0, 4, 2, 90), di('kertas', 0, { sfx: 'dengung', vol: 0.5 }),
-          di('hasilnya', -40, { show: 'kertas', dur: 10 }), di('hasilnya', -20, { gerak: 'kertas', dy: v(-22, -15.5), dur: 380, ease: 'Cubic.easeOut' }), di('dicetak', 0, { sfx: 'stamp', vol: 0.7 }, { show: 'n1', dur: 10 }), di('dicetak', 0, { gerak: 'n1', dy: -2, sx: 1.15, sy: 1.15, dur: 100 }), di('dicetak', 110, { gerak: 'n1', dur: 140 }), G('u', 'dicetak', -40, { teks: 'KERTAS DULU', at: [v(0.62, 0.5), v(0.87, 0.3)], ukuran: v(40, 42), warna: '#ffcd75', masuk: 'pop', diam: true }),
-          G('u', 'lampunya', -140, { hapus: 'pop', dur: 80 }), di('baru', 0, cam([92, 62, 1.18], [96, 60, 1], 520, 'Cubic.easeInOut')), G('w', 'lampunya', -40, { teks: 'LAMPU BELAKANGAN', at: [0.5, v(0.9, 0.42)], ukuran: v(40, 32), warna: '#ffcd75', masuk: 'pop', diam: true }), di('lampunya', 0, { show: 'n2', dur: 10 }, { sfx: 'pop' }), di('lampunya', 0, { gerak: 'n2', sx: 1.15, sy: 1.15, dur: 100 }), di('lampunya', 110, { gerak: 'n2', dur: 140 }),
+          di('hasilnya', -40, { show: 'kertas', dur: 10 }), di('hasilnya', -20, { gerak: 'kertas', dy: v(-22, -15), dur: 380, ease: 'Cubic.easeOut' }), di('dicetak', 0, { sfx: 'stamp', vol: 0.7 }, { show: 'n1', dur: 10 }), di('dicetak', 0, { gerak: 'n1', dy: -2, sx: 1.15, sy: 1.15, dur: 100 }), di('dicetak', 110, { gerak: 'n1', dur: 140 }), G('u', 'dicetak', -40, { teks: 'KERTAS DULU', at: [v(0.62, 0.5), v(0.87, 0.3)], ukuran: v(40, 39), warna: '#ffcd75', masuk: 'pop', diam: true }),
+          G('u', 'lampunya', -140, { hapus: 'pop', dur: 80 }), di('baru', 0, cam([92, 62, 1.18], [96, 60, 1], 520, 'Cubic.easeInOut')), G('w', 'lampunya', -40, { teks: v('LAMPU BELAKANGAN', 'LAMPU\nBELAKANGAN'), at: [0.5, v(0.9, 0.42)], ukuran: v(40, 36), warna: '#ffcd75', masuk: 'pop', diam: true }), di('lampunya', 0, { show: 'n2', dur: 10 }, { sfx: 'pop' }), di('lampunya', 0, { gerak: 'n2', sx: 1.15, sy: 1.15, dur: 100 }), di('lampunya', 110, { gerak: 'n2', dur: 140 }),
           lampu('lampunya', 0, lari(28, 80)), ...[0, 1, 2, 3, 4, 5, 6].map(i => di('lampunya', i * 230, { sfx: 'tick', vol: 0.4 })), G('w', 'berlari', 0, { hapus: 'pop' }), di('berlari', -60, cam([100, 46, 1.5], [96, 46, 1.02], 700, 'Cubic.easeInOut')),
           ...[-1.6, 1.6, -1.6, 1.6].map((d, i) => di('jadi', i * 340, { gerak: 'kaca', dx: d, dur: 300 })), lampu('berlari', 60, [[1, 130], [2, 150], [3, 180], [4, 210], [0, 230], [1, 250], [2, 270], ['hampir', 0]]), di('berlari', 1480, { sfx: 'buzz', vol: 0.6 }, { gerak: 'kaca', dy: -0.8, sx: 0.98, sy: 1.03, dur: 110 }, { shake: 160, kuat: 0.006 }), di('berlari', 1600, { gerak: 'kaca', dur: 150 })),
         napas(260),
@@ -606,15 +614,15 @@ const STORY = {
       ], {
         clock: JAM4, camera: awalKam([[92, 60, 1.08], [96, 62, 1]]), awal: [jadi('andi', 'jd_andi_curiga')],
         actors: [{ id: 'andi', sprite: 'andi', x: v(166, 108), y: YM, scale: SM, depth: 13 }, { id: 'hampir', sprite: 'jd_hampir', x: v(206, 138), y: YM, scale: SM, depth: 12 }],
-        props: [{ id: 'cetak', sprite: 'jd_pencetak_0', x: v(27, 78), y: v(89, 103), scale: v(1.25, 0.85), depth: 14, still: true }, { id: 'kertas', sprite: 'jd_kertas_kalah', x: v(27, 78), y: v(88, 102.5), scale: v(0.8, 0.56), depth: 13.8, hidden: true, still: true },
-          { id: 'n1', sprite: 'jd_angka_1', x: v(42, 88.5), y: v(47, 80), scale: v(0.9, 0.7), depth: 15, hidden: true, still: true }, { id: 'n2', sprite: 'jd_angka_2', x: v(50, 70.5), y: v(42, 60), scale: v(0.9, 0.6), depth: 15, hidden: true, still: true }],
+        props: [{ id: 'cetak', sprite: 'jd_pencetak_0', x: v(27, 78), y: v(89, 105), scale: v(1.25, 0.8), depth: 14, still: true }, { id: 'kertas', sprite: 'jd_kertas_kalah', x: v(27, 78), y: v(88, 104.5), scale: v(0.8, 0.5), depth: 13.8, hidden: true, still: true },
+          { id: 'n1', sprite: 'jd_angka_1', x: v(42, 87.5), y: v(47, 83), scale: v(0.9, 0.7), depth: 15, hidden: true, still: true }, { id: 'n2', sprite: 'jd_angka_2', x: v(50, 70.5), y: v(42, 60), scale: v(0.9, 0.6), depth: 15, hidden: true, still: true }],
       }),
       // jawaban Mas Hampir: kalah telak = tidur, hampir menang = begadang
       tempat('lorong', [
         L('j4-4',
-          di('', 0, cam([80, 76, 1.5], [96, 72, 1.26], 900)), kotak('MAS HAMPIR', 'Kalau kalah telak,\norang tidur, Mas.', [v(0.63, 0.5), v(0.84, 0.44)], v(27, 26), '#7a50d0'), di('kalah', 0, { gerak: 'hampir', dy: 1, dur: 200 }), di('telak', 0, { gerak: 'hampir', dur: 200 }),
+          di('', 0, cam([80, 76, 1.5], [96, 72, 1.26], 900)), kotak('MAS HAMPIR', 'Kalau kalah telak,\norang tidur, Mas.', [v(0.63, 0.5), v(0.84, 0.44)], v(27, 23), '#7a50d0'), di('kalah', 0, { gerak: 'hampir', dy: 1, dur: 200 }), di('telak', 0, { gerak: 'hampir', dur: 200 }),
           G('k1', 'telak', -200, { key: 'jd_kartu_tidur', at: [v(0.32, 0.265), v(0.28, 0.262)], skala: v(2.4, 2.2), masuk: 'kiri', dur: 260, diam: true }), di('telak', -160, { sfx: 'pop' }), di('orang', 0, { gerak: 'hampir', sudut: -3, dur: 260 }), G('k1', 'tidur', 0, { sudut: -2, dur: 300 }), di('mas', 0, { gerak: 'hampir', dur: 200 }),
-          G('kt', 'kalau 2', -110, { hapus: 'pop', dur: 60 }), G('kt2', 'kalau 2', -40, { teks: 'Kalau hampir menang,\norang begadang.', at: [v(0.63, 0.5), v(0.84, 0.44)], ukuran: v(27, 26), warna: '#3a2416', bg: '#fff3d8', masuk: 'pop', dur: 160, depth: 171, diam: true }),
+          G('kt', 'kalau 2', -110, { hapus: 'pop', dur: 60 }), G('kt2', 'kalau 2', -40, { teks: 'Kalau hampir menang,\norang begadang.', at: [v(0.63, 0.5), v(0.84, 0.44)], ukuran: v(27, 23), warna: '#3a2416', bg: '#fff3d8', masuk: 'pop', dur: 160, depth: 171, diam: true }),
           G('k2', 'hampir', -60, { key: 'jd_kartu_begadang', at: [v(0.68, 0.735), v(0.28, 0.262)], skala: v(2.4, 2.2), masuk: 'kanan', dur: 260, diam: true }), di('hampir', -20, { sfx: 'pop' }), G('k1', 'hampir', 0, { skala: v(2.2, 2), sudut: 0, dur: 240 }), G('k2', 'orang 2', 0, { skala: v(2.6, 2.36), dur: 200, ease: 'Back.easeOut' }), gGoyang('k2', 'begadang', 0, 3, 2, 90), di('begadang', -60, jadi('hampir', 'jd_hampir_uap'), { gerak: 'hampir', dy: -1.4, sy: 1.04, dur: 240 }), di('begadang', 340, { gerak: 'hampir', dur: 200 })),
         napas(260),
       ], {
@@ -625,19 +633,21 @@ const STORY = {
       tempat('lorong', [
         L('j4-5',
           G('ctt', '', 0, { key: 'jd_catatan_teliti', at: [0.5, v(0.42, 0.4)], skala: 2.9, masuk: 'naik', dur: 260, depth: 146, diam: true }), di('', 0, { sfx: 'pop' }),
-          ...[['f1', 'tunggu', -1, 40], ['f2', 'tegang', 1, 150]].map(([id, ex, a, t]) => G(id, 'sebuah', t, { key: `jd_hendra_face_${ex}`, at: [0.5 + a * 39.5 * 2.9 / v(960, 540), v(0.42, 0.4) + 1.5 * 2.9 / v(540, 960)], skala: 3.3, masuk: 'pop', dur: 180, depth: 148, diam: true })).flat(),
-          G('sb', 'penelitian', 0, { teks: v('Clark dkk., Neuron, 2009 · uji di laboratorium', 'Clark dkk., Neuron, 2009\nuji di laboratorium'), at: [0.5, v(0.93, 0.725)], ukuran: 17, warna: '#1a1c2c', bg: '#f4f4f4', masuk: 'pudar', depth: 158, diam: true }),
-          G('f2', 'hampir', 0, { skala: 3.7, dur: 160 }), G('f2', 'lebih', 0, { key: 'jd_hendra_face_letih', skala: 3.3, dur: 160 }), gGoyang('f2', 'menyebalkan', -40, 4, 6, 100), di('menyebalkan', -40, { sfx: 'buzz', vol: 0.5 }), G('u', 'lebih', 60, { teks: 'LEBIH MENYEBALKAN', at: [0.5, v(0.82, 0.635)], ukuran: v(40, 30), warna: '#ff8a6b', masuk: 'pop', diam: true }), G('f1', 'kalah', 0, { sudut: -3, dur: 200 }), G('f1', 'biasa', 160, { sudut: 0, dur: 200 }),
-          G('u', 'tapi', 40, { hapus: 'pop' }), G('u2', 'membuat', 60, { teks: 'MAKIN INGIN LAGI', at: [0.5, v(0.82, 0.635)], ukuran: v(40, 32), warna: '#ffcd75', masuk: 'pop', diam: true }), G('f2', 'orang', 0, { key: 'jd_hendra_face_tegang', skala: 3.6, dur: 160 }),
-          G('jp', 'membuat', 0, { key: 'jd_jempol_0', at: [v(0.86, 0.86), v(0.5, 0.5)], skala: v(2, 1.5), masuk: 'kanan', dur: 220, depth: 152, diam: true }), ...[2, 0, 2, 0].map((f, i) => G('jp', 'ingin', i * 190, { key: `jd_jempol_${f}`, dur: 60 })).flat(), ...[0, 380].map(t => di('ingin', t, { sfx: 'tick' }))),
-        ...[2, 0, 2].flatMap(f => [{ gambar: 'jp', key: `jd_jempol_${f}`, dur: 60 }, napas(130)]),
+          ...[['f1', 'datar', -1, 40], ['f2', 'datar', 1, 150]].map(([id, ex, a, t]) => G(id, 'sebuah', t, { key: `jd_hendra_face_${ex}`, at: [0.5 + a * 39.5 * 2.9 / v(960, 540), v(0.42, 0.4) + 1.5 * 2.9 / v(540, 960)], skala: 3.3, masuk: 'pop', dur: 180, depth: 148, diam: true })).flat(),
+          G('sb', 'penelitian', 0, { teks: v('Clark dkk., Neuron, 2009 · uji di laboratorium', 'Clark dkk., Neuron, 2009\nuji di laboratorium'), at: [0.5, v(0.93, 0.745)], ukuran: 17, warna: '#1a1c2c', bg: '#f4f4f4', masuk: 'pudar', depth: 158, diam: true }),
+          G('f2', 'hampir', 0, { key: 'jd_hendra_face_kesal', skala: 3.3, dur: 160 }), ...[['rd', 'redup', -1, 149], ['sk', 'sorot', 1, 147]].flatMap(([id, k, a, d]) => G(id, 'lebih', 0, { key: `jd_${k}_kolom`, at: [0.5 + a * 39.5 * 2.9 / v(960, 540), v(0.42, 0.4) + 9 * 2.9 / v(540, 960)], skala: 2.9, masuk: 'pudar', dur: 140, depth: d, diam: true })), G('f2', 'lebih', 0, { skala: 3.7, dur: 200, ease: 'Back.easeOut' }), gGoyang('f2', 'menyebalkan', -40, 4, 6, 100), di('menyebalkan', -40, { sfx: 'buzz', vol: 0.5 }), G('u', 'lebih', 60, { teks: v('LEBIH MENYEBALKAN', 'LEBIH\nMENYEBALKAN'), at: [0.5, v(0.82, 0.637)], ukuran: v(40, 34), warna: '#ff8a6b', masuk: 'pop', diam: true }),
+          G('u', 'tapi', 40, { hapus: 'pop' }), G('u2', 'membuat', 60, { teks: v('MAKIN INGIN LAGI', 'MAKIN\nINGIN LAGI'), at: [0.5, v(0.82, 0.637)], ukuran: v(40, 36), warna: '#ffcd75', masuk: 'pop', diam: true }), G('f2', 'orang', 0, { key: 'jd_hendra_face_tegang', skala: 3.7, dur: 160 }),
+          // jempol menekan tombol main lagi berulang-ulang (naik-turun jelas)
+          G('tb', 'membuat', -40, { key: 'jd_tombol_lagi_0', at: TB, skala: 3, masuk: 'pop', dur: 180, depth: 151, diam: true }), G('jp', 'membuat', 60, { key: 'jd_jempol_0', at: JP(0), skala: v(2, 1.7), masuk: 'kanan', dur: 220, depth: 152, diam: true }),
+          ...[0, 1, 2, 3].flatMap(i => tekanLagi('orang', 60 + i * 330))),
+        ...[1, 0, 1].flatMap(f => [{ gambar: 'jp', key: `jd_jempol_${f ? 3 : 0}`, ke: JP(f), dur: 90 }, { gambar: 'tb', key: `jd_tombol_lagi_${f}`, dur: 60 }, napas(130)]),
       ], {
         clock: JAM4, note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[80, 76, 1.5], [96, 78, 1.26]]), awal: [{ tint: 0.6, color: '#120828', dur: 0 }], props: [{ ...pintuP, x: v(150, 122) }],
       }),
       // LONG: di pabrik baru beberapa jam
       { ...tempat('lorong', [
         potong('tapi', -110, L('j4-6',
-          di('', 0, cam([98, 70, 1.34], [97, 62, 1.08], 1500)), G('u', 'baru', -260, { teks: 'BARU BEBERAPA JAM', at: [0.5, v(0.89, 0.84)], ukuran: v(42, 34), warna: '#ffcd75', masuk: 'pop', diam: true }), ...[1, 2, 3].map(i => di('andi', i * 330, jadi('jam', `jd_jam_pabrik_${i}`), { sfx: 'tick' })), di('andi', 0, { gerak: 'andi', sudut: -4, dur: 200 }), di('baru', 0, { gerak: 'andi', dur: 200 }))),
+          di('', 0, cam([98, 70, 1.34], [97, 62, 1.08], 1500)), G('u', 'baru', -260, { teks: v('BARU BEBERAPA JAM', 'BARU\nBEBERAPA JAM'), at: [0.5, v(0.89, 0.885)], ukuran: v(42, 36), warna: '#ffcd75', masuk: 'pop', diam: true }), ...[1, 2, 3].map(i => di('andi', i * 330, jadi('jam', `jd_jam_pabrik_${i}`), { sfx: 'tick' })), di('andi', 0, { gerak: 'andi', sudut: -4, dur: 200 }), di('baru', 0, { gerak: 'andi', dur: 200 }))),
       ], {
         clock: 'BULAN 1', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[98, 66, 1.2], [97, 60, 1]]), awal: [jadi('andi', 'jd_andi_curiga'), jadi('hampir', 'jd_hampir_jam')],
         actors: [{ id: 'andi', sprite: 'andi', x: v(84, 84), y: 92, scale: SM, depth: 12 }, { id: 'hampir', sprite: 'jd_hampir', x: v(114, 108), y: 92, scale: SM, depth: 12 }], props: [{ id: 'jam', sprite: 'jd_jam_pabrik_0', x: v(99, 96), y: v(58, 60), scale: v(1.35, 1.35), depth: 4, still: true }],
@@ -647,7 +657,7 @@ const STORY = {
         potong('sudah 2', -90, lanjut(
           di('tapi', -110, cam([80, 74, 1.5], [78, 76, 1.12], 1200), { sfx: 'jangkrik', vol: 0.5 }), G('kal', 'di', -160, { key: 'jd_kalender_1', at: v([0.74, 0.46], [0.5, 0.31]), skala: v(4, 3.7), masuk: 'pop', diam: true }), G('kal', 'sudah', 0, { sy: 0.06, dur: 130, ease: 'Quad.easeIn' }), G('kal', 'sudah', 150, { key: 'jd_kalender_2', sy: 1, dur: 190, ease: 'Back.easeOut' }), di('sudah', 130, { sfx: 'stamp', vol: 0.6 }, { clock: 'BULAN 2' }), G('kal', 'sebulan', 0, { skala: v(4.3, 4), dur: 160 }), G('kal', 'dan', 120, { hapus: 'naik', dur: 220 }),
           ...[0, 1, 0, 2, 0, 1].map((f, i) => di('di', i * 260, jadi('hendra', `jd_hendra_duduk_tekan_${f}`))), di('hendra', -60, cam([72, 82, 1.75], [71, 77, 1.36], 620, 'Cubic.easeInOut')), G('hp', 'hendra', 0, { key: HPJ('diam', 300000), at: v([0.74, 0.42], [0.73, 0.32]), skala: v(2.8, 2.7), sudut: 3, masuk: 'naik', dur: 240, depth: 148 }), mainHP('masih', 60, 300000, 6, 500),
-          G('u', 'demi', -40, { teks: 'MENGEJAR 100 RIBU', at: [0.5, v(0.925, 0.845)], ukuran: v(40, 34), warna: '#ffcd75', masuk: 'pop', diam: true }))),
+          G('u', 'demi', -40, { teks: v('MENGEJAR 100 RIBU', 'MENGEJAR\n100 RIBU'), at: [0.5, v(0.925, 0.86)], ukuran: v(40, 36), warna: '#ffcd75', masuk: 'pop', diam: true }))),
       ], {
         note: ILUS, noteY: NY, clock: 'BULAN 1', endPause: 0, camera: awalKam([[86, 74, 1.36], [80, 76, 1.04]]), awal: [jadi('hendra', 'jd_hendra_duduk_tekan_0')],
         actors: [{ id: 'hendra', sprite: 'jd_hendra', x: 61, y: 101, depth: 13 }],
@@ -657,7 +667,7 @@ const STORY = {
       { ...tempat('lorong', [
         lanjut(
           ...UANG8.map((u, i) => di('sudah 2', -60 + i * 190, { gerak: u.id, dy: 136, dur: 640, ease: 'Linear' })), di('sudah 2', -60, { sfx: 'dengung', vol: 0.5 }), ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => di('sudah 2', 60 + i * 200, { sfx: 'tick', vol: 0.45 }, { gerak: 'kasl', dy: i % 2 ? 0 : 0.8, dur: 90 })), di('sudah 2', 0, cam([96, 57, 1.06], [96, 56, 1.06], 1600)),
-          G('u', 'empat', -60, { teks: 'MASUK 400 RIBU', at: [0.5, v(0.86, 0.775)], ukuran: v(46, 35), warna: '#ff8a6b', masuk: 'pop', diam: true }), di('belanja', 0, jadi('kasl', 'jd_kas_terpal_450'), { sfx: 'stamp', vol: 0.7 }), di('belanja', 0, { gerak: 'kasl', sx: 1.08, sy: 1.08, dur: 110 }), di('belanja', 120, { gerak: 'kasl', dur: 170 })),
+          G('u', 'empat', -60, { teks: 'MASUK 400 RIBU', at: [0.5, v(0.86, 0.775)], ukuran: v(46, 31), warna: '#ff8a6b', masuk: 'pop', diam: true }), di('belanja', 0, jadi('kasl', 'jd_kas_terpal_450'), { sfx: 'stamp', vol: 0.7 }), di('belanja', 0, { gerak: 'kasl', sx: 1.08, sy: 1.08, dur: 110 }), di('belanja', 120, { gerak: 'kasl', dur: 170 })),
         napas(560),
       ], {
         clock: 'BULAN 2', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[96, 56, 1], [96, 55, 1]]),
@@ -677,19 +687,19 @@ const STORY = {
       { ...tempat('lorong', [
         lanjut(
           di('dan', 0, cam([116, 66, 1.4], [106, 68, 1.04], 800)), di('dari', 0, jadi('pintu', 'jd_pintu_celah'), { sfx: 'pop', vol: 0.6 }), di('ruangan', 0, jadi('andi', 'jd_andi_panik'), jadi('hampir', 'jd_hampir_letih')), lonjak('andi', 'ruangan', 0, 2),
-          di('terdengar', -60, jadi('pintu', 'jd_pintu_terbuka'), { show: 'trp', dur: 10 }, cam([116, 67, 1.42], [106, 66, 1.1], 560, 'Cubic.easeInOut')), di('terdengar', -40, { gerak: 'trp', dx: v(-9, -7), dur: 260, ease: 'Back.easeOut' }), di('terompet', 0, { sfx: 'bel' }, { gerak: 'trp', dx: v(-10, -8), sx: 1.18, sy: 1.12, dur: 110 }), ...[1, 1.16, 1, 1.12, 1].map((k, i) => di('terompet', 120 + i * 110, { gerak: 'trp', dx: v(-9, -7), sx: k, sy: k, dur: 100 })), di('terompet', 40, { show: 'knf', dur: 20 }, { gerak: 'knf', dx: v(-20, -13), dy: v(14, 13), sudut: -10, dur: 1100, ease: 'Cubic.easeOut' })),
+          di('terdengar', -60, jadi('pintu', 'jd_pintu_terbuka'), { show: 'trp', dur: 10 }, cam([116, 67, 1.42], [106, 66, 1.1], 560, 'Cubic.easeInOut')), di('terdengar', -40, { gerak: 'trp', dx: v(-9, -7), dur: 260, ease: 'Back.easeOut' }), di('terompet', 0, { sfx: 'bel' }, { gerak: 'trp', dx: v(-10, -8), sx: 1.18, sy: 1.12, dur: 110 }), ...[1, 1.16, 1, 1.12, 1].map((k, i) => di('terompet', 120 + i * 110, { gerak: 'trp', dx: v(-9, -7), sx: k, sy: k, dur: 100 })), jatuhButir('terompet', 40)),
         { gerak: 'andi', dx: 2, dur: 160 }, napas(560),
       ], {
         note: ILUS, noteY: NY, clock: 'BULAN 2', endPause: 0, camera: awalKam([[104, 68, 1.2], [100, 68, 1]]), awal: [jadi('andi', 'jd_andi_curiga'), jadi('hampir', 'jd_hampir_jam')],
-        actors: [{ id: 'andi', sprite: 'andi', x: v(100, 99), y: v(98, 97), scale: SM, depth: 12 }, { id: 'hampir', sprite: 'jd_hampir', x: v(72, 86), y: v(97, 94), scale: SM, depth: 11 }], props: [pintuP, { id: 'trp', sprite: 'jd_terompet', x: PINTU + 8, y: 62, scale: 0.95, depth: 5, hidden: true, still: true, flip: true }, { id: 'knf', sprite: 'jd_konfeti', x: PINTU - 6, y: 58, scale: v(1, 0.8), depth: 14, hidden: true, still: true }],
+        actors: [{ id: 'andi', sprite: 'andi', x: v(100, 99), y: v(98, 97), scale: SM, depth: 12 }, { id: 'hampir', sprite: 'jd_hampir', x: v(72, 86), y: v(97, 94), scale: SM, depth: 11 }], props: [pintuP, { id: 'trp', sprite: 'jd_terompet', x: PINTU + 8, y: 62, scale: 0.95, depth: 5, hidden: true, still: true, flip: true }, ...BUTIR],
       }), only: 'long' },
       // SHORT penutup: lampu mulai lagi, lalu kertas KALAH membalik jadi kartu bantuan
       { ...ruangMesin([
         L('j4-o',
           lampu('', 0, lari(9, 80)), di('', 0, { sfx: 'dengung', vol: 0.4 }, cam(null, [96, 60, 1.03], 900)), lampu('kali', 80, [[4, 100], [0, 130], [1, 170], [2, 230], ['stop', 0]]), ...[0, 200, 400, 710, 940].map(t => di('', t, { sfx: 'tick', vol: 0.45 })), di('bilang', 230, { sfx: 'buzz', vol: 0.5 }, ...lonjakKaca), di('bilang', 345, { gerak: 'kaca', dur: 150 }),
-          G('u', 'sekali', -60, { teks: '"SEKALI LAGI SAJA"', at: [0.5, 0.415], ukuran: 31, warna: '#ffcd75', masuk: 'pop', diam: true }), lampu('sekali', 200, lari(25, 85)), di('sekali', 200, { sfx: 'tick' }), ...[2, 3, 4, 5].map(i => di('sekali', i * 250, { sfx: 'tick', vol: 0.4 })),
+          G('u', 'sekali', -60, { teks: '"SEKALI\nLAGI SAJA"', at: [0.5, 0.415], ukuran: 36, warna: '#ffcd75', masuk: 'pop', diam: true }), lampu('sekali', 200, lari(25, 85)), di('sekali', 200, { sfx: 'tick' }), ...[2, 3, 4, 5].map(i => di('sekali', i * 250, { sfx: 'tick', vol: 0.4 })),
           di('padahal', 0, jadi('hampir', 'jd_hampir_jam'), cam(null, [100, 66, 1.2], 620, 'Cubic.easeInOut')), G('u', 'padahal', 60, { hapus: 'pop' }), di('padahal', 60, { show: 'jam', dur: 10 }, { sfx: 'pop' }), ...[1, 2, 3].map(i => di('lewat', i * 190, jadi('jam', `jd_jam_malam_${i}`), { sfx: 'tick' })), di('malam', 0, jadi('hampir', 'jd_hampir_uap'), jadi('mesin', 'jd_mesin_stop')),
-          di('boleh', -120, { tint: 0.3, color: '#120828', dur: 260 }), G('kas', 'boleh', -100, { key: 'jd_kertas_kalah', at: [0.5, 0.52], skala: 4.2, sudut: 1, masuk: 'naik', dur: 260, depth: 149, diam: true }), di('boleh', -80, { sfx: 'pop' }), G('tny', 'boleh', 0, { teks: 'CERITA DI\nKOMENTAR', at: [0.5, 0.27], ukuran: 37, warna: '#ffcd75', masuk: 'pop', diam: true })),
+          di('boleh', -140, { hide: 'jam', dur: 80 }), di('boleh', -120, { tint: 0.3, color: '#120828', dur: 260 }), G('kas', 'boleh', -100, { key: 'jd_kertas_kalah', at: [0.5, 0.52], skala: 4.2, sudut: 1, masuk: 'naik', dur: 260, depth: 149, diam: true }), di('boleh', -80, { sfx: 'pop' }), G('tny', 'boleh', 0, { teks: 'CERITA DI\nKOMENTAR', at: [0.5, 0.27], ukuran: 37, warna: '#ffcd75', masuk: 'pop', diam: true })),
         napas(420),
       ], {
         camera: awalKam([[96, 60, 1], [96, 56, 1]]), awal: [jadi('mesin', 'jd_mesin_0'), jadi('andi', 'jd_andi_curiga')],
@@ -702,7 +712,7 @@ const STORY = {
         napas(200),
       ], {
         camera: awalKam([[96, 60, 1], [100, 66, 1.2]]), awal: [jadi('mesin', 'jd_mesin_stop'), jadi('andi', 'jd_andi_curiga'), jadi('hampir', 'jd_hampir_uap'), { tint: 0.3, color: '#120828', dur: 0 }, { gambar: 'kas', key: 'jd_kertas_kalah', at: [0.5, 0.52], skala: 4.2, sudut: 1, masuk: 'langsung', depth: 149, diam: true }, { gambar: 'tny', teks: 'CERITA DI\nKOMENTAR', at: [0.5, 0.27], ukuran: 37, warna: '#ffcd75', masuk: 'langsung', diam: true }],
-        actors: [{ id: 'andi', sprite: 'andi', x: 82, y: YM, scale: SM, depth: 13 }, { id: 'hampir', sprite: 'jd_hampir', x: 110, y: YM, scale: SM, depth: 12 }], props: [{ id: 'jam', sprite: 'jd_jam_malam_3', x: 96, y: 53.2, scale: 0.7, depth: 11, still: true }],
+        actors: [{ id: 'andi', sprite: 'andi', x: 82, y: YM, scale: SM, depth: 13 }, { id: 'hampir', sprite: 'jd_hampir', x: 110, y: YM, scale: SM, depth: 12 }],
       }), only: 'short', transition: 'sambung' },
     ] },
     // @@BAB (Bab 5 dan seterusnya)
