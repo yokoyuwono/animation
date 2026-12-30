@@ -594,3 +594,23 @@ Belum dicek: pelafalan dan rasa suara tokoh dengan telinga; short tidak direkam 
 
 Dicek: lembar bingkai per 0,5 dtk (long) dan 0,75 dtk (short), lebih rapat (0,1–0,4 dtk) di bagian mesin, kertas, papan penelitian, saldo, hook, dan penutup; ukuran penuh untuk semua tulisan utama; panjang lengan dihitung dari koordinat pose di kode (letak bahu Mas Hampir perkiraan); kenyaringan; bingkai diam.
 Belum dicek: 16:9 (belum direkam); pelafalan dan rasa suara dengan telinga; short 1 di luar tiga saran.
+
+## Gerbang B (cek ulang Bab 4, vertikal, commit 9aec599) — 2026-12-30 — LULUS
+**Nilai:** `_bab4_v.mp4` 9,4 · `_bab4_short.mp4` 9,4 · aset Bab 4 9,4
+
+| Titik | Hasil |
+|---|---|
+| Papan penelitian (long 36,8–43) | WAJIB 1 selesai: dua wajah mulai datar, HAMPIR MENANG jadi kesal di katanya, lalu disorot bingkai merah sementara KALAH BIASA memudar. Terbaca benar tanpa suara. Jempol menekan tombol berulang di MAKIN INGIN LAGI jelas |
+| Lengan garuk Andi | WAJIB 2 selesai: 14,2 sel di kedua gambar (bahu–siku 7,8 · siku–lengan bawah 4,1 · ke telapak 2,2), acuan paling banyak 15,1. Pose ini hanya punya dua gambar; di video 26,1–27,7 panjangnya tetap dan siku ikut bergerak |
+| Bingkai HP | long 8,5–10,2 dan short 6,5–9,7: ruangan mengecil ke dalam HP berjudul JUDI ONLEN; tulisan TERJEBAK DI DALAM HP kini terbukti di gambar |
+| Jarak tulisan | diukur tiap 0,1 dtk: tulisan utama dan balon minimal 5% dari tepi. Hanya balon "Kalau hampir menang" 3,5–3,9% sesaat (±0,1 dtk) saat muncul |
+| Konfeti (59,4–61) | butiran terpisah, menyembur lalu jatuh, tidak menggantung lagi |
+| Kertas HASIL JUDOL | semua angka 7 terlihat utuh; urutan 1 lalu 2 tetap jelas |
+| Jam (short) | hilang ±0,1 dtk sebelum kertas naik, KOMENTAR bersih |
+| Opsi `tepiTulisan` | aman untuk cerita lama: tanpa opsi itu batasnya tetap GW − 28 dengan rumus skala yang sama persis; hanya cerita ini yang memakainya |
+| Bagian lain | tidak rusak; −14,1 LUFS di dua file |
+
+1. [SARAN] Short 6,8–9,7 — judul JUDI ONLEN di bingkai HP bergeser ke kanan untuk memberi tempat label BULAN, padahal label itu tidak ada di short. → Taruh di tengah untuk versi short.
+
+Dicek: lembar bingkai per 1 dtk dua file, 0,2–0,33 dtk di titik yang berubah; panjang lengan dari koordinat di kode; jarak tepi dari piksel; beda kode mesin.
+Belum dicek: 16:9; pelafalan dengan telinga; Bab 1 dan 3 dengan gambar lampu pabrik yang diseragamkan di commit ini (belum direkam ulang); cerita lama tidak dijalankan, hanya dibaca kodenya.

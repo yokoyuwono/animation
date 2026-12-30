@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:10:32+00:00",
+ "updated": "2026-12-30T01:13:52+00:00",
  "agents": [
   {
    "id": "riset-naskah",
@@ -16,10 +16,10 @@
    "name": "Cakra",
    "role": "Checker & Reviewer",
    "state": "done",
-   "task": "Bab 4 Judi Online: 9,1 dan 9,0, dua perbaikan gambar; short 1 lulus 9,5",
+   "task": "Bab 4 dan short 2 Judi Online (vertikal) lulus cek: 9,4",
    "video": "balik-layar-judol",
    "progress": 1,
-   "since": "2026-12-30T00:54:11+00:00"
+   "since": "2026-12-30T01:13:52+00:00"
   },
   {
    "id": "visual-animasi",
@@ -249,16 +249,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-24T22:49:24+00:00",
-   "agent": "visual-animasi",
-   "msg": "Selesai: Bab 1 Judi Online dibuat ulang (tangan dan kaki Andi baru), siap dicek"
-  },
-  {
-   "t": "2026-12-24T22:50:16+00:00",
-   "agent": "checker-reviewer",
-   "msg": "Mulai: Gerbang B Bab 1 Judi Online versi baru (ukur anatomi)"
-  },
-  {
    "t": "2026-12-24T22:55:33+00:00",
    "agent": "checker-reviewer",
    "msg": "Selesai: Bab 1 Judi Online versi baru LULUS: aset 9,2, video 9,3/9,4, anatomi diukur dalam sel"
@@ -447,6 +437,16 @@
    "t": "2026-12-30T01:10:32+00:00",
    "agent": "visual-animasi",
    "msg": "Selesai: Perbaikan Bab 4 judi online selesai, menunggu cek Cakra"
+  },
+  {
+   "t": "2026-12-30T01:11:22+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Mulai: Cek ulang Bab 4 dan short 2 Judi Online"
+  },
+  {
+   "t": "2026-12-30T01:13:52+00:00",
+   "agent": "checker-reviewer",
+   "msg": "Selesai: Bab 4 dan short 2 Judi Online (vertikal) lulus cek: 9,4"
   }
  ]
 }
