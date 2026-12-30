@@ -565,3 +565,32 @@ Belum dicek: pelafalan dengan telinga (transkripsi oleh Sutradara); rekaman long
 
 Dicek: lembar bingkai per 2 dtk seluruh video, per 0,1 dtk (hook), per 0,2–0,35 dtk (lima baris dan akhir Bab 3); letak suara diukur dengan mencocokkan berkas suara ke rekaman; bingkai diam; kenyaringan.
 Belum dicek: pelafalan dan rasa suara tokoh dengan telinga; short tidak direkam ulang di commit ini, jadi tiga saran kecilnya baru ada di kode.
+
+## Gerbang B (Bab 4 "Mesin Hampir Menang", hanya vertikal, commit 2368fdf) — 2026-12-30 — PERBAIKI
+
+| File | Nilai | Hasil |
+|---|---|---|
+| `renders/balik-layar-judol_bab4_v.mp4` (61,4 dtk, −14,0 LUFS) | 9,1 | PERBAIKI, 2 WAJIB |
+| `renders/balik-layar-judol_bab4_short.mp4` (58,2 dtk, −14,1 LUFS) | 9,0 | PERBAIKI, 2 WAJIB yang sama |
+| `renders/balik-layar-judol_bab3_short.mp4` (tiga saran saja) | 9,5 | LULUS: "UANG JUDI ONLINE" lepas dari tepi, pertanyaan tidak lagi menyentuh tepi, GRATIS berdenyut di katanya |
+| `renders/aset_balik-layar-judol_bab4.png` | 9,0 | PERBAIKI, hanya pose menggaruk Andi |
+
+**WAJIB**
+1. [WAJIB] Long 38,2–40,3 · short ±38,0–40,2, papan HASIL PENELITIAN — gambarnya terbaca terbalik. Saat tulisan LEBIH MENYEBALKAN tampil, wajah KALAH BIASA yang tampak kesal (alis turun), sedangkan HAMPIR MENANG tampak mengantuk. Tanpa suara, orang mengira kalah biasa yang lebih menyebalkan, padahal penelitiannya sebaliknya. → KALAH BIASA pakai wajah datar atau `sendu`; HAMPIR MENANG pakai wajah kesal, kotaknya membesar atau berbingkai saat tulisan itu tampil.
+2. [WAJIB] Long 25,8–27,9 · short ±26,0–27,6 dan 28,8–29,4, `jd_andi_garuk_0/1` — lengan kanan 17,4 lalu 19,2 sel dari bahu ke tengah telapak, di atas acuan yang diterima (12,0–15,1; pose panik 12,3, mengetuk ±13,8). Telapaknya normal, tetapi lengan memanjang 1,8 sel tiap menggaruk sementara siku diam. Ini jenis cacat yang pernah dikeluhkan pemilik. → Siku lebih dekat ke bahu dan lebih tinggi, siku ikut naik saat tangan naik, total paling banyak 15 sel.
+
+**SARAN**
+1. [SARAN] Kaitan mesin dengan layar HP baru separuh jadi. Angka 7 dan tulisan HAMPIR MENANG! sama dan wajah Hendra ada di kaca, tetapi bingkai HP baru tampak di 47,4 (long) dan tidak pernah tampak di short, padahal tulisannya TERJEBAK DI DALAM HP. → Short 6,6–9,4: perlihatkan bingkai HP di sekeliling ruangan sebentar, seperti short 1. Long ±8,5–10: HP Hendra dengan HAMPIR MENANG! yang sama muncul di samping mesin.
+2. [SARAN] Long 59,3–61, konfeti — satu gumpalan padat (gambar tumpukan lantai) turun lalu menggantung diam di udara di gambar terakhir bab. → Ganti butiran terpisah yang terus jatuh.
+3. [SARAN] Long 21,8–29,5 · short 21,5–29,4 — kertas HASIL JUDOL menutupi bagian bawah dua angka 7 pertama. → Turunkan atau kecilkan kertas ±15%.
+4. [SARAN] Short 47,4–49,2 — "KOMENTAR" menimpa jam dinding. → Hapus jam saat kertas turun.
+
+**Sudah baik**
+- Sebab-akibat terbaca tanpa suara: mesin gelap, kertas KALAH keluar (1), baru lampu berjalan (2), kertas tetap terlihat saat HAMPIR MENANG! menyala.
+- Mas Hampir lucu dan jelas: tangan berhenti sebelum kopi, lembar GAJI ditarik lagi, peluit saat sampai pintu. Tubuhnya sebanding di enam pose; telapak kecil, lengan ±11,6–13,9 sel.
+- Angka cocok dengan plan dan ucapan: saldo 300.000 turun 50.000 tiap main sampai 0; DISETOR 50.000 jadi 450.000, bersama MASUK 400 RIBU. Tidak menggiurkan: tidak ada menang, saldo hanya turun.
+- Satu tulisan utama per momen, masing-masing minimal ±1,2 dtk, tidak ada yang terpotong.
+- Short: lampu berhenti di 0,8 dtk dan SATU KOTAK LAGI di 1,0; papan pabrik tidak tampil di 0–3 dtk; kertas KALAH berputar menjadi kartu bantuan (49,2–49,6), mulus, terbaca ±8 dtk.
+
+Dicek: lembar bingkai per 0,5 dtk (long) dan 0,75 dtk (short), lebih rapat (0,1–0,4 dtk) di bagian mesin, kertas, papan penelitian, saldo, hook, dan penutup; ukuran penuh untuk semua tulisan utama; panjang lengan dihitung dari koordinat pose di kode (letak bahu Mas Hampir perkiraan); kenyaringan; bingkai diam.
+Belum dicek: 16:9 (belum direkam); pelafalan dan rasa suara dengan telinga; short 1 di luar tiga saran.
