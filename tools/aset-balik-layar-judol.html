@@ -5,7 +5,7 @@
 <script src="../lib/phaser.min.js"></script>
 <script src="../src/sprites.js"></script><script src="../src/sprites-map.js"></script><script src="../src/sprites-faces.js"></script>
 <script src="../src/sprites-hd.js"></script><script src="../src/sprites-hd-peta.js"></script><script src="../src/sprites-hd-dekat.js"></script>
-<script src="../src/sprites-nyamuk.js"></script><script src="../src/sprites-pikiran.js"></script><script src="../src/sprites-sekolah.js"></script><script src="../src/sprites-paylater.js"></script><script src="../src/sprites-judol.js"></script><script src="../src/engine.js"></script></head>
+<script src="../src/sprites-nyamuk.js"></script><script src="../src/sprites-pikiran.js"></script><script src="../src/sprites-sekolah.js"></script><script src="../src/sprites-paylater.js"></script><script src="../src/sprites-judol.js"></script><script src="../src/sprites-judol-hp.js"></script><script src="../src/sprites-judol-bab4.js"></script><script src="../src/engine.js"></script></head>
 <body><canvas id="c" width="1920" height="100"></canvas>
 <script>
 // Lembar aset "Andaikan Kita Tahu yang Terjadi di Balik Layar Judi Online?". Server: python3 -m http.server 8123
@@ -37,7 +37,12 @@
   const papan = (k, X, Y, s, gaya = '') => { const [, , a, b] = JD_PAPAN[k]; kaki(`jd_papan_${k}${gaya}`, X(a), Y(b), s); };   // papan nama = lapisan terpisah
   const adeganPabrik = (px, py, s, gaya) => { adegan('jd_latar_hampir', px, py, 42, 15, s, 240 * s, 135 * s, (X, Y) => { papan('hampir', X, Y, s, gaya); kaki('jd_konfeti', X(206), Y(149), s * 0.7); kaki('jd_hampir_kopi', X(84), Y(146), s); kaki('jd_kertas_kalah', X(136), Y(148), s * 0.45); kaki('andi_0', X(172), Y(147), s); kaki('jd_bos_kopi', X(244), Y(147), s); }); };
   const H = location.hash.slice(1) || 'tokoh';
-  if (H === 'dapur') { cv.width = 1080; x.imageSmoothingEnabled = false; adeganDapur(0, 0, 10); y = 1920; }
+  if (H === 'bab4') {
+    kepala('Aset Bab 4: Mesin Hampir Menang'); bagian('MESIN LAMPU', 'gambarnya sama dengan layar HP'); alir([['mesin_1', 'lampu berjalan', 4], ['mesin_hampir', 'berhenti sebelum bintang', 4]], UNGU); alir([['pencetak_1', 'pencetak hasil', 4], ['kertas_kalah', 'HASIL JUDOL', 4], ['angka_1', 'urutan 1', 4], ['angka_2', 'urutan 2', 4], ['catatan_teliti', 'papan penelitian', 3]], UNGU);
+    bagian('MAS HAMPIR DAN ANDI', ''); alir([['hampir_kopi', 'hampir minum', 5], ['hampir_letih', 'letih', 5], ['hampir_uap', 'menguap', 5], ['hampir_jam', 'melihat jam', 5], ['hampir_tas_0', 'hampir pulang', 5], ['hampir_tas_letih', 'balik lagi', 5]], KORAL, 0.8); alir([['andi_garuk_0', 'menggaruk kepala', 5], ['andi_ketuk_1', 'mengetuk', 5], ['hendra_duduk_kucek', 'mengucek mata', 5], ['hendra_duduk_tekan_0', 'masih main', 5]], TEAL);
+    bagian('BENDA', ''); alir([['kartu_tidur', 'kalah telak: tidur', 4], ['kartu_begadang', 'hampir menang: begadang', 4], ['pintu_pabrik', 'pintu', 3], ['pintu_celah', 'ada cahaya', 3], ['pintu_terbuka', 'terbuka', 3]], BIRU); alir([['jam_pabrik_0', 'jam pabrik', 5], ['kalender_1', 'BULAN 1', 3.5], ['kalender_2', 'BULAN 2', 3.5], ['gaji', 'hampir naik', 4], ['peluit', 'peluit', 4], ['hp_meja', 'HP ditaruh', 5], ['terompet', 'terompet', 4]], BIRU);
+  }
+  else if (H === 'dapur') { cv.width = 1080; x.imageSmoothingEnabled = false; adeganDapur(0, 0, 10); y = 1920; }
   else if (H === 'papan') { [['_neon', 'GAYA 1: NEON "JUDI ONLEN" '], ['_pelat', 'GAYA 2: PELAT "PABRIK JUDI ONLEN" (dipilih pemilik)']].forEach(([g, t], i) => { ket(t, 960, y + 62, 60, '#ffe98a'); adeganPabrik(0, y + 90, 8, g); y += 1080 + 100; }); }
   else if (H === 'pabrik') { adeganPabrik(0, 0, 8); y = 1080; }
   else if (H === 'tokoh') {

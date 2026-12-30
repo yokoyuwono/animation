@@ -194,14 +194,14 @@ Aturan: saldo tidak pernah naik sesudah KALAH atau HAMPIR MENANG; naik hanya kar
 | Bab 3, di atas kaca | putar, DAPAT 150.000 | 0 jadi 150.000; ditarik tunai, kembali 0 | 50.000 |
 | Short 1, martabak | siap main | 0 (uangnya sudah ditarik jadi martabak) | 50.000 |
 | Bab 3, besoknya | siap main, KALAH, HAMPIR MENANG! | 100.000, 50.000, 0 | 50.000 |
+| Bab 4 j4-6, begadang (BULAN 2) | siap main, lalu enam kali HAMPIR MENANG! | 300.000, turun 50.000 tiap main sampai 0; papan kas 50.000 jadi 450.000 (delapan lembar) | 50.000 |
 
 Setoran 100.000 "besoknya" termasuk 400.000 uang belanja yang disebut di Bab 4, jadi DISETOR tetap 50.000 lalu 450.000.
 
-Usulan untuk Bab 4-12, dipastikan saat babnya dianimasikan:
+Usulan untuk Bab 5-12, dipastikan saat babnya dianimasikan:
 
 | Adegan | Keadaan layar | Saldo | Taruhan |
 |---|---|---|---|
-| Bab 4 j4-6, begadang | HAMPIR MENANG! berulang | mulai 300.000 (sisa setoran), turun 50.000 tiap main sampai 0 | 50.000 |
 | Bab 5 j5-1, rugi yang dirayakan | putar, keluar 4.000 | 20.000, 10.000, 14.000 (bersih turun 6.000) | 10.000 |
 | Bab 5 j5-3, tarik lalu masuk lagi | siap main | 500.000 ditarik jadi 0; setor 450.000; turun sampai 0 | 50.000 |
 | Bab 6, kilasan hook | HAMPIR MENANG! | 50.000, sama persis dengan Bab 1 | 50.000 |

@@ -265,6 +265,8 @@ function jdAndi(pose, ex, f = 0) {
     badan({ lepas: f ? 'R' : 'LR' }); lengan([35, 35], [39, 38], [42, 37]); tangan(44, 35); if (!f) { lengan([21, 35], [17, 38], [14, 37]); tangan(12, 35); }
   } else if (pose === 'ajak') {                                 // satu tangan melambai, satu santai
     badan({ lepas: 'R' }); lengan([35, 35], [40, 36], f ? [43, 32] : [41, 31]); telapak(f ? 45 : 42, f ? 29 : 28, -1);
+  } else if (pose === 'garuk') {                                // menggaruk kepala (Bab 4)
+    badan({ lepas: 'R' }); lengan([35, 35], [41, 32], [40, 25]); tangan(38, f ? 20 : 22);
   } else if (pose === 'sapu') {                                 // menyapu konfeti: f 0 sapu ditarik, 1 disorong; kaki tetap
     const g = f ? 5 : 0, q = f ? 2 : 0; kaki([20, 45], [18, 48], B2, [14, 50, 19, 51]); kaki([28, 45], [30, 48], B, [29, 50, 34, 51]); badan({ dx: 10, dy: 13, kaki: false });
     slLapis(G, T => T.batang(26, 36, 42 + g, 45, 2, '#c08a50')); slLapis(G, T => T.poly([[38 + g, 42], [44 + g, 41], [49 + g, 51], [38 + g, 51]], '#e8b84a')); for (let i = 0; i < 4; i++) G.line(40 + i * 2 + g, 45, 40 + i * 3 + g, 51, '#a87820'); G.rect(39 + g, 43, 44 + g, 43, '#e8593f');
@@ -295,6 +297,7 @@ function buildJudolTokoh(scene, { pasang, jalan, add, kanvas }) {
   });
   JD_ADEGAN.forEach(([k, nama, pose, ex, kursi, o]) => pasang(`jd_${k}_${nama}`, jdRakit(k, pose, ex, { ...(kursi ? { pose: JD_KURSI } : {}), ...(o || {}) })));
   JD_ANDI.forEach(([n, pose, ex, f]) => pasang(`jd_andi_${n}`, jdAndi(pose, ex, f))); ['teriak', 'senang'].forEach(ex => pasang(`jd_andi_${ex}`, slAndi(ex))); ['jd_sendu', 'jd_marah', 'jd_curiga'].forEach(ex => pasang(`jd_andi_${jdNama(ex)}`, jdAndiMuka(ex)));
+  jalan('jd_hampir_tas', F.map(f => jdRakit('hampir', P0[f], 'senang', { pose: { benda: 'jd_ransel' } })));
   jalan('jd_hampir_biasa_pulang_jalan', F.map(f => jdRakit('hampir_biasa', P0[f], 'senang', { pose: { benda: 'jd_ransel' } })));
 }
 
@@ -715,7 +718,7 @@ function buildJudolTextures(scene) {
   Object.keys(JD_KACA).forEach(ex => [['v', 152], ['h', 264]].forEach(([n, w]) => { const P = hdPainter(w, 104); jdPanelKaca(P, w, 104, ex); P.toTexture(scene, `jd_kaca_${n}_${ex}`); }));
   // sambungan ke bawah untuk 9:16 (67 sel)
   const EXT = 67, geser = P => ({ ...P, px: (x, y, c) => P.px(x, y - 180, c), rect: (x, y, w, h, c) => { if (y >= 180) P.rect(x, y - 180, w, h, c); } }), gl = c => hdMix(c, '#141c48', 0.46), pb = ['#3a2470', '#331d64'];
-  const lantai = { dapur_1: ['#e0a868', '#d09658'], dapur_2: ['#e0a868', '#d09658'], dapur_3: ['#e0a868', '#d09658'], bengkel: ['#a8a49c', '#9a968e'], bengkel_malam: [gl('#a8a49c'), gl('#9a968e')], puskesmas: ['#e8efe8', '#d4e2da'], sambutan: pb, arsip: pb, hampir: pb, atap_kaca: pb, gudang: pb, pipa: pb, loket: ['#f8dcc4', '#ecc8ac'], ruang_kata: pb, ruang_kata_mati: pb, pintu: pb, pintu_buka: pb }; for (const n of [1, 2, 3]) lantai[`dapur_${n}_malam`] = ['#e0a868', '#d09658'].map(c => hdMix(c, '#1a1646', JD_MALAM[n - 1][0] + JD_MALAM[n - 1][1] - 0.02));
+  const lantai = { dapur_1: ['#e0a868', '#d09658'], dapur_2: ['#e0a868', '#d09658'], dapur_3: ['#e0a868', '#d09658'], bengkel: ['#a8a49c', '#9a968e'], bengkel_malam: [gl('#a8a49c'), gl('#9a968e')], puskesmas: ['#e8efe8', '#d4e2da'], sambutan: pb, arsip: pb, hampir: pb, atap_kaca: pb, gudang: pb, pipa: pb, loket: ['#f8dcc4', '#ecc8ac'], ruang_kata: pb, ruang_kata_mati: pb, pintu: pb, pintu_buka: pb, mesin: pb, lorong: pb }; for (const n of [1, 2, 3]) lantai[`dapur_${n}_malam`] = ['#e0a868', '#d09658'].map(c => hdMix(c, '#1a1646', JD_MALAM[n - 1][0] + JD_MALAM[n - 1][1] - 0.02));
   Object.entries(lantai).forEach(([k, [a, b]]) => { if (ada(`jd_latar_${k}_ext`)) return; const P = hdPainter(320, EXT); bpLantai(geser(P), 130, a, b, 180 + EXT); if (k === 'sambutan') for (let y = 0; y < EXT; y++) { const w = 30 + (y + 50) * 0.9; P.rect(160 - w, y, w * 2, 1, '#c02a78'); P.rect(160 - w, y, 3, 1, JD_U.kuning); P.rect(160 + w - 3, y, 3, 1, JD_U.kuning); } P.toTexture(scene, `jd_latar_${k}_ext`); });
   for (const s of ['', '_malam', '_pagi']) { const k = `jd_latar_gang${s}_ext`; if (ada(k)) continue; const f = c => s === '_malam' ? hdMix(c, '#141c48', 0.5) : s ? hdMix(c, '#ffb070', 0.1) : c, P = hdPainter(320, EXT); P.rect(0, 0, 320, EXT, f('#7a808e')); P.noise(0, 0, 320, EXT, f('#7a808e'), f('#6c7280'), 0.12, 4); P.rect(0, 38, 320, 4, f('#b8c0c8')); P.rect(0, 42, 320, 25, f('#5cb060')); P.toTexture(scene, k); }
   for (const s of ['', '_mati']) if (!ada(`jd_latar_langit${s}_ext`)) { const P = hdPainter(320, 250), Q = hdPainter(320, EXT); jdLangit(P); for (let y = 0; y < EXT; y++) for (let x = 0; x < 320; x++) Q.px(x, y, P.g[180 + y][x]); Q.toTexture(scene, `jd_latar_langit${s}_ext`); }
