@@ -589,7 +589,7 @@ const STORY = {
           di('sudah', 0, { show: 'kertas', dur: 10 }), di('sudah', 20, { gerak: 'kertas', dy: v(-22, -15), dur: 380, ease: 'Cubic.easeOut' }), di('kalah', 0, { sfx: 'stamp', vol: 0.7 }, { shake: 140, kuat: 0.006 }, { show: 'n1', dur: 10 }), di('kalah', 0, { gerak: 'n1', dy: -2, sx: 1.15, sy: 1.15, dur: 100 }), di('kalah', 110, { gerak: 'n1', dur: 140 }),
           G('u', 'dicetak', 0, { teks: 'HASILNYA\nSUDAH KALAH', at: [v(0.66, 0.5), v(0.85, 0.235)], ukuran: v(38, 36), warna: '#ffcd75', masuk: 'pop', diam: true }),
           di('lampunya', -240, cam([92, 62, 1.18], [96, 60, 1], 480, 'Cubic.easeInOut')), G('u', 'lampunya', -240, { ke: [v(0.66, 0.5), v(0.88, 0.42)], dur: 480 }), di('lampunya', 0, { show: 'n2', dur: 10 }, { sfx: 'pop' }), di('lampunya', 0, { gerak: 'n2', sx: 1.15, sy: 1.15, dur: 100 }), di('lampunya', 110, { gerak: 'n2', dur: 140 }),
-          lampu('lampunya', 0, [...lari(13, 80), [3, 120], [4, 140], [0, 160], [1, 200], [2, 250], ['hampir', 0]]), ...[0, 240, 480, 720, 960, 1160, 1460, 1660].map(t => di('lampunya', t, { sfx: 'tick', vol: 0.4 })), G('u', 'hampirnya', -60, { hapus: 'pop' }),
+          lampu('lampunya', 0, [...lari(13, 80), [3, 120], [4, 140], [0, 160], [1, 200], [2, 250], ['hampir', 0]]), ...[0, 240, 480, 720, 960, 1160, 1460, 1660].map(t => di('lampunya', t, { sfx: 'tick', vol: 0.4 })), G('u', 'hampirnya', -100, { hapus: 'pop', dur: 100 }), G('u3', 'hampirnya', 20, { teks: 'HAMPIRNYA\nSENGAJA DIBUAT', at: [v(0.66, 0.5), v(0.88, 0.42)], ukuran: v(36, 34), warna: '#ff8a6b', masuk: 'pop', diam: true }),
           di('sengaja', 130, { sfx: 'buzz', vol: 0.6 }, { gerak: 'kaca', dy: -0.8, sx: 0.98, sy: 1.03, dur: 110 }, { shake: 160, kuat: 0.006 }, jadi('andi', 'jd_andi_panik')), di('sengaja', 250, { gerak: 'kaca', dur: 150 }), di('dibuat', 0, { gerak: 'kertas', dy: v(-22, -15), sx: 1.12, sy: 1.12, dur: 130 }), di('dibuat', 140, { gerak: 'kertas', dy: v(-22, -15), dur: 180 })),
         napas(420),
       ], {
@@ -638,7 +638,7 @@ const STORY = {
       { ...tempat('lorong', [
         lanjut(
           ...UANG8.map((u, i) => di('empat', -80 + i * 130, { gerak: u.id, dy: 136, dur: 600, ease: 'Linear' })), di('empat', -80, { sfx: 'dengung', vol: 0.5 }), ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => di('empat', i * 130, { sfx: 'tick', vol: 0.45 }, { gerak: 'kasl', dy: i % 2 ? 0 : 0.8, dur: 90 })), di('empat', -80, cam([96, 57, 1.06], [96, 56, 1.06], 1600)),
-          G('u', 'empat', -40, { teks: 'MASUK 400 RIBU', at: [0.5, v(0.86, 0.775)], ukuran: v(46, 31), warna: '#ff8a6b', masuk: 'pop', diam: true }), di('belanja', 0, jadi('kasl', 'jd_kas_terpal_450'), { sfx: 'stamp', vol: 0.7 }), di('belanja', 0, { gerak: 'kasl', sx: 1.08, sy: 1.08, dur: 110 }), di('belanja', 120, { gerak: 'kasl', dur: 170 })),
+          G('u', 'empat', -40, { teks: 'HABIS 400 RIBU', at: [0.5, v(0.86, 0.775)], ukuran: v(46, 31), warna: '#ff8a6b', masuk: 'pop', diam: true }), di('belanja', 0, jadi('kasl', 'jd_kas_terpal_450'), { sfx: 'stamp', vol: 0.7 }), di('belanja', 0, { gerak: 'kasl', sx: 1.08, sy: 1.08, dur: 110 }), di('belanja', 120, { gerak: 'kasl', dur: 170 })),
         napas(560),
       ], {
         clock: 'BULAN 2', note: ILUS, noteY: NY, endPause: 0, camera: awalKam([[96, 56, 1], [96, 55, 1]]),
