@@ -69,6 +69,7 @@ Ikuti format `stories/indonesia-2045.naskah.md`:
     Jeda dibuat dengan titik atau tanda tanya; titik-titik (…) terbukti hampir tidak memberi jeda. Satu baris maks ±180 huruf.
     - Gemini TTS: jangan membuka baris dengan kata perintah ke penonton (Jawab, Kirim); model bisa menurutinya, bukan membacanya. Setelah VO, cek ms/huruf tiap baris dan buat ulang yang jauh lebih cepat dari median.
   - Suara lain (Fikri, dll.): kalimat pendek, maksimal ±60 huruf.
+- **Langsung ke inti (WAJIB, permintaan pemilik 2 Jan 2027):** jangan pakai kalimat puitis, kiasan, atau tersirat. Sebut pelaku, uang, dan akibatnya apa adanya, sehingga sekali dengar langsung paham ("uangnya dikirim ke luar negeri", bukan "bunganya menyeberang laut"). Tokoh atau lelucon yang tidak menjelaskan inti cerita dibuang.
 - **Versi long = satu cerita utuh (WAJIB, permintaan pemilik):** baca semua baris long dari awal sampai akhir tanpa judul bab. Bila terasa seperti cerita baru, perbaiki.
   - Tiap bab **ditutup pancingan** (kejadian yang belum selesai), dan bab berikutnya **dibuka sambungan sebab-akibat** dari pancingan itu, bukan penanda waktu ("Tahun ketiga, …"). Waktu cukup di label layar. Jangan mengulang isi pancingan.
   - Baris di dalam bab juga saling menyebabkan, bukan kumpulan lelucon. Pakai benang berulang, dan jangan biarkan Andi hilang berbab-bab (boleh hanya di layar).
