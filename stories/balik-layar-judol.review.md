@@ -643,3 +643,15 @@ Keluhan bertele-tele selesai: satu alur lurus, 61 jadi 39 detik, tanpa tokoh yan
 
 Dicek: lembar bingkai per 0,5 dtk kedua file, 0,2–0,33 dtk di mesin, HP, dapur, papan kas, dan hook; letak suara dengan mencocokkan berkas ke rekaman; ujung tiap berkas suara dibanding mentahnya.
 Belum dicek: 16:9; pelafalan dan rasa suara dengan telinga; lembar aset baru.
+
+## Gerbang B (cek ulang Bab 4 vertikal + short 2, commit d2cfcf3) — 2027-01-02 — LULUS
+Nilai akhir: long 9:16 **9,4** · short 2 **9,4**. Hanya bagian yang berubah yang dinilai ulang.
+
+- WAJIB sebelumnya selesai: HAMPIRNYA / SENGAJA DIBUAT tampil penuh di long ±12,4–14,7 dan short ±14,7–16,9. Terbaca utuh, tepi ±5%, di ruang kosong antara kaca dan mesin; wajah, kotak 7, dan papan HAMPIR MENANG! tidak tertutup.
+- Tidak bersamaan dengan HASILNYA SUDAH KALAH: tulisan lama hilang dulu (long ±12,3, short ±14,6).
+- HABIS 400 RIBU: long ±29,7–32,2, utuh, sejalan dengan papan 50.000 → 450.000.
+- Rekaman utuh: long 38,73 dtk, short 43,83 dtk (sama seperti sebelumnya), gambar dan suara sama panjang, −14,1 LUFS, tanpa bingkai hitam atau hening panjang. Gambar diam 1,1 dtk di kartu bantuan short (36,7) wajar.
+
+Tidak ada WAJIB atau SARAN baru.
+Dicek: lembar bingkai tiap 1 dtk seluruh video, tiap 0,2–0,4 dtk di bagian yang berubah, durasi, volume, hening, beda kode.
+Belum dicek: mendengarkan langsung, versi 16:9.
