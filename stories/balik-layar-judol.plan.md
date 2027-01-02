@@ -13,7 +13,7 @@ Riset dan hitungan: `balik-layar-judol.riset.md` (kode A1, C3, dst. merujuk ke s
 - **Wulan (36)** — istri, penjahit rumahan. Penjaga amplop belanja, hafal harga telur.
 - **Nisa (8)** — anak, menggambar bunga di semua amplop, ingin ikut wisata sekolah. Tabungan sekolahnya dikumpulkan keluarga sejak ia kelas satu.
 - **Bos Zonk** — bandar. Ramah seperti motivator, jubahnya dari struk orang lain. **Tidak pernah ikut main.**
-- **Mbak Umpan** — juru sambut dan juru foto pabrik, bertugas memajang setiap kemenangan. **Mas Hampir** — operator mesin Hampir Menang, tangannya selalu berhenti satu senti sebelum sampai (termasuk saat mau minum kopi).
+- **Mbak Umpan** — juru sambut dan juru foto pabrik, bertugas memajang setiap kemenangan. *(Mas Hampir DIBATALKAN pemilik, 2 Jan 2027; hanya figuran tanpa nama di Bab 3.)*
 - **Mas Cicil** — penjaga loket di gedung sebelah, sopan, membawa bunga (bunga pinjaman).
 
 **Benda pengikat: stiker bunga gambar Nisa.** Semua uang dari amplop belanja membawa bunga itu. Di pabrik, Andi mengikuti bunganya dari mesin ke mesin.
@@ -36,7 +36,7 @@ Riset dan hitungan: `balik-layar-judol.riset.md` (kode A1, C3, dst. merujuk ke s
 | 1 Hook *(bukan short)* | Layar meledak HAMPIR MENANG!, Hendra berdiri dari kursi. Di balik kacanya, di pabrik rekaan, kertas hasil sudah tercetak: KALAH. Rata-rata ±Rp85 juta **disetor** tiap menit (A1) | Ruang makan malam → tembus layar | kembang api di atas, stempel dingin di bawah; Andi menempel di kaca. Label: **L1** dan "PPATK, Jan–Jun 2026" | 15 dtk |
 | 2 Amplop bunga *(bukan short)* | Dua bulan sebelumnya. Wisata sekolah Nisa kurang Rp200 ribu. Iklan menyapa Hendra dengan namanya. Ia mengambil Rp50 ribu dari amplop, menekan, dan Andi ikut tersedot | Gang Kenanga → ruang makan → jatuh lewat pipa | kursi Andi kosong, kopinya masih mengepul; Wulan: "Kok pulang tidak pamit?" | 45 dtk |
 | 3 Biaya iklan | 50 ribu kembali 150 ribu. Di rumah ada martabak, Wulan tertawa. Di pabrik, Bos Zonk memotong pita, Mbak Umpan memotret, dan uang itu dicatat sebagai **BIAYA IKLAN**, lengkap dengan target: "supaya kembali besok". Kemenangan itu **kebetulan yang dimanfaatkan** (versi aman; lihat "Dua versi") | Pabrik: ruang sambutan ⇄ ruang makan | martabak turun ke meja, struk iklan turun ke arsip. Label "ilustrasi" | 50 dtk |
-| 4 Mesin Hampir Menang | Mesin tersibuk ternyata bukan menang atau kalah. Lampu berhenti satu kotak sebelum bintang. Sebuah penelitian menemukan hampir menang lebih menyebalkan, tapi membuat ingin menekan lagi (C3). Kertas hasil pabrik ini tercetak sebelum lampunya jalan (C1, lihat "Dua versi") | Pabrik: jalur lampu, Mas Hampir | Mas Hampir hampir minum kopi, hampir naik gaji, hampir pulang. Label **L1**, juga di short | 50 dtk |
+| 4 Mesin Hampir Menang | Mesin tersibuk ternyata bukan menang atau kalah. Lampu berhenti satu kotak sebelum bintang. Sebuah penelitian menemukan hampir menang lebih menyebalkan, tapi membuat ingin menekan lagi (C3). Kertas hasil pabrik ini tercetak sebelum lampunya jalan (C1, lihat "Dua versi") | Pabrik: jalur lampu, kertas HASIL JUDOL | Hampirnya sengaja dibuat supaya orang main lagi. Label **L1**, juga di short | 50 dtk |
 | 5 Pesta untuk yang kalah | Setor 10 ribu, kembali 4 ribu, terompet berbunyi. Andi satu-satunya yang menghitung (C4). Hendra pernah menarik 500 ribu, dan **hampir semuanya masuk lagi** (450 ribu). "Bapak tidak ikut main?" "Saya? Rugi, dong." Andi: kalau orang di atas tahu, tempat ini pasti tutup | Pabrik: gudang konfeti | konfeti menutupi tulisan −6.000, Andi menyapunya; catatan bersih langsung muncul di sebelah angka 500 ribu | 40 dtk |
 | 6 Jejak bunga | Andi mengejar stiker bunga lewat pipa: toko yang tidak menjual apa-apa, nama orang yang tidak kenal, laut, lalu jadi angka (E1). Di atas, telur di piring berkurang: tiga, dua, satu dibagi tiga. Hendra bilang sudah makan. Tabungan sekolah Nisa, dikumpulkan sejak kelas satu, menyusul turun | Pipa bercabang ⇄ dapur | telur dan bunga bergantian; satu kali setor rata-rata ±Rp97 ribu (Jan–Jun 2026) | 50 dtk |
 | 7 Loket gedung sebelah | Pipa kering, pabrik hening tiga detik. Lalu tembok sebelah terbuka: Mas Cicil. "Cepat, mudah, dan kami ingat ibu Kakak." Uangnya lewat di tangan Hendra empat detik. Angka B3 hanya label kecil **di awal bab**, sebelum Hendra meminjam: "2024: 3,8 dari 8,8 juta pemain punya pinjaman di luar bank", dan hanya bila dokumennya sudah dibuka | Loket ⇄ bengkel malam | uang pinjaman tidak sempat mendarat, langsung masuk pipa; bunga merambat. Terima 3,5 juta, ditagih 4,9 juta: label "ilustrasi · pinjaman ilegal" | 45 dtk |
@@ -44,7 +44,7 @@ Riset dan hitungan: `balik-layar-judol.riset.md` (kode A1, C3, dst. merujuk ke s
 | 9 Jempol itu | Andi menunggu pabriknya bangkrut. Bos Zonk malah menyeduh kopi: "Baca, kok. Tunggu." Hendra membaca semuanya, menangis, dan **jempolnya tetap turun**. Ini bukan lagi soal tahu atau bodoh; ini kecanduan, dan kecanduan perlu ditolong | Pabrik sunyi ⇄ wajah Hendra | tombol bertuliskan SETOR LAGI; jempol gemetar, berhenti, turun. Sesudahnya **sunyi**, tanpa bunyi atau kilau hadiah | 50 dtk |
 | 10 Amplop kosong | Nisa memasukkan uang jajannya ke amplop: "Buat Ayah beli sandal." Wulan memegang amplop yang terlalu ringan. Hendra mengaku, tanpa lelucon dan **tanpa angka statistik**. Wulan marah, lalu duduk di sebelahnya | Dapur, lampu satu | papan kas dibaca Wulan pelan-pelan; tangan Wulan menutup layar | 55 dtk |
 | 11 Dibuka dari luar | Pintu keluar pabrik ternyata tidak punya gagang di dalam. CERITA: mereka tidak sendirian; ucapan dan label: "4.623 perceraian pada 2025 tercatat karena faktor judi, **semua jenis judi**, BPS" (F1). Lalu TITIP, TELEPON, OBATI. Minggu ketiga jarinya bergerak lagi; ia memanggil Wulan. **Kunci terakhir diputar Hendra sendiri.** Andi keluar | Pabrik: pintu empat kunci ⇄ rumah, puskesmas | empat kunci: CERITA, TITIP, TELEPON, OBATI; kartu bantuan **6 detik** | 75 dtk |
-| 12 Satu layar mati *(bukan short)* | Setahun kemudian: utang belum habis, terapi masih jalan, amplop berisi lagi, Nisa berangkat wisata. **Layar HP** Hendra mati, dan pada saat yang sama **jendela rumahnya menyala kuning**: ia tertawa di meja makan memakai sandal baru. Kamera mundur: masih ada jutaan layar menyala. Mas Hampir melepas seragam, kali ini benar-benar pulang | Langit pabrik → Gang Kenanga malam → pagi | layar mati = jendela menyala, selalu berpasangan dan orangnya terlihat; di rumah tetangga terjadi hal yang sama | 45 dtk |
+| 12 Satu layar mati *(bukan short)* | Setahun kemudian: utang belum habis, terapi masih jalan, amplop berisi lagi, Nisa berangkat wisata. **Layar HP** Hendra mati, dan pada saat yang sama **jendela rumahnya menyala kuning**: ia tertawa di meja makan memakai sandal baru. Kamera mundur: masih ada jutaan layar menyala. | Langit pabrik → Gang Kenanga malam → pagi | layar mati = jendela menyala, selalu berpasangan dan orangnya terlihat; di rumah tetangga terjadi hal yang sama | 45 dtk |
 | | | | **Total long** | **±9,7 menit** |
 
 ## Dua versi untuk klaim yang sumbernya belum dibuka
@@ -68,7 +68,7 @@ Untung: orang bisa melihat isinya sebelum menekan. Ancaman: yang tersedot bukan 
 |---|---|---|
 | 2 | Dua bulan sebelumnya, meja ini masih penuh | "Cuma lima puluh ribu." Yang ikut masuk: Andi |
 | 3 | Pita dipotong, terompet, pelanggan baru datang | Dicatat sebagai biaya iklan |
-| 4 | Satu lampu berhenti tepat sebelum bintang | Mas Hampir sudah sembilan tahun hampir pulang |
+| 4 | Satu lampu berhenti tepat sebelum bintang | Hampirnya sengaja dibuat |
 | 5 | Konfeti jatuh untuk orang yang baru rugi enam ribu | "Saya? Rugi, dong." |
 | 6 | Satu telur dipotong tiga | Bunga Nisa sampai di tempat yang belum pernah Nisa lihat |
 | 7 | Untuk pertama kalinya, pabrik itu hening | Loketnya ramah, sebab yang dititipkan bukan uang, tapi bulan depan |
@@ -76,7 +76,7 @@ Untung: orang bisa melihat isinya sebelum menekan. Ancaman: yang tersedot bukan 
 | 9 | Semua orang sudah tahu | Jempolnya tetap turun |
 | 10 | Amplop itu terlalu ringan | "Buat Ayah beli sandal." |
 | 11 | Pintu itu tidak punya gagang | Kunci terakhir diputar Hendra sendiri, dari luar |
-| 12 | Satu layar mati, satu jendela menyala | Mas Hampir pulang, benar-benar sampai |
+| 12 | Satu layar mati, satu jendela menyala | — |
 
 ## Sambungan antarbab (sebab-akibat, bukan penanda waktu)
 | Sambungan | Pancingan | Dibuka dengan |
@@ -139,7 +139,7 @@ Untuk keluarga: menemani lebih menolong daripada melunasi utangnya diam-diam *(p
 5. Akhirnya tidak bersih: setahun kemudian utangnya belum lunas.
 
 ## Daftar aset kasar
-**Tokoh HD:** Hendra (normal, lelah, menangis, montir), Wulan, Nisa, Bos Zonk (jubah struk), Mbak Umpan (kamera foto), Mas Hampir (seragam, baju biasa), Mas Cicil, petugas puskesmas. Wajah besar: Hendra, Wulan, Bos Zonk. Andi sudah ada.
+**Tokoh HD:** Hendra (normal, lelah, menangis, montir), Wulan, Nisa, Bos Zonk (jubah struk), Mbak Umpan (kamera foto), Mas Cicil, petugas puskesmas. Wajah besar: Hendra, Wulan, Bos Zonk. Andi sudah ada.
 **Tempat:** potongan melintang rumah + pabrik (gambar utama) · Gang Kenanga siang/malam · ruang makan & dapur (3 tahap: penuh, berkurang, kosong) · bengkel motor · ruang puskesmas · pabrik: ruang sambutan, jalur lampu Hampir Menang, gudang konfeti, pipa bercabang, loket gedung sebelah, ruang Mesin Pemanis Kata, pintu empat kunci · langit pabrik penuh layar.
 **Benda:** amplop bunga (tebal, tipis, kosong), stiker bunga, HP besar dengan layar polos + tombol, jempol raksasa, kertas hasil & stempel KALAH, konfeti, terompet, martabak, telur (3, 2, 1, sepertiga), sandal putus, papan kas + terpal, buku BIAYA IKLAN, sulur bunga pinjaman, kabel, empat kunci, kartu bantuan.
 **Efek:** tulisan layar berubah jadi jujur (kata lama luntur, kata baru muncul), lampu rumah meredup bertahap (tidak pernah padam), layar mati berpasangan dengan jendela menyala.
@@ -166,7 +166,7 @@ SARAN 9–16 juga diambil. Durasi: Bab 5, 6, 7 dipangkas 5 dtk, Bab 11 jadi 75 d
 ## Suara per tokoh (DISETUJUI pemilik, 24 Des 2026)
 Contoh Bab 10: `renders/judol-dapur-contoh-suara.mp3`. Narator Charon (±1,15–1,2×); Hendra Enceladus; Wulan Sulafat; Nisa Leda, nada dinaikkan ×1,19 (`rubberband`); tokoh ±1,0–1,05×.
 Emosi: penanda pendek berkurung di awal kalimat (`[ashamed, quietly]`, `[crying]`, `[gently]`). Kalimat arahan panjang ikut terbaca, jangan dipakai. Selalu cek lewat transkripsi.
-Orang pabrik (DISETUJUI pemilik, contoh `renders/judol-pabrik-contoh-suara.mp3`): Bos Zonk Algieba, Mbak Umpan Laomedeia, Mas Hampir Zubenelgenubi, Mas Cicil Achird; ±1,05×. Penanda `[cheerful]` ikut terucap ("ceria"), pakai `[excited]`. Andi tidak bersuara.
+Orang pabrik (DISETUJUI pemilik, contoh `renders/judol-pabrik-contoh-suara.mp3`): Bos Zonk Algieba, Mbak Umpan Laomedeia, Mas Cicil Achird; ±1,05×. Penanda `[cheerful]` ikut terucap ("ceria"), pakai `[excited]`. Andi tidak bersuara.
 **Papan pabrik (keputusan pemilik):** pelat logam "PABRIK JUDI ONLEN", bukan neon; tidak dipakai di cover dan detik 0–3 short.
 
 ## Tulisan di layar (usul pemilik, 25 Des 2026; dicoba di Bab 1-3 dan short 1, berlaku untuk semua bab)
