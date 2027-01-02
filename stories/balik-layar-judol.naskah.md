@@ -26,7 +26,6 @@ Tiap baris punya **id · PENUTUR**, lalu:
 | WULAN | Sulafat | ×1,0–1,05 | disetujui |
 | NISA | Leda, nada ×1,19 | ×1,0–1,05 | disetujui |
 | BOS ZONK | Algieba (halus, licin, seperti motivator) | ×1,05 | disetujui |
-| MAS HAMPIR | Zubenelgenubi (santai, dibuat lelah) | ×1,0 | disetujui |
 | MAS CICIL | Achird (ramah) | ×1,05 | disetujui |
 | MBAK UMPAN | Laomedeia (ceria) | ×1,1 | disetujui |
 
@@ -47,7 +46,7 @@ Perkiraan dari panjang teks: Charon ×1,2 = 52 ms/huruf (terukur di Paylater 2),
 | Long (dtk) | 19 | 44 | 55 | 53 | 46 | 56 | 44 | 50 | 42 | 50 | 66 | 48 | ±9,7 menit |
 | Short (dtk) | – | – | 51 | 52 | 50 | 62 | 55 | 60 | 52 | 59 | 61 | – | 9 short |
 
-131 baris: Narator 103 (79 di long), Wulan 9, Hendra 7, Nisa 4, Bos Zonk 4, Mas Cicil 2, Mbak Umpan 1, Mas Hampir 1.
+128 baris: Narator 101 (77 di long), Wulan 9, Hendra 7, Nisa 4, Bos Zonk 4, Mas Cicil 2, Mbak Umpan 1.
 
 ## Benang yang ditanam lalu dibayar
 | Tanam | Bayar |
@@ -61,7 +60,6 @@ Perkiraan dari panjang teks: Charon ×1,2 = 52 ms/huruf (terukur di Paylater 2),
 | Biaya iklan, nanti diambil lagi (3) | Stempel × 48 (8, hanya gambar) |
 | Kopi Andi (2), "pulang kok nggak pamit?" (2) | "Kopimu sudah dingin" (12) |
 | Andi mencari pintu keluar (4, 5) | Pintunya cuma bisa dibuka dari luar (11) |
-| Mas Hampir hampir pulang (4) | Pulang, tidak pakai hampir (12) |
 | Wulan duduk di sebelah Hendra (10) | Kalimat terakhir video (12) |
 
 ---
@@ -214,57 +212,48 @@ ADEGAN: «tanya» foto CONTOH PEMENANG naik keluar | «berapa» papan kas DISETO
 ---
 
 ## Bab 4 · Mesin Hampir Menang
-*BULAN 1 → 2. `jd_latar_hampir`. Nada: lucu, datar, makin malam. DISETOR 450.000.*
+*BULAN 1 → 2. `jd_latar_hampir`. Nada: jelas dan lurus, makin malam. DISETOR 450.000.*
+*Revisi pemilik (2 Jan 2027): hanya menjawab "kenapa layarnya sering hampir menang". Mas Hampir dihapus dari seluruh video.*
 
 **j4-s · NARATOR (short)**
 UCAP: Lampu ini berhenti satu kotak sebelum bintang, dan itu bukan kerusakan. Itu pekerjaannya. Andi menontonnya dari dalam ha pe Hendra, tempat ia terjebak.
 TEKS: SATU KOTAK LAGI · label: ilustrasi
-ADEGAN: «Lampu» `jd_jalur_0` sampai `jd_jalur_6`, berhenti sebelum bintang, bingkai dekat **tanpa papan pabrik** (lapisan papan baru dinyalakan sesudah detik 3) | «kerusakan» teknisi tidak ada, hanya Mas Hampir | «terjebak» Andi berdiri di depan jalur lampu, wajah Hendra di kaca
+ADEGAN: «Lampu» `jd_jalur_0` sampai `jd_jalur_6`, berhenti sebelum bintang, bingkai dekat **tanpa papan pabrik** (lapisan papan baru dinyalakan sesudah detik 3) | «terjebak» Andi berdiri di depan jalur lampu, wajah Hendra di kaca
 
 **j4-j · NARATOR (long)**
-UCAP: Waktu mencari pintu keluar, Andi menemukan sebabnya di mesin paling sibuk di pabrik itu. Lampunya berjalan cepat, melambat, lalu berhenti satu kotak sebelum bintang.
+UCAP: Waktu mencari pintu keluar, Andi melihat lampu di mesin ini berhenti satu kotak sebelum bintang. Hampir menang.
 TEKS: HAMPIR MENANG! · label: ilustrasi
-ADEGAN: «Andi» Andi mengetuk-ngetuk dinding pabrik, mencari pintu | «mesin» `jd_latar_hampir`, kamera masuk bersama Andi | «cepat» `jd_jalur_0`–`3` | «melambat» `jd_jalur_4`, `5` | «berhenti» `jd_jalur_6` (peluit pabrik)
-
-**j4-1 · NARATOR**
-UCAP: Penjaganya bernama Mas Hampir. Kopinya hampir diminum, gajinya hampir naik, dan sudah sembilan tahun ini ia hampir pulang.
-TEKS: MAS HAMPIR, 9 TAHUN
-ADEGAN: «Mas Hampir» `jd_hampir`, label nama | «Kopinya» `jd_hampir_kopi`, tangan berhenti satu senti | «gajinya» lembar gaji lewat lalu ditarik lagi | «pulang» berjalan ke pintu, peluit, balik badan
+ADEGAN: «Andi» Andi mengetuk dinding pabrik, mencari pintu | «lampu» jalur lampu berjalan cepat lalu melambat | «berhenti» `jd_jalur_6`, satu kotak sebelum bintang | «Hampir menang» teks besar
 
 **j4-2 · NARATOR**
-UCAP: Di pabrik rekaan ini, kertas hasilnya dicetak dulu, baru lampunya jalan. Jadi lampu itu berlari cuma untuk ditonton.
-TEKS: KERTAS DULU, LAMPU BELAKANGAN · label: ilustrasi
-ADEGAN: «dicetak» `jd_kertas_kalah` keluar di kiri | «lampunya jalan» sesudah itu `jd_jalur` mulai berjalan | «ditonton» wajah Hendra di kaca mengikuti lampu, kiri ke kanan
+UCAP: Padahal di pabrik rekaan ini, hasilnya sudah dicetak kalah sebelum lampunya jalan. Hampirnya itu sengaja dibuat.
+TEKS: HASILNYA SUDAH KALAH · label: ilustrasi
+ADEGAN: «dicetak» kertas HASIL JUDOL berstempel KALAH keluar di kiri | «lampunya jalan» baru sesudah itu jalur lampu mulai berjalan | «sengaja» lampu berhenti lagi di kotak yang sama, kertas KALAH tetap terlihat
 
 **j4-3 · NARATOR**
-UCAP: Andi heran, kenapa tidak dibuat kalah telak saja sekalian?
-TEKS: KENAPA TIDAK KALAH SAJA?
-ADEGAN: «Andi heran» `andi` menggaruk kepala di depan mesin | «kalah telak» stempel KALAH besar lewat
-
-**j4-4 · MAS HAMPIR**
-UCAP: [tired] Kalau kalah telak, orang tidur, Mas. Kalau hampir menang, orang begadang.
-TEKS: Kalau kalah telak, orang tidur, Mas. Kalau hampir menang, orang begadang.
-ADEGAN: «tidur» satu layar kecil di dinding padam | «begadang» layar lain makin terang, `jd_hampir_letih` menguap
+UCAP: Sebab orang yang kalah telak bisa berhenti, tapi orang yang merasa hampir menang ingin mencoba sekali lagi.
+TEKS: KALAH TELAK: BERHENTI · HAMPIR MENANG: SEKALI LAGI
+ADEGAN: «kalah telak» satu layar HP berisi KALAH, lalu layarnya padam | «hampir menang» layar HP satunya makin terang, jempol menekan lagi
 
 **j4-5 · NARATOR**
-UCAP: Di sebuah penelitian, hampir menang lebih menyebalkan daripada kalah biasa, tapi justru membuat orang ingin main lagi.
-TEKS: LEBIH MENYEBALKAN, MAKIN INGIN LAGI · label: Clark dkk., Neuron, 2009 · uji di laboratorium
-ADEGAN: «penelitian» kartu catatan sederhana, dua wajah Hendra | «menyebalkan» wajah `letih` | «ingin main lagi» jempolnya bergerak sedikit
+UCAP: Di sebuah penelitian, hampir menang memang membuat orang makin ingin main lagi.
+TEKS: MAKIN INGIN MAIN LAGI · label: Clark dkk., Neuron, 2009 · uji di laboratorium
+ADEGAN: «penelitian» kartu catatan sederhana | «ingin main lagi» jempol Hendra bergerak sedikit
 
 **j4-6 · NARATOR (long)**
-UCAP: Buat Andi baru beberapa jam, tapi di atas sana sudah sebulan, dan Hendra masih begadang. Demi mengejar seratus ribu, sudah empat ratus ribu uang belanja yang masuk.
+UCAP: Hendra pun begitu. Demi mengejar seratus ribu, dalam sebulan sudah empat ratus ribu uang belanja yang masuk.
 TEKS: BULAN 2 · MENGEJAR 100 RIBU, MASUK 400 RIBU · label: ilustrasi
-ADEGAN: «beberapa jam» Andi melihat jam pabrik, jarumnya hampir tidak bergerak | «sebulan» kalender di dapur berganti lembar, label BULAN 2 | «begadang» jendela dapur malam, `jd_hendra_duduk_tekan_1` | «empat ratus» uang berbunga turun lewat pipa satu per satu, papan kas `jd_kas_terpal_450`
+ADEGAN: «Hendra» dapur malam, Hendra begadang dengan HP | «sebulan» kalender berganti lembar, label BULAN 2 | «empat ratus» uang berbunga turun lewat pipa satu per satu, papan kas `jd_kas_terpal_450`
 
 **j4-k · NARATOR (long)**
-UCAP: Supaya tetap betah, orang yang kalah juga perlu merasa dirayakan, dan dari ruangan sebelah terdengar terompet.
+UCAP: Supaya ia tetap betah, kalahnya pun dirayakan. Dari ruangan sebelah terdengar terompet.
 TEKS: —
 ADEGAN: «betah» Hendra mengucek mata, menaruh HP | «dirayakan» cahaya kuning dari celah pintu | «terompet» `jd_terompet` mengintip dari pintu, konfeti pertama melayang, Hendra mengangkat HP lagi
 
 **j4-o · NARATOR (short)**
 UCAP: Kapan terakhir kali kamu bilang sekali lagi saja, padahal sudah lewat tengah malam? Boleh cerita di komentar.
 TEKS: "SEKALI LAGI SAJA"
-ADEGAN: «sekali lagi» jalur lampu mulai lagi dari kotak pertama | «tengah malam» Mas Hampir melihat jam, hampir pulang
+ADEGAN: «sekali lagi» jalur lampu mulai lagi dari kotak pertama | «tengah malam» jam dinding menunjuk lewat tengah malam
 
 ---
 
@@ -404,7 +393,7 @@ ADEGAN: «loket» tembok bata terbuka (sekali ini saja di short), `jd_latar_loke
 **j7-j · NARATOR (long)**
 UCAP: Untuk pertama kalinya, pabrik itu hening, dan Andi sempat mengira semuanya sudah selesai.
 TEKS: HENING
-ADEGAN: «pertama kalinya» mesin berhenti satu per satu, musik ikut berhenti | «hening» lampu pabrik setengah padam, Mas Hampir melihat jam | «selesai» Andi mulai tersenyum | setelahnya tahan sunyi 1 dtk
+ADEGAN: «pertama kalinya» mesin berhenti satu per satu, musik ikut berhenti | «hening» lampu pabrik setengah padam | «selesai» Andi mulai tersenyum | setelahnya tahan sunyi 1 dtk
 
 **j7-1 · NARATOR (long)**
 UCAP: Lalu tembok sebelah terbuka. Di baliknya ada loket Mas Cicil, bukan bagian dari pabrik, tapi jendelanya menghadap ke sini.
@@ -760,11 +749,6 @@ ADEGAN: «betah» `jd_nisa_senang` menepuk amplop, Wulan tertawa
 UCAP: Paginya Nisa berangkat wisata, dan ayahnya mengantar sampai ujung gang, memakai sandal baru.
 TEKS: —
 ADEGAN: «Paginya» `jd_latar_gang_pagi`, `jd_nisa_tas` | «mengantar» `jd_hendra_senang` di sebelahnya | «sandal» zoom `jd_sandal_baru`
-
-**j12-5 · NARATOR (long)**
-UCAP: Di pabrik, Mas Hampir melepas seragamnya, menghabiskan kopinya, lalu pulang. Kali ini tidak pakai hampir.
-TEKS: —
-ADEGAN: «melepas» topi petugas digantung di mesin | «menghabiskan» `jd_hampir_biasa_kopi_minum` | «pulang» `jd_hampir_biasa_pulang_jalan` melewati pintu, peluit berbunyi, ia tidak menoleh
 
 **j12-6 · NARATOR (long)**
 UCAP: Pabriknya sendiri belum tutup. Tapi malamnya, satu layar lagi mati, dan satu jendela lagi menyala.

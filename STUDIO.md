@@ -29,7 +29,7 @@ Rina: ide                           → PEMILIK setuju ide
   → Cakra: Gerbang A (naskah)        → PEMILIK setuju naskah
   → Vino: animasi per bab (tanpa suara, hanya pakai aset yang sudah disetujui)
   → Cakra: Gerbang B (animasi)       → PEMILIK review animasi
-  → Vino: suara (Gemini TTS `tools/tts-gemini.js`, suara Charon; ElevenLabs bila kredit ada) → render long + short
+  → Vino: suara (model Gemini lewat fal.ai `tools/tts-fal.py gemini Charon`; ElevenLabs bila kredit ada) → render long + short
   → Cakra: Gerbang C (render)
   → Kara: thumbnail + teks unggahan + paket
   → Cakra: Gerbang D (cover & copy)  → PEMILIK pilih & unggah
