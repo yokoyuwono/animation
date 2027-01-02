@@ -655,3 +655,50 @@ Nilai akhir: long 9:16 **9,4** · short 2 **9,4**. Hanya bagian yang berubah yan
 Tidak ada WAJIB atau SARAN baru.
 Dicek: lembar bingkai tiap 1 dtk seluruh video, tiap 0,2–0,4 dtk di bagian yang berubah, durasi, volume, hening, beda kode.
 Belum dicek: mendengarkan langsung, versi 16:9.
+
+## Gerbang A (narasi baru Bab 5–12, commit 58145ce) — 2027-01-02 — PERBAIKI
+Nilai: **9,1**. Jauh lebih lugas dan alurnya jelas. Ada 5 WAJIB, semuanya ganti kalimat; 4 di antaranya baris lama yang belum ikut diluruskan. TEKS/ADEGAN tidak dinilai (menyusul sesudah disetujui).
+
+**WAJIB**
+1. j9-4 — "Jempolnya" terbaca jempol Andi, karena kalimat sebelumnya tentang Andi. Ini momen inti bab. → "Jempol Hendra gemetar, berhenti sebentar, lalu tetap menekan tombol main."
+2. j6-8 + j6-10 — "Isi stoples menyusul" dan "Busnya berangkat tanpa Nisa" tersirat, lalu batalnya wisata diulang di j6-10. → j6-8: "Hendra lalu memakai uang wisata Nisa, katanya dipinjam dulu buat bengkel. Tabungan sekolah Nisa juga ia pakai, tapi yang itu ia tidak bilang. Nisa pun batal ikut wisata." → j6-10: "Padahal uang wisata dan tabungannya sudah habis disetor ke judi online."
+3. j7-s — "Ada loket yang baru buka tepat saat uangmu habis" berputar. → "Uang belanja Hendra habis untuk judi online, dan langsung ada yang menawarkan pinjaman. Andi melihatnya dari dalam ha pe Hendra, tempat ia terjebak."
+4. j5-2 — "Tubuh kita ikut tertipu" kiasan, dan lebih luas dari risetnya (C4: reaksi kulit pemain pemula). → "Di sebuah penelitian, tubuh pemain bereaksi mirip, baik saat benar-benar menang maupun saat kalah tapi dirayakan."
+5. j12-j — "satu layar baru saja mati" tersirat, padahal ini inti akhir cerita. → "Masih banyak orang yang main judi online. Tapi satu orang sudah berhenti, yaitu Hendra."
+
+**SARAN, klaim**
+6. j6-5 — riset E5 berbunyi *sebagian* dana, jadi jangan terdengar semua. → "Seperti sebagian uang judi online lainnya, uang Hendra dikirim ke luar negeri. Di rumah, telurnya tinggal satu, dipotong tiga."
+7. j7-1 / j7-1S — "mengincar orang yang uangnya habis" tidak ada di riset. → ganti ujungnya: "… Loket ini bukan bagian dari pabrik, tapi siap meminjami orang yang uangnya habis."
+8. j7-o — ancaman memang disebut OJK sebagai ciri pinjol ilegal, tetapi yang berizin pun dilarang mengancam, jadi itu *salah satu* tanda. → "Sebelum meminjam, cek dulu izinnya ke o je ka di satu lima tujuh. Kalau keluargamu sampai diancam, laporkan. Itu salah satu tanda pinjaman ilegal." Dasarnya belum tercatat di riset.md, mohon ditambahkan: [dokumen OJK](https://www.ojk.go.id/id/berita-dan-kegiatan/info-terkini/Documents/Pages/Waspada!-Pinjaman-Online-Ilegal/Waspada!%20Pinjaman%20Online%20Ilegal.pdf), [CNN Indonesia](https://www.cnnindonesia.com/ekonomi/20210920131116-78-696747/8-ciri-ciri-pinjol-ilegal), [Bisnis, larangan mengancam](https://finansial.bisnis.com/read/20250224/563/1841919/etika-penagihan-oleh-kolektor-pinjol-simak-9-norma-yang-harus-dipatuhi) (baru terlihat sebagai cuplikan pencarian).
+9. j11-4 / j11-4S — riset G: 119 ekstensi 8 untuk orang yang tertekan, bukan layanan khusus judi. Versi short juga tidak bilang menelepon siapa. → long: "Kunci ketiga, telepon. Satu satu sembilan ekstensi delapan, gratis, kalau kamu tertekan dan butuh teman bicara." → short: "Kunci ketiga, telepon nomor di layar ini kalau kamu tertekan dan butuh teman bicara."
+10. j11-8b — "petugasnya tidak memarahi" menjanjikan semua puskesmas. → "Kunci keempat, obati, dan ini tidak perlu menunggu parah. Di puskesmas, Hendra tidak dimarahi. Petugasnya cuma bertanya sudah berapa lama."
+
+**SARAN, lebih lugas**
+11. j5-s → "Hendra baru saja rugi enam ribu, tapi layarnya malah merayakan. Andi melihatnya dari dalam ha pe Hendra, tempat ia terjebak."
+12. j5-1 → "Ternyata uang yang diputar sepuluh ribu, yang keluar cuma empat ribu. Hendra rugi enam ribu, tapi tetap dirayakan seperti menang."
+13. j5-3 (ujung) → "Besoknya, empat ratus lima puluh ribu sudah ia setor lagi." (cocok dengan tabel I)
+14. j5-5 → Bos Zonk: "Saya? Nggak. Makin sering main, makin rugi." (cocok dengan C2)
+15. j5-6 → "Sejak itu Andi yakin. Kalau semua orang tahu cara kerja pabrik ini, mereka akan berhenti main, dan pabriknya tutup."
+16. j6-6 → "Rata-rata sekali setor cuma sembilan puluh tujuh ribu. Buat pabrik, itu sedikit. Buat keluarga Hendra, itu belanja sehari."
+17. j7-7 → Mas Cicil: "Jangan sampai telat, ya, Kak. Kalau telat, kami telepon ibu Kakak."
+18. j7-k → "menumpuk" padahal pinjamannya satu: "Sekarang uang Hendra habis, dan ia punya utang. Andi memutuskan, semua orang harus tahu cara kerja pabrik ini."
+19. j8-j, supaya tersambung dari j7-k → "Supaya semua orang tahu, Andi mencari mesin yang mengatur tulisan di layar judi online. Mesinnya ada di ruang paling dalam."
+20. j8-7, "mesin" tertukar dengan mesin tulisan yang baru dimatikan → "Bahkan kalau permainannya jujur, pabrik tetap mengambil bagian tiap putaran. Jadi makin sering main, makin habis uangnya."
+21. j9-s, agar short berdiri sendiri → "Layar judi online sekarang menampilkan kerugian yang sebenarnya. Andi, yang terjebak di dalam ha pe Hendra, yakin orang-orang akan berhenti main. Tapi Bos Zonk, pemilik pabrik judinya, malah tenang."
+22. j9-3 → "Andi berteriak dan memukul-mukul kaca, tapi Hendra tidak bisa mendengarnya."
+23. j10-s, sebut siapa yang memakai → "Uang belanja di amplop ini sudah habis dipakai Hendra untuk judi online. Nisa, anaknya, belum tahu, dan malam ini ia memasukkan uang jajannya sendiri."
+24. j10-2, "hampir kosong" bertabrakan dengan "sudah habis" → "Sesudah Nisa tidur, Wulan membuka amplop itu, dan ia kaget. Isinya cuma uang jajan Nisa."
+25. j10-9 → "Wulan marah, dan ia berhak marah. Lama sekali mereka berdua diam. Lalu ia menarik kursi, dan duduk di sebelah Hendra."
+26. j10-k → "Wulan mematikan layar ha pe itu, dan tempat Andi berdiri langsung gelap."
+27. j12-6, kalimat sebelumnya "Paginya" → "Pabriknya sendiri belum tutup. Tapi hari itu, satu orang lagi berhenti main."
+28. Hemat suara: j7-6 dan j7-6S sama persis, cukup satu rekaman.
+
+**Hasil per pertanyaan**
+- Angka: cocok. 4,9 jt − 3,5 jt = 1,4 jt; 7.850.000 dan 650.000 sama dengan tabel I; Rp97 ribu cocok A1.
+- Jalur uang (toko palsu, rekening orang lain, luar negeri): didukung E1 dan E5, umum saja, tidak menjadi petunjuk menyamarkan uang.
+- Sambungan versi panjang: mengalir, kecuali nomor 1, 19, 27.
+- Short: Bab 6, 8, 11 berdiri sendiri; Bab 5, 7, 9, 10 membaik dengan nomor 11, 3, 21, 23.
+- Korban tidak disalahkan. "Ini bukan lagi soal pintar atau bodoh" dan "ia berhak marah" sudah tepat.
+
+Dicek: seluruh baris bab5-12.md (sama dengan UCAP di naskah.md), riset.md, sambungan dari Bab 4, pencarian web untuk ciri pinjol ilegal.
+Belum dicek: halaman sumber asli (hanya cuplikan), nomor bantuan belum dicoba ditelepon, durasi ucapan.
