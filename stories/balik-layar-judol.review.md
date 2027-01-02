@@ -614,3 +614,32 @@ Belum dicek: 16:9 (belum direkam); pelafalan dan rasa suara dengan telinga; shor
 
 Dicek: lembar bingkai per 1 dtk dua file, 0,2–0,33 dtk di titik yang berubah; panjang lengan dari koordinat di kode; jarak tepi dari piksel; beda kode mesin.
 Belum dicek: 16:9; pelafalan dengan telinga; Bab 1 dan 3 dengan gambar lampu pabrik yang diseragamkan di commit ini (belum direkam ulang); cerita lama tidak dijalankan, hanya dibaca kodenya.
+
+## Gerbang B (Bab 4 versi baru, tanpa Mas Hampir, vertikal, commit 4ce5ac0) — 2027-01-02 — PERBAIKI
+**Nilai:** `_bab4_v.mp4` (38,7 dtk) 9,2 · `_bab4_short.mp4` (43,8 dtk) 9,2 · 1 WAJIB, sama di keduanya
+
+**Pertanyaan utama: penonton baru, sekali tonton, tanpa suara**
+| Inti | Terbaca? |
+|---|---|
+| 1. Sudah kalah sebelum lampu jalan | **Ya.** Mesin gelap, kertas KALAH keluar (1) dengan tulisan HASILNYA SUDAH KALAH, baru lampu berjalan (2), kertas tetap terlihat saat HAMPIR MENANG! menyala |
+| 2. "Hampir menang" sengaja dibuat supaya main lagi | **Separuh.** "Supaya main lagi" jelas: HP kalah padam, HP hampir menang ditekan terus. "Sengaja dibuat" hanya ada di suara |
+| 3. Mengejar 100 ribu, habis 400 ribu | **Ya, dengan catatan.** Saldo turun sampai 0 dan papan naik 50.000 jadi 450.000, tetapi kata MASUK bisa disangka uang yang diterima (lihat SARAN 1) |
+
+Keluhan bertele-tele selesai: satu alur lurus, 61 jadi 39 detik, tanpa tokoh yang mengalihkan perhatian.
+
+1. [WAJIB] Long 13,0–14,6 · short 15,4–16,9 — saat suara mengucapkan "Hampirnya itu sengaja dibuat", yaitu inti bab ini, tidak ada tulisan utama. Tanpa suara, penonton melihat kertas KALAH dan layar HAMPIR MENANG! bersamaan dan bisa menyangka mesinnya keliru. → Tulisan HAMPIRNYA / SENGAJA DIBUAT di ruang kosong antara kaca dan mesin, muncul di kata "hampirnya" atau "sengaja", tahan sampai adegan berganti.
+
+2. [SARAN] Long 29,5–32,3 — MASUK 400 RIBU dengan uang berjatuhan bisa terbaca seperti mendapat uang; label DISETOR kecil. → HABIS 400 RIBU; ucapannya tidak perlu diubah. Layak dikerjakan sekalian dengan WAJIB.
+3. [SARAN] `stories/balik-layar-judol.plan.md` baris 16, 39, 47, 71, 79, 142, 169 — Mas Hampir masih tertulis, termasuk untuk Bab 12. → Hapus atau tandai batal supaya tidak muncul lagi di bab berikutnya.
+
+**Lulus**
+- Tidak ada sisa Mas Hampir di gambar, tulisan, dan ucapan kedua file, maupun di naskah selain catatan revisi.
+- Tulisan cocok dengan ucapan dan datang di katanya; masing-masing minimal 1,3 dtk; tidak terpotong dan tidak menutupi wajah.
+- Angka: HP contoh 100.000, 50.000, 0; HP Hendra 300.000 turun 50.000 tiap main sampai 0; DISETOR 50.000 jadi 450.000. Sesuai plan. HP kalah dan HP hampir menang tampak sebagai dua HP berbeda.
+- Andi hanya memakai pose yang sudah diukur (mengetuk, panik, curiga); pose menggaruk tidak dipakai lagi.
+- Label Clark dkk., Neuron, 2009 · uji di laboratorium tampil ±4 dtk, kalimatnya sesuai catatan riset C3.
+- Short berdiri sendiri: bingkai HP berjudul JUDI ONLEN sejak awal, lampu berhenti ±0,9 dtk, kertas KALAH berputar jadi kartu bantuan (34,8–35,3), kartu terbaca ±8 dtk.
+- Suara: semua baris utuh, tidak ada yang bertumpuk; kenyaringan antarbaris −14,3 sampai −15,4 dB; kedua file −14,1 LUFS.
+
+Dicek: lembar bingkai per 0,5 dtk kedua file, 0,2–0,33 dtk di mesin, HP, dapur, papan kas, dan hook; letak suara dengan mencocokkan berkas ke rekaman; ujung tiap berkas suara dibanding mentahnya.
+Belum dicek: 16:9; pelafalan dan rasa suara dengan telinga; lembar aset baru.
