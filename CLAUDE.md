@@ -107,6 +107,9 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
   Sprite kecil di peta/adegan = `andi` di `src/sprites-map.js` (kacamata selam cyan di dahi, syal oranye, hoodie ungu) — pakai ini.
   Wajah besar & gambar thumbnail Andi dibuat pemilik di Nano Banana (prompt A di `tools/thumbnail-prompts.md`); simpan kiriman pemilik sebagai referensi
   `renders/andi_ref_*.png`. Konsep lain (Pak Kalau, Nara) tidak dipakai. Kalimat khas: "Andaikan… ayo kita lihat!"
+- **Gaya chibi (keputusan pemilik, 2 Jan 2027):** video yang sudah berjalan (judi online, paylater-2, dll.) DISELESAIKAN dengan Andi & gaya lama.
+  Andi versi baru bergaya chibi (`tools/chibi/andi.py` → `aset/chibi/andi.png|json`, banding `renders/chibi_andi_banding.png`; skill `pixel-chibi`)
+  dipakai mulai video BERIKUTNYA, bersama tokoh & latar segaya. Jangan campur dua gaya dalam satu video. Baru ada klip `diam`.
 - **Mode HD (sprite detail):** `STORY.hd = true` → tokoh (`src/sprites-hd.js`, grid 29x40) & bangunan/alam peta (`src/sprites-hd-peta.js`)
   menggantikan sprite lama dengan kunci & ukuran sama (bingkai dilaporkan ×0,4), latar peta diberi tekstur halus (`hdTexture`), cangkul HD.
   Video lama TIDAK memakai HD (biarkan). Pratinjau cerita lama dalam HD: tambahkan `?hd=1` di URL.
