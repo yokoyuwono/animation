@@ -22,6 +22,7 @@ const JDS_C = [['ungu', 'lonceng', 'merah', 'biru', 'mahkota'], ['bintang', 'hij
 // o: isi (4x5 simbol), putar 0-2, garis (baris menyala), redup, pesan, saldo, turun, taruhan, tombol 'putar'|'mati'|'setor'
 function jdsLayar(P, o) {
   const G2 = { ...P, px: (x, y, c) => P.rect(x * 2, y * 2, 2, 2, c), rect: (x, y, w, h, c) => P.rect(x * 2, y * 2, w * 2, h * 2, c) }, X0 = 12, W = 156, RY = 54;
+  if (o.padam) { jdLayarHP(G2, jdLayar.mati, false); return; }   // layar dimatikan
   jdLayarHP(G2, () => {}, true);
   for (let y = 50; y < 296; y++) P.rect(X0, y, W, 1, hdMix(o.redup ? '#2a2640' : '#43207f', o.redup ? '#1c1a2c' : '#241050', (y - 50) / 246));
   // bingkai & petak simbol
@@ -61,6 +62,7 @@ const JDS_KEADAAN = {
   hampir: { isi: JDS_7, garis: 2, kurang: true, tombol: 'redup', turun: true, pesan: () => ['#1a0e38', '#ff4fa0', [['HAMPIR', JD_U.kuning, 4], ['MENANG!', '#ffffff', 4, '#e83f90']]] },
   kalah: { isi: JDS_K1, redup: true, tombol: 'mati', turun: true, pesan: () => ['#ffffff', '#e43b44', [['KALAH', '#d8283a', 6]]] },
   dapat: { isi: JDS_C, tombol: 'mati', pesan: o => ['#e8e4ee', '#8a869a', [['DAPAT', '#4a4660', 3], [o.dapat, '#2a2640', 4]]] },
+  padam: { padam: true },
   habis: { isi: JDS_7, redup: true, tombol: 'setor', pesan: () => ['#1a1638', '#5a566c', [['SALDO', '#a89ad0', 3], ['0', '#ffffff', 6]]] },
 };
 const jdsGambar = o => { const Q = hdPainter(180, 320), P = hdPainter(184, 324); jdsLayar(Q, o); Q.g.forEach((r, y) => r.forEach((v, x) => { if (v) P.g[y + 2][x + 2] = v; })); P.outline(); return P; };

@@ -194,6 +194,7 @@ Aturan: saldo tidak pernah naik sesudah KALAH atau HAMPIR MENANG; naik hanya kar
 | Bab 3, di atas kaca | putar, DAPAT 150.000 | 0 jadi 150.000; ditarik tunai, kembali 0 | 50.000 |
 | Short 1, martabak | siap main | 0 (uangnya sudah ditarik jadi martabak) | 50.000 |
 | Bab 3, besoknya | siap main, KALAH, HAMPIR MENANG! | 100.000, 50.000, 0 | 50.000 |
+| Bab 4 j4-3, contoh orang lain | KALAH lalu padam; putar, HAMPIR MENANG!, ditekan dua kali | 0; lalu 100.000, 50.000, 0 | 50.000 |
 | Bab 4 j4-6, begadang (BULAN 2) | siap main, lalu enam kali HAMPIR MENANG! | 300.000, turun 50.000 tiap main sampai 0; papan kas 50.000 jadi 450.000 (delapan lembar) | 50.000 |
 
 Setoran 100.000 "besoknya" termasuk 400.000 uang belanja yang disebut di Bab 4, jadi DISETOR tetap 50.000 lalu 450.000.
