@@ -69,10 +69,14 @@ Ikuti format `stories/indonesia-2045.naskah.md`:
     Jeda dibuat dengan titik atau tanda tanya; titik-titik (…) terbukti hampir tidak memberi jeda. Satu baris maks ±180 huruf.
     - Gemini TTS: jangan membuka baris dengan kata perintah ke penonton (Jawab, Kirim); model bisa menurutinya, bukan membacanya. Setelah VO, cek ms/huruf tiap baris dan buat ulang yang jauh lebih cepat dari median.
   - Suara lain (Fikri, dll.): kalimat pendek, maksimal ±60 huruf.
-- **Langsung ke inti (WAJIB, permintaan pemilik 2 Jan 2027):** jangan pakai kalimat puitis, kiasan, atau tersirat. Sebut pelaku, uang, dan akibatnya apa adanya, sehingga sekali dengar langsung paham ("uangnya dikirim ke luar negeri", bukan "bunganya menyeberang laut"). Tokoh atau lelucon yang tidak menjelaskan inti cerita dibuang.
+- **Langsung ke inti (WAJIB, permintaan pemilik 2 Jan 2027, mengalahkan aturan gaya lain):**
+  - **Tidak bertele-tele:** tiap kalimat harus menjawab "apa hubungannya dengan inti cerita?". Kalau tidak ada, buang, termasuk tokoh, latar belakang, dan detail tempat.
+  - **Tidak puitis atau tersirat:** sebut pelaku, uang, dan akibatnya apa adanya, sekali dengar langsung paham ("uangnya dikirim ke luar negeri", bukan "bunganya menyeberang laut").
+  - **Tidak diselipi komedi:** jangan menambah lelucon, permainan kata, atau tingkah kocak. Selera lucu AI berbeda dengan penonton sungguhan. Komedi hanya kalau pemilik memintanya atau menulisnya sendiri.
+  - **Punchline** = kalimat yang menegaskan fakta atau akibatnya, bukan lelucon.
 - **Versi long = satu cerita utuh (WAJIB, permintaan pemilik):** baca semua baris long dari awal sampai akhir tanpa judul bab. Bila terasa seperti cerita baru, perbaiki.
   - Tiap bab **ditutup pancingan** (kejadian yang belum selesai), dan bab berikutnya **dibuka sambungan sebab-akibat** dari pancingan itu, bukan penanda waktu ("Tahun ketiga, …"). Waktu cukup di label layar. Jangan mengulang isi pancingan.
-  - Baris di dalam bab juga saling menyebabkan, bukan kumpulan lelucon. Pakai benang berulang, dan jangan biarkan Andi hilang berbab-bab (boleh hanya di layar).
+  - Baris di dalam bab juga saling menyebabkan, bukan kumpulan potongan lepas. Pakai benang berulang, dan jangan biarkan Andi hilang berbab-bab (boleh hanya di layar).
   - Penanda *(pancingan)* = baris terakhir bab, hanya untuk long. Pancingan tidak boleh membocorkan twist berikutnya. Di `narasi.md`, tulis versi long menyambung tanpa judul bab; kalimat khusus short dipisah di bawahnya.
 - Satu gagasan utuh per kalimat. Tanpa ruang hening. Tulis suara yang dipakai di kepala naskah.
 - Tulis catatan visual singkat per bab dalam *miring* (apa yang terlihat/berubah tiap 2–4 detik).

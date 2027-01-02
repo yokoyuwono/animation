@@ -7,6 +7,7 @@
            el-v3      -> fal-ai/elevenlabs/tts/eleven-v3
            el-turbo   -> fal-ai/elevenlabs/tts/turbo-v2.5
            gemini     -> fal-ai/gemini-tts (suara Gemini: Charon, Orus, Iapetus, ...)
+    --gaya "..." (khusus gemini) = arahan gaya bicara, tidak ikut dibacakan
     lines.json = [["n1-1", "teks ucapan"], ...]  -> <out-dir>/<id>.mp3 per kalimat
 """
 import json, os, subprocess, sys, time, urllib.request
@@ -23,6 +24,9 @@ args = sys.argv[1:]
 lang = 'id'
 if '--lang' in args:
     i = args.index('--lang'); lang = args[i + 1]; del args[i:i + 2]
+gaya = ''
+if '--gaya' in args:
+    i = args.index('--gaya'); gaya = args[i + 1]; del args[i:i + 2]
 model, voice, out_dir, lines_file = args
 os.makedirs(out_dir, exist_ok=True)
 lines = json.load(open(lines_file))
@@ -30,6 +34,8 @@ lines = json.load(open(lines_file))
 
 def call(text):
     body = {'prompt': text, 'voice': voice} if model == 'gemini' else {'text': text, 'voice': voice}
+    if model == 'gemini' and gaya:
+        body['style_instructions'] = gaya
     if model == 'xai':
         body['language'] = lang
     req = urllib.request.Request(f'https://fal.run/{ENDPOINT[model]}', data=json.dumps(body).encode(),

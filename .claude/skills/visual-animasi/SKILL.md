@@ -65,7 +65,7 @@ Status kerja dilaporkan lewat skill `studio-status` (id agen: `visual-animasi`; 
 3. **Emosi berubah di layar:** mulai dari satu ekspresi, berganti di kata punchline (gengsi → berkaca-kaca).
 4. **Figuran tetap hidup:** tokoh latar bernapas, sesenggukan, atau menoleh, juga di belakang judul dan kartu.
 5. **Pindah = melangkah:** tokoh yang bergeser memakai pose jalan. Benda masuk dan keluar dengan gerak atau pudar ±150 ms, tidak lenyap dalam satu bingkai.
-6. **Efek menguatkan, bukan menutupi:** konfeti, stiker, dan sfx hanya di puncak adegan. Adegan sepi atau haru: gerak pelan, tanpa stiker lucu.
+6. **Efek menguatkan, bukan menutupi:** konfeti, stiker, dan sfx hanya di puncak adegan. Adegan sepi atau haru: gerak pelan, tanpa stiker lucu. Jangan menambah lelucon visual atau tingkah kocak yang tidak ada di naskah (pemilik, 2 Jan 2027).
 7. **Kontras lewat sudut kamera yang sama** bila membandingkan dua waktu atau dua dunia.
 8. **Sinkron diukur, bukan dikira:** punchline maksimal 0,05 dtk setelah kata, tidak mendahului. Rekam dengan `tools/record-frames.js` supaya gambar awal tidak macet.
 

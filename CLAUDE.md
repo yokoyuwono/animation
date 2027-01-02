@@ -53,7 +53,7 @@ long form + short dari naskah yang sama. Pemilik berkomunikasi dalam bahasa Indo
 ## Alur membuat video baru
 0. **Setelah ide disetujui pemilik: buat SEMUA aset art dulu** (tokoh/cast sheet, peta, adegan dekat, prop, ikon; HD) → lembar `renders/aset_<nama>.png`
    → minta persetujuan pemilik (revisi/lanjut). Tiap tahap selesai selalu minta persetujuan pemilik sebelum lanjut.
-   Suara (keputusan pemilik, 2 Jan 2027): model Gemini lewat **fal.ai** (`python3 tools/tts-fal.py gemini Charon audio/<nama>/raw <lines.json>`), bukan lagi langsung dari Google (akun Google kena masalah tagihan).
+   Suara (keputusan pemilik, 2 Jan 2027): model Gemini lewat **fal.ai** (`python3 tools/tts-fal.py gemini Charon audio/<nama>/raw <lines.json> --gaya "Brisk pace, warm and natural, short pauses."`, tanpa `--gaya` ±36% lebih lambat; penanda emosi [ ] jangan dikirim, pindahkan ke `--gaya`), bukan lagi langsung dari Google (akun Google kena masalah tagihan).
 1. Riset fakta terbaru (web search) → tulis narasi & skema per bab → minta persetujuan pemilik.
 2. Tulis `stories/<nama>.js` (salin pola `paylater.js`), daftarkan di `index.html` (STORIES + `<option>`).
 3. **Animasi dulu, suara belakangan (hemat kredit):** kalimat tanpa VO otomatis memakai tempo perkiraan Fikri (±60 ms/huruf `speak`)

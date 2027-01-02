@@ -257,7 +257,7 @@ ADEGAN: «sekali lagi» jalur lampu mulai lagi dari kotak pertama | «tengah mal
 
 ---
 
-*Bab 5–12: ucapan diluruskan atas permintaan pemilik (2 Jan 2027, tanpa kalimat puitis/tersirat), MENUNGGU PERSETUJUAN. Jangkar «kata» dan TEKS di ADEGAN menyusul sesudah disetujui; suara lama baris-baris ini tidak berlaku: j5-k, j5-o, j6-s, j6-j, j6-1, j6-2, j6-5, j6-10, j6-k, j7-j, j7-1, j7-1S, j7-5, j7-6, j7-6S, j7-7, j7-k, j7-o, j8-s, j8-j, j8-1, j8-3, j8-5, j8-6, j8-8, j8-k, j9-s, j9-j, j9-1, j9-2, j9-4, j9-5, j9-k, j10-j, j10-2, j10-k, j10-o, j11-s, j11-j, j11-2, j11-4, j11-4S, j11-10, j11-5, j11-6, j11-9, j11-k, j11-o, j12-j, j12-2, j12-3, j12-6, j12-7, j5-s, j5-1, j5-2, j5-3, j5-5, j5-6, j6-6, j6-8, j7-s, j8-7, j9-3, j10-s, j10-9, j11-8b.*
+*Bab 5–12: ucapan diluruskan atas permintaan pemilik (2 Jan 2027, tanpa kalimat puitis/tersirat), DISETUJUI pemilik. Suara Bab 5 sudah dibuat (fal.ai). Jangkar «kata» dan TEKS di ADEGAN menyusul waktu dianimasikan; suara lama baris-baris ini tidak berlaku: j5-k, j5-o, j6-s, j6-j, j6-1, j6-2, j6-5, j6-10, j6-k, j7-j, j7-1, j7-1S, j7-5, j7-6, j7-6S, j7-7, j7-k, j7-o, j8-s, j8-j, j8-1, j8-3, j8-5, j8-6, j8-8, j8-k, j9-s, j9-j, j9-1, j9-2, j9-4, j9-5, j9-k, j10-j, j10-2, j10-k, j10-o, j11-s, j11-j, j11-2, j11-4, j11-4S, j11-10, j11-5, j11-6, j11-9, j11-k, j11-o, j12-j, j12-2, j12-3, j12-6, j12-7, j5-s, j5-1, j5-2, j5-3, j5-5, j5-6, j6-6, j6-8, j7-s, j8-7, j9-3, j10-s, j10-9, j11-8b.*
 
 ## Bab 5 · Pesta untuk yang kalah
 *BULAN 2. `jd_latar_gudang`. Nada: meriah yang salah tempat. DISETOR 900.000.*

@@ -26,6 +26,7 @@ Bacaan wajib: `CLAUDE.md` (preferensi & etika), `STUDIO.md` (alur & file serah-t
    - Bab 1 punya hook ±10 detik dan "Andaikan… ayo kita lihat!".
    - Hook memenuhi "Standar hook" di skill `riset-naskah` (kejadian di kalimat 1, taruhan + twist besar, open loop, logika adegan). Satu poin gagal = temuan.
    - Tiap bab: hook → perbandingan → punchline.
+   - **Langsung ke inti (WAJIB, pemilik 2 Jan 2027):** kalimat bertele-tele, puitis, tersirat, atau komedi sisipan = temuan WAJIB, sertakan kalimat penggantinya (aturan lengkap di skill riset-naskah).
    - Ada kalimat jembatan lewat tokoh.
    - Bab short punya *(short)* dan *(short outro)*.
    - Judul bab tidak diucapkan.
