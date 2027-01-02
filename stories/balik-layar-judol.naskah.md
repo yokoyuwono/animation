@@ -301,9 +301,9 @@ TEKS: KALAU SEMUA ORANG TAHU…
 ADEGAN: «yakin» wajah Andi bertekad (`jd_andi_marah`) | «di atas sana» kamera menengadah ke langit layar | «tutup» papan TUTUP khayalan menggantung di gerbang
 
 **j5-k · NARATOR (long)**
-UCAP: Ia menyapu konfeti mencari jalan keluar, sampai sapunya tersangkut setangkai bunga, gambaran tangan anak kecil.
-TEKS: —
-ADEGAN: «menyapu» `jd_andi_sapu_0/1` | «tersangkut» sapu berhenti | «bunga» `jd_stiker_bunga` membesar, konfeti lain memudar
+UCAP: Di antara konfeti di lantai, Andi melihat uang belanja bergambar bunga, mengalir masuk ke sebuah pipa.
+TEKS: UANG BELANJA
+ADEGAN: «konfeti» Andi menunduk ke lantai, tanpa menyapu | «bunga» satu `jd_uang_bunga` membesar, konfeti lain memudar | «pipa» uang itu tersedot ke mulut pipa
 
 **j5-o · NARATOR (short)**
 UCAP: Kalau yang kalah saja dirayakan, sebenarnya ini pesta siapa? Tulis tebakanmu di komentar.
@@ -436,9 +436,9 @@ TEKS: Jangan sampai lupa, ya, Kak. Kami ingat ibu Kakak.
 ADEGAN: «lupa» `jd_cicil_senang` diam, senyumnya tidak berubah | setelah «ibu Kakak» papan `jd_loket_ingat` baru menyala
 
 **j7-k · NARATOR (long)**
-UCAP: Bunga pinjaman itu tumbuh cepat sekali, merambat ke tembok pabrik, sampai ke satu pintu yang selama ini terkunci.
-TEKS: —
-ADEGAN: «tumbuh» `jd_sulur` memanjang melewati loket | «merambat» sulur di sepanjang pipa, Andi mengikutinya | «terkunci» pintu besi, sulur masuk ke lubang kuncinya
+UCAP: Uang pinjaman itu pun habis di pabrik. Mesinnya menyala lagi, dan Andi memutuskan, semua orang harus tahu.
+TEKS: SEMUA ORANG HARUS TAHU
+ADEGAN: «habis» uang pinjaman turun dari pipa, papan kas bertambah | «menyala lagi» lampu mesin menyala satu per satu | «memutuskan» wajah Andi bertekad, ia berjalan ke ruang paling dalam
 
 **j7-o · NARATOR (short)**
 UCAP: Sebelum meminjam, cek dulu izinnya ke o je ka di satu lima tujuh. Loket yang benar tidak perlu mengingat ibumu.
@@ -456,14 +456,14 @@ TEKS: KALAH · MESIN PEMANIS KATA · label: ilustrasi
 ADEGAN: «Semua layar» `jd_latar_kota_malam`, kata KALAH di balik tulisan yang masih manis | «Andi» Andi di ruang kata, kaca di atasnya | «kabelnya» kamera menyusuri kabel hitam sampai colokan
 
 **j8-j · NARATOR (long)**
-UCAP: Sulurnya menjebol pintu itu. Di baliknya cuma ada satu mesin merah muda yang baunya seperti gulali.
+UCAP: Ia mencari asal semua kata manis di layar itu, dan menemukannya di ruang paling dalam. Satu mesin.
 TEKS: MESIN PEMANIS KATA · label: ilustrasi
-ADEGAN: «menjebol» engsel lepas, Andi melangkahi sulur dan masuk | «satu mesin» `jd_latar_ruang_kata`, lampunya satu per satu menyala | «gulali» Andi mengendus, hidungnya kena serbuk gula
+ADEGAN: «kata manis» tulisan BONUS dan HAMPIR MENANG! lewat di pipa kaca, Andi mengikutinya | «ruang paling dalam» pintu biasa dibuka Andi | «Satu mesin» `jd_latar_ruang_kata`, lampunya menyala
 
 **j8-1 · NARATOR**
 UCAP: Semua kata lewat di mesin ini sebelum naik ke layar. Masuk sebagai kalah, keluar sebagai hampir menang. Masuk sebagai uangmu sendiri, keluar sebagai bonus.
 TEKS: KALAH → HAMPIR MENANG · UANGMU SENDIRI → BONUS
-ADEGAN: «kata» papan kata putih berjalan di ban | «kalah» papan KALAH masuk | «hampir menang» keluar `jd_kata_0_0` | «uangmu» papan UANGMU SENDIRI masuk | «bonus» keluar `jd_kata_1_0`, Andi menepis serbuk gula
+ADEGAN: «kata» papan kata putih berjalan di ban | «kalah» papan KALAH masuk | «hampir menang» keluar `jd_kata_0_0` | «uangmu» papan UANGMU SENDIRI masuk | «bonus» keluar `jd_kata_1_0`
 
 **j8-3 · NARATOR**
 UCAP: Mesin sebesar itu kabelnya cuma satu, dan Andi menariknya sekuat tenaga.
@@ -511,19 +511,19 @@ ADEGAN: «jujur» langit penuh layar KALAH | «berhenti» Bos Zonk di pojok, ten
 *BULAN 4, malam yang sama. Pabrik sunyi ⇄ wajah Hendra. Nada: pelan. Tidak ada lelucon sesudah j9-1.*
 
 **j9-s · NARATOR (short)**
-UCAP: Semua tulisan di layar judi Hendra baru saja jadi jujur, dan Andi, yang terjebak di dalamnya, menunggu pabriknya tutup. Bos Zonk malah menyeduh kopi.
+UCAP: Semua tulisan di layar judi Hendra baru saja jadi jujur, dan Andi, yang terjebak di dalamnya, menunggu pabriknya tutup. Bos Zonk malah tenang sekali.
 TEKS: KALAH · SETOR LAGI · ANDI, TERJEBAK DI DALAM HP · label: ilustrasi
-ADEGAN: «jujur» `jd_hp_kalah`, `jd_hp_uangmu` | «menunggu» Andi duduk menghadap langit layar | «kopi» `jd_bos_kopi`
+ADEGAN: «jujur» `jd_hp_kalah`, `jd_hp_uangmu` | «menunggu» Andi duduk menghadap langit layar | «tenang» Bos Zonk duduk santai, tanpa kopi
 
 **j9-j · NARATOR (long)**
-UCAP: Sepuluh detik. Dua puluh detik. Beberapa memang mati, tapi ratusan lainnya tetap menyala, dan Bos Zonk malah menyeduh kopi.
+UCAP: Sepuluh detik. Dua puluh detik. Beberapa memang mati, tapi ratusan lainnya tetap menyala, dan Bos Zonk sama sekali tidak panik.
 TEKS: 00:10 → 00:20
-ADEGAN: «Sepuluh» hitungan di pojok | «mati» dua layar kecil gelap | «tetap menyala» kamera menyusuri layar yang masih menyala | «kopi» `jd_bos_kopi`
+ADEGAN: «Sepuluh» hitungan di pojok | «mati» dua layar kecil gelap | «tetap menyala» kamera menyusuri layar yang masih menyala | «tidak panik» Bos Zonk duduk santai, tanpa kopi
 
 **j9-1 · BOS ZONK**
 UCAP: [calm] Mereka baca, kok. Tunggu saja.
 TEKS: Mereka baca, kok. Tunggu saja.
-ADEGAN: «baca» `jd_bos_cangkir`, wajah besar `licik` | «Tunggu» ia menarik kursi, duduk membelakangi langit
+ADEGAN: «baca» wajah besar Bos Zonk `licik`, tanpa cangkir | «Tunggu» ia menarik kursi, duduk membelakangi langit
 
 **j9-2 · NARATOR**
 UCAP: Hendra memang membaca semuanya, sampai ke angka paling bawah. Air matanya jatuh tepat di atas kata kalah.
